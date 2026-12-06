@@ -1,0 +1,42 @@
+name: Build Droid and Path Data from CSV
+
+on:
+  push:
+    paths:
+      - 'csv-imports/droid-data-*.csv'
+      - 'scripts/build_data.py'
+      - '.github/workflows/build-droid-data.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-droid-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install pandas
+        run: pip install pandas
+
+      - name: Generate data/droids.js and data/paths_data.js
+        run: python scripts/build_data.py
+
+      - name: Commit and push updated data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/droids.js data/paths_data.js
+          if git diff --staged --quiet; then
+            echo "No changes to data/droids.js or data/paths_data.js"
+          else
+            git commit -m "chore: update droid and path data from csv-imports [skip ci]"
+            git push
+          fi
