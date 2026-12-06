@@ -24,20 +24,26 @@ select{padding:2px 6px;min-height:28px;font-size:.82rem}
 #msg{flex:1 1 120px;min-width:0;font-size:.75rem;color:var(--mute)}
 #msg button{font-size:.75rem;padding:0 8px;min-height:22px;margin-left:6px}
 :focus-visible{outline:2px solid var(--warm);outline-offset:1px}
-.sellbar{background:#2a1f08;border:1px solid #5a4318;border-radius:8px;padding:4px 6px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.78rem}
-.sellbar button{padding:1px 8px;min-height:26px;font-size:.78rem;background:#3a2c0e;border-color:#7a5c1c}
+.sellbar{background:#3d1111;border:1px solid #b53a3a;border-radius:8px;padding:4px 6px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.78rem}
+.sellbar button{padding:1px 8px;min-height:26px;font-size:.78rem;background:#5a1a1a;border-color:#d05555}
 .next{background:#0b1a24;border:1px solid #1d4a63;border-radius:8px;padding:6px;margin-bottom:6px}
 .nh{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:.85rem;font-weight:700}
 .cr{font-size:.72rem;font-weight:700;color:var(--warm);border:1px solid #5a4318;border-radius:10px;padding:0 8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}
-.card{display:block;text-align:left;padding:5px 7px;border-left:3px solid var(--rc,var(--line));min-width:0}
+.card{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:5px 7px;border-left:3px solid var(--rc,var(--line));min-width:0}
 .card.ok,.chip.ok{background:#10291f}
 .card span{display:block}
 .cn{font-size:.85rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cm{display:flex!important;gap:6px;align-items:center;font-size:.68rem;margin:2px 0}
+.ch{display:flex!important;align-items:center;gap:6px}
+.ch .cn{flex:0 1 auto;min-width:0}
+.ch .sp{flex:1}
+.vb.big{font-size:.85rem;padding:0 8px;flex:none}
+.cm{display:flex!important;gap:6px;align-items:center;font-size:.68rem;flex:none}
 .cl{display:flex!important;gap:6px;align-items:center;font-size:.72rem}
 .yes{color:var(--ok)}.no{color:var(--mute)}
-.lt{font-size:.68rem;color:var(--mute);margin-top:2px}
+.lt{display:flex!important;flex-wrap:wrap;gap:3px;align-items:center;font-size:.64rem;color:var(--mute);margin-top:3px}
+.lt .vb{font-size:.62rem;padding:0 5px}
+.vb.hi{box-shadow:0 0 0 1px var(--ink)}
 .go{width:100%;margin-top:6px;min-height:34px;font-weight:700;background:var(--accent);border-color:var(--accent);color:#04121c}
 .go:disabled{background:var(--panel);border-color:var(--line);color:var(--mute);cursor:default}
 .row{display:grid;grid-template-columns:56px repeat(3,minmax(0,1fr));gap:5px;align-items:start;padding:4px 0;border-top:1px solid var(--line)}
@@ -45,7 +51,9 @@ select{padding:2px 6px;min-height:28px;font-size:.82rem}
 .rn small{display:block;font-size:.66rem;color:var(--warm)}
 .row .pk{grid-column:1/-1}
 .chip{display:block;width:100%;text-align:left;padding:2px 6px;border-left:3px solid var(--rc,var(--line));min-width:0}
-.chip .cn{font-size:.76rem}
+.chip .cn{font-size:.76rem;flex:1;min-width:0}
+.ct{display:flex;align-items:center;gap:6px}
+.ct .vb{font-size:.76rem;padding:0 8px;flex:none}
 .chip .cb{display:flex;gap:4px;align-items:center;font-size:.66rem;color:var(--ok)}
 .pk{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;padding:5px;background:#0a1020;border:1px solid var(--line);border-radius:8px}
 .pl{font-size:.75rem;color:var(--mute);flex:1 1 100%}
@@ -130,22 +138,26 @@ function info(d){ return D.info[d] || ["", ""]; }
 function card(d, vi, r, F){
   var inf = info(d), ok = covered(d, vi), h = st.owned[d];
   var b = el("button", "card " + inf[1] + (ok ? " ok" : "")); b.title = d;
-  b.appendChild(el("span", "cn", d));
-  var m = el("span", "cm"); m.appendChild(el("span", "c " + inf[0], inf[0])); m.appendChild(el("span", "r", inf[1])); b.appendChild(m);
-  var l = el("span", "cl"); l.appendChild(el("span", "lbl", "Needs")); l.appendChild(badge(vi));
+  var ch = el("span", "ch"); ch.appendChild(el("span", "cn", d));
+  var need = badge(vi); need.classList.add("big"); ch.appendChild(need); ch.appendChild(el("span", "sp"));
+  var m = el("span", "cm"); m.appendChild(el("span", "c " + inf[0], inf[0])); m.appendChild(el("span", "r", inf[1])); ch.appendChild(m); b.appendChild(ch);
+  var l = el("span", "cl");
   l.appendChild(el("span", ok ? "yes" : "no", ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : "not owned"))); b.appendChild(l);
-  var later = (F[d] || []).filter(function(x){ return x.r > r; });
-  if (later.length) {
-    var mx = Math.max.apply(null, later.map(function(x){ return x.v; }));
-    b.appendChild(el("span", "lt", "Later: " + later.slice(0, 3).map(function(x){ return VARIANTS[x.v] + " @RB" + x.r; }).join(", ") + (later.length > 3 ? "…" : "") + (mx > vi ? " → aim " + VARIANTS[mx] : "")));
-  }
+  var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
   b.onclick = function(){ toggle(d, "next"); };
   return b;
 }
-function chip(d, vi, key){
+function later(d, r, vi, F){
+  var L = (F[d] || []).filter(function(x){ return x.r > r; }); if (!L.length) return null;
+  var w = el("span", "lt");
+  L.forEach(function(x){ w.appendChild(el("span", "vb v" + x.v + (x.v > vi ? " hi" : ""), VARIANTS[x.v] + " (" + x.r + ")")); });
+  return w;
+}
+function chip(d, vi, key, r, F){
   var inf = info(d), ok = covered(d, vi), b = el("button", "chip " + inf[1] + (ok ? " ok" : "")); b.title = d + " (" + inf[0] + ", " + inf[1] + ")";
-  b.appendChild(el("span", "cn", d));
-  var m = el("span", "cb"); m.appendChild(badge(vi)); if (ok) m.appendChild(el("span", "", "✓")); b.appendChild(m);
+  var top = el("span", "ct"); top.appendChild(el("span", "cn", d));
+  var m = el("span", "cb"); if (ok) m.appendChild(el("span", "", "✓")); m.appendChild(badge(vi)); top.appendChild(m); b.appendChild(top);
+  var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
   b.onclick = function(){ toggle(d, key); };
   return b;
 }
@@ -202,7 +214,7 @@ function render(){
     var row = el("div", "row"), key = "r" + k, rn = el("div", "rn", String(k));
     if (D.credits[k]) rn.appendChild(el("small", "", D.credits[k]));
     row.appendChild(rn);
-    reqs(k).forEach(function(q){ row.appendChild(chip(q[0], q[1], key)); });
+    reqs(k).forEach(function(q){ row.appendChild(chip(q[0], q[1], key, k, F)); });
     if (pick && pick.key === key) row.appendChild(picker(pick.d));
     lt.appendChild(row);
   })(k);

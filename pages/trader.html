@@ -20,6 +20,7 @@ button,input,select{font:inherit;color:var(--ink)}
 button{background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer}
 button:hover{border-color:var(--accent)}
 .bar button{padding:2px 8px;min-height:26px;font-size:.75rem}
+.bar button.live{background:var(--bad);border-color:var(--bad)}
 .bar button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:600}
 :focus-visible{outline:2px solid var(--warm);outline-offset:1px}
 .grid{display:grid;gap:6px}
@@ -45,7 +46,7 @@ select:disabled{opacity:.5}
   <h1>Cantina Traders</h1>
   <span id="status" role="status"></span>
   <div class="bar" role="group" aria-label="Layout">
-    <button data-mode="auto">Auto</button><button data-mode="phone">Phone</button><button data-mode="tablet">Tablet</button><button data-mode="pc">PC</button><button id="clearAll">Clear all</button>
+    <button data-mode="auto">Auto</button><button data-mode="phone">Phone</button><button data-mode="tablet">Tablet</button><button data-mode="pc">PC</button><button id="micAll" title="Voice for all traders: say trader 1, mouse, gold">🎤 All</button><button id="clearAll">Clear all</button>
   </div>
 </header>
 <div id="grid" class="grid pc"></div>
@@ -83,6 +84,7 @@ function findVariant(rest){
 }
 function parse(raw, i){
   var t = raw.toLowerCase().replace(/[.,!?]/g, " ").replace(/\s+/g, " ").trim(), m, n;
+  if (/^(?:clear|reset) (?:all|everything)$/.test(t)) return {clearAll:true};
   if ((m = t.match(/^(?:clear|reset)(?: trader (\w+))?$/)) || (m = t.match(/^trader (\w+) (?:clear|reset)$/))) {
     n = m[1] ? NUM[m[1]] : i + 1;
     return n ? {clear:n} : {err:"Which trader?"};
@@ -95,6 +97,13 @@ function parse(raw, i){
   }
   if (!d) return {err:"No matching droid."};
   return {i:i, d:d, v:findVariant(rest)};
+}
+function parseAll(raw){
+  var t = raw.toLowerCase().replace(/[.,!?]/g, " ").replace(/\s+/g, " ").trim(), first = parse(t, 0);
+  if (first.clearAll) return [first];
+  var parts = t.split(/(?=\btrader \w+\b)/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if (!parts.length || !/^trader \w+/.test(parts[0])) return [{err:"Start with “trader” and a number."}];
+  return parts.map(function(p){ return parse(p, 0); });
 }
 /*ENDPURE*/
 
@@ -146,27 +155,53 @@ function render(){
 
 /* ---- voice ---- */
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-var rec = null;
+var rec = null, idleT = null;
+function idle(ms){ clearTimeout(idleT); idleT = setTimeout(function(){ try { if (rec) rec.stop(); } catch (e) {} }, ms); }
+function mark(i, on){
+  if (i === "all") document.getElementById("micAll").classList.toggle("live", on);
+  else { els[i].mic.classList.toggle("live", on); els[i].box.classList.toggle("hear", on); }
+}
+function handleAll(alts){
+  var pick = null, k, rs, bad;
+  for (k = 0; k < alts.length; k++) {
+    rs = parseAll(alts[k]); bad = rs.some(function(r){ return r.err || (r.d && !r.v); });
+    if (!pick || !bad) pick = {rs:rs, bad:bad};
+    if (!bad) break;
+  }
+  if (pick.rs[0].clearAll) { state.slots = [{},{},{},{}]; status("All traders cleared."); render(); save(); return; }
+  var msgs = pick.rs.map(function(r){
+    if (r.clear) { state.slots[r.clear - 1] = {}; return "Trader " + r.clear + " cleared"; }
+    if (r.err) return r.err;
+    state.slots[r.i] = {d:r.d, v:r.v}; return "Trader " + (r.i + 1) + ": " + r.d + (r.v ? ", " + r.v : " (pick variant)");
+  });
+  status((pick.bad ? "Heard “" + alts[0] + "”. " : "") + msgs.join(" · "), pick.bad); render(); save();
+}
 function listen(i){
   if (!SR) { status("Voice isn’t supported in this browser. Try Chrome.", true); return; }
   if (rec) { try { rec.stop(); } catch (e) {} return; }
   rec = new SR(); rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 4;
-  els[i].mic.classList.add("live"); els[i].box.classList.add("hear"); status("Trader " + (i+1) + ": listening…");
+  mark(i, true); status(i === "all" ? "Listening… say “trader 1, mouse, gold”" : "Trader " + (i+1) + ": listening…");
+  if (i === "all") { rec.continuous = true; idle(7000); }
   rec.onresult = function(ev){
-    var alts = []; for (var a = 0; a < ev.results[0].length; a++) alts.push(ev.results[0][a].transcript);
-    handle(i, alts);
+    for (var k = ev.resultIndex; k < ev.results.length; k++) {
+      var alts = []; for (var a = 0; a < ev.results[k].length; a++) alts.push(ev.results[k][a].transcript);
+      if (i === "all") handleAll(alts); else handle(i, alts);
+    }
+    if (i === "all") idle(3500);
   };
   rec.onerror = function(ev){ status(ev.error === "not-allowed" ? "Mic blocked. Allow microphone for this site." : "Didn’t catch that. Try again.", true); };
-  rec.onend = function(){ rec = null; els[i].mic.classList.remove("live"); els[i].box.classList.remove("hear"); };
+  rec.onend = function(){ rec = null; clearTimeout(idleT); mark(i, false); };
   try { rec.start(); } catch (e) { rec = null; }
 }
 function handle(i, alts){
+  if (alts.some(function(a){ return /^\s*trader\b/i.test(a); })) { handleAll(alts); return; }
   var best = null, r, a;
   for (a = 0; a < alts.length; a++) {
     r = parse(alts[a], i);
-    if (r.clear || (r.d && r.v)) { best = r; break; }
+    if (r.clear || r.clearAll || (r.d && r.v)) { best = r; break; }
     if (!best || (!best.d && r.d)) best = r;
   }
+  if (best.clearAll) { state.slots = [{},{},{},{}]; status("All traders cleared."); render(); save(); return; }
   if (best.clear) { state.slots[best.clear - 1] = {}; status("Cleared trader " + best.clear + "."); render(); save(); return; }
   if (best.err) { status("Heard “" + alts[0] + "”. " + best.err, true); return; }
   state.slots[best.i] = {d:best.d, v:best.v};
@@ -181,6 +216,7 @@ function applyMode(){
   document.querySelectorAll("[data-mode]").forEach(function(b){ b.classList.toggle("on", b.dataset.mode === state.mode); });
 }
 document.querySelectorAll("[data-mode]").forEach(function(b){ b.addEventListener("click", function(){ state.mode = b.dataset.mode; applyMode(); save(); }); });
+document.getElementById("micAll").addEventListener("click", function(){ listen("all"); });
 document.getElementById("clearAll").addEventListener("click", function(){ state.slots = [{},{},{},{}]; status(""); render(); save(); });
 window.addEventListener("resize", applyMode);
 if (!NAMES.length) status("Couldn’t load ../data/droids.js.", true);
