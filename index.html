@@ -4,21 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Droid Tycoon Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070b14;--panel:#0f1626;--line:#1f2c47;--ink:#e8eef8;--mute:#8b9ab5;--accent:#2bb3f0;--warm:#f0a02b;
 color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Bahnschrift,"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.3}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.3}
 .wrap{padding:6px}
 header{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:6px}
-h1{font-size:.95rem;margin:0;white-space:nowrap}
+h1{font-family:'Orbitron','Inter',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0;white-space:nowrap}
 .chip{font-size:.68rem;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:0 7px;white-space:nowrap}
 .chip.v{color:var(--warm);border-color:#5a4318}
 .tools{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
 button,.sb{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer;text-decoration:none}
 button:hover,.sb:hover{border-color:var(--accent)}
-.tools button{padding:2px 10px;min-height:28px;font-size:.78rem}
+.tools button{font-family:'Orbitron','Inter',sans-serif;padding:2px 10px;min-height:28px;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.awake{font-family:'Orbitron','Inter',sans-serif;padding:2px 10px;min-height:28px;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:#ffb454;border-color:#ffb454;color:#2a1700}
+.awake.on{background:#3ddc97;border-color:#3ddc97;color:#04210f}
+.awake:disabled{opacity:.5;cursor:default}
 .tools button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:600}
 .tools button:disabled{opacity:.45;cursor:default;border-style:dashed}
 :focus-visible{outline:2px solid var(--warm);outline-offset:1px}
@@ -29,7 +35,7 @@ button:hover,.sb:hover{border-color:var(--accent)}
 .tools button{touch-action:none;user-select:none;-webkit-user-select:none}
 .tools button.drag{opacity:.8;box-shadow:0 0 0 2px var(--warm);cursor:grabbing}
 .sh{display:flex;align-items:center;gap:6px;padding:3px 6px;border-bottom:1px solid var(--line)}
-.nm{font-size:.8rem;font-weight:700}
+.nm{font-family:'Orbitron','Inter',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .sp{flex:1}
 .sb{min-width:28px;height:24px;padding:0 6px;font-size:.78rem;line-height:22px;text-align:center}
 iframe{display:block;width:100%;border:0;background:var(--bg)}
@@ -42,6 +48,7 @@ iframe{display:block;width:100%;border:0;background:var(--bg)}
   <h1>⚔️ Droid Tycoon</h1>
   <span class="chip v" id="hv"></span>
   <span class="chip" id="cnt"></span>
+  <button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button>
   <div class="tools" id="tools"></div>
 </header>
 <div id="secs"></div>
@@ -119,8 +126,14 @@ function fit(t){
   if (t.h && !st.big[t.id]) { f.style.height = t.h + "px"; return; }
   try {
     var d = f.contentDocument; if (!d || !d.body) throw 0;
-    f.style.height = (Math.ceil(d.body.getBoundingClientRect().height) + 2) + "px";
-    if (!t.ro && window.ResizeObserver) { t.ro = new ResizeObserver(function(){ if (!(t.h && !st.big[t.id])) fit(t); }); t.ro.observe(d.body); }
+    var y = window.scrollY;
+    f.style.height = "0px";  /* collapse first, so a page sized to the window (100vh) can't keep stretching the frame */
+    var hh = Math.ceil(d.documentElement.scrollHeight);
+    f.style.height = (hh + 2) + "px"; window.scrollTo(0, y);
+    if (!t.ro && window.ResizeObserver) {
+      t.ro = new ResizeObserver(function(){ if (!(t.h && !st.big[t.id])) fit(t); });
+      t.ro.observe(d.body); Array.prototype.forEach.call(d.body.children, function(c){ t.ro.observe(c); });
+    }
   } catch (e) { f.style.height = (t.h || 420) + "px"; }
 }
 function load(t){
@@ -159,6 +172,20 @@ TOOLS.forEach(function(t){
   sec.appendChild(head); sec.appendChild(f); secsEl.appendChild(sec);
   show(t);
 });
+/* ---- keep the screen on ---- */
+var wl = null, awakeBtn = document.getElementById("awake");
+function awakeUI(){ var on = !!(st.awake && wl); awakeBtn.classList.toggle("on", on); awakeBtn.setAttribute("aria-pressed", String(on)); awakeBtn.textContent = "☀ Awake: " + (on ? "On" : "Off"); }
+function awakeOn(){
+  return navigator.wakeLock.request("screen").then(function(l){
+    wl = l; l.addEventListener("release", function(){ if (wl === l) { wl = null; awakeUI(); } });
+    st.awake = true; save(); awakeUI();
+  }).catch(function(){ wl = null; st.awake = false; save(); awakeUI(); });
+}
+function awakeOff(){ st.awake = false; save(); var l = wl; wl = null; if (l) { try { l.release(); } catch (e) {} } awakeUI(); }
+awakeBtn.addEventListener("click", function(){ if (st.awake && wl) awakeOff(); else awakeOn(); });
+document.addEventListener("visibilitychange", function(){ if (!document.hidden && st.awake && !wl) awakeOn(); });
+if (!navigator.wakeLock) { awakeBtn.disabled = true; awakeBtn.title = "This browser can’t keep the screen on."; } else if (st.awake) awakeOn();
+awakeUI();
 applyOrder();
 var baseTitle = document.title;
 window.addEventListener("message", function(ev){
