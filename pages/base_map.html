@@ -28,6 +28,8 @@ button:hover{border-color:var(--accent)}
 #qc{min-height:28px;padding:0 8px;font-size:.85rem}
 #q{flex:1;min-width:0;min-height:28px;background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.8rem}
 #sum{flex:1 1 90px;font-size:.72rem;color:var(--mute);text-align:right}
+.sellbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 6px;padding:4px 8px;background:#3d1111;border:1px solid #b53a3a;border-radius:8px;font-size:.78rem}
+.sellbar button{padding:1px 8px;min-height:26px;font-size:.78rem;background:#5a1a1a;border-color:#d05555}
 .found{margin:0 0 6px;padding:4px 8px;font-size:.78rem;background:#2a2108;border:1px solid #6b5217;border-radius:8px}
 .found.none{background:var(--panel);border-color:var(--line);color:var(--mute)}
 .stack{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -46,6 +48,8 @@ button:hover{border-color:var(--accent)}
 .tile.crafted{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 42%,var(--panel));color:#fff}
 .tile.blueprint{border:2px dashed var(--cc);color:var(--ink)}
 .tile.craft{border-style:dotted;opacity:.7}
+.tile.sell{outline:3px solid #ff2d55;outline-offset:1px;box-shadow:0 0 10px #ff2d55;z-index:2}
+.tile.sell::before{content:"💰";position:absolute;top:-9px;right:-6px;font-size:11px;line-height:1;z-index:4}
 .tile.sel{outline:3px solid var(--warm);outline-offset:1px;z-index:3}
 .tile.hit{outline:3px solid var(--warm);outline-offset:1px;box-shadow:0 0 12px var(--warm);z-index:3}
 .tile.dim{opacity:.25}
@@ -78,11 +82,12 @@ button:hover{border-color:var(--accent)}
   <span class="qw"><input id="q" type="search" placeholder="Find a droid" list="dl-all" autocomplete="off" aria-label="Find a droid in your base"><button id="qc" title="Clear search" aria-label="Clear search">🗑️</button></span>
   <span id="sum"></span>
 </header>
+<div class="sellbar" id="sell" hidden></div>
 <div class="found" id="found" hidden></div>
 <div class="arow" id="r1"><div id="a-worker"></div><div class="stack" id="s1"><div id="a-fusion"></div><div id="a-companion"></div></div></div>
 <div class="arow" id="r2"><div id="a-astromech"></div><div id="a-battle"></div></div>
 <div class="arow" id="r3"><div id="a-lounge1"></div><div id="a-lounge2"></div><div id="a-lounge3"></div></div>
-<div class="leg"><span>Tile color = class of the droid in it (green Worker, red Battle, purple Astromech, yellow Protocol)</span><span>Dashed = blueprint on a holder</span><span>Plain = empty</span></div>
+<div class="leg"><span>Tile color = class of the droid in it (green Worker, red Battle, purple Astromech, yellow Protocol)</span><span>Dashed = blueprint on a holder</span><span>Plain = empty</span><span>Red outline 💰 = safe to sell</span></div>
 </div>
 <datalist id="dl-all"></datalist><datalist id="dl-prot"></datalist>
 <script>
@@ -108,7 +113,7 @@ var AREAS = [{"id":"worker","name":"Worker","abs":[["CS1","Chip Station 1","chip
 var ALL = {}, ORDER = {}, n0 = 0;
 AREAS.forEach(function(a){ (a.abs || a.st).forEach(function(s){ ALL[s[0]] = {code:s[0], t:s[1], k:s[2], area:a.id, group:a.group || a.id}; ORDER[s[0]] = n0++; }); });
 var GROUPS = [["worker","Worker"],["fusion","Fusion"],["companion","Companion"],["astromech","Astromech"],["battle","Battle"],["lounges","Lounges"]];
-var KEY = "baseMap.v2", data = {slots:{}, open:null}, sel = null, qv = "";
+var KEY = "baseMap.v2", DKEY = "tycoon.derived.v1", data = {slots:{}, open:null}, sel = null, qv = "", DER = {sell:[]}, SELL = {}, lastSold = null;
 try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.slots) data = sv; } catch (e) {}
 function normalize(){ Object.keys(data.slots).forEach(function(c){ var s = data.slots[c], a = ALL[c]; if (!s || !a || !s.d) { delete data.slots[c]; return; } s.k = a.k === "holder" ? "blueprint" : "crafted"; if (!s.v || RAR[s.d] === "Iconic") s.v = "Default"; }); }
 normalize();
@@ -198,6 +203,19 @@ function search(){
 }
 function render(){
   var open = openSet(), tc = 0, tb = 0, hits = search(), M = null, SB = 0;
+  try { DER = JSON.parse(localStorage.getItem(DKEY)) || {sell:[]}; } catch (e) { DER = {sell:[]}; }
+  SELL = {}; (DER.sell || []).forEach(function(x){ var sl = data.slots[x.code]; if (x.code && sl && sl.k === "crafted" && sl.d === x.d) SELL[x.code] = x; });
+  var sb = $("sell"); sb.innerHTML = ""; var sc = Object.keys(SELL).sort(function(a, b){ return ORDER[a] - ORDER[b]; });
+  sb.hidden = !(sc.length || lastSold);
+  if (sc.length || lastSold) {
+    sb.appendChild(el("b", "", "💰 Safe to sell"));
+    sc.forEach(function(code){
+      var x = SELL[code], b = el("button", "", x.d + " (" + code + ") · " + (data.slots[code].v) + (x.extra ? " · extra" : "")); b.title = "Tap after you sell it";
+      b.onclick = function(){ lastSold = {code:code, slot:data.slots[code], d:x.d}; delete data.slots[code]; save(); render(); setTimeout(function(){ lastSold = null; render(); }, 12000); };
+      sb.appendChild(b);
+    });
+    if (lastSold) { var u = el("button", "", "Undo: put " + lastSold.d + " back in " + lastSold.code); u.onclick = function(){ data.slots[lastSold.code] = lastSold.slot; lastSold = null; save(); render(); }; sb.appendChild(u); }
+  }
   if (sel && !open[ALL[sel].group]) sel = null;
   if (hits) { M = {}; hits.forEach(function(c){ M[c] = 1; }); }
   var f = $("found");
@@ -237,7 +255,7 @@ function render(){
     }
     list.forEach(function(s){
       var code = s[0], sl = data.slots[code], d = sl && sl.d, full = !!(sl && sl.k && d);
-      var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (sel === code ? " sel" : "") + (M ? (M[code] ? " hit" : " dim") : ""), code);
+      var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (sel === code ? " sel" : "") + (SELL[code] ? " sell" : "") + (M ? (M[code] ? " hit" : " dim") : ""), code);
       t.title = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", t.title);
       if (a.abs) { var p = s._p; t.style.left = p.l + "%"; t.style.top = p.t + "%"; t.style.width = p.w + "%"; t.style.height = p.h + "%"; }
       else { t.style.gridColumn = s[3] + " / span 2"; t.style.gridRow = s[4] + " / span 2"; }
@@ -260,6 +278,7 @@ $("q").addEventListener("input", function(){
   render();
 });
 $("qc").addEventListener("click", function(){ $("q").value = ""; qv = ""; render(); $("q").focus(); });
+window.addEventListener("storage", function(e){ if (e.key === DKEY) render(); });
 window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots) { data = sv; normalize(); render(); } } catch (x) {} });
 narrow.addEventListener("change", render);
 render();

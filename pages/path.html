@@ -213,6 +213,7 @@ function chip(d, vi, key, r, F){
 function render(){
   if (!Object.keys(D.reqs).length) { $("next").textContent = "Couldn’t load ../data/paths_data.js."; return; }
   loadBase();
+  if (st.rb < 50) srArm = false;
   var F = fut(), rows = [], sell = [];
   $("path").value = st.path; $("rb").textContent = st.rb;
   var names = {}; Object.keys(INV).forEach(function(d){ names[d] = 1; }); Object.keys(st.owned).forEach(function(d){ names[d] = 1; });
@@ -221,8 +222,10 @@ function render(){
     var vo = copies[0].v, f = F[d] || [], s;
     if (!f.length) s = {k:0};
     else { var c = f.filter(function(x){ return x.v <= vo; }); s = c.length ? {k:2, r:c[0].r} : {k:1, r:f[0].r, v:f[0].v}; }
-    rows.push({d:d, copies:copies, s:s});
-    if (s.k === 0) copies.forEach(function(cp){ sell.push({d:d, cp:cp}); });
+    var iconic = info(d)[1] === "Iconic";
+    rows.push({d:d, copies:copies, s:s, iconic:iconic});
+    if (iconic) { /* Iconic droids carry through a Super Rebirth, so they are never for sale */ }
+    else if (s.k === 0) copies.forEach(function(cp){ sell.push({d:d, cp:cp}); });
     else if (s.k === 2) copies.slice(1).forEach(function(cp){ sell.push({d:d, cp:cp, extra:true}); });
   });
   rows.sort(function(a, b){ return a.s.k - b.s.k; });
@@ -245,7 +248,7 @@ function render(){
   rows.forEach(function(x){
     var r = el("div", "or"); r.appendChild(el("span", "cn", x.d)); r.appendChild(badge(x.copies[0].v));
     var locs = x.copies.filter(function(c){ return c.code; }).map(function(c){ return c.code; });
-    r.appendChild(el("span", "os", (locs.length ? locs.join(", ") + " · " : "") + (x.s.k === 0 ? "💰 sell" : x.s.k === 2 ? "🔒 keep · RB" + x.s.r : "⬆ " + VARIANTS[x.s.v] + " @RB" + x.s.r)));
+    r.appendChild(el("span", "os", (locs.length ? locs.join(", ") + " · " : "") + (x.iconic ? "★ Iconic · carries over" : x.s.k === 0 ? "💰 sell" : x.s.k === 2 ? "🔒 keep · RB" + x.s.r : "⬆ " + VARIANTS[x.s.v] + " @RB" + x.s.r)));
     if (x.copies[0].manual) { var rm = el("button", "", "✕"); rm.title = "Remove"; rm.setAttribute("aria-label", "Remove " + x.d); rm.onclick = function(){ setOwn(x.d, null); }; r.appendChild(rm); }
     ol.appendChild(r);
   });
@@ -253,8 +256,17 @@ function render(){
   if (st.rb >= 50) {
     nx.appendChild(el("div", "nh", "Path " + st.path + " complete"));
     var nextPath = String(parseInt(st.path, 10) % 6 + 1);
-    var sr = el("button", "go", "Super Rebirth → Path " + nextPath);
-    sr.onclick = function(){ st.path = nextPath; st.rb = 0; pick = null; save(); render(); }; nx.appendChild(sr);
+    var sr = el("button", "go", srArm ? "Tap again to confirm: clears every droid that isn’t Iconic" : "Super Rebirth → Path " + nextPath);
+    sr.onclick = function(){
+      if (!srArm) { srArm = true; render(); return; }
+      srArm = false;
+      writeBase(function(sl){ Object.keys(sl).forEach(function(c){ var s = sl[c]; if (s && s.d && info(s.d)[1] !== "Iconic") delete sl[c]; }); });
+      Object.keys(st.owned).forEach(function(d){ if (info(d)[1] !== "Iconic") delete st.owned[d]; });
+      st.path = nextPath; st.rb = 0; pick = null; save(); render(); note("Super Rebirth done. Only Iconic droids were kept.", null);
+    };
+    nx.appendChild(sr);
+    if (srArm) { var cn = el("button", "", "Cancel"); cn.onclick = function(){ srArm = false; render(); }; nx.appendChild(cn); }
+    else nx.appendChild(el("div", "none", "Only Iconic droids carry over a Super Rebirth. Everything else, in your base and in this guide, is cleared."));
   } else {
     var r = st.rb + 1, list = reqs(r), h = el("div", "nh"); h.appendChild(el("span", "", "Next: Rebirth " + r));
     if (D.credits[r]) h.appendChild(el("span", "cr", D.credits[r] + " credits")); nx.appendChild(h);
@@ -276,9 +288,10 @@ function render(){
     lt.appendChild(row);
   })(k);
   renderSearch();
+  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; })})); } catch (e) {}
 }
 
-var pq = "";
+var pq = "", srArm = false;
 function allNames(){ var o = {}; [D.info, INV, BP, st.owned].forEach(function(m){ Object.keys(m).forEach(function(d){ o[d] = 1; }); }); return Object.keys(o); }
 function renderSearch(){
   var box = $("pres"), k = norm(pq); box.innerHTML = ""; box.hidden = !k; if (!k) return;
