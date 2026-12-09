@@ -173,6 +173,7 @@ TOOLS.forEach(function(t){
   sec.appendChild(head); sec.appendChild(f); secsEl.appendChild(sec);
   show(t);
 });
+var _pg = TOOLS.filter(function(x){ return x.id === "paths"; })[0]; if (_pg && _pg.sec) load(_pg);  /* keeps the Base Map’s sell marks up to date */
 /* ---- keep the screen on ---- */
 var wl = null, awakeBtn = document.getElementById("awake");
 function awakeUI(){ var on = !!(st.awake && wl); awakeBtn.classList.toggle("on", on); awakeBtn.setAttribute("aria-pressed", String(on)); awakeBtn.textContent = "☀ Awake: " + (on ? "On" : "Off"); }
