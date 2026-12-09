@@ -89,6 +89,17 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
 .cards,.olist{grid-template-columns:1fr}
 .ch{flex-wrap:wrap}.ch .sp{display:none}.ch .vb.big{margin-left:auto}.ch .cm{flex-basis:100%;order:5}
 }
+.qw{display:flex;gap:4px;flex:1 1 140px;max-width:260px}
+#psq{flex:1;min-width:0;min-height:28px;background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.8rem;color:var(--ink)}
+#psc{min-height:28px;padding:0 8px;font-size:.85rem}
+.pres{margin-bottom:6px;display:flex;flex-direction:column;gap:5px}
+.pr{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 7px}
+.ph{display:flex;align-items:center;gap:6px;margin-bottom:2px}.ph b{font-size:.85rem}.ph .c,.ph .r{font-size:.66rem}
+.pl2{font-size:.74rem}.mute{color:var(--mute)}
+.lt2{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:.64rem;color:var(--mute);margin-top:3px}.lt2 .vb{font-size:.64rem;padding:0 5px}
+.vb.done{opacity:.4}.vb.ok{box-shadow:0 0 0 1px var(--ok)}
+.bpt{font-size:.62rem;font-weight:700;color:var(--warm);border:1px solid #6b5217;border-radius:4px;padding:0 4px}
+@media (max-width:620px){.qw{max-width:none;flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -97,15 +108,17 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
   <h1>Path Guide</h1>
   <label>Path <select id="path" aria-label="Path"></select></label>
   <div class="st"><span class="lbl">Rebirths done</span><button id="dn" aria-label="One fewer rebirth">−</button><b id="rb">0</b><button id="up" aria-label="One more rebirth">+</button></div>
+  <span class="qw"><input id="psq" type="search" placeholder="Find a droid" list="pdl" autocomplete="off" aria-label="Find a droid"><button id="psc" title="Clear search" aria-label="Clear search">🗑️</button></span>
   <span id="msg" role="status"></span>
 </header>
+<div class="pres" id="pres" hidden></div><datalist id="pdl"></datalist>
 <div class="sellbar" id="sell" hidden></div>
 <details id="own"><summary id="osum"></summary><div class="olist" id="olist"></div></details>
 <section class="next" id="next"></section>
 <div id="later"></div>
 </div>
 <script>
-["../data/paths_data.js","../data/credits_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["../data/paths_data.js","../data/credits_data.js","../data/droids.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script>
 /* Data comes from ../data/paths_data.js and ../data/credits_data.js (loaded above). */
@@ -123,6 +136,7 @@ var D = {reqs:FB.paths, info:FB.info, credits:FB.credits};
     });
   }
   if (window.CREDITS_DATA && window.CREDITS_DATA.credits) D.credits = window.CREDITS_DATA.credits;
+  if (window.BASE_DROIDS) window.BASE_DROIDS.forEach(function(d){ if (!D.info[d["Droid Name"]]) D.info[d["Droid Name"]] = [d["Class"], d["Rarity"]]; });
 })();
 
 var KEY = "pathGuide.v1", st = {path:"1", rb:0, owned:{}};
@@ -133,7 +147,26 @@ function $(id){ return document.getElementById(id); }
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
 function badge(vi){ return el("span", "vb v" + vi, VARIANTS[vi]); }
 function reqs(r){ return (D.reqs[st.path] && D.reqs[st.path][r]) || []; }
-function covered(d, vi){ return st.owned[d] !== undefined && st.owned[d] >= vi; }
+var BASE_KEY = "baseMap.v2", INV = {}, BP = {};
+function norm(s){ return String(s).toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
+function loadBase(){
+  INV = {}; BP = {};
+  try {
+    var b = JSON.parse(localStorage.getItem(BASE_KEY)), sl = (b && b.slots) || {};
+    Object.keys(sl).forEach(function(code){
+      var s = sl[code]; if (!s || !s.d) return; var vi = Math.max(0, VARIANTS.indexOf(s.v)), T = s.k === "blueprint" ? BP : INV;
+      (T[s.d] = T[s.d] || []).push({code:code, v:vi});
+    });
+  } catch (e) {}
+}
+function writeBase(fn){ try { var b = JSON.parse(localStorage.getItem(BASE_KEY)) || {slots:{}}; if (!b.slots) b.slots = {}; var r = fn(b.slots); localStorage.setItem(BASE_KEY, JSON.stringify(b)); return r; } catch (e) {} }
+function clearBase(code){ return writeBase(function(sl){ var p = sl[code]; delete sl[code]; return p; }); }
+function restoreBase(code, prev){ if (prev) writeBase(function(sl){ sl[code] = prev; }); }
+function best(d){ var L = INV[d]; return (L && L.length) ? L.slice().sort(function(a, b){ return b.v - a.v; })[0] : null; }
+function have(d){ var b = best(d); return b ? b.v : st.owned[d]; }
+function where(d){ var b = best(d); return b ? b.code : ""; }
+function covered(d, vi){ var h = have(d); return h !== undefined && h >= vi; }
+function bpText(d){ return BP[d] ? " · blueprint " + BP[d].map(function(c){ return c.code + " (" + VARIANTS[c.v] + ")"; }).join(", ") : ""; }
 function fut(){ var F = {}; for (var r = st.rb + 1; r <= 50; r++) reqs(r).forEach(function(q){ (F[q[0]] = F[q[0]] || []).push({r:r, v:q[1]}); }); return F; }
 function note(txt, undo){
   var m = $("msg"); m.textContent = txt || "";
@@ -141,6 +174,7 @@ function note(txt, undo){
 }
 function setOwn(d, i){ if (i === null) delete st.owned[d]; else st.owned[d] = i; pick = null; save(); render(); }
 function picker(d){
+  if (INV[d]) { var w0 = el("div", "pk"); w0.appendChild(el("span", "pl", "Tracked on the Base Map: " + INV[d].map(function(c){ return c.code + " (" + VARIANTS[c.v] + ")"; }).join(", ") + ". Change it there.")); return w0; }
   var w = el("div", "pk"); w.appendChild(el("span", "pl", "Which " + d + " do you have?"));
   var n = el("button", "pb", "None"); n.onclick = function(){ setOwn(d, null); }; w.appendChild(n);
   VARIANTS.forEach(function(v, i){ var b = el("button", "pb vb v" + i, v); if (st.owned[d] === i) b.classList.add("cur"); b.onclick = function(){ setOwn(d, i); }; w.appendChild(b); });
@@ -150,13 +184,13 @@ function toggle(d, key){ pick = (pick && pick.d === d && pick.key === key) ? nul
 function info(d){ return D.info[d] || ["", ""]; }
 
 function card(d, vi, r, F){
-  var inf = info(d), ok = covered(d, vi), h = st.owned[d];
+  var inf = info(d), ok = covered(d, vi), h = have(d), w = where(d);
   var b = el("button", "card " + inf[1] + (ok ? " ok" : "")); b.title = d;
   var ch = el("span", "ch"); ch.appendChild(el("span", "cn", d));
   var need = badge(vi); need.classList.add("big"); ch.appendChild(need); ch.appendChild(el("span", "sp"));
   var m = el("span", "cm"); m.appendChild(el("span", "c " + inf[0], inf[0])); m.appendChild(el("span", "r", inf[1])); ch.appendChild(m); b.appendChild(ch);
   var l = el("span", "cl");
-  l.appendChild(el("span", ok ? "yes" : "no", ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : "not owned"))); b.appendChild(l);
+  l.appendChild(el("span", ok ? "yes" : "no", (ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : "not owned")) + (w ? " · " + w : "") + bpText(d))); b.appendChild(l);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
   b.onclick = function(){ toggle(d, "next"); };
   return b;
@@ -170,7 +204,7 @@ function later(d, r, vi, F){
 function chip(d, vi, key, r, F){
   var inf = info(d), ok = covered(d, vi), b = el("button", "chip " + inf[1] + (ok ? " ok" : "")); b.title = d + " (" + inf[0] + ", " + inf[1] + ")";
   var top = el("span", "ct"); top.appendChild(el("span", "cn", d));
-  var m = el("span", "cb"); if (ok) m.appendChild(el("span", "", "✓")); m.appendChild(badge(vi)); top.appendChild(m); b.appendChild(top);
+  var m = el("span", "cb"), w = where(d); if (ok) m.appendChild(el("span", "", "✓" + (w ? " " + w : ""))); else if (BP[d]) m.appendChild(el("span", "bpt", "BP")); m.appendChild(badge(vi)); top.appendChild(m); b.appendChild(top);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
   b.onclick = function(){ toggle(d, key); };
   return b;
@@ -178,13 +212,18 @@ function chip(d, vi, key, r, F){
 
 function render(){
   if (!Object.keys(D.reqs).length) { $("next").textContent = "Couldn’t load ../data/paths_data.js."; return; }
+  loadBase();
   var F = fut(), rows = [], sell = [];
   $("path").value = st.path; $("rb").textContent = st.rb;
-  Object.keys(st.owned).forEach(function(d){
-    var vo = st.owned[d], f = F[d] || [], s;
+  var names = {}; Object.keys(INV).forEach(function(d){ names[d] = 1; }); Object.keys(st.owned).forEach(function(d){ names[d] = 1; });
+  Object.keys(names).forEach(function(d){
+    var copies = INV[d] ? INV[d].slice().sort(function(a, b){ return b.v - a.v; }) : [{code:"", v:st.owned[d], manual:true}];
+    var vo = copies[0].v, f = F[d] || [], s;
     if (!f.length) s = {k:0};
     else { var c = f.filter(function(x){ return x.v <= vo; }); s = c.length ? {k:2, r:c[0].r} : {k:1, r:f[0].r, v:f[0].v}; }
-    rows.push({d:d, vo:vo, s:s}); if (s.k === 0) sell.push({d:d, vo:vo});
+    rows.push({d:d, copies:copies, s:s});
+    if (s.k === 0) copies.forEach(function(cp){ sell.push({d:d, cp:cp}); });
+    else if (s.k === 2) copies.slice(1).forEach(function(cp){ sell.push({d:d, cp:cp, extra:true}); });
   });
   rows.sort(function(a, b){ return a.s.k - b.s.k; });
 
@@ -192,20 +231,24 @@ function render(){
   if (sell.length) {
     sb.appendChild(el("b", "", "💰 Safe to sell"));
     sell.forEach(function(x){
-      var b = el("button", "", x.d + " · " + VARIANTS[x.vo]); b.title = "Tap after you sell it";
-      b.onclick = function(){ var d = x.d, v = x.vo; delete st.owned[d]; save(); render(); note("Removed " + d + " from your droids.", function(){ st.owned[d] = v; }); };
+      var b = el("button", "", x.d + (x.cp.code ? " (" + x.cp.code + ")" : "") + " · " + VARIANTS[x.cp.v] + (x.extra ? " · extra" : "")); b.title = "Tap after you sell it";
+      b.onclick = function(){
+        var d = x.d, cp = x.cp;
+        if (cp.code) { var prev = clearBase(cp.code); render(); note("Removed " + d + " from " + cp.code + ".", function(){ restoreBase(cp.code, prev); }); }
+        else { var v = cp.v; delete st.owned[d]; save(); render(); note("Removed " + d + " from your droids.", function(){ st.owned[d] = v; }); }
+      };
       sb.appendChild(b);
     });
   }
   $("osum").textContent = "My droids (" + rows.length + ")";
   var ol = $("olist"); ol.innerHTML = "";
   rows.forEach(function(x){
-    var r = el("div", "or"); r.appendChild(el("span", "cn", x.d)); r.appendChild(badge(x.vo));
-    r.appendChild(el("span", "os", x.s.k === 0 ? "💰 sell" : x.s.k === 2 ? "🔒 keep · RB" + x.s.r : "⬆ " + VARIANTS[x.s.v] + " @RB" + x.s.r));
-    var rm = el("button", "", "✕"); rm.title = "Remove"; rm.setAttribute("aria-label", "Remove " + x.d);
-    rm.onclick = function(){ setOwn(x.d, null); }; r.appendChild(rm); ol.appendChild(r);
+    var r = el("div", "or"); r.appendChild(el("span", "cn", x.d)); r.appendChild(badge(x.copies[0].v));
+    var locs = x.copies.filter(function(c){ return c.code; }).map(function(c){ return c.code; });
+    r.appendChild(el("span", "os", (locs.length ? locs.join(", ") + " · " : "") + (x.s.k === 0 ? "💰 sell" : x.s.k === 2 ? "🔒 keep · RB" + x.s.r : "⬆ " + VARIANTS[x.s.v] + " @RB" + x.s.r)));
+    if (x.copies[0].manual) { var rm = el("button", "", "✕"); rm.title = "Remove"; rm.setAttribute("aria-label", "Remove " + x.d); rm.onclick = function(){ setOwn(x.d, null); }; r.appendChild(rm); }
+    ol.appendChild(r);
   });
-
   var nx = $("next"); nx.innerHTML = "";
   if (st.rb >= 50) {
     nx.appendChild(el("div", "nh", "Path " + st.path + " complete"));
@@ -232,12 +275,47 @@ function render(){
     if (pick && pick.key === key) row.appendChild(picker(pick.d));
     lt.appendChild(row);
   })(k);
+  renderSearch();
 }
+
+var pq = "";
+function allNames(){ var o = {}; [D.info, INV, BP, st.owned].forEach(function(m){ Object.keys(m).forEach(function(d){ o[d] = 1; }); }); return Object.keys(o); }
+function renderSearch(){
+  var box = $("pres"), k = norm(pq); box.innerHTML = ""; box.hidden = !k; if (!k) return;
+  var m = allNames().filter(function(d){ return norm(d).indexOf(k) > -1; });
+  m.sort(function(a, b){ var x = norm(a).indexOf(k) === 0 ? 0 : 1, y = norm(b).indexOf(k) === 0 ? 0 : 1; return x - y || a.localeCompare(b); });
+  if (!m.length) { box.appendChild(el("div", "none", "No droid matching “" + pq + "”.")); return; }
+  m.slice(0, 4).forEach(function(d){
+    var inf = info(d), blk = el("div", "pr"), hd = el("div", "ph");
+    hd.appendChild(el("b", "", d)); if (inf[0]) { hd.appendChild(el("span", "c " + inf[0], inf[0])); hd.appendChild(el("span", "r " + inf[1], inf[1])); } blk.appendChild(hd);
+    var hv = INV[d] ? INV[d].map(function(c){ return c.code + " (" + VARIANTS[c.v] + ")"; }).join(", ") : (st.owned[d] !== undefined ? "marked owned (" + VARIANTS[st.owned[d]] + ")" : "");
+    var bl = BP[d] ? BP[d].map(function(c){ return c.code + " (" + VARIANTS[c.v] + ")"; }).join(", ") : "";
+    blk.appendChild(el("div", "pl2", "Crafted: " + (hv || "none") + (bl ? "   ·   Blueprint at: " + bl : "")));
+    var row = el("div", "lt2"), any = false; row.appendChild(el("span", "", "Path " + st.path + ":"));
+    for (var r = 1; r <= 50; r++) reqs(r).forEach(function(q){
+      if (q[0] !== d) return; any = true; var ok = covered(d, q[1]), rb = row.childNodes.length;
+      row.appendChild(el("span", "vb v" + q[1] + (r <= st.rb ? " done" : "") + (ok ? " ok" : ""), VARIANTS[q[1]] + " (" + (parseInt(r, 10)) + ")" + (ok ? " ✓" : "")));
+    });
+    if (!any) row.appendChild(el("span", "mute", "not needed on this path"));
+    blk.appendChild(row);
+    var others = [];
+    for (var p = 1; p <= 6; p++) { if (String(p) === st.path) continue; var found = false; for (var rr = 1; rr <= 50 && !found; rr++) ((D.reqs[p] && D.reqs[p][rr]) || []).forEach(function(q){ if (q[0] === d) found = true; }); if (found) others.push(p); }
+    if (others.length) blk.appendChild(el("div", "pl2 mute", "Also used on Paths " + others.join(", ")));
+    box.appendChild(blk);
+  });
+  if (m.length > 4) box.appendChild(el("div", "none", "…and " + (m.length - 4) + " more. Keep typing to narrow it."));
+}
+
 
 for (var p = 1; p <= 6; p++) { var o = el("option", "", "Path " + p); o.value = String(p); $("path").appendChild(o); }
 $("path").addEventListener("change", function(){ st.path = this.value; pick = null; save(); render(); });
 $("dn").addEventListener("click", function(){ st.rb = Math.max(0, st.rb - 1); pick = null; save(); render(); });
 $("up").addEventListener("click", function(){ st.rb = Math.min(50, st.rb + 1); pick = null; save(); render(); });
+allNames().sort().forEach(function(n){ var o = el("option"); o.value = n; $("pdl").appendChild(o); });
+$("psq").addEventListener("input", function(){ pq = this.value; renderSearch(); });
+$("psc").addEventListener("click", function(){ $("psq").value = ""; pq = ""; renderSearch(); $("psq").focus(); });
+window.addEventListener("storage", function(e){ if (e.key === BASE_KEY) render(); });
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) render(); });
 render();
 </script>
 </body>

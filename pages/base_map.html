@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Base Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--panel:#0f1626;--line:#2a3a5c;--ink:#e8eef8;--mute:#8b9ab5;--accent:#2bb3f0;--warm:#f0a02b;--ok:#3ddc97;--bad:#ff6b6b;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25}
+.wrap{padding:6px}
+header{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:6px}
+h1{font-family:'Orbitron','Inter',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0;white-space:nowrap}
+button,input,select{font:inherit;color:var(--ink)}
+button{background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--warm);outline-offset:1px}
+.areas{display:flex;gap:4px;flex-wrap:wrap}
+.areas button{font-family:'Orbitron','Inter',sans-serif;font-size:.64rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 10px;min-height:28px}
+.areas button.on{background:var(--accent);border-color:var(--accent);color:#04121c}
+.qw{display:flex;gap:4px;flex:1 1 150px;max-width:270px}
+#qc{min-height:28px;padding:0 8px;font-size:.85rem}
+#q{flex:1;min-width:0;min-height:28px;background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.8rem}
+#sum{flex:1 1 90px;font-size:.72rem;color:var(--mute);text-align:right}
+.found{margin:0 0 6px;padding:4px 8px;font-size:.78rem;background:#2a2108;border:1px solid #6b5217;border-radius:8px}
+.found.none{background:var(--panel);border-color:var(--line);color:var(--mute)}
+.stack{display:flex;flex-direction:column;gap:8px;min-width:0}
+.arow{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
+.area{min-width:0;background:#0a1020;border:1px solid var(--line);border-radius:10px;padding:5px}
+.ah{display:flex;align-items:baseline;gap:8px;margin:0 2px 4px}
+.ah b{font-family:'Orbitron','Inter',sans-serif;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
+.ah span{font-size:.66rem;color:var(--mute)}
+.map,.agrid{container-type:inline-size}
+.map{position:relative;width:100%}
+.agrid{display:grid;gap:2px}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:0;
+ border:2px solid var(--line);border-radius:6px;background:var(--panel);color:var(--mute);font-weight:700;font-size:12px;line-height:1}
+.map .tile{position:absolute}
+.tile::after{content:"";position:absolute;inset:-3px}
+.tile.crafted{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 42%,var(--panel));color:#fff}
+.tile.blueprint{border:2px dashed var(--cc);color:var(--ink)}
+.tile.craft{border-style:dotted;opacity:.7}
+.tile.sel{outline:3px solid var(--warm);outline-offset:1px;z-index:3}
+.tile.hit{outline:3px solid var(--warm);outline-offset:1px;box-shadow:0 0 12px var(--warm);z-index:3}
+.tile.dim{opacity:.25}
+.half .tile{min-height:0}
+.Worker{--cc:#4cd07d}.Battle{--cc:#ff5a5a}.Astromech{--cc:#a46bff}.Protocol{--cc:#c9a227}
+.vb{display:inline-block;padding:0 5px;border-radius:4px;font-size:.66rem;font-weight:700;line-height:1.45;background:var(--vb);color:var(--vt);white-space:nowrap}
+.v0{--vb:#2a3550;--vt:#e8eef8}.v1{--vb:#f0b429;--vt:#201400}.v2{--vb:#4dd8f0;--vt:#032028}
+.v3{--vb:linear-gradient(90deg,#ff7b7b,#ffd84a,#5be39a,#5bc8ff,#c58cff);--vt:#10131c}
+.v4{--vb:#aab4c0;--vt:#10161e}.v5{--vb:#6d7cff;--vt:#fff}.v6{--vb:#c77dff;--vt:#1a0630}.v7{--vb:#e8f4ff;--vt:#0a2030}
+.pk{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:5px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.pt{flex:1 1 100%;font-size:.74rem;font-weight:700}
+.hint{flex:1 1 100%;font-size:.72rem;color:var(--mute)}
+.seg{display:flex;gap:3px}
+.seg button{min-height:28px;padding:0 9px;font-size:.74rem}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:700}
+.pk input,.pk select{flex:1 1 110px;min-width:0;min-height:30px;background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.82rem}
+.pk{position:relative}.pk .pt{padding-right:22px}.pk button{min-height:30px;padding:0 10px;font-size:.9rem}
+.pk .x{position:absolute;top:1px;right:3px;min-height:0;padding:0 6px;border:0;background:none;color:var(--mute);font-size:1.1rem;line-height:1.2}
+.pk .mic{background:#12304a;border-color:var(--accent)}.pk .mic.live{background:var(--bad);border-color:var(--bad)}
+.err{flex:1 1 100%;color:var(--bad);font-size:.72rem}
+.leg{margin-top:2px;font-size:.68rem;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:620px){.tile{font-size:10.5px}.tile.holder{font-size:9px;border-width:1px}#r3{flex-direction:column}#r3>div{flex:none!important;width:100%}.qw{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Base Map</h1>
+  <div class="areas" id="chips"></div>
+  <span class="qw"><input id="q" type="search" placeholder="Find a droid" list="dl-all" autocomplete="off" aria-label="Find a droid in your base"><button id="qc" title="Clear search" aria-label="Clear search">🗑️</button></span>
+  <span id="sum"></span>
+</header>
+<div class="found" id="found" hidden></div>
+<div class="arow" id="r1"><div id="a-worker"></div><div class="stack" id="s1"><div id="a-fusion"></div><div id="a-companion"></div></div></div>
+<div class="arow" id="r2"><div id="a-astromech"></div><div id="a-battle"></div></div>
+<div class="arow" id="r3"><div id="a-lounge1"></div><div id="a-lounge2"></div><div id="a-lounge3"></div></div>
+<div class="leg"><span>Tile color = class of the droid in it (green Worker, red Battle, purple Astromech, yellow Protocol)</span><span>Dashed = blueprint on a holder</span><span>Plain = empty</span></div>
+</div>
+<datalist id="dl-all"></datalist><datalist id="dl-prot"></datalist>
+<script>
+["../data/droids.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+</script>
+<script>
+var VARIANTS = ["Default","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"];
+var FALLBACK = [];
+var RAW = (typeof window !== "undefined" && window.BASE_DROIDS && window.BASE_DROIDS.length) ? window.BASE_DROIDS.map(function(d){ return [d["Droid Name"], d["Class"], d["Rarity"]]; }) : FALLBACK;
+var DROIDS = [], seenN = {}; RAW.forEach(function(d){ if (!seenN[d[0]]) { seenN[d[0]] = 1; DROIDS.push(d); } });
+var CLS = {}, NAMES = [], PROT = [];
+var RAR = {}; DROIDS.forEach(function(d){ CLS[d[0]] = d[1]; RAR[d[0]] = d[2]; NAMES.push(d[0]); if (d[1] === "Protocol") PROT.push(d[0]); });
+function norm(s){ return String(s).toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
+var NORM = {}; NAMES.forEach(function(n){ if (!NORM[norm(n)]) NORM[norm(n)] = n; });
+function find(t, list){
+  var k = norm(t); if (!k) return null;
+  if (NORM[k] && list.indexOf(NORM[k]) > -1) return NORM[k];
+  var h = list.filter(function(n){ return norm(n).indexOf(k) === 0; }); return h.length === 1 ? h[0] : null;
+}
+/* Worker, Fusion, Astromech, Battle: [code, title, kind, x, y, w, h] in the pixels of your redrawn pictures.
+   Lounges: [code, title, kind, half-column, half-row] (a tile spans 2 x 2). */
+var AREAS = [{"id":"worker","name":"Worker","abs":[["CS1","Chip Station 1","chip",319,20,91,49],["CS2","Chip Station 2","chip",416,20,91,49],["WS4","Worker Station 4","station",73,43,91,49],["WS3","Worker Station 3","station",169,43,91,49],["WS11","Worker Station 11","station",491,78,91,49],["WS5","Worker Station 5","station",19,97,91,50],["WS2","Worker Station 2","station",216,97,91,50],["WPC","Worker Protocol Craft Table (Protocol droids only)","protocol",367,97,91,49],["WS10","Worker Station 10","station",491,132,91,50],["WS6","Worker Station 6","station",19,152,91,50],["WS1","Worker Station 1","station",216,152,91,50],["WCT","Worker Craft Table","craft",367,152,91,49],["WS9","Worker Station 9","station",491,187,91,50],["WS7","Worker Station 7","station",73,207,91,50],["WS8","Worker Station 8","station",169,207,91,50],["WPB","Worker Protocol Base (Protocol droids only)","protocol",312,224,91,50],["WH1","Worker Holder 1","holder",493,246,91,23],["WH2","Worker Holder 2","holder",493,275,91,23],["WH3","Worker Holder 3","holder",493,304,91,23]]},{"id":"fusion","name":"Fusion","abs":[["FB2","Fusion Box 2","fusion",105,31,87,49],["FB1","Fusion Box 1","fusion",13,50,87,49],["FB3","Fusion Box 3","fusion",198,50,87,49],["FC1","Fusion Table slot 1","fusion",13,116,87,50],["FC2","Fusion Table slot 2","fusion",105,116,87,50],["FC3","Fusion Table slot 3","fusion",198,116,87,50]],"stack":true},{"id":"companion","name":"Companion","stack":true,"abs":[["CP1","Companion 1","companion",59,31,87,49],["CP2","Companion 2","companion",151,31,87,49]],"x0":13,"bw":272},{"id":"astromech","name":"Astromech","abs":[["AS1","Astromech Station 1","station",132,38,100,49],["AS9","Astromech Station 9","station",10,93,101,49],["AS2","Astromech Station 2","station",256,93,101,49],["AS8","Astromech Station 8","station",10,147,101,50],["AS3","Astromech Station 3","station",256,147,101,50],["AS7","Astromech Station 7","station",10,202,101,50],["AS4","Astromech Station 4","station",256,202,101,50],["APC","Astromech Protocol Craft Table (Protocol droids only)","protocol",132,232,100,50],["AS6","Astromech Station 6","station",10,257,101,50],["ACT","Astromech Craft Table","craft",132,288,100,49],["AS5","Astromech Station 5","station",256,257,101,50],["APB","Astromech Protocol Base (Protocol droids only)","protocol",10,328,101,49],["AH1","Astromech Holder 1","holder",256,346,101,27],["AH2","Astromech Holder 2","holder",256,378,101,27],["AH3","Astromech Holder 3","holder",256,410,101,27]]},{"id":"battle","name":"Battle","abs":[["BS1","Battle Station 1","station",11,37,100,49],["BS3","Battle Station 3","station",114,37,100,49],["BS5","Battle Station 5","station",219,37,100,49],["BS6","Battle Station 6","station",339,38,100,49],["BS2","Battle Station 2","station",64,92,101,49],["BS4","Battle Station 4","station",167,92,100,49],["BS7","Battle Station 7","station",339,93,100,49],["BS8","Battle Station 8","station",339,147,100,50],["BPB","Battle Protocol Base (Protocol droids only)","protocol",11,166,100,50],["BPC","Battle Protocol Craft Table (Protocol droids only)","protocol",123,207,100,50],["BCT","Battle Craft Table","craft",123,262,100,50],["BS9","Battle Station 9","station",339,220,100,50],["BH1","Battle Holder 1","holder",11,255,100,26],["BH2","Battle Holder 2","holder",11,287,100,26],["BH3","Battle Holder 3","holder",11,319,100,26],["BS10","Battle Station 10","station",339,275,100,49],["BS11","Battle Station 11","station",339,330,100,49]]},{"id":"lounge1","group":"lounges","name":"Lounge 1","half":true,"cols":6,"st":[["L1-4","Lounge 1 · Station 4","lounge",4,1],["L1-3","Lounge 1 · Station 3","lounge",5,3],["L1-2","Lounge 1 · Station 2","lounge",5,5],["L1-1","Lounge 1 · Station 1","lounge",4,7],["L1-5","Lounge 1 · Station 5","lounge",1,6]]},{"id":"lounge2","group":"lounges","name":"Lounge 2","half":true,"cols":10,"st":[["L2-9","Lounge 2 · Station 9","lounge",1,4],["L2-10","Lounge 2 · Station 10","lounge",1,6],["L2-8","Lounge 2 · Station 8","lounge",2,2],["L2-11","Lounge 2 · Station 11","lounge",2,8],["L2-7","Lounge 2 · Station 7","lounge",4,1],["L2-6","Lounge 2 · Station 6","lounge",6,1],["L2-5","Lounge 2 · Station 5","lounge",8,2],["L2-2","Lounge 2 · Station 2","lounge",8,8],["L2-1","Lounge 2 · Station 1","lounge",6,9],["L2-4","Lounge 2 · Station 4","lounge",9,4],["L2-3","Lounge 2 · Station 3","lounge",9,6]]},{"id":"lounge3","group":"lounges","name":"Lounge 3","half":true,"cols":9,"st":[["L3-5","Lounge 3 · Station 5","lounge",1,2],["L3-4","Lounge 3 · Station 4","lounge",3,1],["L3-3","Lounge 3 · Station 3","lounge",5,1],["L3-2","Lounge 3 · Station 2","lounge",7,2],["L3-1","Lounge 3 · Station 1","lounge",8,4]]}];
+var ALL = {}, ORDER = {}, n0 = 0;
+AREAS.forEach(function(a){ (a.abs || a.st).forEach(function(s){ ALL[s[0]] = {code:s[0], t:s[1], k:s[2], area:a.id, group:a.group || a.id}; ORDER[s[0]] = n0++; }); });
+var GROUPS = [["worker","Worker"],["fusion","Fusion"],["companion","Companion"],["astromech","Astromech"],["battle","Battle"],["lounges","Lounges"]];
+var KEY = "baseMap.v2", data = {slots:{}, open:null}, sel = null, qv = "";
+try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.slots) data = sv; } catch (e) {}
+function normalize(){ Object.keys(data.slots).forEach(function(c){ var s = data.slots[c], a = ALL[c]; if (!s || !a || !s.d) { delete data.slots[c]; return; } s.k = a.k === "holder" ? "blueprint" : "crafted"; if (!s.v || RAR[s.d] === "Iconic") s.v = "Default"; }); }
+normalize();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+NAMES.forEach(function(n){ var o = el("option"); o.value = n; $("dl-all").appendChild(o); });
+PROT.forEach(function(n){ var o = el("option"); o.value = n; $("dl-prot").appendChild(o); });
+
+var narrow = window.matchMedia("(max-width:620px)");
+function openSet(){
+  var o = {}; GROUPS.forEach(function(g){ o[g[0]] = (data.open && data.open[g[0]] === 0) ? 0 : 1; });
+  if (narrow.matches) { var x = {}; x[data.pick || "worker"] = 1; return x; }
+  return o;
+}
+function showGroup(g){
+  if (narrow.matches) data.pick = g;
+  else { var o = {}; GROUPS.forEach(function(x){ o[x[0]] = (data.open && data.open[x[0]] === 0) ? 0 : 1; }); o[g] = 1; data.open = o; }
+}
+var FOCUS_VAR = null, SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
+var ALIAS = {cyber:"kyber", kiber:"kyber", kibber:"kyber", bescar:"beskar", besker:"beskar", baskar:"beskar", normal:"default", base:"default", regular:"default"};
+function isIconic(d){ return RAR[d] === "Iconic"; }
+function variantFrom(rest){
+  var k = norm(rest); if (!k) return "Default"; k = ALIAS[k] || k; var i, v;
+  for (i = 0; i < VARIANTS.length; i++) if (norm(VARIANTS[i]) === k) return VARIANTS[i];
+  for (i = 0; i < VARIANTS.length; i++) { v = norm(VARIANTS[i]); if (k.indexOf(v) > -1 || v.indexOf(k) === 0) return VARIANTS[i]; }
+  return "Default";
+}
+function parseVoice(raw, list){
+  var t = raw.toLowerCase().replace(/[.,!?]/g, " ").replace(/\s+/g, " ").trim();
+  if (/^(clear|empty|reset|delete|remove)( it)?$/.test(t)) return {clear:true};
+  var w = t.split(" "), k;
+  for (k = Math.min(w.length, 5); k >= 1; k--) { var h = NORM[norm(w.slice(0, k).join(""))]; if (h && list.indexOf(h) > -1) return {d:h, v:variantFrom(w.slice(k).join(" "))}; }
+  return null;
+}
+function fill(code, d, v){ data.slots[code] = {k: ALL[code].k === "holder" ? "blueprint" : "crafted", d: d, v: isIconic(d) ? "Default" : (v || "Default")}; save(); }
+function showErr(msg){ var pk = document.querySelector(".pk"); if (!pk) return; var er = pk.querySelector(".err") || el("div", "err"); er.textContent = msg; pk.appendChild(er); }
+function listenFor(code, btn){
+  if (!SR) { showErr("Voice isn’t supported in this browser. Try Chrome."); return; }
+  if (rec) { try { rec.stop(); } catch (e) {} return; }
+  var list = ALL[code].k === "protocol" ? PROT : NAMES;
+  rec = new SR(); rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 4; btn.classList.add("live");
+  rec.onresult = function(ev){
+    var r = null; for (var a = 0; a < ev.results[0].length && !r; a++) r = parseVoice(ev.results[0][a].transcript, list);
+    if (!r) { showErr("Didn’t catch a droid. Try again."); return; }
+    if (r.clear) delete data.slots[code]; else fill(code, r.d, r.v);
+    save(); render();
+  };
+  rec.onerror = function(ev){ showErr(ev.error === "not-allowed" ? "Mic blocked. Allow microphone for this site." : "Didn’t catch that. Try again."); };
+  rec.onend = function(){ rec = null; btn.classList.remove("live"); };
+  try { rec.start(); } catch (e) { rec = null; }
+}
+function picker(code){
+  var s = ALL[code], cur = data.slots[code] || null, hold = s.k === "holder", prot = s.k === "protocol", list = prot ? PROT : NAMES, pk = el("div", "pk");
+  var xb = el("button", "x", "×"); xb.title = "Close"; xb.setAttribute("aria-label", "Close"); xb.onclick = function(){ sel = null; render(); }; pk.appendChild(xb);
+  pk.appendChild(el("div", "pt", code + " · " + s.t + (cur ? " — " + cur.d + " (" + cur.v + (hold ? ", blueprint" : "") + ")" : " — empty")));
+  if (s.k === "craft") { pk.appendChild(el("div", "hint", "A craft table: where you start crafts, so it doesn’t hold a droid here.")); return pk; }
+  var inp = el("input"); inp.placeholder = hold ? "Blueprint name" : (prot ? "Protocol droid" : "Droid name"); inp.setAttribute("list", prot ? "dl-prot" : "dl-all");
+  inp.value = cur ? cur.d : ""; inp.autocomplete = "off"; inp.setAttribute("aria-label", hold ? "Blueprint name" : "Droid name");
+  var vs = el("select"); vs.setAttribute("aria-label", "Variant"); VARIANTS.forEach(function(v){ var o = el("option", "", v); o.value = v; vs.appendChild(o); });
+  vs.value = cur ? cur.v : "Default"; vs.disabled = !cur || isIconic(cur.d); if (cur && isIconic(cur.d)) vs.title = "Iconic droids are always Default";
+  var accepted = false;
+  function accept(){
+    if (accepted) return;
+    if (!inp.value.trim()) { if (cur) { accepted = true; delete data.slots[code]; save(); render(); } return; }
+    var m = find(inp.value, list);
+    if (!m) { showErr("No " + (prot ? "Protocol " : "") + "droid named “" + inp.value + "”."); return; }
+    accepted = true;
+    if (!(cur && cur.d === m)) fill(code, m, "Default");
+    FOCUS_VAR = isIconic(m) ? null : code; render();
+  }
+  inp.onchange = accept;
+  inp.onkeydown = function(e){ if (e.key === "Enter") { e.preventDefault(); accept(); } };
+  vs.onchange = function(){ if (data.slots[code]) { data.slots[code].v = vs.value; save(); render(); } };
+  var mic = el("button", "mic", "🎤"); mic.title = "Say the droid and variant, like “Mouse gold”"; mic.setAttribute("aria-label", "Voice entry"); mic.onclick = function(){ listenFor(code, mic); };
+  var tr = el("button", "emp", "🗑️"); tr.title = "Empty"; tr.setAttribute("aria-label", "Empty this station"); tr.onclick = function(){ delete data.slots[code]; save(); render(); };
+  pk.appendChild(inp); pk.appendChild(vs); pk.appendChild(mic); pk.appendChild(tr);
+  if (FOCUS_VAR === code) { FOCUS_VAR = null; setTimeout(function(){ vs.focus(); try { if (vs.showPicker) vs.showPicker(); } catch (e) {} }, 0); }
+  else if (!cur) setTimeout(function(){ inp.focus(); }, 0);
+  return pk;
+}
+function search(){
+  var k = norm(qv); if (!k) return null;
+  var hits = Object.keys(data.slots).filter(function(c){ var s = data.slots[c]; return ALL[c] && s && s.d && norm(s.d).indexOf(k) > -1; });
+  hits.sort(function(a, b){ return ORDER[a] - ORDER[b]; });
+  return hits;
+}
+function render(){
+  var open = openSet(), tc = 0, tb = 0, hits = search(), M = null, SB = 0;
+  if (sel && !open[ALL[sel].group]) sel = null;
+  if (hits) { M = {}; hits.forEach(function(c){ M[c] = 1; }); }
+  var f = $("found");
+  if (!hits) f.hidden = true;
+  else {
+    f.hidden = false; f.className = "found" + (hits.length ? "" : " none");
+    if (!hits.length) f.textContent = "No droid matching “" + qv + "” in your base.";
+    else {
+      var by = {}; hits.forEach(function(c){ var s = data.slots[c]; (by[s.d] = by[s.d] || []).push(c + (s.k === "blueprint" ? " (blueprint " + s.v + ")" : " (" + s.v + ")")); });
+      f.textContent = Object.keys(by).slice(0, 8).map(function(d){ return d + ": " + by[d].join(", "); }).join("   ·   ");
+    }
+  }
+  if (!NAMES.length) { f.hidden = false; f.className = "found none"; f.textContent = "Couldn’t load ../data/droids.js."; }
+  var chips = $("chips"); chips.innerHTML = "";
+  GROUPS.forEach(function(g){
+    var b = el("button", open[g[0]] ? "on" : "", g[1]);
+    b.onclick = function(){
+      if (narrow.matches) data.pick = g[0];
+      else { var o = {}; GROUPS.forEach(function(x){ o[x[0]] = (data.open && data.open[x[0]] === 0) ? 0 : 1; }); o[g[0]] = o[g[0]] ? 0 : 1; data.open = o; }
+      save(); render();
+    };
+    chips.appendChild(b);
+  });
+  AREAS.forEach(function(a){
+    var host = $("a-" + a.id); host.innerHTML = ""; var key = a.group || a.id; host.hidden = !open[key]; if (!open[key]) return;
+    host.className = "area";
+    var list = a.abs || a.st, c = 0, bp = 0, g;
+    if (a.abs) {
+      var bx = a.x0 !== undefined ? a.x0 : Math.min.apply(null, list.map(function(s){ return s[3]; })), by2 = Math.min.apply(null, list.map(function(s){ return s[4]; }));
+      var bw = a.bw || (Math.max.apply(null, list.map(function(s){ return s[3] + s[5]; })) - bx), bh = Math.max.apply(null, list.map(function(s){ return s[4] + s[6]; })) - by2;
+      g = el("div", "map"); g.style.aspectRatio = bw + " / " + bh;
+      var basis = Math.round(bw + 14); if (a.stack) { host.style.flex = "none"; SB = Math.max(SB, basis); } else host.style.flex = narrow.matches ? "1 1 100%" : "0 1 " + basis + "px";
+      list.forEach(function(s){ s._p = {l: (s[3] - bx) / bw * 100, t: (s[4] - by2) / bh * 100, w: s[5] / bw * 100, h: s[6] / bh * 100}; });
+    } else {
+      g = el("div", "agrid half"); g.style.gridTemplateColumns = "repeat(" + a.cols + ",minmax(0,1fr))"; g.style.gridAutoRows = "21px";
+      host.style.flex = narrow.matches ? "1 1 100%" : "0 1 " + (a.cols * 42 + 14) + "px";
+    }
+    list.forEach(function(s){
+      var code = s[0], sl = data.slots[code], d = sl && sl.d, full = !!(sl && sl.k && d);
+      var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (sel === code ? " sel" : "") + (M ? (M[code] ? " hit" : " dim") : ""), code);
+      t.title = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", t.title);
+      if (a.abs) { var p = s._p; t.style.left = p.l + "%"; t.style.top = p.t + "%"; t.style.width = p.w + "%"; t.style.height = p.h + "%"; }
+      else { t.style.gridColumn = s[3] + " / span 2"; t.style.gridRow = s[4] + " / span 2"; }
+      if (full) { if (sl.k === "crafted") c++; else bp++; }
+      t.onclick = function(){ sel = (sel === code) ? null : code; render(); };
+      g.appendChild(t);
+    });
+    tc += c; tb += bp;
+    var h = el("div", "ah"); h.appendChild(el("b", "", a.name)); h.appendChild(el("span", "", c + " crafted" + (bp ? " · " + bp + " BP" : "")));
+    host.appendChild(h); host.appendChild(g);
+    if (sel && ALL[sel].area === a.id) host.appendChild(picker(sel));
+  });
+  $("s1").style.flex = narrow.matches ? "1 1 100%" : "0 1 " + (SB || 286) + "px"; $("s1").hidden = !(open.fusion || open.companion);
+  $("r1").hidden = !(open.worker || open.fusion || open.companion); $("r2").hidden = !(open.astromech || open.battle); $("r3").hidden = !open.lounges;
+  $("sum").textContent = tc + " crafted · " + tb + " blueprint" + (tb === 1 ? "" : "s");
+}
+$("q").addEventListener("input", function(){
+  qv = this.value; var h = search();
+  if (h && h.length) { var g = ALL[h[0]].group, o = openSet(); if (!o[g]) showGroup(g); }
+  render();
+});
+$("qc").addEventListener("click", function(){ $("q").value = ""; qv = ""; render(); $("q").focus(); });
+window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots) { data = sv; normalize(); render(); } } catch (x) {} });
+narrow.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
