@@ -1,6 +1,6 @@
-// Auto-generated from csv-imports/fusion_recipe-20261209.csv
+// Auto-generated from csv-imports/fusion_recipe-20261210.csv
 window.FUSION_DATA = {
-  "sourceFile": "fusion_recipe-20261209.csv",
+  "sourceFile": "fusion_recipe-20261210.csv",
   "totalRecipes": 28,
   "recipes": [
     {
