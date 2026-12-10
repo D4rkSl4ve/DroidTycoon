@@ -1,4 +1,4 @@
-// Auto-generated from csv-imports/droid-data-20261206.csv
+// Auto-generated from csv-imports/droid-data-20261210.csv
 window.BASE_DROIDS = [
   {
     "Droid Name": "Mouse",
@@ -257,7 +257,7 @@ window.BASE_DROIDS = [
   },
   {
     "Droid Name": "BI-Bit",
-    "Class": "Battle",
+    "Class": "Astromech",
     "Rarity": "Epic"
   },
   {

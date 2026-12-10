@@ -1,6 +1,6 @@
-// Auto-generated from csv-imports/droid-data-20261206.csv
+// Auto-generated from csv-imports/droid-data-20261210.csv
 window.PATHS_DATA = {
-  "sourceFile": "droid-data-20261206.csv",
+  "sourceFile": "droid-data-20261210.csv",
   "totalDroids": 114,
   "totalEntries": 900,
   "variants": [
@@ -939,7 +939,7 @@ window.PATHS_DATA = {
         {
           "droid": "BI-Bit",
           "variant": "Kyber",
-          "class": "Battle",
+          "class": "Astromech",
           "rarity": "Epic"
         },
         {
@@ -1893,7 +1893,7 @@ window.PATHS_DATA = {
         {
           "droid": "BI-Bit",
           "variant": "Kyber",
-          "class": "Battle",
+          "class": "Astromech",
           "rarity": "Epic"
         }
       ],
@@ -3977,7 +3977,7 @@ window.PATHS_DATA = {
         {
           "droid": "BI-Bit",
           "variant": "Kyber",
-          "class": "Battle",
+          "class": "Astromech",
           "rarity": "Epic"
         }
       ],
