@@ -1,0 +1,39 @@
+name: Build Fusion Recipe Data from CSV
+
+on:
+  push:
+    paths:
+      - 'csv-imports/fusion_recipe-*.csv'
+      - 'scripts/build_fusion.py'
+      - '.github/workflows/build-fusion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-fusion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Generate data/fusion_data.js
+        run: python scripts/build_fusion.py
+
+      - name: Commit and push updated data/fusion_data.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fusion_data.js
+          if git diff --staged --quiet; then
+            echo "No changes to data/fusion_data.js"
+          else
+            git commit -m "chore: update data/fusion_data.js from csv-imports [skip ci]"
+            git push
+          fi
