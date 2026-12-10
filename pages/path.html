@@ -100,6 +100,15 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
 .vb.done{opacity:.4}.vb.ok{box-shadow:0 0 0 1px var(--ok)}
 .bpt{font-size:.62rem;font-weight:700;color:var(--warm);border:1px solid #6b5217;border-radius:4px;padding:0 4px}
 @media (max-width:620px){.qw{max-width:none;flex:1 1 100%}}
+.fusbar{background:#0b2822;border:1px solid #1f7a63;border-radius:8px;padding:5px 7px;margin-bottom:6px}
+.fh0{font-size:.76rem;margin-bottom:2px}
+.fu{border-top:1px solid #1c4f43;padding:4px 0}
+.fu .fh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.fu .fh b{font-size:.82rem}.fu .fh .c,.fu .fh .r{font-size:.64rem}
+.fp,.fr,.fn{font-size:.72rem;margin-top:2px}.fr{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.fn{color:var(--mute)}
+.fs{font-style:normal;margin-left:1px;color:#ffc857;font-weight:700}.fs.set{color:#3ddc97;font-size:1.15em}
+.card .fs,.chip .fs{display:inline!important}
+.fu .up{color:#ffb454}.fu .okk{color:var(--ok)}
+.fusbar button.more{margin-top:3px;min-height:24px;font-size:.72rem;padding:0 8px}
 </style>
 </head>
 <body>
@@ -113,12 +122,13 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
 </header>
 <div class="pres" id="pres" hidden></div><datalist id="pdl"></datalist>
 <div class="sellbar" id="sell" hidden></div>
+<div class="fusbar" id="fus" hidden></div>
 <details id="own"><summary id="osum"></summary><div class="olist" id="olist"></div></details>
 <section class="next" id="next"></section>
 <div id="later"></div>
 </div>
 <script>
-["../data/paths_data.js","../data/credits_data.js","../data/droids.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["../data/paths_data.js","../data/credits_data.js","../data/droids.js","../data/fusion_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script>
 /* Data comes from ../data/paths_data.js and ../data/credits_data.js (loaded above). */
@@ -138,6 +148,9 @@ var D = {reqs:FB.paths, info:FB.info, credits:FB.credits};
   if (window.CREDITS_DATA && window.CREDITS_DATA.credits) D.credits = window.CREDITS_DATA.credits;
   if (window.BASE_DROIDS) window.BASE_DROIDS.forEach(function(d){ if (!D.info[d["Droid Name"]]) D.info[d["Droid Name"]] = [d["Class"], d["Rarity"]]; });
 })();
+var FUS_FALLBACK = [];
+var RECIPES = (window.FUSION_DATA && window.FUSION_DATA.recipes) ? window.FUSION_DATA.recipes : FUS_FALLBACK, RBY = {}, USED = {};
+RECIPES.forEach(function(r){ RBY[r.name] = r; if (!D.info[r.name]) D.info[r.name] = [r["class"], r.rarity]; r.parts.forEach(function(p){ var a = USED[p] = USED[p] || []; if (a.indexOf(r) < 0) a.push(r); }); });
 
 var KEY = "pathGuide.v1", st = {path:"1", rb:0, owned:{}};
 try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.owned) st = sv; } catch (e) {}
@@ -147,7 +160,7 @@ function $(id){ return document.getElementById(id); }
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
 function badge(vi){ return el("span", "vb v" + vi, VARIANTS[vi]); }
 function reqs(r){ return (D.reqs[st.path] && D.reqs[st.path][r]) || []; }
-var BASE_KEY = "baseMap.v2", INV = {}, BP = {};
+var BASE_KEY = "baseMap.v2", INV = {}, BP = {}, VIA = {}, FS = {list:[], star:{}, codes:{}, chosenCodes:{}}, fusAll = false;
 function norm(s){ return String(s).toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
 function loadBase(){
   INV = {}; BP = {};
@@ -158,15 +171,83 @@ function loadBase(){
       (T[s.d] = T[s.d] || []).push({code:code, v:vi});
     });
   } catch (e) {}
+  VIA = {};
+  Object.keys(INV).forEach(function(p){ var r = RBY[p]; if (!r) return; var pb = best(p); r.parts.forEach(function(d){ if (!VIA[d] || pb.v > VIA[d].v) VIA[d] = {v:pb.v, code:pb.code, via:p}; }); });
 }
 function writeBase(fn){ try { var b = JSON.parse(localStorage.getItem(BASE_KEY)) || {slots:{}}; if (!b.slots) b.slots = {}; var r = fn(b.slots); localStorage.setItem(BASE_KEY, JSON.stringify(b)); return r; } catch (e) {} }
 function clearBase(code){ return writeBase(function(sl){ var p = sl[code]; delete sl[code]; return p; }); }
 function restoreBase(code, prev){ if (prev) writeBase(function(sl){ sl[code] = prev; }); }
 function best(d){ var L = INV[d]; return (L && L.length) ? L.slice().sort(function(a, b){ return b.v - a.v; })[0] : null; }
-function have(d){ var b = best(d); return b ? b.v : st.owned[d]; }
-function where(d){ var b = best(d); return b ? b.code : ""; }
+function have(d){ var b = best(d), o = b ? b.v : st.owned[d], v = VIA[d] ? VIA[d].v : undefined; return o === undefined ? v : (v === undefined ? o : Math.max(o, v)); }
+function where(d, short){
+  var b = best(d), v = VIA[d];
+  if (b && (!v || b.v >= v.v)) return b.code;
+  if (v) return short ? "⚗ " + v.code : "via " + v.via + " " + v.code;
+  return "";
+}
 function covered(d, vi){ var h = have(d); return h !== undefined && h >= vi; }
 function bpText(d){ return BP[d] ? " · blueprint " + BP[d].map(function(c){ return c.code + " (" + VARIANTS[c.v] + ")"; }).join(", ") : ""; }
+function duty(p, pv, F){
+  var r = RBY[p], hit = null;
+  r.parts.forEach(function(i){ (F[i] || []).forEach(function(x){ var b = best(i); if (x.v <= pv && (!b || b.v < x.v) && (!hit || x.r < hit.r)) hit = {r:x.r, ing:i}; }); });
+  return hit;
+}
+function computeFusion(F){
+  var out = {list:[], star:{}, codes:{}, chosenCodes:{}};
+  RECIPES.forEach(function(r){
+    var dist = []; r.parts.forEach(function(p){ if (dist.indexOf(p) < 0) dist.push(p); });
+    var needed = dist.filter(function(d){ return (F[d] || []).length; });
+    if (needed.length < Math.min(2, dist.length)) return;           /* only recipes that matter on this path */
+    var T = 0, needs = [];
+    dist.forEach(function(d){ (F[d] || []).forEach(function(x){ if (x.v > T) T = x.v; needs.push({d:d, v:x.v, r:x.r}); }); });
+    needs.sort(function(a, b){ return a.r - b.r; });
+    var own = best(r.name);
+    if (own && own.v >= T) return;                                   /* you already hold this fused droid at a high enough variant */
+    var chosen = [], ok = true;
+    dist.forEach(function(d){
+      var m = r.parts.filter(function(p){ return p === d; }).length;
+      var cps = (INV[d] || []).map(function(c){ return {d:d, code:c.code, v:c.v, kind:"crafted"}; }).concat((BP[d] || []).map(function(c){ return {d:d, code:c.code, v:c.v, kind:"blueprint"}; })).sort(function(a, b){ return b.v - a.v; });
+      if (cps.length < m) ok = false; else chosen = chosen.concat(cps.slice(0, m));
+    });
+    var setNow = ok && !own;
+    dist.forEach(function(d){ var s = out.star[d] || (out.star[d] = {state:"part", names:[]}); if (s.names.indexOf(r.name) < 0) s.names.push(r.name); if (setNow) s.state = "set"; });
+    var first = needs.length ? needs[0].r : 99;
+    if (own) { out.list.push({kind:"upgrade", name:r.name, cls:r["class"], rar:r.rarity, code:own.code, from:own.v, to:T, needs:needs, first:first}); return; }
+    if (!ok) return;
+    var R = Math.min.apply(null, chosen.map(function(c){ return c.v; }));
+    var up = chosen.filter(function(c){ return c.v < T; }).map(function(c){ return {d:c.d, code:c.code, from:c.v, to:T}; });
+    out.list.push({name:r.name, cls:r["class"], rar:r.rarity, parts:chosen, R:R, T:T, up:up, needs:needs, first:first});
+    chosen.forEach(function(c){ out.chosenCodes[c.code] = 1; });
+  });
+  out.list.sort(function(a, b){ return a.first - b.first; });
+  Object.keys(out.star).forEach(function(d){ (INV[d] || []).concat(BP[d] || []).forEach(function(c){ out.codes[c.code] = out.chosenCodes[c.code] ? "set" : "part"; }); });
+  return out;
+}
+function nameEl(d){
+  var n = el("span", "cn", d), s = FS.star[d];
+  if (s) { var a = el("span", "fs " + s.state, "*"); a.title = "Fusion: " + s.names.join(", ") + (s.state === "set" ? " (you hold the full set)" : ""); n.appendChild(a); }
+  return n;
+}
+function renderFusion(){
+  var box = $("fus"), L = FS.list; box.innerHTML = ""; box.hidden = !L.length; if (!L.length) return;
+  box.appendChild(el("div", "fh0", "⚗️ Fusion ready · " + L.length + " (a fused droid counts for all three of its ingredients, at its lowest variant)"));
+  L.slice(0, fusAll ? L.length : 4).forEach(function(x){
+    var b = el("div", "fu"), h = el("div", "fh");
+    h.appendChild(el("b", "", x.name)); if (x.cls) h.appendChild(el("span", "c " + x.cls, x.cls)); if (x.rar) h.appendChild(el("span", "r " + x.rar, x.rar)); b.appendChild(h);
+    if (x.kind === "upgrade") {
+      b.appendChild(el("div", "fp", "You have it at " + x.code + " (" + VARIANTS[x.from] + ")."));
+      var u = el("div", "fr"); u.appendChild(el("span", "up", "⬆ Upgrade to")); u.appendChild(badge(x.to)); u.appendChild(el("span", "", "so it covers every ingredient need")); b.appendChild(u);
+    } else {
+      b.appendChild(el("div", "fp", x.parts.map(function(c){ return c.d + " (" + c.code + " · " + VARIANTS[c.v] + (c.kind === "blueprint" ? " · BP" : "") + ")"; }).join(" + ")));
+      var r2 = el("div", "fr"); r2.appendChild(el("span", "", "Makes")); r2.appendChild(badge(x.R)); r2.appendChild(el("span", "", "· needed")); r2.appendChild(badge(x.T));
+      r2.appendChild(x.up.length ? el("span", "up", "⬆ " + x.up.map(function(p){ return p.d + " (" + p.code + ") → " + VARIANTS[p.to]; }).join(", ")) : el("span", "okk", "✓ covers everything"));
+      b.appendChild(r2);
+    }
+    if (x.needs.length) b.appendChild(el("div", "fn", "Needed for: " + x.needs.slice(0, 6).map(function(n){ return n.d + " " + VARIANTS[n.v] + " (" + n.r + ")"; }).join(", ") + (x.needs.length > 6 ? "…" : "")));
+    box.appendChild(b);
+  });
+  if (L.length > 4) { var mb = el("button", "more", fusAll ? "Show fewer" : "Show all " + L.length); mb.onclick = function(){ fusAll = !fusAll; render(); }; box.appendChild(mb); }
+}
 function fut(){ var F = {}; for (var r = st.rb + 1; r <= 50; r++) reqs(r).forEach(function(q){ (F[q[0]] = F[q[0]] || []).push({r:r, v:q[1]}); }); return F; }
 function note(txt, undo){
   var m = $("msg"); m.textContent = txt || "";
@@ -186,7 +267,7 @@ function info(d){ return D.info[d] || ["", ""]; }
 function card(d, vi, r, F){
   var inf = info(d), ok = covered(d, vi), h = have(d), w = where(d);
   var b = el("button", "card " + inf[1] + (ok ? " ok" : "")); b.title = d;
-  var ch = el("span", "ch"); ch.appendChild(el("span", "cn", d));
+  var ch = el("span", "ch"); ch.appendChild(nameEl(d));
   var need = badge(vi); need.classList.add("big"); ch.appendChild(need); ch.appendChild(el("span", "sp"));
   var m = el("span", "cm"); m.appendChild(el("span", "c " + inf[0], inf[0])); m.appendChild(el("span", "r", inf[1])); ch.appendChild(m); b.appendChild(ch);
   var l = el("span", "cl");
@@ -203,8 +284,8 @@ function later(d, r, vi, F){
 }
 function chip(d, vi, key, r, F){
   var inf = info(d), ok = covered(d, vi), b = el("button", "chip " + inf[1] + (ok ? " ok" : "")); b.title = d + " (" + inf[0] + ", " + inf[1] + ")";
-  var top = el("span", "ct"); top.appendChild(el("span", "cn", d));
-  var m = el("span", "cb"), w = where(d); if (ok) m.appendChild(el("span", "", "✓" + (w ? " " + w : ""))); else if (BP[d]) m.appendChild(el("span", "bpt", "BP")); m.appendChild(badge(vi)); top.appendChild(m); b.appendChild(top);
+  var top = el("span", "ct"); top.appendChild(nameEl(d));
+  var m = el("span", "cb"), w = where(d, true); if (ok) m.appendChild(el("span", "", "✓" + (w ? " " + w : ""))); else if (BP[d]) m.appendChild(el("span", "bpt", "BP")); m.appendChild(badge(vi)); top.appendChild(m); b.appendChild(top);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
   b.onclick = function(){ toggle(d, key); };
   return b;
@@ -215,13 +296,15 @@ function render(){
   loadBase();
   if (st.rb < 50) srArm = false;
   var F = fut(), rows = [], sell = [];
+  FS = computeFusion(F);
   $("path").value = st.path; $("rb").textContent = st.rb;
   var names = {}; Object.keys(INV).forEach(function(d){ names[d] = 1; }); Object.keys(st.owned).forEach(function(d){ names[d] = 1; });
   Object.keys(names).forEach(function(d){
     var copies = INV[d] ? INV[d].slice().sort(function(a, b){ return b.v - a.v; }) : [{code:"", v:st.owned[d], manual:true}];
-    var vo = copies[0].v, f = F[d] || [], s;
+    var vo = copies[0].v, viaV = VIA[d] ? VIA[d].v : -1, f = (F[d] || []).filter(function(x){ return x.v > viaV; }), s;
     if (!f.length) s = {k:0};
     else { var c = f.filter(function(x){ return x.v <= vo; }); s = c.length ? {k:2, r:c[0].r} : {k:1, r:f[0].r, v:f[0].v}; }
+    if (s.k === 0 && RBY[d] && INV[d]) { var du = duty(d, vo, F); if (du) s = {k:2, r:du.r, fuse:du.ing}; }
     var iconic = info(d)[1] === "Iconic";
     rows.push({d:d, copies:copies, s:s, iconic:iconic});
     if (iconic) { /* Iconic droids carry through a Super Rebirth, so they are never for sale */ }
@@ -229,6 +312,7 @@ function render(){
     else if (s.k === 2) copies.slice(1).forEach(function(cp){ sell.push({d:d, cp:cp, extra:true}); });
   });
   rows.sort(function(a, b){ return a.s.k - b.s.k; });
+  sell = sell.filter(function(x){ return !(x.cp.code && FS.chosenCodes[x.cp.code]); });   /* droids slated for a fusion aren't for sale */
 
   var sb = $("sell"); sb.innerHTML = ""; sb.hidden = !sell.length;
   if (sell.length) {
@@ -243,12 +327,13 @@ function render(){
       sb.appendChild(b);
     });
   }
+  renderFusion();
   $("osum").textContent = "My droids (" + rows.length + ")";
   var ol = $("olist"); ol.innerHTML = "";
   rows.forEach(function(x){
     var r = el("div", "or"); r.appendChild(el("span", "cn", x.d)); r.appendChild(badge(x.copies[0].v));
     var locs = x.copies.filter(function(c){ return c.code; }).map(function(c){ return c.code; });
-    r.appendChild(el("span", "os", (locs.length ? locs.join(", ") + " · " : "") + (x.iconic ? "★ Iconic · carries over" : x.s.k === 0 ? "💰 sell" : x.s.k === 2 ? "🔒 keep · RB" + x.s.r : "⬆ " + VARIANTS[x.s.v] + " @RB" + x.s.r)));
+    r.appendChild(el("span", "os", (locs.length ? locs.join(", ") + " · " : "") + (x.iconic ? "★ Iconic · carries over" : x.s.k === 0 ? "💰 sell" : x.s.k === 2 ? "🔒 keep · " + (x.s.fuse ? "covers " + x.s.fuse + " " : "") + "RB" + x.s.r : "⬆ " + VARIANTS[x.s.v] + " @RB" + x.s.r)));
     if (x.copies[0].manual) { var rm = el("button", "", "✕"); rm.title = "Remove"; rm.setAttribute("aria-label", "Remove " + x.d); rm.onclick = function(){ setOwn(x.d, null); }; r.appendChild(rm); }
     ol.appendChild(r);
   });
@@ -288,7 +373,7 @@ function render(){
     lt.appendChild(row);
   })(k);
   renderSearch();
-  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; })})); } catch (e) {}
+  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list}})); } catch (e) {}
 }
 
 var pq = "", srArm = false;
@@ -314,6 +399,8 @@ function renderSearch(){
     var others = [];
     for (var p = 1; p <= 6; p++) { if (String(p) === st.path) continue; var found = false; for (var rr = 1; rr <= 50 && !found; rr++) ((D.reqs[p] && D.reqs[p][rr]) || []).forEach(function(q){ if (q[0] === d) found = true; }); if (found) others.push(p); }
     if (others.length) blk.appendChild(el("div", "pl2 mute", "Also used on Paths " + others.join(", ")));
+    if (RBY[d]) blk.appendChild(el("div", "pl2 mute", "⚗ Fusion droid, made from " + RBY[d].parts.join(" + ")));
+    if (USED[d]) blk.appendChild(el("div", "pl2 mute", "⚗ Used in fusion: " + USED[d].map(function(r){ return r.name; }).join(", ")));
     box.appendChild(blk);
   });
   if (m.length > 4) box.appendChild(el("div", "none", "…and " + (m.length - 4) + " more. Keep typing to narrow it."));

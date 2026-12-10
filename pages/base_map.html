@@ -30,6 +30,9 @@ button:hover{border-color:var(--accent)}
 #sum{flex:1 1 90px;font-size:.72rem;color:var(--mute);text-align:right}
 .sellbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:0 0 6px;padding:4px 8px;background:#3d1111;border:1px solid #b53a3a;border-radius:8px;font-size:.78rem}
 .sellbar button{padding:1px 8px;min-height:26px;font-size:.78rem;background:#5a1a1a;border-color:#d05555}
+.fusbar{background:#0b2822;border:1px solid #1f7a63;border-radius:8px;padding:4px 8px;margin:0 0 6px;font-size:.76rem}
+.fusbar .fl{margin-top:2px}.fusbar .mute{color:var(--mute)}
+.fs{font-style:normal;margin-left:2px;color:#ffc857;font-weight:700}.fs.set{color:#3ddc97;font-size:1.2em}
 .found{margin:0 0 6px;padding:4px 8px;font-size:.78rem;background:#2a2108;border:1px solid #6b5217;border-radius:8px}
 .found.none{background:var(--panel);border-color:var(--line);color:var(--mute)}
 .stack{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -83,6 +86,7 @@ button:hover{border-color:var(--accent)}
   <span id="sum"></span>
 </header>
 <div class="sellbar" id="sell" hidden></div>
+<div class="fusbar" id="fus" hidden></div>
 <div class="found" id="found" hidden></div>
 <div class="arow" id="r1"><div id="a-worker"></div><div class="stack" id="s1"><div id="a-fusion"></div><div id="a-companion"></div></div></div>
 <div class="arow" id="r2"><div id="a-astromech"></div><div id="a-battle"></div></div>
@@ -229,6 +233,24 @@ function render(){
     }
   }
   if (!NAMES.length) { f.hidden = false; f.className = "found none"; f.textContent = "Couldn’t load ../data/droids.js."; }
+  var FD = DER.fus || {codes:{}, list:[]}, FDC = {};
+  Object.keys(FD.codes || {}).forEach(function(c){ var sl0 = data.slots[c]; if (sl0 && sl0.d) FDC[c] = FD.codes[c]; });
+  var fb = $("fus"); fb.innerHTML = "";
+  var FL = (FD.list || []).filter(function(x){
+    if (x.kind === "upgrade") return data.slots[x.code] && data.slots[x.code].d === x.name;
+    return x.parts && x.parts.every(function(p){ var sl1 = data.slots[p.code]; return sl1 && sl1.d === p.d; });
+  });
+  fb.hidden = !FL.length;
+  if (FL.length) {
+    fb.appendChild(el("b", "", "⚗️ Fusion ready"));
+    FL.slice(0, 3).forEach(function(x){
+      var line = el("div", "fl");
+      if (x.kind === "upgrade") line.textContent = x.name + " (" + x.code + ") is " + VARIANTS[x.from] + ", upgrade it to " + VARIANTS[x.to] + " to cover its ingredients.";
+      else line.textContent = x.name + " ← " + x.parts.map(function(p){ return p.d + " (" + p.code + ")"; }).join(" + ") + " · makes " + VARIANTS[x.R] + (x.up.length ? " · ⬆ " + x.up.map(function(u){ return u.d + " (" + u.code + ") → " + VARIANTS[u.to]; }).join(", ") : " · ✓ covers everything");
+      fb.appendChild(line);
+    });
+    if (FL.length > 3) fb.appendChild(el("div", "fl mute", "…and " + (FL.length - 3) + " more in the Path Guide."));
+  }
   var chips = $("chips"); chips.innerHTML = "";
   GROUPS.forEach(function(g){
     var b = el("button", open[g[0]] ? "on" : "", g[1]);
@@ -257,6 +279,7 @@ function render(){
       var code = s[0], sl = data.slots[code], d = sl && sl.d, full = !!(sl && sl.k && d);
       var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (sel === code ? " sel" : "") + (SELL[code] ? " sell" : "") + (M ? (M[code] ? " hit" : " dim") : ""), code);
       t.title = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", t.title);
+      if (FDC[code]) { var star = el("i", "fs " + FDC[code], "*"); star.title = FDC[code] === "set" ? "Fusion: you hold the full set" : "Used in a fusion recipe on this path"; t.appendChild(star); }
       if (a.abs) { var p = s._p; t.style.left = p.l + "%"; t.style.top = p.t + "%"; t.style.width = p.w + "%"; t.style.height = p.h + "%"; }
       else { t.style.gridColumn = s[3] + " / span 2"; t.style.gridRow = s[4] + " / span 2"; }
       if (full) { if (sl.k === "crafted") c++; else bp++; }
