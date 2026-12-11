@@ -33,6 +33,9 @@ button:hover{border-color:var(--accent)}
 .fusbar{background:#0b2822;border:1px solid #1f7a63;border-radius:8px;padding:4px 8px;margin:0 0 6px;font-size:.76rem}
 .fusbar .fl{margin-top:2px}.fusbar .mute{color:var(--mute)}
 .fs{font-style:normal;margin-left:2px;color:#ffc857;font-weight:700}.fs.set{color:#3ddc97;font-size:1.2em}
+#reset,#preset{min-height:28px;padding:0 10px;font-size:.74rem;white-space:nowrap}
+#reset.arm,#preset.arm{background:#5a1a1a;border-color:#d05555;color:#ffb3b3}
+#reset.undo,#preset.undo{background:#12304a;border-color:var(--accent)}
 .found{margin:0 0 6px;padding:4px 8px;font-size:.78rem;background:#2a2108;border:1px solid #6b5217;border-radius:8px}
 .found.none{background:var(--panel);border-color:var(--line);color:var(--mute)}
 .stack{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -84,6 +87,7 @@ button:hover{border-color:var(--accent)}
   <div class="areas" id="chips"></div>
   <span class="qw"><input id="q" type="search" placeholder="Find a droid" list="dl-all" autocomplete="off" aria-label="Find a droid in your base"><button id="qc" title="Clear search" aria-label="Clear search">🗑️</button></span>
   <span id="sum"></span>
+  <button id="reset" title="Clear every station" aria-label="Reset the base map">↺ Reset</button>
 </header>
 <div class="sellbar" id="sell" hidden></div>
 <div class="fusbar" id="fus" hidden></div>
@@ -313,6 +317,15 @@ $("q").addEventListener("input", function(){
 $("qc").addEventListener("click", function(){ $("q").value = ""; qv = ""; render(); $("q").focus(); });
 window.addEventListener("storage", function(e){ if (e.key === DKEY) render(); });
 window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots) { data = sv; normalize(); render(); } } catch (x) {} });
+var rsT = null, rsUndo = null;
+function rsIdle(){ rsT = null; rsUndo = null; var b = $("reset"); b.className = ""; b.textContent = "↺ Reset"; }
+$("reset").addEventListener("click", function(){
+  var b = this;
+  if (rsUndo) { data.slots = rsUndo; clearTimeout(rsT); rsIdle(); save(); render(); return; }
+  if (!rsT) { b.className = "arm"; b.textContent = "Tap again: clear every station"; rsT = setTimeout(rsIdle, 5000); return; }
+  clearTimeout(rsT); rsUndo = data.slots; data.slots = {}; sel = null; lastSold = null; save(); render();
+  b.className = "undo"; b.textContent = "↶ Undo reset"; rsT = setTimeout(rsIdle, 12000);
+});
 narrow.addEventListener("change", render);
 render();
 </script>

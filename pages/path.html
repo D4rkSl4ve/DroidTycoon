@@ -109,6 +109,9 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
 .card .fs,.chip .fs{display:inline!important}
 .fu .up{color:#ffb454}.fu .okk{color:var(--ok)}
 .fusbar button.more{margin-top:3px;min-height:24px;font-size:.72rem;padding:0 8px}
+#reset,#preset{min-height:28px;padding:0 10px;font-size:.74rem;white-space:nowrap}
+#reset.arm,#preset.arm{background:#5a1a1a;border-color:#d05555;color:#ffb3b3}
+#reset.undo,#preset.undo{background:#12304a;border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -118,6 +121,7 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
   <label>Path <select id="path" aria-label="Path"></select></label>
   <div class="st"><span class="lbl">Rebirths done</span><button id="dn" aria-label="One fewer rebirth">−</button><b id="rb">0</b><button id="up" aria-label="One more rebirth">+</button></div>
   <span class="qw"><input id="psq" type="search" placeholder="Find a droid" list="pdl" autocomplete="off" aria-label="Find a droid"><button id="psc" title="Clear search" aria-label="Clear search">🗑️</button></span>
+  <button id="preset" title="Start over: Path 1, no rebirths done" aria-label="Reset the path guide">↺ Reset</button>
   <span id="msg" role="status"></span>
 </header>
 <div class="pres" id="pres" hidden></div><datalist id="pdl"></datalist>
@@ -442,6 +446,16 @@ $("up").addEventListener("click", function(){ st.rb = Math.min(50, st.rb + 1); p
 allNames().sort().forEach(function(n){ var o = el("option"); o.value = n; $("pdl").appendChild(o); });
 $("psq").addEventListener("input", function(){ pq = this.value; renderSearch(); });
 $("psc").addEventListener("click", function(){ $("psq").value = ""; pq = ""; renderSearch(); $("psq").focus(); });
+var pT = null, pUndo = null;
+function pIdle(){ pT = null; pUndo = null; var b = $("preset"); b.className = ""; b.textContent = "↺ Reset"; }
+$("preset").addEventListener("click", function(){
+  var b = this;
+  if (pUndo) { st.path = pUndo.path; st.rb = pUndo.rb; st.owned = pUndo.owned; clearTimeout(pT); pIdle(); save(); render(); return; }
+  if (!pT) { b.className = "arm"; b.textContent = "Tap again: back to Path 1, rebirth 0"; pT = setTimeout(pIdle, 5000); return; }
+  clearTimeout(pT); pUndo = {path:st.path, rb:st.rb, owned:JSON.parse(JSON.stringify(st.owned))};
+  st.path = "1"; st.rb = 0; st.owned = {}; pick = null; srArm = false; save(); render();
+  b.className = "undo"; b.textContent = "↶ Undo reset"; pT = setTimeout(pIdle, 12000);
+});
 window.addEventListener("storage", function(e){ if (e.key === BASE_KEY) render(); });
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) render(); });
 render();
