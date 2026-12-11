@@ -160,7 +160,7 @@ function $(id){ return document.getElementById(id); }
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
 function badge(vi){ return el("span", "vb v" + vi, VARIANTS[vi]); }
 function reqs(r){ return (D.reqs[st.path] && D.reqs[st.path][r]) || []; }
-var BASE_KEY = "baseMap.v2", INV = {}, BP = {}, VIA = {}, FS = {list:[], star:{}, codes:{}, chosenCodes:{}}, fusAll = false;
+var BASE_KEY = "baseMap.v2", INV = {}, BP = {}, VIA = {}, FS = {list:[], near:[], star:{}, codes:{}, chosenCodes:{}, nearCodes:{}}, fusAll = false, nearAll = false;
 function norm(s){ return String(s).toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
 function loadBase(){
   INV = {}; BP = {};
@@ -193,33 +193,42 @@ function duty(p, pv, F){
   return hit;
 }
 function computeFusion(F){
-  var out = {list:[], star:{}, codes:{}, chosenCodes:{}};
+  var out = {list:[], near:[], star:{}, codes:{}, chosenCodes:{}, nearCodes:{}};
   RECIPES.forEach(function(r){
     var dist = []; r.parts.forEach(function(p){ if (dist.indexOf(p) < 0) dist.push(p); });
-    var needed = dist.filter(function(d){ return (F[d] || []).length; });
-    if (needed.length < Math.min(2, dist.length)) return;           /* only recipes that matter on this path */
+    var needed = dist.filter(function(d){ return (F[d] || []).length; }), pn = F[r.name] || [];
+    if (needed.length < Math.min(2, dist.length) && !pn.length) return;   /* only recipes that matter on this path */
     var T = 0, needs = [];
     dist.forEach(function(d){ (F[d] || []).forEach(function(x){ if (x.v > T) T = x.v; needs.push({d:d, v:x.v, r:x.r}); }); });
+    pn.forEach(function(x){ if (x.v > T) T = x.v; needs.push({d:r.name, v:x.v, r:x.r}); });   /* the fused droid can be a rebirth need itself */
     needs.sort(function(a, b){ return a.r - b.r; });
     var own = best(r.name);
     if (own && own.v >= T) return;                                   /* you already hold this fused droid at a high enough variant */
-    var chosen = [], ok = true;
+    var chosen = [], ok = true, missing = [];
     dist.forEach(function(d){
       var m = r.parts.filter(function(p){ return p === d; }).length;
       var cps = (INV[d] || []).map(function(c){ return {d:d, code:c.code, v:c.v, kind:"crafted"}; }).concat((BP[d] || []).map(function(c){ return {d:d, code:c.code, v:c.v, kind:"blueprint"}; })).sort(function(a, b){ return b.v - a.v; });
-      if (cps.length < m) ok = false; else chosen = chosen.concat(cps.slice(0, m));
+      chosen = chosen.concat(cps.slice(0, m));
+      if (cps.length < m) { ok = false; for (var q = cps.length; q < m; q++) missing.push(d); }
     });
     var setNow = ok && !own;
+    if (pn.length) out.star[r.name] = {state: setNow ? "set" : "part", names:[r.parts.join(" + ")]};
     dist.forEach(function(d){ var s = out.star[d] || (out.star[d] = {state:"part", names:[]}); if (s.names.indexOf(r.name) < 0) s.names.push(r.name); if (setNow) s.state = "set"; });
     var first = needs.length ? needs[0].r : 99;
     if (own) { out.list.push({kind:"upgrade", name:r.name, cls:r["class"], rar:r.rarity, code:own.code, from:own.v, to:T, needs:needs, first:first}); return; }
-    if (!ok) return;
+    if (!ok) {
+      if (chosen.length >= 2 && missing.length === 1) {
+        out.near.push({name:r.name, cls:r["class"], rar:r.rarity, have:chosen, miss:missing, T:T, up:chosen.filter(function(c){ return c.v < T; }).map(function(c){ return {d:c.d, code:c.code, from:c.v, to:T}; }), needs:needs, first:first});
+        chosen.forEach(function(c){ out.nearCodes[c.code] = 1; });
+      }
+      return;
+    }
     var R = Math.min.apply(null, chosen.map(function(c){ return c.v; }));
     var up = chosen.filter(function(c){ return c.v < T; }).map(function(c){ return {d:c.d, code:c.code, from:c.v, to:T}; });
     out.list.push({name:r.name, cls:r["class"], rar:r.rarity, parts:chosen, R:R, T:T, up:up, needs:needs, first:first});
     chosen.forEach(function(c){ out.chosenCodes[c.code] = 1; });
   });
-  out.list.sort(function(a, b){ return a.first - b.first; });
+  out.list.sort(function(a, b){ return a.first - b.first; }); out.near.sort(function(a, b){ return a.first - b.first; });
   Object.keys(out.star).forEach(function(d){ (INV[d] || []).concat(BP[d] || []).forEach(function(c){ out.codes[c.code] = out.chosenCodes[c.code] ? "set" : "part"; }); });
   return out;
 }
@@ -228,8 +237,27 @@ function nameEl(d){
   if (s) { var a = el("span", "fs " + s.state, "*"); a.title = "Fusion: " + s.names.join(", ") + (s.state === "set" ? " (you hold the full set)" : ""); n.appendChild(a); }
   return n;
 }
+function renderNear(box, N){
+  if (!N.length) return;
+  box.appendChild(el("div", "fh0", "⚗️ One droid away · " + N.length + " (get the missing one and you can fuse the set)"));
+  N.slice(0, nearAll ? N.length : 3).forEach(function(x){
+    var b = el("div", "fu"), h = el("div", "fh");
+    h.appendChild(el("b", "", x.name)); if (x.cls) h.appendChild(el("span", "c " + x.cls, x.cls)); if (x.rar) h.appendChild(el("span", "r " + x.rar, x.rar)); b.appendChild(h);
+    b.appendChild(el("div", "fp", "Have: " + x.have.map(function(c){ return c.d + " (" + c.code + " · " + VARIANTS[c.v] + (c.kind === "blueprint" ? " · BP" : "") + ")"; }).join(" + ")));
+    var r = el("div", "fr"); r.appendChild(el("span", "up", "Missing: " + x.miss.join(", "))); r.appendChild(el("span", "", "· make it")); r.appendChild(badge(x.T));
+    if (x.up.length) r.appendChild(el("span", "up", "⬆ " + x.up.map(function(p){ return p.d + " (" + p.code + ") → " + VARIANTS[p.to]; }).join(", ")));
+    b.appendChild(r);
+    if (x.needs.length) b.appendChild(el("div", "fn", "Needed for: " + x.needs.slice(0, 6).map(function(n){ return n.d + " " + VARIANTS[n.v] + " (" + n.r + ")"; }).join(", ") + (x.needs.length > 6 ? "…" : "")));
+    box.appendChild(b);
+  });
+  if (N.length > 3) { var nb = el("button", "more", nearAll ? "Show fewer" : "Show all " + N.length); nb.onclick = function(){ nearAll = !nearAll; render(); }; box.appendChild(nb); }
+}
 function renderFusion(){
-  var box = $("fus"), L = FS.list; box.innerHTML = ""; box.hidden = !L.length; if (!L.length) return;
+  var box = $("fus"); box.innerHTML = ""; box.hidden = !(FS.list.length || FS.near.length); if (box.hidden) return;
+  renderReady(box, FS.list); renderNear(box, FS.near);
+}
+function renderReady(box, L){
+  if (!L.length) return;
   box.appendChild(el("div", "fh0", "⚗️ Fusion ready · " + L.length + " (a fused droid counts for all three of its ingredients, at its lowest variant)"));
   L.slice(0, fusAll ? L.length : 4).forEach(function(x){
     var b = el("div", "fu"), h = el("div", "fh");
@@ -312,7 +340,7 @@ function render(){
     else if (s.k === 2) copies.slice(1).forEach(function(cp){ sell.push({d:d, cp:cp, extra:true}); });
   });
   rows.sort(function(a, b){ return a.s.k - b.s.k; });
-  sell = sell.filter(function(x){ return !(x.cp.code && FS.chosenCodes[x.cp.code]); });   /* droids slated for a fusion aren't for sale */
+  sell = sell.filter(function(x){ return !(x.cp.code && (FS.chosenCodes[x.cp.code] || FS.nearCodes[x.cp.code])); });   /* droids slated for a fusion aren't for sale */
 
   var sb = $("sell"); sb.innerHTML = ""; sb.hidden = !sell.length;
   if (sell.length) {
@@ -373,7 +401,7 @@ function render(){
     lt.appendChild(row);
   })(k);
   renderSearch();
-  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list}})); } catch (e) {}
+  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near}})); } catch (e) {}
 }
 
 var pq = "", srArm = false;

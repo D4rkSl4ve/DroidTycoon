@@ -240,7 +240,8 @@ function render(){
     if (x.kind === "upgrade") return data.slots[x.code] && data.slots[x.code].d === x.name;
     return x.parts && x.parts.every(function(p){ var sl1 = data.slots[p.code]; return sl1 && sl1.d === p.d; });
   });
-  fb.hidden = !FL.length;
+  var FN = (FD.near || []).filter(function(x){ return x.have && x.have.every(function(p){ var sl2 = data.slots[p.code]; return sl2 && sl2.d === p.d; }); });
+  fb.hidden = !(FL.length || FN.length);
   if (FL.length) {
     fb.appendChild(el("b", "", "⚗️ Fusion ready"));
     FL.slice(0, 3).forEach(function(x){
@@ -250,6 +251,15 @@ function render(){
       fb.appendChild(line);
     });
     if (FL.length > 3) fb.appendChild(el("div", "fl mute", "…and " + (FL.length - 3) + " more in the Path Guide."));
+  }
+  if (FN.length) {
+    fb.appendChild(el("b", "", "⚗️ One droid away"));
+    FN.slice(0, 3).forEach(function(x){
+      var line = el("div", "fl");
+      line.textContent = x.name + ": have " + x.have.map(function(p){ return p.d + " (" + p.code + ")"; }).join(" + ") + " · missing " + x.miss.join(", ") + ", make it " + VARIANTS[x.T] + (x.up.length ? " · ⬆ " + x.up.map(function(u){ return u.d + " (" + u.code + ") → " + VARIANTS[u.to]; }).join(", ") : "");
+      fb.appendChild(line);
+    });
+    if (FN.length > 3) fb.appendChild(el("div", "fl mute", "…and " + (FN.length - 3) + " more in the Path Guide."));
   }
   var chips = $("chips"); chips.innerHTML = "";
   GROUPS.forEach(function(g){
