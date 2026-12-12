@@ -47,14 +47,20 @@ button:hover{border-color:var(--accent)}
 .map,.agrid{container-type:inline-size}
 .map{position:relative;width:100%}
 .agrid{display:grid;gap:2px}
-.tile{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:0;
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;padding:0 3px;
  border:2px solid var(--line);border-radius:6px;background:var(--panel);color:var(--mute);font-weight:700;font-size:12px;line-height:1}
 .map .tile{position:absolute}
 .tile::after{content:"";position:absolute;inset:-3px}
-.tile.crafted{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 42%,var(--panel));color:#fff}
+.tile.crafted{border-color:var(--cc);background:var(--panel);color:var(--ink)}
 .tile.blueprint{border:2px dashed var(--cc);color:var(--ink)}
 .tile.craft{border-style:dotted;opacity:.7}
-.tile.sell{outline:3px solid #ff2d55;outline-offset:1px;box-shadow:0 0 10px #ff2d55;z-index:2}
+.tile .tc{font-size:.8em;line-height:1;color:var(--mute);font-weight:700}.tile.crafted .tc,.tile.blueprint .tc{color:var(--ink)}
+.tile:not(.crafted):not(.blueprint) .tc{font-size:1em}
+.tile .tn{max-width:100%;font-size:.92em;line-height:1.05;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.holder{flex-direction:row;gap:4px}.tile.holder .tn{flex:1;min-width:0;text-align:left}
+.tile.fus{border-color:#ffc857;background:color-mix(in srgb,#ffc857 26%,var(--panel))}
+.tile.fus.set{border-color:#3ddc97;background:color-mix(in srgb,#3ddc97 26%,var(--panel))}
+.tile.sell{background:#6a1a24;border-color:#ff2d55;box-shadow:0 0 10px #ff2d55;z-index:2}
 .tile.sell::before{content:"💰";position:absolute;top:-9px;right:-6px;font-size:11px;line-height:1;z-index:4}
 .tile.sel{outline:3px solid var(--warm);outline-offset:1px;z-index:3}
 .tile.hit{outline:3px solid var(--warm);outline-offset:1px;box-shadow:0 0 12px var(--warm);z-index:3}
@@ -78,6 +84,8 @@ button:hover{border-color:var(--accent)}
 .err{flex:1 1 100%;color:var(--bad);font-size:.72rem}
 .leg{margin-top:2px;font-size:.68rem;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}
 @media (max-width:620px){.tile{font-size:10.5px}.tile.holder{font-size:9px;border-width:1px}#r3{flex-direction:column}#r3>div{flex:none!important;width:100%}.qw{max-width:none}}
+body.emb #reset{display:none}
+@media (max-width:620px){.tile .tn{font-size:.85em}}
 </style>
 </head>
 <body>
@@ -95,7 +103,7 @@ button:hover{border-color:var(--accent)}
 <div class="arow" id="r1"><div id="a-worker"></div><div class="stack" id="s1"><div id="a-fusion"></div><div id="a-companion"></div></div></div>
 <div class="arow" id="r2"><div id="a-astromech"></div><div id="a-battle"></div></div>
 <div class="arow" id="r3"><div id="a-lounge1"></div><div id="a-lounge2"></div><div id="a-lounge3"></div></div>
-<div class="leg"><span>Tile color = class of the droid in it (green Worker, red Battle, purple Astromech, yellow Protocol)</span><span>Dashed = blueprint on a holder</span><span>Plain = empty</span><span>Red outline 💰 = safe to sell</span></div>
+<div class="leg"><span>Outline = droid class (green Worker, red Battle, purple Astromech, yellow Protocol)</span><span>Dashed = blueprint on a holder</span><span>Plain = empty</span><span>Red tile 💰 = safe to sell</span><span>Yellow tile * = fusion recipe (green = full set)</span></div>
 </div>
 <datalist id="dl-all"></datalist><datalist id="dl-prot"></datalist>
 <script>
@@ -141,6 +149,7 @@ function showGroup(g){
   if (narrow.matches) data.pick = g;
   else { var o = {}; GROUPS.forEach(function(x){ o[x[0]] = (data.open && data.open[x[0]] === 0) ? 0 : 1; }); o[g] = 1; data.open = o; }
 }
+if (window.parent !== window) document.body.classList.add("emb");
 var FOCUS_VAR = null, SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
 var ALIAS = {cyber:"kyber", kiber:"kyber", kibber:"kyber", bescar:"beskar", besker:"beskar", baskar:"beskar", normal:"default", base:"default", regular:"default"};
 function isIconic(d){ return RAR[d] === "Iconic"; }
@@ -291,9 +300,11 @@ function render(){
     }
     list.forEach(function(s){
       var code = s[0], sl = data.slots[code], d = sl && sl.d, full = !!(sl && sl.k && d);
-      var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (sel === code ? " sel" : "") + (SELL[code] ? " sell" : "") + (M ? (M[code] ? " hit" : " dim") : ""), code);
+      var fc = FDC[code];
+      var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (fc ? " fus " + fc : "") + (sel === code ? " sel" : "") + (SELL[code] ? " sell" : "") + (M ? (M[code] ? " hit" : " dim") : ""));
+      var tc = el("span", "tc", code); t.appendChild(tc); if (full) t.appendChild(el("span", "tn", d));
       t.title = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", t.title);
-      if (FDC[code]) { var star = el("i", "fs " + FDC[code], "*"); star.title = FDC[code] === "set" ? "Fusion: you hold the full set" : "Used in a fusion recipe on this path"; t.appendChild(star); }
+      if (FDC[code]) { var star = el("i", "fs " + FDC[code], "*"); star.title = FDC[code] === "set" ? "Fusion: you hold the full set" : "Used in a fusion recipe on this path"; tc.appendChild(star); }
       if (a.abs) { var p = s._p; t.style.left = p.l + "%"; t.style.top = p.t + "%"; t.style.width = p.w + "%"; t.style.height = p.h + "%"; }
       else { t.style.gridColumn = s[3] + " / span 2"; t.style.gridRow = s[4] + " / span 2"; }
       if (full) { if (sl.k === "crafted") c++; else bp++; }

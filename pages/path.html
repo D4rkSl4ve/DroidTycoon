@@ -112,14 +112,15 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
 #reset,#preset{min-height:28px;padding:0 10px;font-size:.74rem;white-space:nowrap}
 #reset.arm,#preset.arm{background:#5a1a1a;border-color:#d05555;color:#ffb3b3}
 #reset.undo,#preset.undo{background:#12304a;border-color:var(--accent)}
+body.emb .gctl,body.emb #preset{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>Path Guide</h1>
-  <label>Path <select id="path" aria-label="Path"></select></label>
-  <div class="st"><span class="lbl">Rebirths done</span><button id="dn" aria-label="One fewer rebirth">−</button><b id="rb">0</b><button id="up" aria-label="One more rebirth">+</button></div>
+  <label class="gctl">Path <select id="path" aria-label="Path"></select></label>
+  <div class="st gctl"><span class="lbl">Rebirths done</span><button id="dn" aria-label="One fewer rebirth">−</button><b id="rb">0</b><button id="up" aria-label="One more rebirth">+</button></div>
   <span class="qw"><input id="psq" type="search" placeholder="Find a droid" list="pdl" autocomplete="off" aria-label="Find a droid"><button id="psc" title="Clear search" aria-label="Clear search">🗑️</button></span>
   <button id="preset" title="Start over: Path 1, no rebirths done" aria-label="Reset the path guide">↺ Reset</button>
   <span id="msg" role="status"></span>
@@ -159,7 +160,14 @@ RECIPES.forEach(function(r){ RBY[r.name] = r; if (!D.info[r.name]) D.info[r.name
 var KEY = "pathGuide.v1", st = {path:"1", rb:0, owned:{}};
 try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.owned) st = sv; } catch (e) {}
 var pick = null;
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+if (window.parent !== window) document.body.classList.add("emb");
+var GKEY = "tycoon.game.v1";
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); localStorage.setItem(GKEY, JSON.stringify({path:st.path, rb:st.rb})); } catch (e) {} }
+function syncState(){
+  try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.owned) st.owned = sv.owned; } catch (e) {}
+  try { var g = JSON.parse(localStorage.getItem(GKEY)); if (g && g.path) { st.path = String(g.path); st.rb = g.rb | 0; } } catch (e) {}
+}
+syncState();
 function $(id){ return document.getElementById(id); }
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
 function badge(vi){ return el("span", "vb v" + vi, VARIANTS[vi]); }
@@ -456,7 +464,7 @@ $("preset").addEventListener("click", function(){
   st.path = "1"; st.rb = 0; st.owned = {}; pick = null; srArm = false; save(); render();
   b.className = "undo"; b.textContent = "↶ Undo reset"; pT = setTimeout(pIdle, 12000);
 });
-window.addEventListener("storage", function(e){ if (e.key === BASE_KEY) render(); });
+window.addEventListener("storage", function(e){ if (e.key === BASE_KEY) render(); else if (e.key === KEY || e.key === GKEY) { pick = null; syncState(); render(); } });
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) render(); });
 render();
 </script>

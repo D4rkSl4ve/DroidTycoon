@@ -222,6 +222,7 @@ document.querySelectorAll("[data-mode]").forEach(function(b){ b.addEventListener
 document.getElementById("micAll").addEventListener("click", function(){ listen("all"); });
 document.getElementById("clearAll").addEventListener("click", function(){ state.slots = [{},{},{},{}]; status(""); render(); save(); });
 window.addEventListener("resize", applyMode);
+window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots && sv.slots.length === 4) { state = sv; render(); applyMode(); } } catch (x) {} });
 if (!NAMES.length) status("Couldn’t load ../data/droids.js.", true);
 render(); applyMode();
 </script>
