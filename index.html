@@ -40,6 +40,12 @@ button:hover,.sb:hover{border-color:var(--accent)}
 .sb{min-width:28px;height:24px;padding:0 6px;font-size:.78rem;line-height:22px;text-align:center}
 iframe{display:block;width:100%;border:0;background:var(--bg)}
 .none{color:var(--mute);font-size:.85rem;padding:6px 2px}
+select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 6px;min-height:28px;font-size:.78rem}
+.gl{display:flex;align-items:center;gap:4px;font-size:.7rem;color:var(--mute);white-space:nowrap}
+.gst{display:flex;align-items:center;gap:4px}.gst button{width:28px;min-height:28px;padding:0;font-size:1rem}
+.gst b{min-width:2ch;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.95rem}
+.greset{min-height:28px;padding:0 10px;font-size:.72rem;white-space:nowrap}
+.greset.arm{background:#5a1a1a;border-color:#d05555;color:#ffb3b3}.greset.undo{background:#12304a;border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -49,6 +55,9 @@ iframe{display:block;width:100%;border:0;background:var(--bg)}
   <span class="chip v" id="hv"></span>
   <span class="chip" id="cnt"></span>
   <button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button>
+  <label class="gl">Path <select id="gpath" aria-label="Path"></select></label>
+  <span class="gst"><span class="gl">Rebirths done</span><button id="gdn" aria-label="One fewer rebirth">−</button><b id="grb">0</b><button id="gup" aria-label="One more rebirth">+</button></span>
+  <button id="greset" class="greset" title="Reset the whole game: path, rebirths, base map, droids and traders">↺ Reset game</button>
   <div class="tools" id="tools"></div>
 </header>
 <div id="secs"></div>
@@ -174,6 +183,36 @@ TOOLS.forEach(function(t){
   show(t);
 });
 var _pg = TOOLS.filter(function(x){ return x.id === "paths"; })[0]; if (_pg && _pg.sec) load(_pg);  /* keeps the Base Map’s sell marks up to date */
+/* ---- the whole game: path, rebirth and reset (every page listens to these) ---- */
+var GKEY = "tycoon.game.v1", RESET_KEYS = ["tycoon.game.v1", "pathGuide.v1", "baseMap.v2", "cantinaTraders.v1"];
+function gget(){
+  try { var g = JSON.parse(localStorage.getItem(GKEY)); if (g && g.path) return {path:String(g.path), rb:g.rb | 0}; } catch (e) {}
+  try { var p = JSON.parse(localStorage.getItem("pathGuide.v1")); if (p && p.path) return {path:String(p.path), rb:p.rb | 0}; } catch (e) {}
+  return {path:"1", rb:0};
+}
+function gput(g){ try { localStorage.setItem(GKEY, JSON.stringify(g)); } catch (e) {} }
+var gPath = document.getElementById("gpath");
+for (var gI = 1; gI <= 6; gI++) { var gOpt = document.createElement("option"); gOpt.value = String(gI); gOpt.textContent = "Path " + gI; gPath.appendChild(gOpt); }
+function gsync(){ var g = gget(); gPath.value = g.path; document.getElementById("grb").textContent = g.rb; }
+gPath.addEventListener("change", function(){ var g = gget(); g.path = gPath.value; gput(g); gsync(); });
+document.getElementById("gdn").addEventListener("click", function(){ var g = gget(); g.rb = Math.max(0, g.rb - 1); gput(g); gsync(); });
+document.getElementById("gup").addEventListener("click", function(){ var g = gget(); g.rb = Math.min(50, g.rb + 1); gput(g); gsync(); });
+window.addEventListener("storage", function(e){ if (e.key === GKEY) gsync(); });
+gput(gget()); gsync();
+function setPart(key, patch){ var o = {}; try { o = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) {} Object.keys(patch).forEach(function(k){ o[k] = patch[k]; }); try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} }
+var grT = null, grBk = null, grBtn = document.getElementById("greset");
+function grIdle(){ grT = null; grBk = null; grBtn.className = "greset"; grBtn.textContent = "↺ Reset game"; }
+grBtn.addEventListener("click", function(){
+  if (grBk) {
+    RESET_KEYS.forEach(function(k){ if (grBk[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, grBk[k]); });
+    localStorage.removeItem("tycoon.derived.v1"); clearTimeout(grT); grIdle(); gsync(); return;
+  }
+  if (!grT) { grBtn.className = "greset arm"; grBtn.textContent = "Tap again: reset the whole game"; grT = setTimeout(grIdle, 5000); return; }
+  clearTimeout(grT); grBk = {}; RESET_KEYS.forEach(function(k){ grBk[k] = localStorage.getItem(k); });
+  gput({path:"1", rb:0}); setPart("pathGuide.v1", {path:"1", rb:0, owned:{}}); setPart("baseMap.v2", {slots:{}}); setPart("cantinaTraders.v1", {slots:[{},{},{},{}]});
+  localStorage.removeItem("tycoon.derived.v1"); gsync();
+  grBtn.className = "greset undo"; grBtn.textContent = "↶ Undo reset"; grT = setTimeout(grIdle, 12000);
+});
 /* ---- keep the screen on ---- */
 var wl = null, awakeBtn = document.getElementById("awake");
 function awakeUI(){ var on = !!(st.awake && wl); awakeBtn.classList.toggle("on", on); awakeBtn.setAttribute("aria-pressed", String(on)); awakeBtn.textContent = "☀ Awake: " + (on ? "On" : "Off"); }
