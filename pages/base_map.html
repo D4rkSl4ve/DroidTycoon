@@ -61,7 +61,7 @@ button:hover{border-color:var(--accent)}
 .tile.fus{border-color:#ffc857;background:color-mix(in srgb,#ffc857 26%,var(--panel))}
 .tile.fus.set{border-color:#3ddc97;background:color-mix(in srgb,#3ddc97 26%,var(--panel))}
 .tile.sell{background:#6a1a24;border-color:#ff2d55;box-shadow:0 0 10px #ff2d55;z-index:2}
-.tile.sell::before{content:"💰";position:absolute;top:-9px;right:-6px;font-size:11px;line-height:1;z-index:4}
+.tile.sell::before{content:"💰";position:absolute;top:-13px;right:-9px;font-size:22px;line-height:1;z-index:4}
 .tile.sel{outline:3px solid var(--warm);outline-offset:1px;z-index:3}
 .tile.hit{outline:3px solid var(--warm);outline-offset:1px;box-shadow:0 0 12px var(--warm);z-index:3}
 .tile.dim{opacity:.25}
@@ -86,6 +86,21 @@ button:hover{border-color:var(--accent)}
 @media (max-width:620px){.tile{font-size:10.5px}.tile.holder{font-size:9px;border-width:1px}#r3{flex-direction:column}#r3>div{flex:none!important;width:100%}.qw{max-width:none}}
 body.emb #reset{display:none}
 @media (max-width:620px){.tile .tn{font-size:.85em}}
+.tile .tv{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.66rem;font-weight:700;padding:0 4px;line-height:1.35}
+.tile.filled .tc{display:none}
+.ic{position:absolute;top:-13px;right:-9px;font-size:22px;line-height:1;width:22px;height:22px;z-index:4;pointer-events:none}
+.ic svg{width:22px;height:22px;display:block}
+.tile .ic.lft{right:auto;left:-9px}
+.tile.pl{border:2px dashed var(--accent)}.tile.nope{opacity:.3}
+.hc{position:relative;background:#0a1020;border:1px solid var(--accent);border-radius:8px;padding:6px 40px 6px 10px;line-height:1.6;font-size:.78rem;min-width:170px;color:var(--ink)}
+.hc.s{background:#6a1a24;border-color:#ff2d55;box-shadow:0 0 10px #ff2d55}
+.hc .m{color:var(--mute)}.hc.s .m{color:#ffb3bf}
+.hc .ics{position:absolute;top:-13px;right:-9px;display:flex;gap:2px}.hc .ics .ic{position:static}
+.hc.inl{margin:6px 8px 2px;flex:1 1 100%}.hc.inl .ics{top:3px;right:4px}
+.tip{position:fixed;z-index:30;pointer-events:none;width:max-content;max-width:280px}
+.pcbar{margin:0 0 6px;padding:5px 8px;font-size:.78rem;background:#3d1111;border:1px solid #d05555;border-radius:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pcbar button{padding:1px 10px;min-height:26px}
+body.place header,body.place .sellbar,body.place .fusbar,body.place .found,body.place .leg{display:none}
 </style>
 </head>
 <body>
@@ -93,17 +108,17 @@ body.emb #reset{display:none}
 <header>
   <h1>Base Map</h1>
   <div class="areas" id="chips"></div>
-  <span class="qw"><input id="q" type="search" placeholder="Find a droid" list="dl-all" autocomplete="off" aria-label="Find a droid in your base"><button id="qc" title="Clear search" aria-label="Clear search">🗑️</button></span>
   <span id="sum"></span>
   <button id="reset" title="Clear every station" aria-label="Reset the base map">↺ Reset</button>
 </header>
 <div class="sellbar" id="sell" hidden></div>
 <div class="fusbar" id="fus" hidden></div>
+<div class="pcbar" id="pcbar" hidden></div>
 <div class="found" id="found" hidden></div>
 <div class="arow" id="r1"><div id="a-worker"></div><div class="stack" id="s1"><div id="a-fusion"></div><div id="a-companion"></div></div></div>
 <div class="arow" id="r2"><div id="a-astromech"></div><div id="a-battle"></div></div>
 <div class="arow" id="r3"><div id="a-lounge1"></div><div id="a-lounge2"></div><div id="a-lounge3"></div></div>
-<div class="leg"><span>Outline = droid class (green Worker, red Battle, purple Astromech, yellow Protocol)</span><span>Dashed = blueprint on a holder</span><span>Plain = empty</span><span>Red tile 💰 = safe to sell</span><span>Yellow tile * = fusion recipe (green = full set)</span></div>
+<div class="leg"><span>Outline = droid class (green Worker, red Battle, purple Astromech, yellow Protocol)</span><span>Dashed = blueprint on a holder</span><span>Plain = empty</span><span>Red tile 💰 = safe to sell</span><span>Yellow tile + flask icon = fusion recipe (green = full set)</span><span>(number) = last rebirth it’s needed</span></div>
 </div>
 <datalist id="dl-all"></datalist><datalist id="dl-prot"></datalist>
 <script>
@@ -141,6 +156,7 @@ PROT.forEach(function(n){ var o = el("option"); o.value = n; $("dl-prot").append
 
 var narrow = window.matchMedia("(max-width:620px)");
 function openSet(){
+  if (PLACE) { var po = {}; po[PLACE.group] = 1; return po; }
   var o = {}; GROUPS.forEach(function(g){ o[g[0]] = (data.open && data.open[g[0]] === 0) ? 0 : 1; });
   if (narrow.matches) { var x = {}; x[data.pick || "worker"] = 1; return x; }
   return o;
@@ -150,6 +166,43 @@ function showGroup(g){
   else { var o = {}; GROUPS.forEach(function(x){ o[x[0]] = (data.open && data.open[x[0]] === 0) ? 0 : 1; }); o[g] = 1; data.open = o; }
 }
 if (window.parent !== window) document.body.classList.add("emb");
+var NEED = {}, FRX = {}, PLACE = null, pcode = null;
+try { var qs = new URLSearchParams(location.search); if (qs.get("place")) PLACE = {d:qs.get("d") || "", v:parseInt(qs.get("v"), 10) || 0, group:qs.get("group") || "worker"}; } catch (e) {}
+if (PLACE) document.body.classList.add("place");
+var FLASK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.1 14h11.8l2.7 5.1a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9z" fill="#3ddc97"/><circle cx="10" cy="17.5" r="1" fill="#e8eef8"/><circle cx="14" cy="16" r=".8" fill="#e8eef8"/><path d="M9 2h6v6.5l5.6 10.6a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9L9 8.5z" fill="#0f1626" fill-opacity=".4" stroke="#e8eef8" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.8 2h8.4" stroke="#e8eef8" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function flaskEl(){ var s = el("span", "ic"); s.innerHTML = FLASK; return s; }
+function vbadge(name, txt){ return el("span", "vb v" + Math.max(0, VARIANTS.indexOf(name)), txt || name); }
+function infoCard(code, inl){
+  var sl = data.slots[code], a = ALL[code], x = NEED[code] || {}, c = el("div", "hc" + (SELL[code] ? " s" : "")), ics = el("span", "ics"), rows = 0, l;
+  if (!inl) c.appendChild(el("div", "m", code + " · " + a.t));
+  if (sl && sl.d) {
+    if (!inl) { l = el("div", "", sl.d + " "); l.appendChild(vbadge(sl.v)); c.appendChild(l); }
+    if (SELL[code]) { ics.appendChild(el("span", "ic", "💰")); rows++; }
+    else if (sl.k === "blueprint") {
+      if (x.none) { ics.appendChild(el("span", "ic", "↔️")); rows++; }
+      else if (x.nr != null) { l = el("div"); l.appendChild(vbadge(VARIANTS[x.nv])); l.appendChild(document.createTextNode(" (" + x.nr + ")")); c.appendChild(l); rows++; if (x.up) ics.appendChild(el("span", "ic", "⬆️")); }
+    } else {
+      if (x.up) { l = el("div"); l.appendChild(vbadge(VARIANTS[x.up.v])); l.appendChild(document.createTextNode(" (" + x.up.r + ")")); c.appendChild(l); ics.appendChild(el("span", "ic", "⬆️")); rows++; }
+      var fr = FRX[code];
+      if (fr) { l = el("div", "", "Fusion Recipe: " + fr.name + " "); l.appendChild(vbadge(VARIANTS[fr.T])); if (fr.r < 99) l.appendChild(document.createTextNode(" (" + fr.r + ")")); c.appendChild(l); ics.appendChild(flaskEl()); rows++; }
+    }
+  }
+  if (inl && !rows) return null;
+  c.appendChild(ics); return c;
+}
+var TIP = el("div", "tip"); TIP.hidden = true; document.body.appendChild(TIP);
+function tipShow(t, code){
+  TIP.innerHTML = ""; TIP.appendChild(infoCard(code)); TIP.hidden = false;
+  var r = t.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight;
+  var x = Math.min(Math.max(4, r.left + r.width / 2 - w / 2), window.innerWidth - w - 4), y = r.bottom + 16;
+  if (y + h > window.innerHeight - 4) y = Math.max(4, r.top - h - 16);
+  TIP.style.left = x + "px"; TIP.style.top = y + "px";
+}
+function placeOk(code){ var k = ALL[code].k; return k !== "craft" && (k !== "protocol" || CLS[PLACE.d] === "Protocol"); }
+function placeDo(code){ fill(code, PLACE.d, VARIANTS[PLACE.v]); pcode = null; try { window.parent.postMessage({type:"placed", d:PLACE.d, code:code}, "*"); } catch (e) {} render(); }
+function placeClick(code){ if (!placeOk(code)) return; if (data.slots[code] && data.slots[code].d) { pcode = code; render(); return; } placeDo(code); }
+window.addEventListener("message", function(e){ var m = e.data; if (PLACE && m && m.type === "place-group") { PLACE.group = m.group; pcode = null; render(); } });
+window.baseFind = function(q){ qv = q || ""; var h = search(); if (h && h.length) { var g = ALL[h[0]].group, o = openSet(); if (!o[g]) showGroup(g); } render(); };
 var FOCUS_VAR = null, SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
 var ALIAS = {cyber:"kyber", kiber:"kyber", kibber:"kyber", bescar:"beskar", besker:"beskar", baskar:"beskar", normal:"default", base:"default", regular:"default"};
 function isIconic(d){ return RAR[d] === "Iconic"; }
@@ -187,6 +240,7 @@ function picker(code){
   var s = ALL[code], cur = data.slots[code] || null, hold = s.k === "holder", prot = s.k === "protocol", list = prot ? PROT : NAMES, pk = el("div", "pk");
   var xb = el("button", "x", "×"); xb.title = "Close"; xb.setAttribute("aria-label", "Close"); xb.onclick = function(){ sel = null; render(); }; pk.appendChild(xb);
   pk.appendChild(el("div", "pt", code + " · " + s.t + (cur ? " — " + cur.d + " (" + cur.v + (hold ? ", blueprint" : "") + ")" : " — empty")));
+  var ic0 = cur ? infoCard(code, true) : null; if (ic0) { ic0.classList.add("inl"); pk.appendChild(ic0); }
   if (s.k === "craft") { pk.appendChild(el("div", "hint", "A craft table: where you start crafts, so it doesn’t hold a droid here.")); return pk; }
   var inp = el("input"); inp.placeholder = hold ? "Blueprint name" : (prot ? "Protocol droid" : "Droid name"); inp.setAttribute("list", prot ? "dl-prot" : "dl-all");
   inp.value = cur ? cur.d : ""; inp.autocomplete = "off"; inp.setAttribute("aria-label", hold ? "Blueprint name" : "Droid name");
@@ -203,7 +257,9 @@ function picker(code){
     FOCUS_VAR = isIconic(m) ? null : code; render();
   }
   inp.onchange = accept;
-  inp.onkeydown = function(e){ if (e.key === "Enter") { e.preventDefault(); accept(); } };
+  inp.onkeydown = function(e){ if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); accept(); } };
+  inp.addEventListener("input", function(e){ if (e.inputType === undefined || e.inputType === "insertReplacementText") { var h = NORM[norm(inp.value)]; if (h && list.indexOf(h) > -1) accept(); } });
+  inp.enterKeyHint = "next";
   vs.onchange = function(){ if (data.slots[code]) { data.slots[code].v = vs.value; save(); render(); } };
   var mic = el("button", "mic", "🎤"); mic.title = "Say the droid and variant, like “Mouse gold”"; mic.setAttribute("aria-label", "Voice entry"); mic.onclick = function(){ listenFor(code, mic); };
   var tr = el("button", "emp", "🗑️"); tr.title = "Empty"; tr.setAttribute("aria-label", "Empty this station"); tr.onclick = function(){ delete data.slots[code]; save(); render(); };
@@ -254,6 +310,8 @@ function render(){
     return x.parts && x.parts.every(function(p){ var sl1 = data.slots[p.code]; return sl1 && sl1.d === p.d; });
   });
   var FN = (FD.near || []).filter(function(x){ return x.have && x.have.every(function(p){ var sl2 = data.slots[p.code]; return sl2 && sl2.d === p.d; }); });
+  NEED = DER.need || {}; FRX = {};
+  FL.forEach(function(x){ if (x.kind === "upgrade") return; (x.parts || []).forEach(function(p){ if (!FRX[p.code] || x.first < FRX[p.code].r) FRX[p.code] = {name:x.name, T:x.T, r:x.first}; }); });
   fb.hidden = !(FL.length || FN.length);
   if (FL.length) {
     fb.appendChild(el("b", "", "⚗️ Fusion ready"));
@@ -301,14 +359,22 @@ function render(){
     list.forEach(function(s){
       var code = s[0], sl = data.slots[code], d = sl && sl.d, full = !!(sl && sl.k && d);
       var fc = FDC[code];
-      var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (fc ? " fus " + fc : "") + (sel === code ? " sel" : "") + (SELL[code] ? " sell" : "") + (M ? (M[code] ? " hit" : " dim") : ""));
+      var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (fc ? " fus " + fc : "") + (sel === code || pcode === code ? " sel" : "") + (SELL[code] ? " sell" : "") + (PLACE ? (placeOk(code) ? (full ? "" : " pl") : " nope") : "") + (M ? (M[code] ? " hit" : " dim") : ""));
       var tc = el("span", "tc", code); t.appendChild(tc); if (full) t.appendChild(el("span", "tn", d));
-      t.title = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", t.title);
-      if (FDC[code]) { var star = el("i", "fs " + FDC[code], "*"); star.title = FDC[code] === "set" ? "Fusion: you hold the full set" : "Used in a fusion recipe on this path"; tc.appendChild(star); }
+      var ttl = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", ttl);
+      if (full) {
+        var nd = NEED[code] || {}, isH = s[2] === "holder"; t.classList.add("filled");
+        if (!isH) { var vv = vbadge(sl.v, sl.v + (!SELL[code] && nd.last ? " (" + nd.last + ")" : "")); vv.classList.add("tv"); t.appendChild(vv); }
+        else if (nd.none) t.appendChild(el("span", "ic", "↔️"));
+        else if (nd.nr != null) { var hb = vbadge(VARIANTS[nd.nv], "(" + nd.nr + ")"); hb.classList.add("tv"); t.appendChild(hb); }
+        if (fc) { var fe = flaskEl(); if (SELL[code]) fe.classList.add("lft"); t.appendChild(fe); }
+        t.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") tipShow(t, code); });
+        t.addEventListener("pointerleave", function(){ TIP.hidden = true; });
+      } else t.title = ttl;
       if (a.abs) { var p = s._p; t.style.left = p.l + "%"; t.style.top = p.t + "%"; t.style.width = p.w + "%"; t.style.height = p.h + "%"; }
       else { t.style.gridColumn = s[3] + " / span 2"; t.style.gridRow = s[4] + " / span 2"; }
       if (full) { if (sl.k === "crafted") c++; else bp++; }
-      t.onclick = function(){ sel = (sel === code) ? null : code; render(); };
+      t.onclick = function(){ if (PLACE) { placeClick(code); return; } TIP.hidden = true; sel = (sel === code) ? null : code; render(); };
       g.appendChild(t);
     });
     tc += c; tb += bp;
@@ -318,14 +384,14 @@ function render(){
   });
   $("s1").style.flex = narrow.matches ? "1 1 100%" : "0 1 " + (SB || 286) + "px"; $("s1").hidden = !(open.fusion || open.companion);
   $("r1").hidden = !(open.worker || open.fusion || open.companion); $("r2").hidden = !(open.astromech || open.battle); $("r3").hidden = !open.lounges;
+  var pb = $("pcbar"); pb.hidden = !(PLACE && pcode);
+  if (PLACE && pcode) {
+    var ex = data.slots[pcode]; pb.innerHTML = ""; pb.appendChild(document.createTextNode("Replace " + ex.d + " (" + ex.v + ") at " + pcode + " with " + PLACE.d + " (" + VARIANTS[PLACE.v] + ")?"));
+    var yb = el("button", "", "Replace"); yb.onclick = function(){ placeDo(pcode); }; var nb = el("button", "", "Cancel"); nb.onclick = function(){ pcode = null; render(); }; pb.appendChild(yb); pb.appendChild(nb);
+  }
+  if (PLACE) { try { window.parent.postMessage({type:"place-h", h:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height) + 8}, "*"); } catch (e) {} }
   $("sum").textContent = tc + " crafted · " + tb + " blueprint" + (tb === 1 ? "" : "s");
 }
-$("q").addEventListener("input", function(){
-  qv = this.value; var h = search();
-  if (h && h.length) { var g = ALL[h[0]].group, o = openSet(); if (!o[g]) showGroup(g); }
-  render();
-});
-$("qc").addEventListener("click", function(){ $("q").value = ""; qv = ""; render(); $("q").focus(); });
 window.addEventListener("storage", function(e){ if (e.key === DKEY) render(); });
 window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots) { data = sv; normalize(); render(); } } catch (x) {} });
 var rsT = null, rsUndo = null;

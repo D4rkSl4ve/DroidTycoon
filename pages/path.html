@@ -112,7 +112,7 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
 #reset,#preset{min-height:28px;padding:0 10px;font-size:.74rem;white-space:nowrap}
 #reset.arm,#preset.arm{background:#5a1a1a;border-color:#d05555;color:#ffb3b3}
 #reset.undo,#preset.undo{background:#12304a;border-color:var(--accent)}
-body.emb .gctl,body.emb #preset{display:none}
+body.emb .gctl,body.emb #preset,body.emb .qw{display:none}
 .ps{flex:1 1 200px;min-width:0;min-height:30px;background:#0a1020;border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:2px 6px;font-size:.8rem}
 </style>
 </head>
@@ -289,6 +289,23 @@ function renderReady(box, L){
   });
   if (L.length > 4) { var mb = el("button", "more", fusAll ? "Show fewer" : "Show all " + L.length); mb.onclick = function(){ fusAll = !fusAll; render(); }; box.appendChild(mb); }
 }
+function stationNeeds(F){
+  var out = {};
+  Object.keys(BMS).forEach(function(code){
+    var s = BMS[code]; if (!s || !s.d) return;
+    var vi = Math.max(0, VARIANTS.indexOf(s.v)), L = F[s.d] || [];
+    if (s.k === "blueprint") {
+      var nx = null; L.forEach(function(x){ if (!covered(s.d, x.v) && (!nx || x.r < nx.r)) nx = x; });
+      out[code] = nx ? {nv:nx.v, nr:nx.r, up:vi < nx.v ? 1 : 0} : {none:1};
+      return;
+    }
+    var last = 0, up = null;
+    L.forEach(function(x){ if (x.v <= vi && x.r > last) last = x.r; if (x.v > vi && !covered(s.d, x.v) && (!up || x.r < up.r)) up = {v:x.v, r:x.r}; });
+    if (RBY[s.d]) RBY[s.d].parts.forEach(function(i){ (F[i] || []).forEach(function(x){ if (x.v <= vi && x.r > last) last = x.r; }); });
+    out[code] = {last:last, up:up};
+  });
+  return out;
+}
 function fut(){ var F = {}; for (var r = st.rb + 1; r <= 50; r++) reqs(r).forEach(function(q){ (F[q[0]] = F[q[0]] || []).push({r:r, v:q[1]}); }); return F; }
 function note(txt, undo){
   var m = $("msg"); m.textContent = txt || "";
@@ -303,12 +320,16 @@ function placeIn(d, v, code){
   writeBase(function(sl){ sl[code] = {k: holder ? "blueprint" : "crafted", d:d, v:VARIANTS[v]}; });
   delete st.owned[d]; pend = null; pick = null; save(); render();
 }
+var GRPS = [["worker","Worker"],["fusion","Fusion"],["companion","Companion"],["astromech","Astromech"],["battle","Battle"],["lounges","Lounges"]];
 function picker(d){
   if (INV[d]) { var w0 = el("div", "pk"); w0.appendChild(el("span", "pl", "Tracked on the Base Map: " + INV[d].map(function(c){ return c.code + " (" + VARIANTS[c.v] + ")"; }).join(", ") + ". Change it there.")); return w0; }
   var w = el("div", "pk"), iconic = info(d)[1] === "Iconic";
   if (iconic && !(pend && pend.d === d)) pend = {d:d, v:0};
   if (pend && pend.d === d) {
     w.appendChild(el("span", "pl", "Where is your " + d + (iconic ? "" : " (" + VARIANTS[pend.v] + ")") + "?"));
+    if (window.parent !== window) {
+      GRPS.forEach(function(g){ var gb = el("button", "pb", g[1]); gb.onclick = function(){ window.parent.postMessage({type:"place-open", d:d, v:pend.v, group:g[0]}, "*"); }; w.appendChild(gb); });
+    } else {
     var sl = el("select", "ps"); sl.setAttribute("aria-label", "Station");
     var o0 = el("option", "", "Pick a station…"); o0.value = ""; sl.appendChild(o0);
     var grp = null, og = null;
@@ -318,6 +339,7 @@ function picker(d){
     });
     sl.onchange = function(){ if (sl.value) placeIn(d, pend.v, sl.value); };
     w.appendChild(sl);
+    }
     var no = el("button", "pb", "No station"); no.title = "Just mark it as owned, without a location"; no.onclick = function(){ st.owned[d] = pend.v; pend = null; pick = null; save(); render(); }; w.appendChild(no);
     if (!iconic) { var bk = el("button", "pb", "← Variant"); bk.onclick = function(){ pend = null; render(); }; w.appendChild(bk); }
     return w;
@@ -439,7 +461,7 @@ function render(){
     lt.appendChild(row);
   })(k);
   renderSearch();
-  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near}})); } catch (e) {}
+  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near}, need:stationNeeds(F)})); } catch (e) {}
 }
 
 var pq = "", srArm = false;
@@ -492,6 +514,23 @@ $("preset").addEventListener("click", function(){
 });
 window.addEventListener("storage", function(e){ if (e.key === BASE_KEY) render(); else if (e.key === KEY || e.key === GKEY) { pick = null; syncState(); render(); } });
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) render(); });
+window.pathFind = function(q){ pq = q || ""; var i = $("psq"); if (i) i.value = pq; renderSearch(); };
+window.pathSummary = function(q){
+  var k = norm(q || ""); if (!k) return [];
+  var m = allNames().filter(function(d){ return norm(d).indexOf(k) > -1; });
+  m.sort(function(a, b){ var x = norm(a).indexOf(k) === 0 ? 0 : 1, y = norm(b).indexOf(k) === 0 ? 0 : 1; return x - y || a.localeCompare(b); });
+  return m.slice(0, 3).map(function(d){
+    var needs = [], others = [], r, p;
+    for (r = 1; r <= 50; r++) reqs(r).forEach(function(c){ if (c[0] === d) needs.push({v:c[1], r:r, done:r <= st.rb, ok:covered(d, c[1])}); });
+    for (p = 1; p <= 6; p++) { if (String(p) === st.path) continue; var f = false; for (var rr = 1; rr <= 50 && !f; rr++) ((D.reqs[p] && D.reqs[p][rr]) || []).forEach(function(c){ if (c[0] === d) f = true; }); if (f) others.push(p); }
+    return {d:d, path:st.path, crafted:(INV[d] || []).map(function(c){ return {code:c.code, v:c.v}; }), bp:(BP[d] || []).map(function(c){ return {code:c.code, v:c.v}; }),
+      owned:st.owned[d] !== undefined ? st.owned[d] : null, needs:needs, others:others, made:RBY[d] ? RBY[d].parts : null, used:USED[d] ? USED[d].map(function(x){ return x.name; }) : null, more:Math.max(0, m.length - 3)};
+  });
+};
+window.addEventListener("message", function(ev){
+  var m = ev.data; if (!m || m.type !== "placed") return;
+  delete st.owned[m.d]; pend = null; pick = null; save(); render();
+});
 render();
 </script>
 </body>
