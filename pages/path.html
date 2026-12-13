@@ -113,6 +113,7 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
 #reset.arm,#preset.arm{background:#5a1a1a;border-color:#d05555;color:#ffb3b3}
 #reset.undo,#preset.undo{background:#12304a;border-color:var(--accent)}
 body.emb .gctl,body.emb #preset{display:none}
+.ps{flex:1 1 200px;min-width:0;min-height:30px;background:#0a1020;border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:2px 6px;font-size:.8rem}
 </style>
 </head>
 <body>
@@ -172,12 +173,12 @@ function $(id){ return document.getElementById(id); }
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
 function badge(vi){ return el("span", "vb v" + vi, VARIANTS[vi]); }
 function reqs(r){ return (D.reqs[st.path] && D.reqs[st.path][r]) || []; }
-var BASE_KEY = "baseMap.v2", INV = {}, BP = {}, VIA = {}, FS = {list:[], near:[], star:{}, codes:{}, chosenCodes:{}, nearCodes:{}}, fusAll = false, nearAll = false;
+var BASE_KEY = "baseMap.v2", INV = {}, BP = {}, BMS = {}, VIA = {}, FS = {list:[], near:[], star:{}, codes:{}, chosenCodes:{}, nearCodes:{}}, fusAll = false, nearAll = false;
 function norm(s){ return String(s).toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
 function loadBase(){
-  INV = {}; BP = {};
+  INV = {}; BP = {}; BMS = {};
   try {
-    var b = JSON.parse(localStorage.getItem(BASE_KEY)), sl = (b && b.slots) || {};
+    var b = JSON.parse(localStorage.getItem(BASE_KEY)), sl = (b && b.slots) || {}; BMS = sl;
     Object.keys(sl).forEach(function(code){
       var s = sl[code]; if (!s || !s.d) return; var vi = Math.max(0, VARIANTS.indexOf(s.v)), T = s.k === "blueprint" ? BP : INV;
       (T[s.d] = T[s.d] || []).push({code:code, v:vi});
@@ -294,14 +295,39 @@ function note(txt, undo){
   if (undo) { var b = el("button", "", "Undo"); b.onclick = function(){ undo(); save(); render(); }; m.appendChild(b); }
 }
 function setOwn(d, i){ if (i === null) delete st.owned[d]; else st.owned[d] = i; pick = null; save(); render(); }
+var STN = [["CS1","Chip Station 1","chip","Worker"],["CS2","Chip Station 2","chip","Worker"],["WS4","Worker Station 4","station","Worker"],["WS3","Worker Station 3","station","Worker"],["WS11","Worker Station 11","station","Worker"],["WS5","Worker Station 5","station","Worker"],["WS2","Worker Station 2","station","Worker"],["WPC","Worker Protocol Craft Table (Protocol droids only)","protocol","Worker"],["WS10","Worker Station 10","station","Worker"],["WS6","Worker Station 6","station","Worker"],["WS1","Worker Station 1","station","Worker"],["WCT","Worker Craft Table","craft","Worker"],["WS9","Worker Station 9","station","Worker"],["WS7","Worker Station 7","station","Worker"],["WS8","Worker Station 8","station","Worker"],["WPB","Worker Protocol Base (Protocol droids only)","protocol","Worker"],["WH1","Worker Holder 1","holder","Worker"],["WH2","Worker Holder 2","holder","Worker"],["WH3","Worker Holder 3","holder","Worker"],["FB2","Fusion Box 2","fusion","Fusion"],["FB1","Fusion Box 1","fusion","Fusion"],["FB3","Fusion Box 3","fusion","Fusion"],["FC1","Fusion Table slot 1","fusion","Fusion"],["FC2","Fusion Table slot 2","fusion","Fusion"],["FC3","Fusion Table slot 3","fusion","Fusion"],["CP1","Companion 1","companion","Companion"],["CP2","Companion 2","companion","Companion"],["AS1","Astromech Station 1","station","Astromech"],["AS9","Astromech Station 9","station","Astromech"],["AS2","Astromech Station 2","station","Astromech"],["AS8","Astromech Station 8","station","Astromech"],["AS3","Astromech Station 3","station","Astromech"],["AS7","Astromech Station 7","station","Astromech"],["AS4","Astromech Station 4","station","Astromech"],["APC","Astromech Protocol Craft Table (Protocol droids only)","protocol","Astromech"],["AS6","Astromech Station 6","station","Astromech"],["ACT","Astromech Craft Table","craft","Astromech"],["AS5","Astromech Station 5","station","Astromech"],["APB","Astromech Protocol Base (Protocol droids only)","protocol","Astromech"],["AH1","Astromech Holder 1","holder","Astromech"],["AH2","Astromech Holder 2","holder","Astromech"],["AH3","Astromech Holder 3","holder","Astromech"],["BS1","Battle Station 1","station","Battle"],["BS3","Battle Station 3","station","Battle"],["BS5","Battle Station 5","station","Battle"],["BS6","Battle Station 6","station","Battle"],["BS2","Battle Station 2","station","Battle"],["BS4","Battle Station 4","station","Battle"],["BS7","Battle Station 7","station","Battle"],["BS8","Battle Station 8","station","Battle"],["BPB","Battle Protocol Base (Protocol droids only)","protocol","Battle"],["BPC","Battle Protocol Craft Table (Protocol droids only)","protocol","Battle"],["BCT","Battle Craft Table","craft","Battle"],["BS9","Battle Station 9","station","Battle"],["BH1","Battle Holder 1","holder","Battle"],["BH2","Battle Holder 2","holder","Battle"],["BH3","Battle Holder 3","holder","Battle"],["BS10","Battle Station 10","station","Battle"],["BS11","Battle Station 11","station","Battle"],["L1-4","Lounge 1 · Station 4","lounge","Lounge 1"],["L1-3","Lounge 1 · Station 3","lounge","Lounge 1"],["L1-2","Lounge 1 · Station 2","lounge","Lounge 1"],["L1-1","Lounge 1 · Station 1","lounge","Lounge 1"],["L1-5","Lounge 1 · Station 5","lounge","Lounge 1"],["L2-9","Lounge 2 · Station 9","lounge","Lounge 2"],["L2-10","Lounge 2 · Station 10","lounge","Lounge 2"],["L2-8","Lounge 2 · Station 8","lounge","Lounge 2"],["L2-11","Lounge 2 · Station 11","lounge","Lounge 2"],["L2-7","Lounge 2 · Station 7","lounge","Lounge 2"],["L2-6","Lounge 2 · Station 6","lounge","Lounge 2"],["L2-5","Lounge 2 · Station 5","lounge","Lounge 2"],["L2-2","Lounge 2 · Station 2","lounge","Lounge 2"],["L2-1","Lounge 2 · Station 1","lounge","Lounge 2"],["L2-4","Lounge 2 · Station 4","lounge","Lounge 2"],["L2-3","Lounge 2 · Station 3","lounge","Lounge 2"],["L3-5","Lounge 3 · Station 5","lounge","Lounge 3"],["L3-4","Lounge 3 · Station 4","lounge","Lounge 3"],["L3-3","Lounge 3 · Station 3","lounge","Lounge 3"],["L3-2","Lounge 3 · Station 2","lounge","Lounge 3"],["L3-1","Lounge 3 · Station 1","lounge","Lounge 3"]];
+var pend = null;
+function emptyFor(d){ var prot = info(d)[0] === "Protocol"; return STN.filter(function(s){ return !BMS[s[0]] && s[2] !== "craft" && (s[2] !== "protocol" || prot); }); }
+function placeIn(d, v, code){
+  var holder = STN.filter(function(s){ return s[0] === code; })[0][2] === "holder";
+  writeBase(function(sl){ sl[code] = {k: holder ? "blueprint" : "crafted", d:d, v:VARIANTS[v]}; });
+  delete st.owned[d]; pend = null; pick = null; save(); render();
+}
 function picker(d){
   if (INV[d]) { var w0 = el("div", "pk"); w0.appendChild(el("span", "pl", "Tracked on the Base Map: " + INV[d].map(function(c){ return c.code + " (" + VARIANTS[c.v] + ")"; }).join(", ") + ". Change it there.")); return w0; }
-  var w = el("div", "pk"); w.appendChild(el("span", "pl", "Which " + d + " do you have?"));
+  var w = el("div", "pk"), iconic = info(d)[1] === "Iconic";
+  if (iconic && !(pend && pend.d === d)) pend = {d:d, v:0};
+  if (pend && pend.d === d) {
+    w.appendChild(el("span", "pl", "Where is your " + d + (iconic ? "" : " (" + VARIANTS[pend.v] + ")") + "?"));
+    var sl = el("select", "ps"); sl.setAttribute("aria-label", "Station");
+    var o0 = el("option", "", "Pick a station…"); o0.value = ""; sl.appendChild(o0);
+    var grp = null, og = null;
+    emptyFor(d).forEach(function(s){
+      if (s[3] !== grp) { grp = s[3]; og = el("optgroup"); og.label = grp; sl.appendChild(og); }
+      var o = el("option", "", s[0] + (s[2] === "holder" ? " (blueprint holder)" : "") + " · " + s[1]); o.value = s[0]; og.appendChild(o);
+    });
+    sl.onchange = function(){ if (sl.value) placeIn(d, pend.v, sl.value); };
+    w.appendChild(sl);
+    var no = el("button", "pb", "No station"); no.title = "Just mark it as owned, without a location"; no.onclick = function(){ st.owned[d] = pend.v; pend = null; pick = null; save(); render(); }; w.appendChild(no);
+    if (!iconic) { var bk = el("button", "pb", "← Variant"); bk.onclick = function(){ pend = null; render(); }; w.appendChild(bk); }
+    return w;
+  }
+  w.appendChild(el("span", "pl", "Which " + d + " do you have?"));
   var n = el("button", "pb", "None"); n.onclick = function(){ setOwn(d, null); }; w.appendChild(n);
-  VARIANTS.forEach(function(v, i){ var b = el("button", "pb vb v" + i, v); if (st.owned[d] === i) b.classList.add("cur"); b.onclick = function(){ setOwn(d, i); }; w.appendChild(b); });
+  VARIANTS.forEach(function(v, i){ var b = el("button", "pb vb v" + i, v); if (st.owned[d] === i) b.classList.add("cur"); b.onclick = function(){ pend = {d:d, v:i}; render(); }; w.appendChild(b); });
   return w;
 }
-function toggle(d, key){ pick = (pick && pick.d === d && pick.key === key) ? null : {d:d, key:key}; render(); }
+function toggle(d, key){ pend = null; pick = (pick && pick.d === d && pick.key === key) ? null : {d:d, key:key}; render(); }
 function info(d){ return D.info[d] || ["", ""]; }
 
 function card(d, vi, r, F){
