@@ -46,23 +46,52 @@ select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
 .gst b{min-width:2ch;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.95rem}
 .greset{min-height:28px;padding:0 10px;font-size:.72rem;white-space:nowrap}
 .greset.arm{background:#5a1a1a;border-color:#d05555;color:#ffb3b3}.greset.undo{background:#12304a;border-color:var(--accent)}
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);margin:-6px -6px 6px;padding:6px 6px 4px;border-bottom:1px solid var(--accent)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+#top header{margin-bottom:0}
+#hmeta[hidden],#notice[hidden],#place[hidden]{display:none}
+.rt{margin-left:auto;display:flex;align-items:center;gap:6px}
+#hmeta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+#row2{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:5px}
+#row2 .tools{margin-left:0}
+.gq{display:flex;align-items:center;gap:4px;margin-left:auto;flex:1 1 150px;max-width:260px;background:#0a1020;border:1px solid var(--accent);border-radius:6px;padding:0 2px 0 8px}
+.gq input{flex:1;min-width:0;min-height:26px;background:none;border:0;color:var(--ink);font:inherit;font-size:.8rem;outline:0}
+.gq button{min-height:24px;padding:0 6px;border:0;background:none}
+#notice{display:flex;gap:8px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin-top:5px;font-size:.76rem;line-height:1.55}
+#notice .tx{flex:1;min-width:0}#notice .cv{border:0;background:none;font-size:1rem;padding:0 2px;line-height:1}
+#notice .ln{margin-top:1px}#notice .mu{color:var(--mute)}#notice .dim{opacity:.5}
+.vb{display:inline-block;padding:0 5px;border-radius:4px;font-size:.66rem;font-weight:700;line-height:1.45;white-space:nowrap;background:var(--vb);color:var(--vt)}
+.v0{--vb:#2a3550;--vt:#e8eef8}.v1{--vb:#f0b429;--vt:#201400}.v2{--vb:#4dd8f0;--vt:#032028}
+.v3{--vb:linear-gradient(90deg,#ff7b7b,#ffd84a,#5be39a,#5bc8ff,#c58cff);--vt:#10131c}
+.v4{--vb:#aab4c0;--vt:#10161e}.v5{--vb:#6d7cff;--vt:#fff}.v6{--vb:#c77dff;--vt:#1a0630}.v7{--vb:#e8f4ff;--vt:#0a2030}
+#place{position:fixed;left:6px;right:6px;z-index:45;background:var(--panel);border:1px solid var(--accent);border-radius:10px;box-shadow:0 8px 30px #000a;max-height:calc(100vh - 110px);overflow:auto}
+#place[hidden]{display:none}
+#place .ph{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:5px 6px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2}
+#place .ph button{min-height:26px;padding:0 9px;font-size:.74rem}
+#place .ph button.on{background:var(--accent);border-color:var(--accent);color:#04121c}
+#pf{height:320px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <h1>⚔️ Droid Tycoon</h1>
-  <span class="chip v" id="hv"></span>
-  <span class="chip" id="cnt"></span>
-  <button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button>
+<div id="hmeta" hidden></div>
+<div id="top">
+<header id="row1">
+  <h1 id="hbrand">⚔️ Droid Tycoon</h1>
   <label class="gl">Path <select id="gpath" aria-label="Path"></select></label>
-  <span class="gst"><span class="gl">Rebirths done</span><button id="gdn" aria-label="One fewer rebirth">−</button><b id="grb">0</b><button id="gup" aria-label="One more rebirth">+</button></span>
+  <span class="gst"><span class="gl">Rebirth</span><button id="gdn" aria-label="One fewer rebirth">−</button><b id="grb">0</b><button id="gup" aria-label="One more rebirth">+</button></span>
   <button id="greset" class="greset" title="Reset the whole game: path, rebirths, base map, droids and traders">↺ Reset game</button>
-  <div class="tools" id="tools"></div>
+  <span class="rt" id="hrt"><button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button><span class="chip v" id="hv"></span></span>
 </header>
+<div id="row2"><div class="tools" id="tools"></div>
+  <span class="gq"><span aria-hidden="true">🔎</span><input id="gfind" type="text" placeholder="Find a droid" list="gdl" autocomplete="off" aria-label="Find a droid"><button id="gfc" title="Clear search" aria-label="Clear search">🗑️</button></span></div>
+<div id="notice" hidden><div class="tx"></div><button class="cv" id="gcv" aria-label="Collapse or expand the result" title="Collapse or expand">▴</button></div>
+</div>
+<datalist id="gdl"></datalist>
 <div id="secs"></div>
 <div class="none" id="none" hidden>Pick a tool above to open it here.</div>
 </div>
+<div id="place" hidden><div class="ph"><b id="pt"></b><span id="pv"></span><span class="sp"></span><span id="pg" style="display:flex;gap:4px;flex-wrap:wrap"></span><button id="px" aria-label="Close" title="Close">✕</button></div><iframe id="pf" title="Place a droid on the Base Map"></iframe></div>
 <script>
 ["data/droids.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
@@ -123,11 +152,11 @@ function enableDrag(t){
 }
 
 
-function stamp(s){ var d = new Date(s); return isNaN(d) ? "" : "Updated " + d.toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); }
+function stamp(s){ var d = new Date(s); if (isNaN(d)) return ""; function p(n){ return (n < 10 ? "0" : "") + n; } return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()); }
 document.getElementById("hv").textContent = stamp(document.lastModified);
 var n = COUNT;
 if (window.BASE_DROIDS && window.BASE_DROIDS.length) { var seen = {}; window.BASE_DROIDS.forEach(function(d){ seen[d["Droid Name"]] = 1; }); n = Object.keys(seen).length; }
-document.getElementById("cnt").textContent = n ? n + " droids" : "droid data not loaded";
+document.getElementById("hv").title = n ? n + " droids" : "droid data not loaded";
 
 var toolsEl = document.getElementById("tools"), secsEl = document.getElementById("secs"), noneEl = document.getElementById("none");
 
@@ -148,7 +177,7 @@ function fit(t){
 }
 function load(t){
   if (t.loaded) return; t.loaded = true;
-  t.frame.onload = function(){ fit(t); try { t.chip.textContent = stamp(t.frame.contentDocument.lastModified); } catch (e) {} };
+  t.frame.onload = function(){ fit(t); try { if (gFind.value) pushFind(); } catch (e) {} try { t.chip.textContent = stamp(t.frame.contentDocument.lastModified); } catch (e) {} };
   if (EMBED && EMBED[t.id]) t.frame.srcdoc = EMBED[t.id]; else t.frame.src = t.file + "?v=" + Math.floor(Date.now() / 60000);
 }
 function show(t){
@@ -229,6 +258,90 @@ if (!navigator.wakeLock) { awakeBtn.disabled = true; awakeBtn.title = "This brow
 awakeUI();
 applyOrder();
 var baseTitle = document.title;
+var VN = ["Default","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"];
+var gFind = document.getElementById("gfind"), nbox = document.getElementById("notice");
+(function(){ var dl = document.getElementById("gdl"), sn = {}; (window.BASE_DROIDS || []).forEach(function(d){ var nm = d["Droid Name"]; if (nm && !sn[nm]) { sn[nm] = 1; var o = document.createElement("option"); o.value = nm; dl.appendChild(o); } }); })();
+function fw(id){ var t = byId(id); try { return t && t.loaded && t.frame.contentWindow; } catch (e) { return null; } }
+function bd(v, txt){ var s = document.createElement("span"); s.className = "vb v" + v; s.textContent = txt || VN[v]; return s; }
+function addTx(p, txt, cls){ var s = document.createElement("span"); s.textContent = txt; if (cls) s.className = cls; p.appendChild(s); return s; }
+function codes(L){ return L.map(function(c){ return c.code + " (" + VN[c.v] + ")"; }).join(", "); }
+function renderNotice(){
+  var q = gFind.value.trim(), tx = nbox.querySelector(".tx"), cv = document.getElementById("gcv"); tx.innerHTML = "";
+  if (!q) { nbox.hidden = true; return; }
+  nbox.hidden = false;
+  var p = fw("paths"), L = []; try { if (p && p.pathSummary) L = p.pathSummary(q); } catch (e) {}
+  if (!L.length) { addTx(tx, "No droid matching “" + q + "”.", "mu"); cv.hidden = true; return; }
+  cv.hidden = false; cv.textContent = st.nc ? "▾" : "▴";
+  (st.nc ? L.slice(0, 1) : L).forEach(function(x){
+    var l1 = document.createElement("div"); l1.className = "ln"; var b = document.createElement("b"); b.textContent = x.d; l1.appendChild(b);
+    var next = null; x.needs.forEach(function(n){ if (!n.done && !next) next = n; });
+    if (st.nc) {
+      addTx(l1, " · " + (x.crafted.length ? x.crafted.map(function(c){ return c.code; }).join(", ") : x.bp.length ? "BP " + x.bp.map(function(c){ return c.code; }).join(", ") : "not in base"));
+      if (next) { addTx(l1, " · next: "); l1.appendChild(bd(next.v, VN[next.v] + " (" + next.r + ")")); }
+      if (L.length > 1) addTx(l1, "  +" + (L.length - 1 + x.more) + " more", "mu");
+      tx.appendChild(l1); return;
+    }
+    addTx(l1, " · Crafted: " + (x.crafted.length ? codes(x.crafted) : x.owned !== null ? "owned, no station (" + VN[x.owned] + ")" : "none") + " · Blueprint: " + (x.bp.length ? codes(x.bp) : "none"));
+    tx.appendChild(l1);
+    var l2 = document.createElement("div"); l2.className = "ln"; addTx(l2, "Path " + x.path + ": ");
+    var up = x.needs.filter(function(n){ return !n.done; });
+    if (!up.length) addTx(l2, x.needs.length ? "all done" : "not needed", "mu");
+    up.slice(0, 6).forEach(function(n){ var s = bd(n.v, VN[n.v] + " (" + n.r + ")" + (n.ok ? " ✓" : "")); if (n.ok) s.className += " dim"; l2.appendChild(s); l2.appendChild(document.createTextNode(" ")); });
+    if (up.length > 6) addTx(l2, "…", "mu");
+    if (x.others.length) addTx(l2, " · also used on Paths " + x.others.join(", "), "mu");
+    if (x.made) addTx(l2, " · ⚗ fusion droid: " + x.made.join(" + "), "mu");
+    if (x.used) addTx(l2, " · ⚗ used in: " + x.used.join(", "), "mu");
+    tx.appendChild(l2);
+  });
+  if (!st.nc && L[0].more) addTx(tx, "…and " + L[0].more + " more. Keep typing to narrow it.", "mu");
+}
+function pushFind(){
+  var q = gFind.value.trim(), b = fw("base"), p = fw("paths");
+  try { if (b && b.baseFind) b.baseFind(q); } catch (e) {}
+  try { if (p && p.pathFind) p.pathFind(q); } catch (e) {}
+  renderNotice();
+}
+gFind.addEventListener("input", pushFind);
+document.getElementById("gfc").addEventListener("click", function(){ gFind.value = ""; pushFind(); gFind.focus(); });
+document.getElementById("gcv").addEventListener("click", function(){ st.nc = !st.nc; save(); renderNotice(); });
+window.addEventListener("storage", function(){ if (gFind.value) setTimeout(renderNotice, 200); });
+
+/* ---- phone portrait: title, Awake and the stamp scroll away; Path, Rebirth, Reset and the tabs stay ---- */
+var nq = window.matchMedia("(max-width:620px)");
+function layout(){
+  var meta = document.getElementById("hmeta"), br = document.getElementById("hbrand"), rt = document.getElementById("hrt"), r1 = document.getElementById("row1");
+  if (nq.matches) { meta.hidden = false; meta.appendChild(br); meta.appendChild(rt); }
+  else { meta.hidden = true; r1.insertBefore(br, r1.firstChild); r1.appendChild(rt); }
+}
+if (nq.addEventListener) nq.addEventListener("change", layout); layout();
+
+/* ---- Path Guide: pick a station on the Base Map, shown above the page ---- */
+var PL = {el:document.getElementById("place"), f:document.getElementById("pf"), g:"worker", d:"", v:0};
+var PG = [["worker","Worker"],["fusion","Fusion"],["companion","Companion"],["astromech","Astromech"],["battle","Battle"],["lounges","Lounges"]];
+function placeTop(){ PL.el.style.top = Math.round(document.getElementById("top").getBoundingClientRect().bottom + 4) + "px"; }
+function placeChips(){
+  var box = document.getElementById("pg"); box.innerHTML = "";
+  PG.forEach(function(g){ var b = document.createElement("button"); b.textContent = g[1]; if (g[0] === PL.g) b.className = "on";
+    b.onclick = function(){ PL.g = g[0]; placeChips(); try { PL.f.contentWindow.postMessage({type:"place-group", group:g[0]}, "*"); } catch (e) {} }; box.appendChild(b); });
+}
+function placeOpen(d, v, g){
+  PL.d = d; PL.v = v; PL.g = g || "worker";
+  document.getElementById("pt").textContent = "Place " + d; var pv = document.getElementById("pv"); pv.innerHTML = ""; pv.appendChild(bd(v));
+  placeChips(); PL.el.hidden = false; placeTop();
+  PL.f.src = "pages/base_map.html?place=1&group=" + encodeURIComponent(PL.g) + "&d=" + encodeURIComponent(d) + "&v=" + v + "&t=" + Date.now();
+}
+function placeClose(){ PL.el.hidden = true; PL.f.src = "about:blank"; }
+document.getElementById("px").addEventListener("click", placeClose);
+window.addEventListener("resize", function(){ if (!PL.el.hidden) placeTop(); });
+window.addEventListener("message", function(ev){
+  var m = ev.data; if (!m || !m.type) return;
+  var pg = byId("paths"), pc = null; try { pc = pg && pg.frame.contentWindow; } catch (e) {}
+  if (m.type === "place-open" && pc && ev.source === pc) placeOpen(m.d, m.v | 0, m.group);
+  else if (ev.source === PL.f.contentWindow) {
+    if (m.type === "place-h") PL.f.style.height = Math.min(m.h + 2, window.innerHeight - 170) + "px";
+    else if (m.type === "placed") { placeClose(); try { pc.postMessage({type:"placed", d:m.d, code:m.code}, "*"); } catch (e) {} }
+  }
+});
 window.addEventListener("message", function(ev){
   var m = ev.data; if (!m || m.type !== "mission-alarm") return;
   var t = TOOLS.filter(function(x){ return x.id === "alerts"; })[0];
