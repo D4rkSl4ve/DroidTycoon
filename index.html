@@ -50,6 +50,7 @@ select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
 #top header{margin-bottom:0}
 #row1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px 8px}
+#hbrand{justify-self:start;line-height:0}.logo{height:40px;width:auto;display:block}.i22img{height:22px;width:auto;vertical-align:middle;margin-right:4px}
 #hbrand{justify-self:start}#hrt{justify-self:end;margin-left:0}
 #hctr{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center}
 @media (max-width:620px){#row1{display:flex;justify-content:center}}
@@ -98,7 +99,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div id="hmeta" hidden></div>
 <div id="top">
 <header id="row1">
-  <h1 id="hbrand">⚔️ Droid Tycoon</h1>
+  <h1 id="hbrand"><img class="logo" src="images/star_wars_droid_tycoon-logo-360.png" alt="Star Wars Droid Tycoon"></h1>
   <div id="hctr">
   <label class="gl">Path <select id="gpath" aria-label="Path"></select></label>
   <span class="gst"><span class="gl">Rebirth</span><button id="gdn" aria-label="One fewer rebirth">−</button><b id="grb">0</b><button id="gup" aria-label="One more rebirth">+</button></span>
@@ -122,7 +123,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </div>
 <div id="place" hidden><div class="ph"><b id="pt"></b><span id="pv"></span><span class="sp"></span><span id="pg" style="display:flex;gap:4px;flex-wrap:wrap"></span><button id="px" aria-label="Close" title="Close">✕</button></div><iframe id="pf" title="Place a droid on the Base Map"></iframe></div>
 <script>
-["data/droids.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["data/droids.js", "data/versions.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script>
 /* Each tool loads from its own page in /pages. */
@@ -182,7 +183,8 @@ function enableDrag(t){
 
 
 function stamp(s){ var d = new Date(s); if (isNaN(d)) return ""; function p(n){ return (n < 10 ? "0" : "") + n; } return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()); }
-document.getElementById("hv").textContent = stamp(document.lastModified);
+var PV = window.PAGE_VERSIONS || {};
+document.getElementById("hv").textContent = stamp(PV["index.html"] || document.lastModified);
 var n = COUNT;
 if (window.BASE_DROIDS && window.BASE_DROIDS.length) { var seen = {}; window.BASE_DROIDS.forEach(function(d){ seen[d["Droid Name"]] = 1; }); n = Object.keys(seen).length; }
 document.getElementById("hv").title = n ? n + " droids" : "droid data not loaded";
@@ -206,7 +208,7 @@ function fit(t){
 }
 function load(t){
   if (t.loaded) return; t.loaded = true;
-  t.frame.onload = function(){ fit(t); try { if (gFind.value) pushFind(); else renderAll(); } catch (e) {} try { t.chip.textContent = stamp(t.frame.contentDocument.lastModified); } catch (e) {} };
+  t.frame.onload = function(){ fit(t); try { if (gFind.value) pushFind(); else renderAll(); } catch (e) {} try { t.chip.textContent = stamp(PV[t.file] || t.frame.contentDocument.lastModified); } catch (e) {} };
   if (EMBED && EMBED[t.id]) t.frame.srcdoc = EMBED[t.id]; else t.frame.src = t.file + "?v=" + Math.floor(Date.now() / 60000);
 }
 function show(t){
@@ -225,7 +227,7 @@ TOOLS.forEach(function(t){
   var sec = document.createElement("section"); sec.className = "sec"; sec.hidden = true; t.sec = sec;
   var head = document.createElement("div"); head.className = "sh";
   head.innerHTML = '<span class="nm"></span><span class="chip v"></span><span class="sp"></span>';
-  head.querySelector(".nm").textContent = t.name; t.chip = head.querySelector(".chip"); t.chip.textContent = "…";
+  head.querySelector(".nm").textContent = t.name; t.chip = head.querySelector(".chip"); t.chip.textContent = (window.PAGE_VERSIONS && window.PAGE_VERSIONS[t.file]) ? stamp(window.PAGE_VERSIONS[t.file]) : "…";
   if (t.h) {
     var ex = document.createElement("button"); ex.className = "sb"; ex.textContent = "⤢"; ex.title = "Expand or shrink"; ex.setAttribute("aria-label", "Expand or shrink " + t.name);
     ex.addEventListener("click", function(){ st.big[t.id] = !st.big[t.id]; save(); fit(t); });
@@ -346,17 +348,18 @@ function renderFus(){
   var more = Math.max(0, FL.length - 3) + Math.max(0, FN.length - 3); if (more) b.appendChild(ce("div", "mu", "…and " + more + " more in the Path Guide."));
 }
 function fmtN(n){ if (n < 1000) return String(n); if (n < 10000) return (Math.round(n / 100) / 10) + "k"; if (n < 1000000) return Math.round(n / 1000) + "k"; return (Math.round(n / 100000) / 10) + "M"; }
+function icoI(src){ var i = ce("img", "i22img"); i.src = src; i.alt = ""; return i; }
 function bold(p, s){ p.appendChild(ce("b", "", s)); }
 function renderCosts(){
   var C = lsj("tycoon.derived.v1").costs, bc = boxBody("chip"), bk = boxBody("ky");
   BX.chip.hidden = !(C && C.chipsTotal > 0); BX.ky.hidden = !(C && C.kyTotal > 0);
   if (!BX.chip.hidden) {
-    tick("chip"); bc.appendChild(ce("span", "i22", "💠")); bc.appendChild(ce("b", "", "Chips Upgrade"));
+    tick("chip"); bc.appendChild(icoI("images/chips-128.png")); bc.appendChild(ce("b", "", "Chips Upgrade"));
     if (st.nch) addt(bc, " · " + fmtN(C.chipsNow) + " now · " + fmtN(C.chipsTotal) + " ahead");
     else { addt(bc, " · Rebirth " + C.rNow + ": "); bold(bc, fmtN(C.chipsNow)); addt(bc, " · Total ahead: "); bold(bc, fmtN(C.chipsTotal)); }
   }
   if (!BX.ky.hidden) {
-    tick("ky"); bk.appendChild(ce("span", "i22", "💎")); bk.appendChild(ce("b", "", "Kyber Activation"));
+    tick("ky"); bk.appendChild(icoI("images/kyber_crystal-128.png")); bk.appendChild(ce("b", "", "Kyber Activation"));
     if (st.nk) addt(bk, " · " + C.kyNow + " now · " + C.kyTotal + " ahead");
     else { addt(bk, " · Rebirth " + C.rNow + ": "); bold(bk, String(C.kyNow)); if (C.kyNext) { addt(bk, " · Next, Rebirth " + C.kyNext.r + ": "); bold(bk, String(C.kyNext.k)); } addt(bk, " · Total ahead: "); bold(bk, String(C.kyTotal)); }
   }
