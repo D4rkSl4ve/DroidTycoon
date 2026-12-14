@@ -63,7 +63,7 @@ select{padding:2px 6px;min-height:28px;font-size:.82rem}
 .pb{min-height:30px;padding:0 10px;font-size:.75rem}
 .pb.cur{outline:2px solid var(--warm)}
 .vb{display:inline-block;padding:0 6px;border-radius:5px;font-size:.66rem;font-weight:700;line-height:1.5;background:var(--vb);color:var(--vt)}
-.v0{--vb:#2a3550;--vt:#e8eef8}.v1{--vb:#f0b429;--vt:#201400}.v2{--vb:#4dd8f0;--vt:#032028}
+.vi{--vb:#ffdf82;--vt:#2a1f00}.v0{--vb:#2a3550;--vt:#e8eef8}.v1{--vb:#f0b429;--vt:#201400}.v2{--vb:#4dd8f0;--vt:#032028}
 .v3{--vb:linear-gradient(90deg,#ff7b7b,#ffd84a,#5be39a,#5bc8ff,#c58cff);--vt:#10131c}
 .v4{--vb:#aab4c0;--vt:#10161e}.v5{--vb:#6d7cff;--vt:#fff}.v6{--vb:#c77dff;--vt:#1a0630}.v7{--vb:#e8f4ff;--vt:#0a2030}
 .c{padding:0 7px;border-radius:8px;background:var(--cc);color:#071018;font-weight:700}
@@ -112,7 +112,7 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
 #reset,#preset{min-height:28px;padding:0 10px;font-size:.74rem;white-space:nowrap}
 #reset.arm,#preset.arm{background:#5a1a1a;border-color:#d05555;color:#ffb3b3}
 #reset.undo,#preset.undo{background:#12304a;border-color:var(--accent)}
-body.emb .gctl,body.emb #preset,body.emb .qw{display:none}
+body.emb .gctl,body.emb #preset,body.emb .qw,body.emb .sellbar,body.emb .fusbar{display:none}
 .ps{flex:1 1 200px;min-width:0;min-height:30px;background:#0a1020;border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:2px 6px;font-size:.8rem}
 </style>
 </head>
@@ -171,7 +171,8 @@ function syncState(){
 syncState();
 function $(id){ return document.getElementById(id); }
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
-function badge(vi){ return el("span", "vb v" + vi, VARIANTS[vi]); }
+function isIc(d){ return !!d && info(d)[1] === "Iconic"; }
+function badge(vi, d){ var ic = vi === 0 && isIc(d); return el("span", "vb " + (ic ? "vi" : "v" + vi), ic ? "Iconic" : VARIANTS[vi]); }
 function reqs(r){ return (D.reqs[st.path] && D.reqs[st.path][r]) || []; }
 var BASE_KEY = "baseMap.v2", INV = {}, BP = {}, BMS = {}, VIA = {}, FS = {list:[], near:[], star:{}, codes:{}, chosenCodes:{}, nearCodes:{}}, fusAll = false, nearAll = false;
 function norm(s){ return String(s).toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
@@ -257,7 +258,7 @@ function renderNear(box, N){
     var b = el("div", "fu"), h = el("div", "fh");
     h.appendChild(el("b", "", x.name)); if (x.cls) h.appendChild(el("span", "c " + x.cls, x.cls)); if (x.rar) h.appendChild(el("span", "r " + x.rar, x.rar)); b.appendChild(h);
     b.appendChild(el("div", "fp", "Have: " + x.have.map(function(c){ return c.d + " (" + c.code + " · " + VARIANTS[c.v] + (c.kind === "blueprint" ? " · BP" : "") + ")"; }).join(" + ")));
-    var r = el("div", "fr"); r.appendChild(el("span", "up", "Missing: " + x.miss.join(", "))); r.appendChild(el("span", "", "· make it")); r.appendChild(badge(x.T));
+    var r = el("div", "fr"); r.appendChild(el("span", "up", "Missing: " + x.miss.join(", "))); r.appendChild(el("span", "", "· make it")); r.appendChild(badge(x.T, x.name));
     if (x.up.length) r.appendChild(el("span", "up", "⬆ " + x.up.map(function(p){ return p.d + " (" + p.code + ") → " + VARIANTS[p.to]; }).join(", ")));
     b.appendChild(r);
     if (x.needs.length) b.appendChild(el("div", "fn", "Needed for: " + x.needs.slice(0, 6).map(function(n){ return n.d + " " + VARIANTS[n.v] + " (" + n.r + ")"; }).join(", ") + (x.needs.length > 6 ? "…" : "")));
@@ -277,10 +278,10 @@ function renderReady(box, L){
     h.appendChild(el("b", "", x.name)); if (x.cls) h.appendChild(el("span", "c " + x.cls, x.cls)); if (x.rar) h.appendChild(el("span", "r " + x.rar, x.rar)); b.appendChild(h);
     if (x.kind === "upgrade") {
       b.appendChild(el("div", "fp", "You have it at " + x.code + " (" + VARIANTS[x.from] + ")."));
-      var u = el("div", "fr"); u.appendChild(el("span", "up", "⬆ Upgrade to")); u.appendChild(badge(x.to)); u.appendChild(el("span", "", "so it covers every ingredient need")); b.appendChild(u);
+      var u = el("div", "fr"); u.appendChild(el("span", "up", "⬆ Upgrade to")); u.appendChild(badge(x.to, x.name)); u.appendChild(el("span", "", "so it covers every ingredient need")); b.appendChild(u);
     } else {
       b.appendChild(el("div", "fp", x.parts.map(function(c){ return c.d + " (" + c.code + " · " + VARIANTS[c.v] + (c.kind === "blueprint" ? " · BP" : "") + ")"; }).join(" + ")));
-      var r2 = el("div", "fr"); r2.appendChild(el("span", "", "Makes")); r2.appendChild(badge(x.R)); r2.appendChild(el("span", "", "· needed")); r2.appendChild(badge(x.T));
+      var r2 = el("div", "fr"); r2.appendChild(el("span", "", "Makes")); r2.appendChild(badge(x.R, x.name)); r2.appendChild(el("span", "", "· needed")); r2.appendChild(badge(x.T, x.name));
       r2.appendChild(x.up.length ? el("span", "up", "⬆ " + x.up.map(function(p){ return p.d + " (" + p.code + ") → " + VARIANTS[p.to]; }).join(", ")) : el("span", "okk", "✓ covers everything"));
       b.appendChild(r2);
     }
@@ -356,7 +357,7 @@ function card(d, vi, r, F){
   var inf = info(d), ok = covered(d, vi), h = have(d), w = where(d);
   var b = el("button", "card " + inf[1] + (ok ? " ok" : "")); b.title = d;
   var ch = el("span", "ch"); ch.appendChild(nameEl(d));
-  var need = badge(vi); need.classList.add("big"); ch.appendChild(need); ch.appendChild(el("span", "sp"));
+  var need = badge(vi, d); need.classList.add("big"); ch.appendChild(need); ch.appendChild(el("span", "sp"));
   var m = el("span", "cm"); m.appendChild(el("span", "c " + inf[0], inf[0])); m.appendChild(el("span", "r", inf[1])); ch.appendChild(m); b.appendChild(ch);
   var l = el("span", "cl");
   l.appendChild(el("span", ok ? "yes" : "no", (ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : "not owned")) + (w ? " · " + w : "") + bpText(d))); b.appendChild(l);
@@ -367,13 +368,13 @@ function card(d, vi, r, F){
 function later(d, r, vi, F){
   var L = (F[d] || []).filter(function(x){ return x.r > r; }); if (!L.length) return null;
   var w = el("span", "lt");
-  L.forEach(function(x){ w.appendChild(el("span", "vb v" + x.v + (x.v > vi ? " hi" : ""), VARIANTS[x.v] + " (" + x.r + ")")); });
+  L.forEach(function(x){ var icl = x.v === 0 && isIc(d); w.appendChild(el("span", "vb " + (icl ? "vi" : "v" + x.v) + (x.v > vi ? " hi" : ""), (icl ? "Iconic" : VARIANTS[x.v]) + " (" + x.r + ")")); });
   return w;
 }
 function chip(d, vi, key, r, F){
   var inf = info(d), ok = covered(d, vi), b = el("button", "chip " + inf[1] + (ok ? " ok" : "")); b.title = d + " (" + inf[0] + ", " + inf[1] + ")";
   var top = el("span", "ct"); top.appendChild(nameEl(d));
-  var m = el("span", "cb"), w = where(d, true); if (ok) m.appendChild(el("span", "", "✓" + (w ? " " + w : ""))); else if (BP[d]) m.appendChild(el("span", "bpt", "BP")); m.appendChild(badge(vi)); top.appendChild(m); b.appendChild(top);
+  var m = el("span", "cb"), w = where(d, true); if (ok) m.appendChild(el("span", "", "✓" + (w ? " " + w : ""))); else if (BP[d]) m.appendChild(el("span", "bpt", "BP")); m.appendChild(badge(vi, d)); top.appendChild(m); b.appendChild(top);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
   b.onclick = function(){ toggle(d, key); };
   return b;
@@ -419,7 +420,7 @@ function render(){
   $("osum").textContent = "My droids (" + rows.length + ")";
   var ol = $("olist"); ol.innerHTML = "";
   rows.forEach(function(x){
-    var r = el("div", "or"); r.appendChild(el("span", "cn", x.d)); r.appendChild(badge(x.copies[0].v));
+    var r = el("div", "or"); r.appendChild(el("span", "cn", x.d)); r.appendChild(badge(x.copies[0].v, x.d));
     var locs = x.copies.filter(function(c){ return c.code; }).map(function(c){ return c.code; });
     r.appendChild(el("span", "os", (locs.length ? locs.join(", ") + " · " : "") + (x.iconic ? "★ Iconic · carries over" : x.s.k === 0 ? "💰 sell" : x.s.k === 2 ? "🔒 keep · " + (x.s.fuse ? "covers " + x.s.fuse + " " : "") + "RB" + x.s.r : "⬆ " + VARIANTS[x.s.v] + " @RB" + x.s.r)));
     if (x.copies[0].manual) { var rm = el("button", "", "✕"); rm.title = "Remove"; rm.setAttribute("aria-label", "Remove " + x.d); rm.onclick = function(){ setOwn(x.d, null); }; r.appendChild(rm); }
@@ -480,7 +481,7 @@ function renderSearch(){
     var row = el("div", "lt2"), any = false; row.appendChild(el("span", "", "Path " + st.path + ":"));
     for (var r = 1; r <= 50; r++) reqs(r).forEach(function(q){
       if (q[0] !== d) return; any = true; var ok = covered(d, q[1]), rb = row.childNodes.length;
-      row.appendChild(el("span", "vb v" + q[1] + (r <= st.rb ? " done" : "") + (ok ? " ok" : ""), VARIANTS[q[1]] + " (" + (parseInt(r, 10)) + ")" + (ok ? " ✓" : "")));
+      var icq = q[1] === 0 && isIc(q[0]); row.appendChild(el("span", "vb " + (icq ? "vi" : "v" + q[1]) + (r <= st.rb ? " done" : "") + (ok ? " ok" : ""), (icq ? "Iconic" : VARIANTS[q[1]]) + " (" + (parseInt(r, 10)) + ")" + (ok ? " ✓" : "")));
     });
     if (!any) row.appendChild(el("span", "mute", "not needed on this path"));
     blk.appendChild(row);

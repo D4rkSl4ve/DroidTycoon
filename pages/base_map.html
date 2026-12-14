@@ -68,7 +68,7 @@ button:hover{border-color:var(--accent)}
 .half .tile{min-height:0}
 .Worker{--cc:#4cd07d}.Battle{--cc:#ff5a5a}.Astromech{--cc:#a46bff}.Protocol{--cc:#c9a227}
 .vb{display:inline-block;padding:0 5px;border-radius:4px;font-size:.66rem;font-weight:700;line-height:1.45;background:var(--vb);color:var(--vt);white-space:nowrap}
-.v0{--vb:#2a3550;--vt:#e8eef8}.v1{--vb:#f0b429;--vt:#201400}.v2{--vb:#4dd8f0;--vt:#032028}
+.vi{--vb:#ffdf82;--vt:#2a1f00}.v0{--vb:#2a3550;--vt:#e8eef8}.v1{--vb:#f0b429;--vt:#201400}.v2{--vb:#4dd8f0;--vt:#032028}
 .v3{--vb:linear-gradient(90deg,#ff7b7b,#ffd84a,#5be39a,#5bc8ff,#c58cff);--vt:#10131c}
 .v4{--vb:#aab4c0;--vt:#10161e}.v5{--vb:#6d7cff;--vt:#fff}.v6{--vb:#c77dff;--vt:#1a0630}.v7{--vb:#e8f4ff;--vt:#0a2030}
 .pk{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:5px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
@@ -86,7 +86,9 @@ button:hover{border-color:var(--accent)}
 @media (max-width:620px){.tile{font-size:10.5px}.tile.holder{font-size:9px;border-width:1px}#r3{flex-direction:column}#r3>div{flex:none!important;width:100%}.qw{max-width:none}}
 body.emb #reset{display:none}
 @media (max-width:620px){.tile .tn{font-size:.85em}}
-.tile .tv{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.66rem;font-weight:700;padding:0 4px;line-height:1.35}
+.tile .tv{flex:none;max-width:100%;font-size:clamp(8px,2.1cqw,10.5px);font-weight:700;padding:0 3px;line-height:1.35;white-space:nowrap}
+.vn{display:inline-flex}.vn i{font-style:normal;overflow:hidden;text-overflow:ellipsis;min-width:0}.vn u{text-decoration:none;flex:none;margin-left:3px}
+body.emb .sellbar,body.emb .fusbar{display:none!important}
 .tile.filled .tc{display:none}
 .ic{position:absolute;top:-13px;right:-9px;font-size:22px;line-height:1;width:22px;height:22px;z-index:4;pointer-events:none}
 .ic svg{width:22px;height:22px;display:block}
@@ -171,20 +173,22 @@ try { var qs = new URLSearchParams(location.search); if (qs.get("place")) PLACE 
 if (PLACE) document.body.classList.add("place");
 var FLASK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.1 14h11.8l2.7 5.1a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9z" fill="#3ddc97"/><circle cx="10" cy="17.5" r="1" fill="#e8eef8"/><circle cx="14" cy="16" r=".8" fill="#e8eef8"/><path d="M9 2h6v6.5l5.6 10.6a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9L9 8.5z" fill="#0f1626" fill-opacity=".4" stroke="#e8eef8" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.8 2h8.4" stroke="#e8eef8" stroke-width="1.6" stroke-linecap="round"/></svg>';
 function flaskEl(){ var s = el("span", "ic"); s.innerHTML = FLASK; return s; }
+function vbd(d, name, num){ var ic = isIconic(d); return el("span", "vb " + (ic ? "vi" : "v" + Math.max(0, VARIANTS.indexOf(name))), (ic ? "Iconic" : name) + (num ? " (" + num + ")" : "")); }
+function vtile(d, name, n){ var ic = isIconic(d), s = el("span", "vb tv vn " + (ic ? "vi" : "v" + Math.max(0, VARIANTS.indexOf(name)))); s.appendChild(el("i", "", ic ? "Iconic" : name)); if (n) s.appendChild(el("u", "", "(" + n + ")")); return s; }
 function vbadge(name, txt){ return el("span", "vb v" + Math.max(0, VARIANTS.indexOf(name)), txt || name); }
 function infoCard(code, inl){
   var sl = data.slots[code], a = ALL[code], x = NEED[code] || {}, c = el("div", "hc" + (SELL[code] ? " s" : "")), ics = el("span", "ics"), rows = 0, l;
   if (!inl) c.appendChild(el("div", "m", code + " · " + a.t));
   if (sl && sl.d) {
-    if (!inl) { l = el("div", "", sl.d + " "); l.appendChild(vbadge(sl.v)); c.appendChild(l); }
+    if (!inl) { l = el("div", "", sl.d + " "); l.appendChild(vbd(sl.d, sl.v)); c.appendChild(l); }
     if (SELL[code]) { ics.appendChild(el("span", "ic", "💰")); rows++; }
     else if (sl.k === "blueprint") {
       if (x.none) { ics.appendChild(el("span", "ic", "↔️")); rows++; }
-      else if (x.nr != null) { l = el("div"); l.appendChild(vbadge(VARIANTS[x.nv])); l.appendChild(document.createTextNode(" (" + x.nr + ")")); c.appendChild(l); rows++; if (x.up) ics.appendChild(el("span", "ic", "⬆️")); }
+      else if (x.nr != null) { l = el("div"); l.appendChild(vbd(sl.d, VARIANTS[x.nv])); l.appendChild(document.createTextNode(" (" + x.nr + ")")); c.appendChild(l); rows++; if (x.up) ics.appendChild(el("span", "ic", "⬆️")); }
     } else {
-      if (x.up) { l = el("div"); l.appendChild(vbadge(VARIANTS[x.up.v])); l.appendChild(document.createTextNode(" (" + x.up.r + ")")); c.appendChild(l); ics.appendChild(el("span", "ic", "⬆️")); rows++; }
+      if (x.up) { l = el("div"); l.appendChild(vbd(sl.d, VARIANTS[x.up.v])); l.appendChild(document.createTextNode(" (" + x.up.r + ")")); c.appendChild(l); ics.appendChild(el("span", "ic", "⬆️")); rows++; }
       var fr = FRX[code];
-      if (fr) { l = el("div", "", "Fusion Recipe: " + fr.name + " "); l.appendChild(vbadge(VARIANTS[fr.T])); if (fr.r < 99) l.appendChild(document.createTextNode(" (" + fr.r + ")")); c.appendChild(l); ics.appendChild(flaskEl()); rows++; }
+      if (fr) { l = el("div", "", "Fusion Recipe: " + fr.name + " "); l.appendChild(vbd(fr.name, VARIANTS[fr.T])); if (fr.r < 99) l.appendChild(document.createTextNode(" (" + fr.r + ")")); c.appendChild(l); ics.appendChild(flaskEl()); rows++; }
     }
   }
   if (inl && !rows) return null;
@@ -364,10 +368,16 @@ function render(){
       var ttl = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", ttl);
       if (full) {
         var nd = NEED[code] || {}, isH = s[2] === "holder"; t.classList.add("filled");
-        if (!isH) { var vv = vbadge(sl.v, sl.v + (!SELL[code] && nd.last ? " (" + nd.last + ")" : "")); vv.classList.add("tv"); t.appendChild(vv); }
-        else if (nd.none) t.appendChild(el("span", "ic", "↔️"));
+        if (!isH) t.appendChild(vtile(d, sl.v, !SELL[code] && nd.last ? nd.last : 0));
+        else if (nd.none) { /* held for later or trade: the arrow icon below */ }
         else if (nd.nr != null) { var hb = vbadge(VARIANTS[nd.nv], "(" + nd.nr + ")"); hb.classList.add("tv"); t.appendChild(hb); }
-        if (fc) { var fe = flaskEl(); if (SELL[code]) fe.classList.add("lft"); t.appendChild(fe); }
+        var ics = [];
+        if (!SELL[code] && nd.up && !isH) ics.push(el("span", "ic", "⬆️"));
+        if (isH && nd.up && !nd.none) ics.push(el("span", "ic", "⬆️"));
+        if (fc) ics.push(flaskEl());
+        if (isH && nd.none) ics.push(el("span", "ic", "↔️"));
+        var rt = !!SELL[code];
+        ics.forEach(function(ic){ if (rt) ic.classList.add("lft"); else rt = true; t.appendChild(ic); });
         t.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") tipShow(t, code); });
         t.addEventListener("pointerleave", function(){ TIP.hidden = true; });
       } else t.title = ttl;
