@@ -49,6 +49,11 @@ select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
 #top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);margin:-6px -6px 6px;padding:6px 6px 4px;border-bottom:1px solid var(--accent)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
 #top header{margin-bottom:0}
+#row1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px 8px}
+#hbrand{justify-self:start}#hrt{justify-self:end;margin-left:0}
+#hctr{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center}
+@media (max-width:620px){#row1{display:flex;justify-content:center}}
+.nb.chp{background:#0e2240;border:1px solid #2f6fb5}.nb.kyb{background:#1d1236;border:1px solid #6d4fc2}
 #hmeta[hidden],#notice[hidden],#place[hidden]{display:none}
 .rt{margin-left:auto;display:flex;align-items:center;gap:6px}
 #hmeta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
@@ -94,9 +99,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div id="top">
 <header id="row1">
   <h1 id="hbrand">⚔️ Droid Tycoon</h1>
+  <div id="hctr">
   <label class="gl">Path <select id="gpath" aria-label="Path"></select></label>
   <span class="gst"><span class="gl">Rebirth</span><button id="gdn" aria-label="One fewer rebirth">−</button><b id="grb">0</b><button id="gup" aria-label="One more rebirth">+</button></span>
   <button id="greset" class="greset" title="Reset the whole game: path, rebirths, base map, droids and traders">↺ Reset game</button>
+  </div>
   <span class="rt" id="hrt"><button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button><span class="chip v" id="hv"></span></span>
 </header>
 <div id="row2"><div class="tools" id="tools"></div>
@@ -104,6 +111,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div id="alerts">
 <div class="nb sl" id="nsell" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Safe to Sell">▴</button></div>
 <div class="nb fu" id="nfus" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Fusion Recipe">▴</button></div>
+<div class="nb chp" id="nchip" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Chips Upgrade">▴</button></div>
+<div class="nb kyb" id="nky" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Kyber Activation">▴</button></div>
 <div class="nb nf" id="nfind" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand the Find a Droid results">▴</button></div>
 </div>
 </div>
@@ -292,7 +301,7 @@ var FLASK22 = '<svg class="fl22" viewBox="0 0 24 24" aria-hidden="true"><path d=
 function fl22(){ var s = ce("span"); s.innerHTML = FLASK22; return s.firstChild; }
 function fw(id){ var t = byId(id); try { return t && t.loaded && t.frame.contentWindow; } catch (e) { return null; } }
 
-var BX = {sell:document.getElementById("nsell"), fus:document.getElementById("nfus"), find:document.getElementById("nfind")}, COLL = {sell:"ns", fus:"nfz", find:"nc"};
+var BX = {sell:document.getElementById("nsell"), fus:document.getElementById("nfus"), chip:document.getElementById("nchip"), ky:document.getElementById("nky"), find:document.getElementById("nfind")}, COLL = {sell:"ns", fus:"nfz", chip:"nch", ky:"nk", find:"nc"};
 function boxBody(k){ var b = BX[k].querySelector(".tx"); b.innerHTML = ""; return b; }
 function tick(k){ BX[k].querySelector(".cv").textContent = st[COLL[k]] ? "▾" : "▴"; }
 Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener("click", function(){ st[COLL[k]] = !st[COLL[k]]; save(); renderAll(); }); });
@@ -335,6 +344,22 @@ function renderFus(){
     if (x.up && x.up.length) upl(l, x.up); b.appendChild(l);
   });
   var more = Math.max(0, FL.length - 3) + Math.max(0, FN.length - 3); if (more) b.appendChild(ce("div", "mu", "…and " + more + " more in the Path Guide."));
+}
+function fmtN(n){ if (n < 1000) return String(n); if (n < 10000) return (Math.round(n / 100) / 10) + "k"; if (n < 1000000) return Math.round(n / 1000) + "k"; return (Math.round(n / 100000) / 10) + "M"; }
+function bold(p, s){ p.appendChild(ce("b", "", s)); }
+function renderCosts(){
+  var C = lsj("tycoon.derived.v1").costs, bc = boxBody("chip"), bk = boxBody("ky");
+  BX.chip.hidden = !(C && C.chipsTotal > 0); BX.ky.hidden = !(C && C.kyTotal > 0);
+  if (!BX.chip.hidden) {
+    tick("chip"); bc.appendChild(ce("span", "i22", "💠")); bc.appendChild(ce("b", "", "Chips Upgrade"));
+    if (st.nch) addt(bc, " · " + fmtN(C.chipsNow) + " now · " + fmtN(C.chipsTotal) + " ahead");
+    else { addt(bc, " · Rebirth " + C.rNow + ": "); bold(bc, fmtN(C.chipsNow)); addt(bc, " · Total ahead: "); bold(bc, fmtN(C.chipsTotal)); }
+  }
+  if (!BX.ky.hidden) {
+    tick("ky"); bk.appendChild(ce("span", "i22", "💎")); bk.appendChild(ce("b", "", "Kyber Activation"));
+    if (st.nk) addt(bk, " · " + C.kyNow + " now · " + C.kyTotal + " ahead");
+    else { addt(bk, " · Rebirth " + C.rNow + ": "); bold(bk, String(C.kyNow)); if (C.kyNext) { addt(bk, " · Next, Rebirth " + C.kyNext.r + ": "); bold(bk, String(C.kyNext.k)); } addt(bk, " · Total ahead: "); bold(bk, String(C.kyTotal)); }
+  }
 }
 function matches(q){
   var k = nrm(q); if (!k) return [];
@@ -387,7 +412,7 @@ function renderFind(){
   if (!st.nc && M.length > shown.length) b.appendChild(ce("div", "mu", "…and " + (M.length - shown.length) + " more. Keep typing to narrow it."));
   if (wait && ftry++ < 8) setTimeout(renderFind, 600);
 }
-function renderAll(){ renderSell(); renderFus(); renderFind(); fixTop(); }
+function renderAll(){ renderSell(); renderFus(); renderCosts(); renderFind(); fixTop(); }
 function pushFind(){
   ftry = 0; var q = gFind.value.trim(), b = fw("base"), p = fw("paths");
   try { if (b && b.baseFind) b.baseFind(q); } catch (e) {}
