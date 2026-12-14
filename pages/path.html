@@ -64,6 +64,8 @@ select{padding:2px 6px;min-height:28px;font-size:.82rem}
 .pb.cur{outline:2px solid var(--warm)}
 .vb{display:inline-block;padding:0 6px;border-radius:5px;font-size:.66rem;font-weight:700;line-height:1.5;background:var(--vb);color:var(--vt)}
 .vi{--vb:#ffdf82;--vt:#2a1f00}
+.lt{display:flex;flex-wrap:nowrap;gap:3px;overflow-x:auto;scrollbar-width:none;margin-top:2px}.lt::-webkit-scrollbar{display:none}
+.lt .vb,.ul .vb{flex:none;display:inline-flex;align-items:center;gap:3px}.vb img{height:14px;width:auto;display:block}
 .ul{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;font-size:.64rem;margin-top:2px;color:var(--mute)}.ul .vb{font-size:.64rem;padding:0 5px}
 .pk .cd{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.pk .cd b{min-width:92px;font-weight:700}
 .pk .cd button.vb{background:var(--vb);color:var(--vt);border:1px solid transparent;font-size:.74rem;min-height:26px;padding:0 8px;border-radius:5px;cursor:pointer}
@@ -323,10 +325,18 @@ function upSteps(d, from){
   });
   return out;
 }
+function icoImg(src, alt){ var i = el("img"); i.src = src; i.alt = alt; return i; }
+function needBadge(d, it){
+  var icl = it.v === 0 && isIc(d), b = el("span", "vb " + (icl ? "vi" : "v" + it.v));
+  b.appendChild(document.createTextNode("(" + it.r + ") " + (icl ? "Iconic" : VARIANTS[it.v])));
+  if (it.s) {
+    b.appendChild(icoImg("../images/chips-128.png", "chips")); b.appendChild(document.createTextNode("(" + fmtN(it.s.c) + ")"));
+    if (it.s.k) { b.appendChild(icoImg("../images/kyber_crystal-128.png", "Kyber crystals")); b.appendChild(document.createTextNode("[" + it.s.k + "]")); }
+  }
+  return b;
+}
 function upLine(d, steps){
-  var w = el("div", "ul"); w.appendChild(el("span", "", "⬆️"));
-  steps.forEach(function(s){ var x = el("span"); x.appendChild(document.createTextNode("(" + s.r + ") ")); x.appendChild(badge(s.v, d)); x.appendChild(document.createTextNode(" (" + fmtN(s.c) + ")" + (s.k ? " [" + s.k + "]" : ""))); w.appendChild(x); });
-  return w;
+  var w = el("div", "lt"); steps.forEach(function(s){ w.appendChild(needBadge(d, {r:s.r, v:s.v, s:s})); }); return w;
 }
 function costTotals(){
   var C = CD(); if (!C) return null;
@@ -408,14 +418,17 @@ function card(d, vi, r, F){
   var l = el("span", "cl");
   l.appendChild(el("span", ok ? "yes" : "no", (ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : "not owned")) + (w ? " · " + w : "") + bpText(d))); b.appendChild(l);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
-  if (!ok) { var us = upSteps(d, heldIdx(d)); if (us.length) b.appendChild(upLine(d, us)); }
   b.onclick = function(){ toggle(d, "next"); };
   return b;
 }
 function later(d, r, vi, F){
-  var L = (F[d] || []).filter(function(x){ return x.r > r; }); if (!L.length) return null;
-  var w = el("span", "lt");
-  L.forEach(function(x){ var icl = x.v === 0 && isIc(d); w.appendChild(el("span", "vb " + (icl ? "vi" : "v" + x.v) + (x.v > vi ? " hi" : ""), (icl ? "Iconic" : VARIANTS[x.v]) + " (" + x.r + ")")); });
+  var steps = upSteps(d, heldIdx(d)), sm = {}, seen = {}, L = [];
+  steps.forEach(function(s){ sm[s.r + ":" + s.v] = s; });
+  steps.forEach(function(s){ if (s.r === r) { L.push({r:s.r, v:s.v, s:s}); seen[s.r + ":" + s.v] = 1; } });
+  (F[d] || []).forEach(function(x){ var k = x.r + ":" + x.v; if (x.r > r && !seen[k]) { L.push({r:x.r, v:x.v, s:sm[k]}); seen[k] = 1; } });
+  if (!L.length) return null;
+  L.sort(function(a, b){ return a.r - b.r || a.v - b.v; });
+  var w = el("span", "lt"); L.forEach(function(it){ var bb = needBadge(d, it); if (it.v > vi) bb.classList.add("hi"); w.appendChild(bb); });
   return w;
 }
 function chip(d, vi, key, r, F){
@@ -423,7 +436,6 @@ function chip(d, vi, key, r, F){
   var top = el("span", "ct"); top.appendChild(nameEl(d));
   var m = el("span", "cb"), w = where(d, true); if (ok) m.appendChild(el("span", "", "✓" + (w ? " " + w : ""))); else if (BP[d]) m.appendChild(el("span", "bpt", "BP")); m.appendChild(badge(vi, d)); top.appendChild(m); b.appendChild(top);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
-  if (!ok) { var us = upSteps(d, heldIdx(d)); if (us.length) b.appendChild(upLine(d, us)); }
   b.onclick = function(){ toggle(d, key); };
   return b;
 }
