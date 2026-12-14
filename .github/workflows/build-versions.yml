@@ -1,0 +1,42 @@
+name: Build Page Update Times
+
+on:
+  push:
+    paths:
+      - 'index.html'
+      - 'pages/*.html'
+      - 'scripts/build_versions.py'
+      - '.github/workflows/build-versions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-versions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Generate data/versions.js
+        run: python scripts/build_versions.py
+
+      - name: Commit and push updated data/versions.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/versions.js
+          if git diff --staged --quiet; then
+            echo "No changes to data/versions.js"
+          else
+            git commit -m "chore: update data/versions.js [skip ci]"
+            git push
+          fi
