@@ -63,7 +63,11 @@ select{padding:2px 6px;min-height:28px;font-size:.82rem}
 .pb{min-height:30px;padding:0 10px;font-size:.75rem}
 .pb.cur{outline:2px solid var(--warm)}
 .vb{display:inline-block;padding:0 6px;border-radius:5px;font-size:.66rem;font-weight:700;line-height:1.5;background:var(--vb);color:var(--vt)}
-.vi{--vb:#ffdf82;--vt:#2a1f00}.v0{--vb:#2a3550;--vt:#e8eef8}.v1{--vb:#f0b429;--vt:#201400}.v2{--vb:#4dd8f0;--vt:#032028}
+.vi{--vb:#ffdf82;--vt:#2a1f00}
+.ul{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;font-size:.64rem;margin-top:2px;color:var(--mute)}.ul .vb{font-size:.64rem;padding:0 5px}
+.pk .cd{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.pk .cd b{min-width:92px;font-weight:700}
+.pk .cd button.vb{background:var(--vb);color:var(--vt);border:1px solid transparent;font-size:.74rem;min-height:26px;padding:0 8px;border-radius:5px;cursor:pointer}
+.pk .cd button.vb.cur{box-shadow:0 0 0 2px var(--accent)}.pk .cd button.vb.dim{opacity:.55}.v0{--vb:#2a3550;--vt:#e8eef8}.v1{--vb:#f0b429;--vt:#201400}.v2{--vb:#4dd8f0;--vt:#032028}
 .v3{--vb:linear-gradient(90deg,#ff7b7b,#ffd84a,#5be39a,#5bc8ff,#c58cff);--vt:#10131c}
 .v4{--vb:#aab4c0;--vt:#10161e}.v5{--vb:#6d7cff;--vt:#fff}.v6{--vb:#c77dff;--vt:#1a0630}.v7{--vb:#e8f4ff;--vt:#0a2030}
 .c{padding:0 7px;border-radius:8px;background:var(--cc);color:#071018;font-weight:700}
@@ -134,7 +138,7 @@ body.emb .gctl,body.emb #preset,body.emb .qw,body.emb .sellbar,body.emb .fusbar{
 <div id="later"></div>
 </div>
 <script>
-["../data/paths_data.js","../data/credits_data.js","../data/droids.js","../data/fusion_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["../data/paths_data.js","../data/credits_data.js","../data/droids.js","../data/fusion_data.js","../data/chips_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script>
 /* Data comes from ../data/paths_data.js and ../data/credits_data.js (loaded above). */
@@ -297,16 +301,48 @@ function stationNeeds(F){
     var vi = Math.max(0, VARIANTS.indexOf(s.v)), L = F[s.d] || [];
     if (s.k === "blueprint") {
       var nx = null; L.forEach(function(x){ if (!covered(s.d, x.v) && (!nx || x.r < nx.r)) nx = x; });
-      out[code] = nx ? {nv:nx.v, nr:nx.r, up:vi < nx.v ? 1 : 0} : {none:1};
+      out[code] = nx ? {nv:nx.v, nr:nx.r, up:vi < nx.v ? 1 : 0, ups:upSteps(s.d, vi)} : {none:1};
       return;
     }
     var last = 0, up = null;
     L.forEach(function(x){ if (x.v <= vi && x.r > last) last = x.r; if (x.v > vi && !covered(s.d, x.v) && (!up || x.r < up.r)) up = {v:x.v, r:x.r}; });
     if (RBY[s.d]) RBY[s.d].parts.forEach(function(i){ (F[i] || []).forEach(function(x){ if (x.v <= vi && x.r > last) last = x.r; }); });
-    out[code] = {last:last, up:up};
+    out[code] = {last:last, up:up, ups:upSteps(s.d, vi)};
   });
   return out;
 }
+var FUT = {};
+function CD(){ return window.CHIPS_DATA || null; }
+function fmtN(n){ if (n < 1000) return String(n); if (n < 10000) return (Math.round(n / 100) / 10) + "k"; if (n < 1000000) return Math.round(n / 1000) + "k"; return (Math.round(n / 100000) / 10) + "M"; }
+function heldIdx(d){ var h = -1, b = best(d); if (b) h = b.v; if (st.owned[d] !== undefined && st.owned[d] > h) h = st.owned[d]; (BP[d] || []).forEach(function(c){ if (c.v > h) h = c.v; }); return h; }
+function upSteps(d, from){
+  var C = CD(), rar = info(d)[1]; if (!C || rar === "Iconic" || !C.totals[rar]) return [];
+  var h = from < 0 ? 0 : from, mx = h, out = [];
+  (FUT[d] || []).forEach(function(x){
+    if (x.v > mx && !covered(d, x.v)) { out.push({v:x.v, r:x.r, c:C.totals[rar][h][x.v], k:(x.v === 7 && h < 7) ? (C.kyberCrystals[rar] || 0) : 0}); mx = x.v; }
+  });
+  return out;
+}
+function upLine(d, steps){
+  var w = el("div", "ul"); w.appendChild(el("span", "", "⬆️"));
+  steps.forEach(function(s){ var x = el("span"); x.appendChild(document.createTextNode("(" + s.r + ") ")); x.appendChild(badge(s.v, d)); x.appendChild(document.createTextNode(" (" + fmtN(s.c) + ")" + (s.k ? " [" + s.k + "]" : ""))); w.appendChild(x); });
+  return w;
+}
+function costTotals(){
+  var C = CD(); if (!C) return null;
+  var held = {}, chips = {}, ky = {}, tc = 0, tk = 0, rNow = st.rb + 1, r;
+  for (r = rNow; r <= 50; r++) reqs(r).forEach(function(q){
+    var d = q[0], v = q[1], rar = info(d)[1]; if (rar === "Iconic" || !C.totals[rar] || v === 0) return;
+    if (held[d] === undefined) held[d] = Math.max(0, heldIdx(d));
+    if (covered(d, v) || held[d] >= v) return;
+    var c = C.totals[rar][held[d]][v]; chips[r] = (chips[r] || 0) + c; tc += c;
+    if (v === 7) { var k = C.kyberCrystals[rar] || 0; ky[r] = (ky[r] || 0) + k; tk += k; }
+    held[d] = v;
+  });
+  var nx = null; for (r = rNow + 1; r <= 50; r++) if (ky[r]) { nx = {r:r, k:ky[r]}; break; }
+  return {rNow:rNow, chipsNow:chips[rNow] || 0, chipsTotal:tc, kyNow:ky[rNow] || 0, kyNext:nx, kyTotal:tk};
+}
+function setVar(code, i){ writeBase(function(sl){ if (sl[code]) sl[code].v = VARIANTS[i]; }); render(); }
 function fut(){ var F = {}; for (var r = st.rb + 1; r <= 50; r++) reqs(r).forEach(function(q){ (F[q[0]] = F[q[0]] || []).push({r:r, v:q[1]}); }); return F; }
 function note(txt, undo){
   var m = $("msg"); m.textContent = txt || "";
@@ -323,7 +359,17 @@ function placeIn(d, v, code){
 }
 var GRPS = [["worker","Worker"],["fusion","Fusion"],["companion","Companion"],["astromech","Astromech"],["battle","Battle"],["lounges","Lounges"]];
 function picker(d){
-  if (INV[d]) { var w0 = el("div", "pk"); w0.appendChild(el("span", "pl", "Tracked on the Base Map: " + INV[d].map(function(c){ return c.code + " (" + VARIANTS[c.v] + ")"; }).join(", ") + ". Change it there.")); return w0; }
+  if (INV[d]) {
+    var w0 = el("div", "pk"); w0.appendChild(el("span", "pl", "Tracked on the Base Map. Tap a variant to change it:"));
+    INV[d].forEach(function(c){
+      var rw = el("div", "cd"); rw.appendChild(el("b", "", c.code + " · " + d));
+      if (isIc(d)) rw.appendChild(badge(0, d));
+      else VARIANTS.forEach(function(nm, i){ var bt = el("button", "vb v" + i + (i === c.v ? " cur" : " dim"), nm); bt.onclick = function(e){ e.stopPropagation(); setVar(c.code, i); }; rw.appendChild(bt); });
+      w0.appendChild(rw);
+    });
+    var us0 = upSteps(d, heldIdx(d)); if (us0.length) w0.appendChild(upLine(d, us0));
+    return w0;
+  }
   var w = el("div", "pk"), iconic = info(d)[1] === "Iconic";
   if (iconic && !(pend && pend.d === d)) pend = {d:d, v:0};
   if (pend && pend.d === d) {
@@ -362,6 +408,7 @@ function card(d, vi, r, F){
   var l = el("span", "cl");
   l.appendChild(el("span", ok ? "yes" : "no", (ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : "not owned")) + (w ? " · " + w : "") + bpText(d))); b.appendChild(l);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
+  if (!ok) { var us = upSteps(d, heldIdx(d)); if (us.length) b.appendChild(upLine(d, us)); }
   b.onclick = function(){ toggle(d, "next"); };
   return b;
 }
@@ -376,6 +423,7 @@ function chip(d, vi, key, r, F){
   var top = el("span", "ct"); top.appendChild(nameEl(d));
   var m = el("span", "cb"), w = where(d, true); if (ok) m.appendChild(el("span", "", "✓" + (w ? " " + w : ""))); else if (BP[d]) m.appendChild(el("span", "bpt", "BP")); m.appendChild(badge(vi, d)); top.appendChild(m); b.appendChild(top);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
+  if (!ok) { var us = upSteps(d, heldIdx(d)); if (us.length) b.appendChild(upLine(d, us)); }
   b.onclick = function(){ toggle(d, key); };
   return b;
 }
@@ -384,7 +432,7 @@ function render(){
   if (!Object.keys(D.reqs).length) { $("next").textContent = "Couldn’t load ../data/paths_data.js."; return; }
   loadBase();
   if (st.rb < 50) srArm = false;
-  var F = fut(), rows = [], sell = [];
+  var F = fut(), rows = [], sell = []; FUT = F;
   FS = computeFusion(F);
   $("path").value = st.path; $("rb").textContent = st.rb;
   var names = {}; Object.keys(INV).forEach(function(d){ names[d] = 1; }); Object.keys(st.owned).forEach(function(d){ names[d] = 1; });
@@ -462,7 +510,7 @@ function render(){
     lt.appendChild(row);
   })(k);
   renderSearch();
-  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near}, need:stationNeeds(F)})); } catch (e) {}
+  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near}, need:stationNeeds(F), costs:costTotals()})); } catch (e) {}
 }
 
 var pq = "", srArm = false;

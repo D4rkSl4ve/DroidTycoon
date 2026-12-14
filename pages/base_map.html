@@ -176,6 +176,10 @@ function flaskEl(){ var s = el("span", "ic"); s.innerHTML = FLASK; return s; }
 function vbd(d, name, num){ var ic = isIconic(d); return el("span", "vb " + (ic ? "vi" : "v" + Math.max(0, VARIANTS.indexOf(name))), (ic ? "Iconic" : name) + (num ? " (" + num + ")" : "")); }
 function vtile(d, name, n){ var ic = isIconic(d), s = el("span", "vb tv vn " + (ic ? "vi" : "v" + Math.max(0, VARIANTS.indexOf(name)))); s.appendChild(el("i", "", ic ? "Iconic" : name)); if (n) s.appendChild(el("u", "", "(" + n + ")")); return s; }
 function vbadge(name, txt){ return el("span", "vb v" + Math.max(0, VARIANTS.indexOf(name)), txt || name); }
+function fmtN(n){ if (n < 1000) return String(n); if (n < 10000) return (Math.round(n / 100) / 10) + "k"; if (n < 1000000) return Math.round(n / 1000) + "k"; return (Math.round(n / 100000) / 10) + "M"; }
+function stepLines(c, d, steps){
+  steps.forEach(function(s){ var l = el("div"); l.appendChild(document.createTextNode("(" + s.r + ") ")); l.appendChild(vbd(d, VARIANTS[s.v])); if (s.c != null) l.appendChild(document.createTextNode(" (" + fmtN(s.c) + ")" + (s.k ? " [" + s.k + "]" : ""))); c.appendChild(l); });
+}
 function infoCard(code, inl){
   var sl = data.slots[code], a = ALL[code], x = NEED[code] || {}, c = el("div", "hc" + (SELL[code] ? " s" : "")), ics = el("span", "ics"), rows = 0, l;
   if (!inl) c.appendChild(el("div", "m", code + " · " + a.t));
@@ -184,9 +188,9 @@ function infoCard(code, inl){
     if (SELL[code]) { ics.appendChild(el("span", "ic", "💰")); rows++; }
     else if (sl.k === "blueprint") {
       if (x.none) { ics.appendChild(el("span", "ic", "↔️")); rows++; }
-      else if (x.nr != null) { l = el("div"); l.appendChild(vbd(sl.d, VARIANTS[x.nv])); l.appendChild(document.createTextNode(" (" + x.nr + ")")); c.appendChild(l); rows++; if (x.up) ics.appendChild(el("span", "ic", "⬆️")); }
+      else if (x.nr != null) { if (x.ups && x.ups.length) stepLines(c, sl.d, x.ups); else { l = el("div"); l.appendChild(vbd(sl.d, VARIANTS[x.nv])); l.appendChild(document.createTextNode(" (" + x.nr + ")")); c.appendChild(l); } rows++; if (x.up) ics.appendChild(el("span", "ic", "⬆️")); }
     } else {
-      if (x.up) { l = el("div"); l.appendChild(vbd(sl.d, VARIANTS[x.up.v])); l.appendChild(document.createTextNode(" (" + x.up.r + ")")); c.appendChild(l); ics.appendChild(el("span", "ic", "⬆️")); rows++; }
+      if (x.up) { if (x.ups && x.ups.length) stepLines(c, sl.d, x.ups); else { l = el("div"); l.appendChild(vbd(sl.d, VARIANTS[x.up.v])); l.appendChild(document.createTextNode(" (" + x.up.r + ")")); c.appendChild(l); } ics.appendChild(el("span", "ic", "⬆️")); rows++; }
       var fr = FRX[code];
       if (fr) { l = el("div", "", "Fusion Recipe: " + fr.name + " "); l.appendChild(vbd(fr.name, VARIANTS[fr.T])); if (fr.r < 99) l.appendChild(document.createTextNode(" (" + fr.r + ")")); c.appendChild(l); ics.appendChild(flaskEl()); rows++; }
     }
