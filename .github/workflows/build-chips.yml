@@ -1,0 +1,40 @@
+name: Build Chip Upgrade Data from CSV
+
+on:
+  push:
+    paths:
+      - 'csv-imports/chip_upgrades-*.csv'
+      - 'csv-imports/kyber_activation-*.csv'
+      - 'scripts/build_chips.py'
+      - '.github/workflows/build-chips.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-chips:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Generate data/chips_data.js
+        run: python scripts/build_chips.py
+
+      - name: Commit and push updated data/chips_data.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/chips_data.js
+          if git diff --staged --quiet; then
+            echo "No changes to data/chips_data.js"
+          else
+            git commit -m "chore: update data/chips_data.js from csv-imports [skip ci]"
+            git push
+          fi
