@@ -60,6 +60,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #notice{display:flex;gap:8px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin-top:5px;font-size:.76rem;line-height:1.55}
 #notice .tx{flex:1;min-width:0}#notice .cv{border:0;background:none;font-size:1rem;padding:0 2px;line-height:1}
 #notice .ln{margin-top:1px}#notice .mu{color:var(--mute)}#notice .dim{opacity:.5}
+#alerts{max-height:42vh;overflow:auto}
+.nb{display:flex;gap:8px;align-items:flex-start;border-radius:6px;padding:4px 8px;margin-top:5px;font-size:.76rem;line-height:1.6}
+.nb[hidden]{display:none}
+.nb .tx{flex:1;min-width:0}.nb .cv{border:0;background:none;font-size:1rem;padding:0 2px;line-height:1;color:var(--mute)}
+.nb.sl{background:#3d1111;border:1px solid #b53a3a}.nb.fu{background:#0b2822;border:1px solid #1f7a63}.nb.nf{background:var(--panel);border:1px solid var(--line)}
+.nb .mu{color:var(--mute)}.nb .dn{font-weight:700;margin-top:2px}
+.i22{font-size:22px;line-height:1;vertical-align:middle;margin-right:4px}
+.fl22{width:22px;height:22px;vertical-align:middle;margin-right:4px}
+.sbt{padding:0 8px;min-height:26px;background:#5a1a1a;border-color:#d05555;font-size:.74rem;margin:0 3px 2px 0}
+.rw{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;width:100%;text-align:left;background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 6px;margin-top:3px;min-height:30px;font-size:.76rem;cursor:pointer;color:var(--ink)}
+.rw:hover{border-color:var(--accent)}
+.rw .tg{min-width:86px;color:var(--accent);font-weight:700;font-size:.72rem}
+.chs{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:0 6px}.chs.sl2{background:#6a1a24;border:1px solid #ff2d55}
+#gmic.live{background:#5a1a1a;box-shadow:0 0 0 2px #ff6b6b;border-radius:6px}
+.sec{scroll-margin-top:var(--topH,120px)}
+.vi{--vb:#ffdf82;--vt:#2a1f00}
 .vb{display:inline-block;padding:0 5px;border-radius:4px;font-size:.66rem;font-weight:700;line-height:1.45;white-space:nowrap;background:var(--vb);color:var(--vt)}
 .v0{--vb:#2a3550;--vt:#e8eef8}.v1{--vb:#f0b429;--vt:#201400}.v2{--vb:#4dd8f0;--vt:#032028}
 .v3{--vb:linear-gradient(90deg,#ff7b7b,#ffd84a,#5be39a,#5bc8ff,#c58cff);--vt:#10131c}
@@ -84,8 +100,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <span class="rt" id="hrt"><button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button><span class="chip v" id="hv"></span></span>
 </header>
 <div id="row2"><div class="tools" id="tools"></div>
-  <span class="gq"><span aria-hidden="true">🔎</span><input id="gfind" type="text" placeholder="Find a droid" list="gdl" autocomplete="off" aria-label="Find a droid"><button id="gfc" title="Clear search" aria-label="Clear search">🗑️</button></span></div>
-<div id="notice" hidden><div class="tx"></div><button class="cv" id="gcv" aria-label="Collapse or expand the result" title="Collapse or expand">▴</button></div>
+  <span class="gq"><span aria-hidden="true">🔎</span><input id="gfind" type="text" placeholder="Find a Droid" list="gdl" autocomplete="off" aria-label="Find a Droid"><button id="gmic" title="Say a droid name" aria-label="Say a droid name">🎤</button><button id="gfc" title="Clear search" aria-label="Clear search">🗑️</button></span></div>
+<div id="alerts">
+<div class="nb sl" id="nsell" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Safe to Sell">▴</button></div>
+<div class="nb fu" id="nfus" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Fusion Recipe">▴</button></div>
+<div class="nb nf" id="nfind" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand the Find a Droid results">▴</button></div>
+</div>
 </div>
 <datalist id="gdl"></datalist>
 <div id="secs"></div>
@@ -177,7 +197,7 @@ function fit(t){
 }
 function load(t){
   if (t.loaded) return; t.loaded = true;
-  t.frame.onload = function(){ fit(t); try { if (gFind.value) pushFind(); } catch (e) {} try { t.chip.textContent = stamp(t.frame.contentDocument.lastModified); } catch (e) {} };
+  t.frame.onload = function(){ fit(t); try { if (gFind.value) pushFind(); else renderAll(); } catch (e) {} try { t.chip.textContent = stamp(t.frame.contentDocument.lastModified); } catch (e) {} };
   if (EMBED && EMBED[t.id]) t.frame.srcdoc = EMBED[t.id]; else t.frame.src = t.file + "?v=" + Math.floor(Date.now() / 60000);
 }
 function show(t){
@@ -259,52 +279,148 @@ awakeUI();
 applyOrder();
 var baseTitle = document.title;
 var VN = ["Default","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"];
-var gFind = document.getElementById("gfind"), nbox = document.getElementById("notice");
-(function(){ var dl = document.getElementById("gdl"), sn = {}; (window.BASE_DROIDS || []).forEach(function(d){ var nm = d["Droid Name"]; if (nm && !sn[nm]) { sn[nm] = 1; var o = document.createElement("option"); o.value = nm; dl.appendChild(o); } }); })();
+var gFind = document.getElementById("gfind"), RARM = {}, NAMES = [], lastSold = null, lsT = 0, ftry = 0;
+(window.BASE_DROIDS || []).forEach(function(d){ var nm = d["Droid Name"]; if (nm && !(nm in RARM)) { RARM[nm] = d["Rarity"]; NAMES.push(nm); } });
+(function(){ var dl = document.getElementById("gdl"); NAMES.forEach(function(nm){ var o = document.createElement("option"); o.value = nm; dl.appendChild(o); }); })();
+function nrm(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+function lsj(k){ try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
+function ce(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function addt(p, s, cls){ var e = ce("span", cls || "", s); p.appendChild(e); return e; }
+function bd(v, n, d){ var ic = v === 0 && RARM[d] === "Iconic"; return ce("span", "vb " + (ic ? "vi" : "v" + v), (ic ? "Iconic" : VN[v]) + (n ? " (" + n + ")" : "")); }
+function bn(v, n){ return ce("span", "vb v" + v, "(" + n + ")"); }
+var FLASK22 = '<svg class="fl22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.1 14h11.8l2.7 5.1a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9z" fill="#3ddc97"/><circle cx="10" cy="17.5" r="1" fill="#e8eef8"/><circle cx="14" cy="16" r=".8" fill="#e8eef8"/><path d="M9 2h6v6.5l5.6 10.6a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9L9 8.5z" fill="#0f1626" fill-opacity=".4" stroke="#e8eef8" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.8 2h8.4" stroke="#e8eef8" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function fl22(){ var s = ce("span"); s.innerHTML = FLASK22; return s.firstChild; }
 function fw(id){ var t = byId(id); try { return t && t.loaded && t.frame.contentWindow; } catch (e) { return null; } }
-function bd(v, txt){ var s = document.createElement("span"); s.className = "vb v" + v; s.textContent = txt || VN[v]; return s; }
-function addTx(p, txt, cls){ var s = document.createElement("span"); s.textContent = txt; if (cls) s.className = cls; p.appendChild(s); return s; }
-function codes(L){ return L.map(function(c){ return c.code + " (" + VN[c.v] + ")"; }).join(", "); }
-function renderNotice(){
-  var q = gFind.value.trim(), tx = nbox.querySelector(".tx"), cv = document.getElementById("gcv"); tx.innerHTML = "";
-  if (!q) { nbox.hidden = true; return; }
-  nbox.hidden = false;
-  var p = fw("paths"), L = []; try { if (p && p.pathSummary) L = p.pathSummary(q); } catch (e) {}
-  if (!L.length) { addTx(tx, "No droid matching “" + q + "”.", "mu"); cv.hidden = true; return; }
-  cv.hidden = false; cv.textContent = st.nc ? "▾" : "▴";
-  (st.nc ? L.slice(0, 1) : L).forEach(function(x){
-    var l1 = document.createElement("div"); l1.className = "ln"; var b = document.createElement("b"); b.textContent = x.d; l1.appendChild(b);
-    var next = null; x.needs.forEach(function(n){ if (!n.done && !next) next = n; });
-    if (st.nc) {
-      addTx(l1, " · " + (x.crafted.length ? x.crafted.map(function(c){ return c.code; }).join(", ") : x.bp.length ? "BP " + x.bp.map(function(c){ return c.code; }).join(", ") : "not in base"));
-      if (next) { addTx(l1, " · next: "); l1.appendChild(bd(next.v, VN[next.v] + " (" + next.r + ")")); }
-      if (L.length > 1) addTx(l1, "  +" + (L.length - 1 + x.more) + " more", "mu");
-      tx.appendChild(l1); return;
-    }
-    addTx(l1, " · Crafted: " + (x.crafted.length ? codes(x.crafted) : x.owned !== null ? "owned, no station (" + VN[x.owned] + ")" : "none") + " · Blueprint: " + (x.bp.length ? codes(x.bp) : "none"));
-    tx.appendChild(l1);
-    var l2 = document.createElement("div"); l2.className = "ln"; addTx(l2, "Path " + x.path + ": ");
-    var up = x.needs.filter(function(n){ return !n.done; });
-    if (!up.length) addTx(l2, x.needs.length ? "all done" : "not needed", "mu");
-    up.slice(0, 6).forEach(function(n){ var s = bd(n.v, VN[n.v] + " (" + n.r + ")" + (n.ok ? " ✓" : "")); if (n.ok) s.className += " dim"; l2.appendChild(s); l2.appendChild(document.createTextNode(" ")); });
-    if (up.length > 6) addTx(l2, "…", "mu");
-    if (x.others.length) addTx(l2, " · also used on Paths " + x.others.join(", "), "mu");
-    if (x.made) addTx(l2, " · ⚗ fusion droid: " + x.made.join(" + "), "mu");
-    if (x.used) addTx(l2, " · ⚗ used in: " + x.used.join(", "), "mu");
-    tx.appendChild(l2);
+
+var BX = {sell:document.getElementById("nsell"), fus:document.getElementById("nfus"), find:document.getElementById("nfind")}, COLL = {sell:"ns", fus:"nfz", find:"nc"};
+function boxBody(k){ var b = BX[k].querySelector(".tx"); b.innerHTML = ""; return b; }
+function tick(k){ BX[k].querySelector(".cv").textContent = st[COLL[k]] ? "▾" : "▴"; }
+Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener("click", function(){ st[COLL[k]] = !st[COLL[k]]; save(); renderAll(); }); });
+function fixTop(){ document.documentElement.style.setProperty("--topH", Math.ceil(document.getElementById("top").getBoundingClientRect().height + 6) + "px"); }
+
+function renderSell(){
+  var DER = lsj("tycoon.derived.v1"), sl = lsj("baseMap.v2").slots || {}, L = [];
+  (DER.sell || []).forEach(function(x){ var s = sl[x.code]; if (x.code && s && s.k === "crafted" && s.d === x.d) L.push(x); });
+  var b = boxBody("sell"); BX.sell.hidden = !(L.length || lastSold); if (BX.sell.hidden) return; tick("sell");
+  b.appendChild(ce("span", "i22", "💰")); b.appendChild(ce("b", "", "Safe to Sell"));
+  if (st.ns) { addt(b, " · " + L.length); return; }
+  b.appendChild(document.createTextNode(" "));
+  L.forEach(function(x){
+    var bt = ce("button", "sbt"); bt.title = "Tap after you sell it"; addt(bt, x.d + " (" + x.code + ") "); bt.appendChild(bd(Math.max(0, VN.indexOf(sl[x.code].v)), 0, x.d)); if (x.extra) addt(bt, " · extra");
+    bt.onclick = function(){ var B = lsj("baseMap.v2"); B.slots = B.slots || {}; lastSold = {code:x.code, slot:B.slots[x.code], d:x.d}; delete B.slots[x.code]; try { localStorage.setItem("baseMap.v2", JSON.stringify(B)); } catch (e) {} clearTimeout(lsT); lsT = setTimeout(function(){ lastSold = null; renderAll(); }, 12000); renderAll(); };
+    b.appendChild(bt);
   });
-  if (!st.nc && L[0].more) addTx(tx, "…and " + L[0].more + " more. Keep typing to narrow it.", "mu");
+  if (lastSold) { var u = ce("button", "sbt", "Undo: put " + lastSold.d + " back in " + lastSold.code); u.onclick = function(){ var B = lsj("baseMap.v2"); B.slots = B.slots || {}; B.slots[lastSold.code] = lastSold.slot; try { localStorage.setItem("baseMap.v2", JSON.stringify(B)); } catch (e) {} lastSold = null; renderAll(); }; b.appendChild(u); }
 }
+function upl(l, up){
+  if (!up || !up.length) { addt(l, " · ✓ covers everything"); return; }
+  addt(l, " · ⬆️ "); up.forEach(function(u, i){ if (i) addt(l, ", "); addt(l, u.d + " (" + u.code + ") → "); l.appendChild(bd(u.to, 0, u.d)); });
+}
+function renderFus(){
+  var DER = lsj("tycoon.derived.v1"), sl = lsj("baseMap.v2").slots || {}, FD = DER.fus || {};
+  var FL = (FD.list || []).filter(function(x){ if (x.kind === "upgrade") return sl[x.code] && sl[x.code].d === x.name; return x.parts && x.parts.every(function(p){ var s = sl[p.code]; return s && s.d === p.d; }); });
+  var FN = (FD.near || []).filter(function(x){ return x.have && x.have.every(function(p){ var s = sl[p.code]; return s && s.d === p.d; }); });
+  var b = boxBody("fus"); BX.fus.hidden = !(FL.length || FN.length); if (BX.fus.hidden) return; tick("fus");
+  b.appendChild(fl22()); b.appendChild(ce("b", "", "Fusion Recipe"));
+  if (st.nfz) { addt(b, " · " + (FL.length ? FL.length + " ready" : "") + (FL.length && FN.length ? " · " : "") + (FN.length ? FN.length + " close" : "")); return; }
+  function ps(a){ return a.map(function(p){ return p.d + " (" + p.code + ")"; }).join(" + "); }
+  FL.slice(0, 3).forEach(function(x){
+    var l = ce("div");
+    if (x.kind === "upgrade") { addt(l, x.name + " (" + x.code + ") is "); l.appendChild(bd(x.from, 0, x.name)); addt(l, ", upgrade it to "); l.appendChild(bd(x.to, 0, x.name)); addt(l, " to cover its ingredients."); }
+    else { addt(l, x.name + " ← " + ps(x.parts) + " · makes "); l.appendChild(bd(x.R, 0, x.name)); upl(l, x.up); }
+    b.appendChild(l);
+  });
+  FN.slice(0, 3).forEach(function(x){
+    var l = ce("div"); addt(l, "One droid away: " + x.name + ": have " + ps(x.have) + " · missing " + x.miss.join(", ") + ", make it "); l.appendChild(bd(x.T, 0, x.name));
+    if (x.up && x.up.length) upl(l, x.up); b.appendChild(l);
+  });
+  var more = Math.max(0, FL.length - 3) + Math.max(0, FN.length - 3); if (more) b.appendChild(ce("div", "mu", "…and " + more + " more in the Path Guide."));
+}
+function matches(q){
+  var k = nrm(q); if (!k) return [];
+  var m = NAMES.filter(function(n){ return nrm(n).indexOf(k) > -1; });
+  m.sort(function(a, b){ var x = nrm(a) === k ? 0 : nrm(a).indexOf(k) === 0 ? 1 : 2, y = nrm(b) === k ? 0 : nrm(b).indexOf(k) === 0 ? 1 : 2; return x - y || a.localeCompare(b); });
+  return m;
+}
+function openTool(id){
+  var t = byId(id); if (!t) return; st.open[id] = true; save(); show(t); fixTop();
+  setTimeout(function(){ try { t.sec.scrollIntoView({behavior:"smooth", block:"start"}); } catch (e) { try { t.sec.scrollIntoView(); } catch (e2) {} } }, 80);
+  pushFind();
+}
+function renderFind(){
+  var q = gFind.value.trim(), b = boxBody("find"); BX.find.hidden = !q; if (!q) return; tick("find");
+  var M = matches(q); if (!M.length) { addt(b, "No droid matching “" + q + "”.", "mu"); return; }
+  var shown = M.slice(0, st.nc ? 1 : 3), pw = fw("paths"), PS = [];
+  try { if (pw && pw.pathSummary) PS = pw.pathSummary(q); } catch (e) {}
+  var by = {}; PS.forEach(function(x){ by[x.d] = x; });
+  var DER = lsj("tycoon.derived.v1"), sl = lsj("baseMap.v2").slots || {}, NEED = DER.need || {}, wait = false;
+  shown.forEach(function(d, i){
+    var codes = Object.keys(sl).filter(function(c){ return sl[c] && sl[c].d === d; }), ps = by[d];
+    var nx = ps ? ps.needs.filter(function(n){ return !n.done; })[0] : null;
+    if (st.nc) {
+      var l = ce("div"); l.appendChild(ce("b", "", d)); addt(l, " · " + (codes.length ? codes.join(", ") : "not in base"));
+      if (nx) { addt(l, " · Rebirth " + nx.r + " "); l.appendChild(bd(nx.v, 0, d)); }
+      if (M.length > 1) addt(l, "  +" + (M.length - 1) + " more", "mu");
+      b.appendChild(l); return;
+    }
+    b.appendChild(ce("div", "dn", d));
+    var r1 = ce("button", "rw"); r1.appendChild(ce("span", "tg", "Base Map ›"));
+    if (!codes.length) addt(r1, "not in your base", "mu");
+    codes.forEach(function(c){
+      var s = sl[c], nd = NEED[c] || {}, w = ce("span"); addt(w, c + " ");
+      if (s.k === "blueprint") { addt(w, "BP "); if (nd.none) addt(w, "↔️"); else if (nd.nr != null) { w.appendChild(bn(nd.nv, nd.nr)); if (nd.up) addt(w, " ⬆️"); } }
+      else { w.appendChild(bd(Math.max(0, VN.indexOf(s.v)), nd.last || 0, d)); if (nd.up) addt(w, " ⬆️"); }
+      r1.appendChild(w);
+    });
+    r1.onclick = function(){ openTool("base"); }; b.appendChild(r1);
+    var r2 = ce("button", "rw"), n2 = 0; r2.appendChild(ce("span", "tg", "Path Guide ›"));
+    var sells = (DER.sell || []).filter(function(x){ return x.d === d && sl[x.code] && sl[x.code].d === d; });
+    if (sells.length) { var cs = ce("span", "chs sl2"); cs.appendChild(ce("span", "i22", "💰")); addt(cs, "Sell"); r2.appendChild(cs); n2++; }
+    if (nx) { var cn = ce("span"); addt(cn, "Rebirth " + nx.r + " "); cn.appendChild(bd(nx.v, 0, d)); if (nx.ok) addt(cn, " ✓"); r2.appendChild(cn); n2++; }
+    var upn = null; codes.forEach(function(c){ var nd = NEED[c]; if (!nd || upn) return; if (nd.up && nd.up.v != null) upn = nd.up; else if (nd.up && nd.nv != null) upn = {v:nd.nv, r:nd.nr}; });
+    if (upn) { var cu = ce("span"); addt(cu, "⬆️ "); cu.appendChild(bd(upn.v, upn.r, d)); r2.appendChild(cu); n2++; }
+    if (!sells.length && codes.some(function(c){ var s = sl[c], nd = NEED[c]; return s && s.k === "crafted" && nd && nd.last; })) { addt(r2, "🔒 Keep"); n2++; }
+    if (ps && (ps.made || (ps.used && ps.used.length))) { var cr = ce("span"); cr.appendChild(fl22()); addt(cr, "Recipe: " + (ps.made ? "made from " + ps.made.join(" + ") : ps.used[0] + (ps.used.length > 1 ? " +" + (ps.used.length - 1) : ""))); r2.appendChild(cr); n2++; }
+    if (!ps) { addt(r2, "loading…", "mu"); wait = true; } else if (!n2) addt(r2, "Not needed on this Path", "mu");
+    r2.onclick = function(){ openTool("paths"); }; b.appendChild(r2);
+  });
+  if (!st.nc && M.length > shown.length) b.appendChild(ce("div", "mu", "…and " + (M.length - shown.length) + " more. Keep typing to narrow it."));
+  if (wait && ftry++ < 8) setTimeout(renderFind, 600);
+}
+function renderAll(){ renderSell(); renderFus(); renderFind(); fixTop(); }
 function pushFind(){
-  var q = gFind.value.trim(), b = fw("base"), p = fw("paths");
+  ftry = 0; var q = gFind.value.trim(), b = fw("base"), p = fw("paths");
   try { if (b && b.baseFind) b.baseFind(q); } catch (e) {}
   try { if (p && p.pathFind) p.pathFind(q); } catch (e) {}
-  renderNotice();
+  renderAll();
 }
 gFind.addEventListener("input", pushFind);
 document.getElementById("gfc").addEventListener("click", function(){ gFind.value = ""; pushFind(); gFind.focus(); });
-document.getElementById("gcv").addEventListener("click", function(){ st.nc = !st.nc; save(); renderNotice(); });
-window.addEventListener("storage", function(){ if (gFind.value) setTimeout(renderNotice, 200); });
+window.addEventListener("storage", function(){ setTimeout(renderAll, 200); });
+window.addEventListener("resize", fixTop);
+
+/* ---- voice: say a droid name ---- */
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false, mic = document.getElementById("gmic");
+function voiceSet(alts){
+  var pick = null, i, j, a, k;
+  for (i = 0; i < alts.length && !pick; i++) {
+    a = alts[i].trim().replace(/[.!?]+$/, ""); if (/^clear\b/i.test(a)) { gFind.value = ""; pushFind(); return; }
+    k = nrm(a); for (j = 0; j < NAMES.length; j++) if (nrm(NAMES[j]) === k) { pick = NAMES[j]; break; }
+  }
+  for (i = 0; i < alts.length && !pick; i++) { k = nrm(alts[i]); if (!k) continue; var m = NAMES.filter(function(n){ return nrm(n).indexOf(k) === 0; }); if (m.length === 1) pick = m[0]; }
+  gFind.value = pick || (alts[0] || "").trim().replace(/[.!?]+$/, ""); pushFind();
+}
+function micMsg(s){ gFind.placeholder = s; setTimeout(function(){ if (!listening) gFind.placeholder = "Find a Droid"; }, 3500); }
+mic.addEventListener("click", function(){
+  if (!SR) { micMsg("Voice isn’t supported in this browser"); return; }
+  if (listening) { try { rec.stop(); } catch (e) {} return; }
+  rec = new SR(); rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 5; rec.continuous = false;
+  rec.onstart = function(){ listening = true; mic.classList.add("live"); gFind.placeholder = "Listening…"; };
+  rec.onresult = function(e){ var a = [], r = e.results[0]; for (var i = 0; i < r.length; i++) a.push(r[i].transcript); voiceSet(a); };
+  rec.onerror = function(e){ micMsg(e.error === "not-allowed" || e.error === "service-not-allowed" ? "Allow the microphone to use voice" : e.error === "no-speech" ? "Didn’t hear anything" : "Voice didn’t work, try again"); };
+  rec.onend = function(){ listening = false; mic.classList.remove("live"); if (gFind.placeholder === "Listening…") gFind.placeholder = "Find a Droid"; };
+  try { rec.start(); } catch (e) { listening = false; }
+});
 
 /* ---- phone portrait: title, Awake and the stamp scroll away; Path, Rebirth, Reset and the tabs stay ---- */
 var nq = window.matchMedia("(max-width:620px)");
@@ -313,7 +429,7 @@ function layout(){
   if (nq.matches) { meta.hidden = false; meta.appendChild(br); meta.appendChild(rt); }
   else { meta.hidden = true; r1.insertBefore(br, r1.firstChild); r1.appendChild(rt); }
 }
-if (nq.addEventListener) nq.addEventListener("change", layout); layout();
+if (nq.addEventListener) nq.addEventListener("change", layout); layout(); renderAll();
 
 /* ---- Path Guide: pick a station on the Base Map, shown above the page ---- */
 var PL = {el:document.getElementById("place"), f:document.getElementById("pf"), g:"worker", d:"", v:0};
