@@ -316,7 +316,8 @@ function stationNeeds(F){
 var FUT = {};
 function CD(){ return window.CHIPS_DATA || null; }
 function fmtN(n){ if (n < 1000) return String(n); if (n < 10000) return (Math.round(n / 100) / 10) + "k"; if (n < 1000000) return Math.round(n / 1000) + "k"; return (Math.round(n / 100000) / 10) + "M"; }
-function heldIdx(d){ var h = -1, b = best(d); if (b) h = b.v; if (st.owned[d] !== undefined && st.owned[d] > h) h = st.owned[d]; (BP[d] || []).forEach(function(c){ if (c.v > h) h = c.v; }); return h; }
+function sandBought(d){ try { var s = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {}, b = (s.bought || {})[st.path]; return (b && b[d] !== undefined) ? b[d] : -1; } catch (e) { return -1; } }
+function heldIdx(d){ var h = sandBought(d), b = best(d); if (b && b.v > h) h = b.v; if (st.owned[d] !== undefined && st.owned[d] > h) h = st.owned[d]; (BP[d] || []).forEach(function(c){ if (c.v > h) h = c.v; }); return h; }
 function upSteps(d, from){
   var C = CD(), rar = info(d)[1]; if (!C || rar === "Iconic" || !C.totals[rar]) return [];
   var h = from < 0 ? 0 : from, mx = h, out = [];
@@ -573,7 +574,7 @@ $("preset").addEventListener("click", function(){
   st.path = "1"; st.rb = 0; st.owned = {}; pick = null; srArm = false; save(); render();
   b.className = "undo"; b.textContent = "↶ Undo reset"; pT = setTimeout(pIdle, 12000);
 });
-window.addEventListener("storage", function(e){ if (e.key === BASE_KEY) render(); else if (e.key === KEY || e.key === GKEY) { pick = null; syncState(); render(); } });
+window.addEventListener("storage", function(e){ if (e.key === BASE_KEY || e.key === "sandcrawler.v1") render(); else if (e.key === KEY || e.key === GKEY) { pick = null; syncState(); render(); } });
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) render(); });
 window.pathFind = function(q){ pq = q || ""; var i = $("psq"); if (i) i.value = pq; renderSearch(); };
 window.pathSummary = function(q){

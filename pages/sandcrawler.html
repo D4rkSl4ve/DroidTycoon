@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sandcrawler</title>
+<style>
+:root{--bg:#070b14;--panel:#0f1626;--line:#1f2c47;--ink:#e8eef8;--mute:#8b9ab5;--accent:#2bb3f0}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 9px;min-height:28px;cursor:pointer;touch-action:manipulation}
+button.on{background:var(--accent);border-color:var(--accent);color:#04121c}
+input{font:inherit;color:var(--ink);background:#0a1020;border:1px solid var(--line);border-radius:6px;min-height:28px;width:44px;padding:0 4px;text-align:center}
+#app{display:flex;flex-direction:column;height:100%}
+#bar{flex:none;padding:5px 6px 4px;border-bottom:1px solid var(--line)}
+.r{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.mu{color:var(--mute)}
+#list{flex:1;overflow:auto;padding:2px 6px 12px;-webkit-overflow-scrolling:touch}
+.row{display:grid;grid-template-columns:30px minmax(84px,128px) 1fr 76px;align-items:center;height:27px;border-left:4px solid var(--rc);border-bottom:1px solid #121b30;padding:0 4px;gap:5px}
+.row .rb{font-size:15px;font-weight:600;text-align:right}
+.row .nm{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ln{display:flex;gap:3px;overflow:hidden;white-space:nowrap;scrollbar-width:none}
+.row.bt .rb,.row.bt .nm,.row.bt .ln{opacity:.45}
+.vb{flex:none;display:inline-flex;align-items:center;gap:2px;padding:0 5px;border-radius:4px;font-size:11px;font-weight:700;line-height:1.45;background:var(--vb);color:var(--vt)}
+.vb img{height:13px;width:auto;display:block}
+.vb.cv{opacity:.4}
+.vi{--vb:#ffdf82;--vt:#2a1f00}
+.v0{--vb:#2a3550;--vt:#e8eef8}.v1{--vb:#f0b429;--vt:#201400}.v2{--vb:#4dd8f0;--vt:#032028}
+.v3{--vb:linear-gradient(90deg,#ff7b7b,#ffd84a,#5be39a,#5bc8ff,#c58cff);--vt:#10131c}
+.v4{--vb:#aab4c0;--vt:#10161e}.v5{--vb:#6d7cff;--vt:#fff}.v6{--vb:#c77dff;--vt:#1a0630}.v7{--vb:#e8f4ff;--vt:#0a2030}
+button.buy{border:2px solid var(--accent);color:var(--accent);font-weight:700;min-height:20px;height:20px;line-height:15px;padding:0;text-align:center;width:100%;font-size:12px}
+.bgt{display:block;width:100%;text-align:center;height:20px;border-radius:6px;font-size:12px;font-weight:700;line-height:20px;background:var(--vb);color:var(--vt);border:0;padding:0;min-height:20px}
+.empty{padding:20px;text-align:center;color:var(--mute)}
+#sheet,#ask{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+#sheet[hidden],#ask[hidden]{display:none}
+.card{background:#0a1020;border:1px solid var(--accent);border-radius:12px 12px 0 0;padding:10px 12px 14px;width:100%;max-width:520px}
+.card .t{font-size:16px;font-weight:700}
+.vs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.vs .bgt{height:46px;line-height:46px;font-size:14px;cursor:pointer}
+.vs .sug{box-shadow:0 0 0 3px var(--accent)}
+.acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1;min-height:38px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="bar">
+  <div class="r"><button id="bThis">This Path</button><button id="bNext">Next Path</button><span id="cnt" class="mu" style="margin-left:auto"></span></div>
+  <div class="r" id="rar" style="margin-top:4px"></div>
+  <div class="r" style="margin-top:4px"><span class="mu">Rebirth</span><input id="from" type="number" inputmode="numeric" min="0" max="50" aria-label="From rebirth"><span class="mu">to</span><input id="to" type="number" inputmode="numeric" min="0" max="50" aria-label="To rebirth"><button id="hide">Hide bought</button></div>
+</div>
+<div id="list"></div>
+</div>
+<div id="sheet" hidden><div class="card"><div class="t" id="sT"></div><div class="vs" id="sV"></div><div class="acts"><button id="sX">Cancel</button></div></div></div>
+<div id="ask" hidden><div class="card"><div class="t" id="aT"></div><div class="acts"><button id="aY">Put back to BUY</button><button id="aN">Keep</button></div></div></div>
+<script>
+["../data/paths_data.js", "../data/chips_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+</script>
+<script>
+var SKEY = "sandcrawler.v1", GKEY = "tycoon.game.v1", BKEY = "baseMap.v2";
+var RARS = ["Common", "Rare", "Epic", "Legendary", "Mythic", "Iconic"];
+var RC = {Common:"#8b9ab5", Rare:"#3b82f6", Epic:"#a855f7", Legendary:"#f59e0b", Mythic:"#ef4444", Iconic:"#ffdf82"};
+var VN = (window.PATHS_DATA && PATHS_DATA.variants) || ["Default", "Gold", "Diamond", "Rainbow", "Beskar", "Galactic", "Stellar", "Kyber"];
+var S = {}, q = "";
+function $(id){ return document.getElementById(id); }
+function lsj(k){ try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
+function loadS(){ S = lsj(SKEY); S.bought = S.bought || {}; S.f = S.f || {}; if (!S.f.rar) S.f.rar = "All"; if (S.f.to == null) S.f.to = 50; }
+function saveS(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} }
+function nrm(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function fmtN(n){ if (n < 1000) return String(n); if (n < 10000) return (Math.round(n / 100) / 10) + "k"; if (n < 1000000) return Math.round(n / 1000) + "k"; return (Math.round(n / 100000) / 10) + "M"; }
+function game(){ var g = lsj(GKEY); return {path:String(g.path || "1"), rb:g.rb | 0}; }
+function target(){ var g = game(); return S.f.next ? String((parseInt(g.path, 10) % 6) + 1) : g.path; }
+function fromRb(){ if (S.f.from != null) return S.f.from; return S.f.next ? 1 : Math.max(1, game().rb + 1); }
+function build(P){
+  var rq = (window.PATHS_DATA && PATHS_DATA.paths[P]) || {}, map = {}, order = [];
+  for (var r = 1; r <= 50; r++) (rq[r] || []).forEach(function(e){
+    var m = map[e.droid]; if (!m) { m = map[e.droid] = {d:e.droid, cls:e["class"], rar:e.rarity, n:[]}; order.push(m); }
+    m.n.push({r:r, v:VN.indexOf(e.variant)});
+  });
+  return order;
+}
+function baseMapVars(){
+  var sl = lsj(BKEY).slots || {}, out = {};
+  Object.keys(sl).forEach(function(c){ var s = sl[c]; if (s && s.d) out[s.d] = Math.max(out[s.d] === undefined ? -1 : out[s.d], VN.indexOf(s.v)); });
+  return out;
+}
+function needs(m, h, from){
+  var C = window.CHIPS_DATA, hh = h < 0 ? 0 : h, mx = hh, out = [];
+  m.n.forEach(function(x){
+    if (x.r < from) return;
+    var it = {r:x.r, v:x.v, c:0, k:0, cov:(h >= 0 && x.v <= h)};
+    if (C && m.rar !== "Iconic" && C.totals[m.rar] && x.v > mx) { it.c = C.totals[m.rar][hh][x.v]; it.k = (x.v === 7 && hh < 7) ? (C.kyberCrystals[m.rar] || 0) : 0; mx = x.v; }
+    out.push(it);
+  });
+  return out;
+}
+function img(src){ var i = el("img"); i.src = src; i.alt = ""; return i; }
+function badge(m, it){
+  var ic = m.rar === "Iconic" && it.v === 0, b = el("span", "vb " + (ic ? "vi" : "v" + it.v) + (it.cov ? " cv" : ""));
+  b.appendChild(document.createTextNode("(" + it.r + ") " + (ic ? "Iconic" : VN[it.v])));
+  if (it.c) { b.appendChild(img("../images/chips-128.png")); b.appendChild(document.createTextNode("(" + fmtN(it.c) + ")")); }
+  if (it.k) { b.appendChild(img("../images/kyber_crystal-128.png")); b.appendChild(document.createTextNode("[" + it.k + "]")); }
+  return b;
+}
+function render(){
+  var P = target(), g = game(), from = fromRb(), to = S.f.to, bm = (P === g.path) ? baseMapVars() : {}, bought = S.bought[P] || {}, rows = [], boughtCount = Object.keys(bought).length;
+  build(P).forEach(function(m){
+    var inBase = bm[m.d] !== undefined ? bm[m.d] : -1, bv = bought[m.d] !== undefined ? bought[m.d] : -1, h = inBase >= 0 ? inBase : bv;
+    var L = needs(m, h, from); if (!L.length) return;
+    if (q) { if (nrm(m.d).indexOf(q) < 0) return; }
+    else {
+      if (S.f.rar !== "All" && m.rar !== S.f.rar) return;
+      if (L[0].r > to) return;
+      if (S.f.hide && h >= 0) return;
+    }
+    rows.push({m:m, L:L, h:h, base:inBase >= 0});
+  });
+  rows.sort(function(a, b){ return a.L[0].r - b.L[0].r || a.m.d.localeCompare(b.m.d); });
+  var list = $("list"), top = list.scrollTop; list.innerHTML = "";
+  if (!rows.length) list.appendChild(el("div", "empty", q ? "No droid matching that." : "Nothing to show for these filters."));
+  rows.forEach(function(x){
+    var m = x.m, r = el("div", "row" + (x.h >= 0 ? " bt" : "")); r.style.setProperty("--rc", RC[m.rar] || "#8b9ab5");
+    r.appendChild(el("div", "rb", x.L[0].r)); r.appendChild(el("div", "nm", m.d));
+    var ln = el("div", "ln"); x.L.forEach(function(it){ ln.appendChild(badge(m, it)); }); r.appendChild(ln);
+    var cell = el("div");
+    if (x.h < 0) { var b = el("button", "buy", "BUY"); b.onclick = function(){ buy(P, m, x.L); }; cell.appendChild(b); }
+    else {
+      var ic = m.rar === "Iconic", t = x.base ? el("span", "bgt " + (ic ? "vi" : "v" + x.h), ic ? "Iconic" : VN[x.h]) : el("button", "bgt " + (ic ? "vi" : "v" + x.h), ic ? "Iconic" : VN[x.h]);
+      if (!x.base) t.onclick = function(){ unbuy(P, m); };
+      cell.appendChild(t);
+    }
+    r.appendChild(cell); list.appendChild(r);
+  });
+  list.scrollTop = top;
+  $("bThis").className = S.f.next ? "" : "on"; $("bNext").className = S.f.next ? "on" : "";
+  $("bThis").textContent = "This Path " + g.path; $("bNext").textContent = "Next Path " + ((parseInt(g.path, 10) % 6) + 1);
+  $("cnt").textContent = S.f.next ? "Pre-bought " + boughtCount + " / 20" : "Bought " + boughtCount;
+  $("cnt").style.color = (S.f.next && boughtCount > 20) ? "#ff8f8f" : "";
+  $("hide").className = S.f.hide ? "on" : ""; $("from").value = from; $("to").value = to;
+  Array.prototype.forEach.call($("rar").children, function(b){ b.className = (b.getAttribute("data-r") === S.f.rar) ? "on" : ""; });
+}
+function setBought(P, d, v){ loadS(); S.bought[P] = S.bought[P] || {}; if (v === null) delete S.bought[P][d]; else S.bought[P][d] = v; saveS(); render(); }
+function buy(P, m, L){
+  if (m.rar === "Iconic") { setBought(P, m.d, 0); return; }
+  $("sT").textContent = m.d + " · " + m.rar; var box = $("sV"); box.innerHTML = "";
+  VN.forEach(function(nm, i){ var b = el("button", "bgt v" + i + (L[0] && L[0].v === i ? " sug" : ""), nm); b.onclick = function(){ $("sheet").hidden = true; setBought(P, m.d, i); }; box.appendChild(b); });
+  $("sheet").hidden = false;
+}
+var askFn = null;
+function unbuy(P, m){ $("aT").textContent = "Put " + m.d + " back to BUY?"; askFn = function(){ setBought(P, m.d, null); }; $("ask").hidden = false; }
+$("sX").onclick = function(){ $("sheet").hidden = true; };
+$("sheet").onclick = function(e){ if (e.target === $("sheet")) $("sheet").hidden = true; };
+$("aN").onclick = function(){ $("ask").hidden = true; askFn = null; };
+$("ask").onclick = function(e){ if (e.target === $("ask")) $("ask").hidden = true; };
+$("aY").onclick = function(){ $("ask").hidden = true; if (askFn) askFn(); askFn = null; };
+$("bThis").onclick = function(){ loadS(); S.f.next = false; saveS(); render(); };
+$("bNext").onclick = function(){ loadS(); S.f.next = true; saveS(); render(); };
+$("hide").onclick = function(){ loadS(); S.f.hide = !S.f.hide; saveS(); render(); };
+function num(v, d){ var n = parseInt(v, 10); return isNaN(n) ? d : Math.max(0, Math.min(50, n)); }
+$("from").onchange = function(){ loadS(); S.f.from = num(this.value, null); saveS(); render(); };
+$("to").onchange = function(){ loadS(); S.f.to = num(this.value, 50); saveS(); render(); };
+["All"].concat(RARS).forEach(function(r){ var b = el("button", "", r); b.setAttribute("data-r", r); if (r !== "All") b.style.borderLeft = "4px solid " + RC[r]; b.onclick = function(){ loadS(); S.f.rar = r; saveS(); render(); }; $("rar").appendChild(b); });
+window.sandFind = function(s){ q = nrm(s); render(); };
+window.addEventListener("storage", function(e){ if (e.key === SKEY || e.key === GKEY || e.key === BKEY) { loadS(); render(); } });
+loadS(); render();
+</script>
+</body>
+</html>
