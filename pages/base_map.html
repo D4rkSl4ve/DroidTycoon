@@ -186,7 +186,7 @@ function stepLines(c, d, steps){
       bg.appendChild(icoImg("../images/chips-128.png", "chips")); bg.appendChild(document.createTextNode("(" + fmtN(s.c) + ")"));
       if (s.k) { bg.appendChild(icoImg("../images/kyber_crystal-128.png", "Kyber crystals")); bg.appendChild(document.createTextNode("[" + s.k + "]")); }
     }
-    l.appendChild(bg); c.appendChild(l);
+    l.appendChild(bg); if (s.via) l.appendChild(document.createTextNode(" for " + s.via)); c.appendChild(l);
   });
 }
 function infoCard(code, inl){

@@ -66,6 +66,7 @@ select{padding:2px 6px;min-height:28px;font-size:.82rem}
 .vi{--vb:#ffdf82;--vt:#2a1f00}
 .lt{display:flex;flex-wrap:nowrap;gap:3px;overflow-x:auto;scrollbar-width:none;margin-top:2px}.lt::-webkit-scrollbar{display:none}
 .lt .vb,.ul .vb{flex:none;display:inline-flex;align-items:center;gap:3px}.vb img{height:14px;width:auto;display:block}
+.hint{margin-top:3px;padding:2px 6px;border-radius:5px;background:#2a1d3d;border:1px solid #6d4fc2;font-size:.66rem;color:#e0ccff;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .ul{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;font-size:.64rem;margin-top:2px;color:var(--mute)}.ul .vb{font-size:.64rem;padding:0 5px}
 .pk .cd{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.pk .cd b{min-width:92px;font-weight:700}
 .pk .cd button.vb{background:var(--vb);color:var(--vt);border:1px solid transparent;font-size:.74rem;min-height:26px;padding:0 8px;border-radius:5px;cursor:pointer}
@@ -309,27 +310,35 @@ function stationNeeds(F){
     var last = 0, up = null;
     L.forEach(function(x){ if (x.v <= vi && x.r > last) last = x.r; if (x.v > vi && !covered(s.d, x.v) && (!up || x.r < up.r)) up = {v:x.v, r:x.r}; });
     if (RBY[s.d]) RBY[s.d].parts.forEach(function(i){ (F[i] || []).forEach(function(x){ if (x.v <= vi && x.r > last) last = x.r; }); });
-    out[code] = {last:last, up:up, ups:upSteps(s.d, vi)};
+    var ups = upSteps(s.d, vi); if (ups.length && !up) up = {v:ups[0].v, r:ups[0].r};
+    out[code] = {last:last, up:up, ups:ups};
   });
   return out;
 }
 var FUT = {};
 function CD(){ return window.CHIPS_DATA || null; }
 function fmtN(n){ if (n < 1000) return String(n); if (n < 10000) return (Math.round(n / 100) / 10) + "k"; if (n < 1000000) return Math.round(n / 1000) + "k"; return (Math.round(n / 100000) / 10) + "M"; }
-function sandBought(d){ try { var s = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {}, b = (s.bought || {})[st.path]; return (b && b[d] !== undefined) ? b[d] : -1; } catch (e) { return -1; } }
+function sandBought(d){ try { var s = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {}, b = (s.bought || {})[st.path]; if (!b || b[d] === undefined) return -1; var a = Array.isArray(b[d]) ? b[d] : [b[d]], h = -1; a.forEach(function(v){ if (v > h) h = v; }); return h; } catch (e) { return -1; } }
 function heldIdx(d){ var h = sandBought(d), b = best(d); if (b && b.v > h) h = b.v; if (st.owned[d] !== undefined && st.owned[d] > h) h = st.owned[d]; (BP[d] || []).forEach(function(c){ if (c.v > h) h = c.v; }); return h; }
 function upSteps(d, from){
   var C = CD(), rar = info(d)[1]; if (!C || rar === "Iconic" || !C.totals[rar]) return [];
-  var h = from < 0 ? 0 : from, mx = h, out = [];
-  (FUT[d] || []).forEach(function(x){
-    if (x.v > mx && !covered(d, x.v)) { out.push({v:x.v, r:x.r, c:C.totals[rar][h][x.v], k:(x.v === 7 && h < 7) ? (C.kyberCrystals[rar] || 0) : 0}); mx = x.v; }
+  var h = from < 0 ? 0 : from, mx = h, out = [], L = [], seen = {};
+  function add(x, via){ var k = x.r + ":" + x.v + ":" + (via || ""); if (!seen[k]) { seen[k] = 1; L.push({r:x.r, v:x.v, via:via}); } }
+  (FUT[d] || []).forEach(function(x){ if (!covered(d, x.v)) add(x, null); });
+  if (from >= 0 && RBY[d]) RBY[d].parts.forEach(function(i){ (FUT[i] || []).forEach(function(x){ if (!covered(i, x.v)) add(x, i); }); });
+  L.sort(function(a, b){ return a.r - b.r || a.v - b.v; });
+  L.forEach(function(x){
+    if (x.v > mx) {
+      var vs = []; if (x.via) L.forEach(function(y){ if (y.via && y.v === x.v && vs.indexOf(y.via) < 0) vs.push(y.via); });
+      out.push({v:x.v, r:x.r, c:C.totals[rar][h][x.v], k:(x.v === 7 && h < 7) ? (C.kyberCrystals[rar] || 0) : 0, via:x.via ? vs.join(", ") : undefined}); mx = x.v;
+    }
   });
   return out;
 }
 function icoImg(src, alt){ var i = el("img"); i.src = src; i.alt = alt; return i; }
 function needBadge(d, it){
   var icl = it.v === 0 && isIc(d), b = el("span", "vb " + (icl ? "vi" : "v" + it.v));
-  b.appendChild(document.createTextNode("(" + it.r + ") " + (icl ? "Iconic" : VARIANTS[it.v])));
+  b.appendChild(document.createTextNode("(" + it.r + ") " + (icl ? "Iconic" : VARIANTS[it.v]))); if (it.s && it.s.via) b.title = "for " + it.s.via;
   if (it.s) {
     b.appendChild(icoImg("../images/chips-128.png", "chips")); b.appendChild(document.createTextNode("(" + fmtN(it.s.c) + ")"));
     if (it.s.k) { b.appendChild(icoImg("../images/kyber_crystal-128.png", "Kyber crystals")); b.appendChild(document.createTextNode("[" + it.s.k + "]")); }
@@ -419,8 +428,16 @@ function card(d, vi, r, F){
   var l = el("span", "cl");
   l.appendChild(el("span", ok ? "yes" : "no", (ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : "not owned")) + (w ? " · " + w : "") + bpText(d))); b.appendChild(l);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
+  var vh = viaHint(d, ok); if (vh) b.appendChild(vh);
   b.onclick = function(){ toggle(d, "next"); };
   return b;
+}
+function viaHint(d, ok){
+  var V = VIA[d]; if (!V || ok) return null;
+  var x = (FUT[d] || []).filter(function(q){ return q.v > V.v; })[0]; if (!x) return null;
+  var C = CD(), rar = info(V.via)[1], s = null;
+  if (C && rar !== "Iconic" && C.totals[rar]) s = {c:C.totals[rar][V.v][x.v], k:(x.v === 7 && V.v < 7) ? (C.kyberCrystals[rar] || 0) : 0};
+  var w = el("div", "hint"); w.appendChild(document.createTextNode("Covered by " + V.via + " (" + V.code + ", " + VARIANTS[V.v] + "). Upgrade it: ")); w.appendChild(needBadge(V.via, {r:x.r, v:x.v, s:s})); return w;
 }
 function later(d, r, vi, F){
   var steps = upSteps(d, heldIdx(d)), sm = {}, seen = {}, L = [];
@@ -437,6 +454,7 @@ function chip(d, vi, key, r, F){
   var top = el("span", "ct"); top.appendChild(nameEl(d));
   var m = el("span", "cb"), w = where(d, true); if (ok) m.appendChild(el("span", "", "✓" + (w ? " " + w : ""))); else if (BP[d]) m.appendChild(el("span", "bpt", "BP")); m.appendChild(badge(vi, d)); top.appendChild(m); b.appendChild(top);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
+  var vh = viaHint(d, ok); if (vh) b.appendChild(vh);
   b.onclick = function(){ toggle(d, key); };
   return b;
 }
