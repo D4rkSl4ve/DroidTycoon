@@ -85,6 +85,10 @@ body.focus .sec.focusing .sh{display:none}
 .nb .mu{color:var(--mute)}.nb .dn{font-weight:700;margin-top:2px}
 .i22{font-size:22px;line-height:1;vertical-align:middle;margin-right:4px}
 .fl22{width:22px;height:22px;vertical-align:middle;margin-right:4px}
+.nb.wt{background:#0a2422;border:1px solid #1f7a63}
+.nb.wt .sbt{background:#14342f;border-color:#3ddc97}
+button.vb.pvb{background:var(--vb);color:var(--vt);border:1px solid transparent;font-size:.74rem;min-height:26px;padding:0 9px;border-radius:5px}
+button.vb.pvb.sel{box-shadow:0 0 0 2px var(--accent)}
 .sbt{padding:0 8px;min-height:26px;background:#5a1a1a;border-color:#d05555;font-size:.74rem;margin:0 3px 2px 0}
 .rw{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;width:100%;text-align:left;background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 6px;margin-top:3px;min-height:30px;font-size:.76rem;cursor:pointer;color:var(--ink)}
 .rw:hover{border-color:var(--accent)}
@@ -114,7 +118,7 @@ body.focus .sec.focusing .sh{display:none}
   <div id="hctr">
   <select id="gpath" aria-label="Path"></select>
   <span class="gst"><span class="gl">Rebirth</span><button id="gdn" aria-label="One fewer rebirth">−</button><b id="grb">0</b><button id="gup" aria-label="One more rebirth">+</button></span>
-  <button id="greset" class="greset" title="Reset the whole game: path, rebirths, base map, droids and traders">↺ Reset game</button>
+  <button id="greset" class="greset" title="Reset the whole game: clears every tab and starts the next Path">↺ Reset game</button>
   </div>
   <span class="rt" id="hrt"><button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button><span class="chip v" id="hv"></span></span>
 </header>
@@ -123,6 +127,7 @@ body.focus .sec.focusing .sh{display:none}
 <div id="fbar"><b>Sandcrawler</b><span class="mu">full height</span><button id="fexit" style="margin-left:auto">Exit focus</button></div>
 <div id="alerts">
 <div class="nb sl" id="nsell" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Safe to Sell">▴</button></div>
+<div class="nb wt" id="nwait" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Waiting to place">▴</button></div>
 <div class="nb mix" id="nmix" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Fusion, Chips and Kyber">▴</button></div>
 <div class="nb nf" id="nfind" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand the Find a Droid results">▴</button></div>
 </div>
@@ -131,7 +136,7 @@ body.focus .sec.focusing .sh{display:none}
 <div id="secs"></div>
 <div class="none" id="none" hidden>Pick a tool above to open it here.</div>
 </div>
-<div id="place" hidden><div class="ph"><b id="pt"></b><span id="pv"></span><span class="sp"></span><span id="pg" style="display:flex;gap:4px;flex-wrap:wrap"></span><button id="px" aria-label="Close" title="Close">✕</button></div><iframe id="pf" title="Place a droid on the Base Map"></iframe></div>
+<div id="place" hidden><div class="ph"><b id="pt"></b><span id="pv"></span><span class="sp"></span><span id="pg" style="display:flex;gap:4px;flex-wrap:wrap"></span><button id="px" aria-label="Close" title="Close">✕</button></div><div class="ph" id="pvr" hidden></div><iframe id="pf" title="Place a droid on the Base Map"></iframe></div>
 <script>
 ["data/droids.js", "data/versions.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
@@ -284,10 +289,10 @@ grBtn.addEventListener("click", function(){
     RESET_KEYS.forEach(function(k){ if (grBk[k] === null) localStorage.removeItem(k); else localStorage.setItem(k, grBk[k]); });
     localStorage.removeItem("tycoon.derived.v1"); clearTimeout(grT); grIdle(); gsync(); return;
   }
-  if (!grT) { grBtn.className = "greset arm"; grBtn.textContent = "Tap again: reset the whole game"; grT = setTimeout(grIdle, 5000); return; }
-  clearTimeout(grT); grBk = {}; RESET_KEYS.forEach(function(k){ grBk[k] = localStorage.getItem(k); }); var prevPath = gget().path;
-  gput({path:"1", rb:0}); setPart("pathGuide.v1", {path:"1", rb:0, owned:{}}); setPart("baseMap.v2", {slots:{}}); setPart("cantinaTraders.v1", {slots:[{},{},{},{}]});
-  localStorage.removeItem("tycoon.derived.v1"); if (prevPath !== "1") sandClear(prevPath); gsync();
+  if (!grT) { grBtn.className = "greset arm"; grBtn.textContent = "Tap again: reset and start Path " + ((parseInt(gget().path, 10) % 6) + 1); grT = setTimeout(grIdle, 5000); return; }
+  clearTimeout(grT); grBk = {}; RESET_KEYS.forEach(function(k){ grBk[k] = localStorage.getItem(k); }); var prevPath = gget().path, nextPath = String((parseInt(prevPath, 10) % 6) + 1);
+  gput({path:nextPath, rb:0}); setPart("pathGuide.v1", {path:nextPath, rb:0, owned:{}}); setPart("baseMap.v2", {slots:{}}); setPart("cantinaTraders.v1", {slots:[{},{},{},{}]});
+  localStorage.removeItem("tycoon.derived.v1"); sandClear(prevPath); gsync();
   grBtn.className = "greset undo"; grBtn.textContent = "↶ Undo reset"; grT = setTimeout(grIdle, 12000);
 });
 /* ---- keep the screen on ---- */
@@ -320,7 +325,7 @@ var FLASK22 = '<svg class="fl22" viewBox="0 0 24 24" aria-hidden="true"><path d=
 function fl22(){ var s = ce("span"); s.innerHTML = FLASK22; return s.firstChild; }
 function fw(id){ var t = byId(id); try { return t && t.loaded && t.frame.contentWindow; } catch (e) { return null; } }
 
-var BX = {sell:document.getElementById("nsell"), mix:document.getElementById("nmix"), find:document.getElementById("nfind")}, COLL = {sell:"ns", mix:"nx", find:"nc"};
+var BX = {sell:document.getElementById("nsell"), wait:document.getElementById("nwait"), mix:document.getElementById("nmix"), find:document.getElementById("nfind")}, COLL = {sell:"ns", wait:"nw", mix:"nx", find:"nc"};
 function boxBody(k){ var b = BX[k].querySelector(".tx"); b.innerHTML = ""; return b; }
 function tick(k){ BX[k].querySelector(".cv").textContent = st[COLL[k]] ? "▾" : "▴"; }
 Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener("click", function(){ st[COLL[k]] = !st[COLL[k]]; save(); renderAll(); }); });
@@ -333,6 +338,35 @@ document.addEventListener("keydown", function(e){ if (e.key === "Escape" && docu
 document.getElementById("fexit").addEventListener("click", function(){ setFocus(false); });
 function fixTop(){ document.documentElement.style.setProperty("--topH", Math.ceil(document.getElementById("top").getBoundingClientRect().height + 6) + "px"); }
 
+function sandReconcile(){
+  try {
+    var g = JSON.parse(localStorage.getItem("tycoon.game.v1")) || {}, P = String(g.path || "1");
+    var s = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {}; s.bought = s.bought || {}; s.seen = s.seen || {};
+    var sl = (JSON.parse(localStorage.getItem("baseMap.v2")) || {}).slots || {}, ow = (JSON.parse(localStorage.getItem("pathGuide.v1")) || {}).owned || {}, placed = {};
+    Object.keys(sl).forEach(function(c){ var x = sl[c]; if (x && x.d) placed[x.d] = (placed[x.d] || 0) + 1; });
+    Object.keys(ow).forEach(function(d){ placed[d] = (placed[d] || 0) + 1; });
+    var seen = s.seen[P] || {}, b = s.bought[P] || {}, ch = false;
+    Object.keys(placed).forEach(function(d){
+      var delta = placed[d] - (seen[d] || 0);
+      if (delta > 0 && b[d] !== undefined) { var a = (Array.isArray(b[d]) ? b[d].slice() : [b[d]]).sort(function(x, y){ return x - y; }); a.splice(0, Math.min(delta, a.length)); if (a.length) b[d] = a; else delete b[d]; ch = true; }
+    });
+    if (JSON.stringify(placed) !== JSON.stringify(seen)) { s.seen[P] = placed; ch = true; }
+    if (ch) { s.bought[P] = b; localStorage.setItem("sandcrawler.v1", JSON.stringify(s)); }
+  } catch (e) {}
+}
+function waitingList(){
+  var g = lsj("tycoon.game.v1"), P = String(g.path || "1"), b = (lsj("sandcrawler.v1").bought || {})[P] || {}, out = [];
+  Object.keys(b).forEach(function(d){ (Array.isArray(b[d]) ? b[d] : [b[d]]).slice().sort(function(x, y){ return x - y; }).forEach(function(v){ out.push({d:d, v:v}); }); });
+  out.sort(function(a, c){ return a.d.localeCompare(c.d) || a.v - c.v; }); return out;
+}
+function renderWait(){
+  var L = waitingList(), b = boxBody("wait"); BX.wait.hidden = !L.length; if (!L.length) return; tick("wait");
+  b.appendChild(icoI("images/sandcrawler_blueprint-128.png")); b.appendChild(ce("b", "", "Waiting to place"));
+  if (st.nw) { addt(b, " · " + L.length); return; }
+  addt(b, " · " + L.length + "  "); 
+  L.forEach(function(x){ var bt = ce("button", "sbt"); addt(bt, x.d + " "); bt.appendChild(bd(x.v, 0, x.d)); bt.title = "Tap to place it on the Base Map"; bt.onclick = function(){ placeOpen(x.d, x.v, "worker", true); }; b.appendChild(bt); });
+  addt(b, " tap a droid to place it", "mu");
+}
 function renderSell(){
   var DER = lsj("tycoon.derived.v1"), sl = lsj("baseMap.v2").slots || {}, L = [];
   (DER.sell || []).forEach(function(x){ var s = sl[x.code]; if (x.code && s && s.k === "crafted" && s.d === x.d) L.push(x); });
@@ -443,7 +477,7 @@ function renderFind(){
   if (!st.nc && M.length > shown.length) b.appendChild(ce("div", "mu", "…and " + (M.length - shown.length) + " more. Keep typing to narrow it."));
   if (wait && ftry++ < 8) setTimeout(renderFind, 600);
 }
-function renderAll(){ renderSell(); renderMix(); renderFind(); fixTop(); TOOLS.forEach(function(t){ if (t.vh && t.loaded) fit(t); }); }
+function renderAll(){ sandReconcile(); renderSell(); renderWait(); renderMix(); renderFind(); fixTop(); TOOLS.forEach(function(t){ if (t.vh && t.loaded) fit(t); }); }
 function pushFind(){
   ftry = 0; var q = gFind.value.trim(), b = fw("base"), p = fw("paths");
   try { if (b && b.baseFind) b.baseFind(q); } catch (e) {}
@@ -497,9 +531,18 @@ function placeChips(){
   PG.forEach(function(g){ var b = document.createElement("button"); b.textContent = g[1]; if (g[0] === PL.g) b.className = "on";
     b.onclick = function(){ PL.g = g[0]; placeChips(); try { PL.f.contentWindow.postMessage({type:"place-group", group:g[0]}, "*"); } catch (e) {} }; box.appendChild(b); });
 }
-function placeOpen(d, v, g){
+function placeOpen(d, v, g, pickVar){
   PL.d = d; PL.v = v; PL.g = g || "worker";
-  document.getElementById("pt").textContent = "Place " + d; var pv = document.getElementById("pv"); pv.innerHTML = ""; pv.appendChild(bd(v));
+  document.getElementById("pt").textContent = "Place " + d; var pv = document.getElementById("pv"); pv.innerHTML = ""; pv.appendChild(bd(v, 0, d));
+  var pvr = document.getElementById("pvr"); pvr.innerHTML = ""; pvr.hidden = !(pickVar && RARM[d] !== "Iconic");
+  if (!pvr.hidden) {
+    pvr.appendChild(ce("span", "mu", "Variant:"));
+    VN.forEach(function(nm, i){
+      var vb = ce("button", "vb v" + i + " pvb" + (i === v ? " sel" : ""), nm);
+      vb.onclick = function(){ PL.v = i; pv.innerHTML = ""; pv.appendChild(bd(i, 0, d)); Array.prototype.forEach.call(pvr.querySelectorAll(".pvb"), function(x, j){ x.classList.toggle("sel", j === i); }); try { PL.f.contentWindow.postMessage({type:"place-variant", v:i}, "*"); } catch (e) {} };
+      pvr.appendChild(vb);
+    });
+  }
   placeChips(); PL.el.hidden = false; placeTop();
   PL.f.src = "pages/base_map.html?place=1&group=" + encodeURIComponent(PL.g) + "&d=" + encodeURIComponent(d) + "&v=" + v + "&t=" + Date.now();
 }
