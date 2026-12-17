@@ -66,6 +66,7 @@ select{padding:2px 6px;min-height:28px;font-size:.82rem}
 .vi{--vb:#ffdf82;--vt:#2a1f00}
 .lt{display:flex;flex-wrap:nowrap;gap:3px;overflow-x:auto;scrollbar-width:none;margin-top:2px}.lt::-webkit-scrollbar{display:none}
 .lt .vb,.ul .vb{flex:none;display:inline-flex;align-items:center;gap:3px}.vb img{height:14px;width:auto;display:block}
+.cft{width:20px;height:20px;vertical-align:middle;cursor:help;flex:none}.tipd{position:fixed;z-index:30;background:#0a1020;border:1px solid #f0a02b;border-radius:8px;padding:6px 10px;line-height:1.7;max-width:360px;font-size:.74rem;color:var(--ink)}.tipd .lt{flex-wrap:wrap}
 .hint{margin-top:3px;padding:2px 6px;border-radius:5px;background:#2a1d3d;border:1px solid #6d4fc2;font-size:.66rem;color:#e0ccff;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .ul{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;font-size:.64rem;margin-top:2px;color:var(--mute)}.ul .vb{font-size:.64rem;padding:0 5px}
 .pk .cd{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.pk .cd b{min-width:92px;font-weight:700}
@@ -318,6 +319,46 @@ function stationNeeds(F){
 var FUT = {};
 function CD(){ return window.CHIPS_DATA || null; }
 function fmtN(n){ if (n < 1000) return String(n); if (n < 10000) return (Math.round(n / 100) / 10) + "k"; if (n < 1000000) return Math.round(n / 1000) + "k"; return (Math.round(n / 100000) / 10) + "M"; }
+function floorVars(d){ try { var s = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {}, b = (s.bought || {})[st.path]; if (!b || b[d] === undefined) return []; return (Array.isArray(b[d]) ? b[d].slice() : [b[d]]).sort(function(x, y){ return x - y; }); } catch (e) { return []; } }
+var TIPD = null;
+function tipShowAt(anchor, node){
+  if (!TIPD) { TIPD = el("div", "tipd"); TIPD.hidden = true; document.body.appendChild(TIPD); }
+  TIPD.innerHTML = ""; TIPD.appendChild(node); TIPD.hidden = false;
+  var r = anchor.getBoundingClientRect(), w = TIPD.offsetWidth, h = TIPD.offsetHeight, x = Math.min(Math.max(4, r.left), window.innerWidth - w - 4), y = r.bottom + 6;
+  if (y + h > window.innerHeight - 4) y = Math.max(4, r.top - h - 6); TIPD.style.left = x + "px"; TIPD.style.top = y + "px";
+}
+function craftTip(d){
+  var fl = floorVars(d), w = el("div"); w.appendChild(el("b", "", "Bought at the Sandcrawler: " + fl.map(function(v){ return isIc(d) && v === 0 ? "Iconic" : VARIANTS[v]; }).join(", ")));
+  w.appendChild(el("div", "mute", "Waiting to be crafted and placed."));
+  var ln = later(d, 0, 0, FUT); if (ln) { var l2 = el("div"); l2.appendChild(document.createTextNode("Needs: ")); l2.appendChild(ln); w.appendChild(l2); }
+  var ru = []; Object.keys(RBY).forEach(function(n){ if (RBY[n].parts.indexOf(d) >= 0) { var f = (FUT[n] || [])[0]; ru.push(n + (f ? " (" + f.r + ") " + VARIANTS[f.v] : "")); } });
+  if (ru.length) w.appendChild(el("div", "mute", "Also for the recipe: " + ru.join(", ")));
+  return w;
+}
+function craftIco(d){
+  var i = el("img", "cft"); i.src = "../images/crafting-128.png"; i.alt = "Bought at the Sandcrawler, waiting to be crafted and placed";
+  i.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") tipShowAt(i, craftTip(d)); });
+  i.addEventListener("pointerleave", function(){ if (TIPD) TIPD.hidden = true; });
+  i.addEventListener("click", function(e){ e.stopPropagation(); tipShowAt(i, craftTip(d)); });
+  return i;
+}
+document.addEventListener("click", function(){ if (TIPD) TIPD.hidden = true; });
+function sandReconcile(){
+  try {
+    var g = JSON.parse(localStorage.getItem("tycoon.game.v1")) || {}, P = String(g.path || "1");
+    var s = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {}; s.bought = s.bought || {}; s.seen = s.seen || {};
+    var sl = (JSON.parse(localStorage.getItem("baseMap.v2")) || {}).slots || {}, ow = (JSON.parse(localStorage.getItem("pathGuide.v1")) || {}).owned || {}, placed = {};
+    Object.keys(sl).forEach(function(c){ var x = sl[c]; if (x && x.d) placed[x.d] = (placed[x.d] || 0) + 1; });
+    Object.keys(ow).forEach(function(d){ placed[d] = (placed[d] || 0) + 1; });
+    var seen = s.seen[P] || {}, b = s.bought[P] || {}, ch = false;
+    Object.keys(placed).forEach(function(d){
+      var delta = placed[d] - (seen[d] || 0);
+      if (delta > 0 && b[d] !== undefined) { var a = (Array.isArray(b[d]) ? b[d].slice() : [b[d]]).sort(function(x, y){ return x - y; }); a.splice(0, Math.min(delta, a.length)); if (a.length) b[d] = a; else delete b[d]; ch = true; }
+    });
+    if (JSON.stringify(placed) !== JSON.stringify(seen)) { s.seen[P] = placed; ch = true; }
+    if (ch) { s.bought[P] = b; localStorage.setItem("sandcrawler.v1", JSON.stringify(s)); }
+  } catch (e) {}
+}
 function sandBought(d){ try { var s = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {}, b = (s.bought || {})[st.path]; if (!b || b[d] === undefined) return -1; var a = Array.isArray(b[d]) ? b[d] : [b[d]], h = -1; a.forEach(function(v){ if (v > h) h = v; }); return h; } catch (e) { return -1; } }
 function heldIdx(d){ var h = sandBought(d), b = best(d); if (b && b.v > h) h = b.v; if (st.owned[d] !== undefined && st.owned[d] > h) h = st.owned[d]; (BP[d] || []).forEach(function(c){ if (c.v > h) h = c.v; }); return h; }
 function upSteps(d, from){
@@ -426,9 +467,10 @@ function card(d, vi, r, F){
   var need = badge(vi, d); need.classList.add("big"); ch.appendChild(need); ch.appendChild(el("span", "sp"));
   var m = el("span", "cm"); m.appendChild(el("span", "c " + inf[0], inf[0])); m.appendChild(el("span", "r", inf[1])); ch.appendChild(m); b.appendChild(ch);
   var l = el("span", "cl");
-  l.appendChild(el("span", ok ? "yes" : "no", (ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : "not owned")) + (w ? " · " + w : "") + bpText(d))); b.appendChild(l);
+  l.appendChild(el("span", ok ? "yes" : "no", (ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : (floorVars(d).length ? "bought · craft and place" : "not owned"))) + (w ? " · " + w : "") + bpText(d))); b.appendChild(l);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
   var vh = viaHint(d, ok); if (vh) b.appendChild(vh);
+  if (!ok && floorVars(d).length) ch.insertBefore(craftIco(d), ch.querySelector(".sp"));
   b.onclick = function(){ toggle(d, "next"); };
   return b;
 }
@@ -452,7 +494,7 @@ function later(d, r, vi, F){
 function chip(d, vi, key, r, F){
   var inf = info(d), ok = covered(d, vi), b = el("button", "chip " + inf[1] + (ok ? " ok" : "")); b.title = d + " (" + inf[0] + ", " + inf[1] + ")";
   var top = el("span", "ct"); top.appendChild(nameEl(d));
-  var m = el("span", "cb"), w = where(d, true); if (ok) m.appendChild(el("span", "", "✓" + (w ? " " + w : ""))); else if (BP[d]) m.appendChild(el("span", "bpt", "BP")); m.appendChild(badge(vi, d)); top.appendChild(m); b.appendChild(top);
+  var m = el("span", "cb"), w = where(d, true); if (ok) m.appendChild(el("span", "", "✓" + (w ? " " + w : ""))); else if (BP[d]) m.appendChild(el("span", "bpt", "BP")); if (!ok && floorVars(d).length) m.appendChild(craftIco(d)); m.appendChild(badge(vi, d)); top.appendChild(m); b.appendChild(top);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
   var vh = viaHint(d, ok); if (vh) b.appendChild(vh);
   b.onclick = function(){ toggle(d, key); };
@@ -460,6 +502,7 @@ function chip(d, vi, key, r, F){
 }
 
 function render(){
+  sandReconcile();
   if (!Object.keys(D.reqs).length) { $("next").textContent = "Couldn’t load ../data/paths_data.js."; return; }
   loadBase();
   if (st.rb < 50) srArm = false;

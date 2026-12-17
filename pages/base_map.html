@@ -218,7 +218,7 @@ function tipShow(t, code){
 function placeOk(code){ var k = ALL[code].k; return k !== "craft" && (k !== "protocol" || CLS[PLACE.d] === "Protocol"); }
 function placeDo(code){ fill(code, PLACE.d, VARIANTS[PLACE.v]); pcode = null; try { window.parent.postMessage({type:"placed", d:PLACE.d, code:code}, "*"); } catch (e) {} render(); }
 function placeClick(code){ if (!placeOk(code)) return; if (data.slots[code] && data.slots[code].d) { pcode = code; render(); return; } placeDo(code); }
-window.addEventListener("message", function(e){ var m = e.data; if (PLACE && m && m.type === "place-group") { PLACE.group = m.group; pcode = null; render(); } });
+window.addEventListener("message", function(e){ var m = e.data; if (PLACE && m && m.type === "place-group") { PLACE.group = m.group; pcode = null; render(); } else if (PLACE && m && m.type === "place-variant") { PLACE.v = m.v | 0; pcode = null; render(); } });
 window.baseFind = function(q){ qv = q || ""; var h = search(); if (h && h.length) { var g = ALL[h[0]].group, o = openSet(); if (!o[g]) showGroup(g); } render(); };
 var FOCUS_VAR = null, SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
 var ALIAS = {cyber:"kyber", kiber:"kyber", kibber:"kyber", bescar:"beskar", besker:"beskar", baskar:"beskar", normal:"default", base:"default", regular:"default"};
