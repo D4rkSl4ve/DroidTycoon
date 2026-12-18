@@ -67,9 +67,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #notice .tx{flex:1;min-width:0}#notice .cv{border:0;background:none;font-size:1rem;padding:0 2px;line-height:1}
 #notice .ln{margin-top:1px}#notice .mu{color:var(--mute)}#notice .dim{opacity:.5}
 #alerts{max-height:42vh;overflow:auto}
-#fbar{display:none;align-items:center;gap:8px;padding:2px 4px}
+#fbar{display:none;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 10px;padding:2px 4px}
+#fbar .fl{display:flex;justify-content:flex-start}#fbar #fexit{min-height:28px;padding:0 12px;font-size:.78rem}
+#ftabs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;justify-content:center}
+#ftabs button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:700}
+#fr{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:620px){body.focus #fbar{display:flex!important;flex-wrap:wrap;justify-content:center}#fr{justify-content:center}}
 body.focus #row1,body.focus #row2,body.focus #alerts,body.focus #hmeta{display:none}
-body.focus #fbar{display:flex}
+body.focus #fbar{display:grid}
 body.focus .sec:not(.focusing){display:none}
 body.focus .sec.focusing .sh{display:none}
 .nb.mix{background:var(--panel);border:1px solid #2a3a5c}.sgs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
@@ -124,7 +129,7 @@ button.vb.pvb.sel{box-shadow:0 0 0 2px var(--accent)}
 </header>
 <div id="row2"><div class="tools" id="tools"></div>
   <span class="gq"><span aria-hidden="true">🔎</span><input id="gfind" type="text" placeholder="Find a Droid" list="gdl" autocomplete="off" aria-label="Find a Droid"><button id="gmic" title="Say a droid name" aria-label="Say a droid name">🎤</button><button id="gfc" title="Clear search" aria-label="Clear search">🗑️</button></span></div>
-<div id="fbar"><b>Sandcrawler</b><span class="mu">full height</span><button id="fexit" style="margin-left:auto">Exit focus</button></div>
+<div id="fbar"><div class="fl"><button id="fexit" title="Leave focus (Esc)">Exit focus</button></div><div id="ftabs"></div><div id="fr"></div></div>
 <div id="alerts">
 <div class="nb sl" id="nsell" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Safe to Sell">▴</button></div>
 <div class="nb wt" id="nwait" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Waiting to place">▴</button></div>
@@ -163,7 +168,7 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e
   ids.forEach(function(id){ if (o.indexOf(id) < 0) o.push(id); }); st.order = o;
 })();
 function byId(id){ return TOOLS.filter(function(t){ return t.id === id; })[0]; }
-function applyOrder(){ st.order.forEach(function(id, i){ var t = byId(id); t.btn.style.order = i; if (t.sec) t.sec.style.order = i; }); }
+function applyOrder(){ st.order.forEach(function(id, i){ var t = byId(id); t.btn.style.order = i; if (t.sec) t.sec.style.order = i; var fb = document.querySelector("#ftabs [data-id=\"" + id + "\"]"); if (fb) fb.style.order = i; }); }
 function moveTool(t, to){
   var from = st.order.indexOf(t.id); if (from === to || to < 0 || to >= st.order.length) return;
   st.order.splice(from, 1); st.order.splice(to, 0, t.id); applyOrder();
@@ -209,7 +214,7 @@ var toolsEl = document.getElementById("tools"), secsEl = document.getElementById
 
 function fit(t){
   var f = t.frame;
-  if (t.vh) { f.style.height = Math.max(380, window.innerHeight - Math.ceil(document.getElementById("top").getBoundingClientRect().height) - (document.body.classList.contains("focus") ? 18 : 56)) + "px"; return; }
+  if (t.vh || FOCUSED === t) { f.style.height = Math.max(380, window.innerHeight - Math.ceil(document.getElementById("top").getBoundingClientRect().height) - (document.body.classList.contains("focus") ? 18 : 56)) + "px"; return; }
   if (t.h && !st.big[t.id]) { f.style.height = t.h + "px"; return; }
   try {
     var d = f.contentDocument; if (!d || !d.body) throw 0;
@@ -250,8 +255,8 @@ TOOLS.forEach(function(t){
     ex.addEventListener("click", function(){ st.big[t.id] = !st.big[t.id]; save(); fit(t); });
     head.appendChild(ex);
   }
-  if (t.vh) {
-    var fb = document.createElement("button"); fb.className = "sb"; fb.textContent = "⛶"; fb.title = "Focus: use the whole screen for this tab"; fb.setAttribute("aria-label", "Focus " + t.name);
+  {
+    var fb = document.createElement("button"); fb.className = "sb"; fb.textContent = "⛶"; fb.title = "Focus: use the whole screen for this tab (Esc to leave)"; fb.setAttribute("aria-label", "Focus " + t.name);
     fb.addEventListener("click", function(){ setFocus(true, t); }); head.appendChild(fb);
   }
   var a = document.createElement("a"); a.className = "sb"; a.textContent = "↗"; a.title = "Open standalone"; a.setAttribute("aria-label", "Open " + t.name + " standalone");
@@ -329,11 +334,33 @@ var BX = {sell:document.getElementById("nsell"), wait:document.getElementById("n
 function boxBody(k){ var b = BX[k].querySelector(".tx"); b.innerHTML = ""; return b; }
 function tick(k){ BX[k].querySelector(".cv").textContent = st[COLL[k]] ? "▾" : "▴"; }
 Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener("click", function(){ st[COLL[k]] = !st[COLL[k]]; save(); renderAll(); }); });
-var FOCUSED = null;
-function setFocus(on, t){
-  FOCUSED = on ? t : FOCUSED; document.body.classList.toggle("focus", on); if (FOCUSED) FOCUSED.sec.classList.toggle("focusing", on);
-  if (!on) FOCUSED = null; fixTop(); TOOLS.forEach(function(x){ if (x.vh && x.loaded) fit(x); }); if (on) window.scrollTo(0, 0);
+/* ---- Focus: any tab can use the whole screen. The bar keeps the tabs (middle), and Path, Rebirth and Awake (right). ---- */
+var FOCUSED = null, gstEl = document.querySelector("#hctr .gst"), hctrEl = document.getElementById("hctr"), hrtEl = document.getElementById("hrt");
+function focusMove(on){
+  var r = document.getElementById("fr");
+  if (on) { r.appendChild(gPath); r.appendChild(gstEl); r.appendChild(awakeBtn); }
+  else { hctrEl.insertBefore(gstEl, grBtn); hctrEl.insertBefore(gPath, gstEl); hrtEl.insertBefore(awakeBtn, hrtEl.firstChild); }
 }
+function focusTabs(){
+  Array.prototype.forEach.call(document.querySelectorAll("#ftabs button"), function(b){ b.classList.toggle("on", !!FOCUSED && b.getAttribute("data-id") === FOCUSED.id); });
+}
+function setFocus(on, t){
+  var prev = FOCUSED, was = document.body.classList.contains("focus");
+  if (prev && prev.sec) prev.sec.classList.remove("focusing");
+  if (on && t) { if (!st.open[t.id]) { st.open[t.id] = true; save(); } show(t); FOCUSED = t; t.sec.classList.add("focusing"); } else FOCUSED = null;
+  document.body.classList.toggle("focus", !!(on && t));
+  if (on && t && !was) focusMove(true); else if (!(on && t) && was) focusMove(false);
+  focusTabs(); fixTop();
+  if (prev && prev !== FOCUSED && prev.loaded) fit(prev);
+  if (FOCUSED && FOCUSED.loaded) fit(FOCUSED);
+  TOOLS.forEach(function(x){ if (x.vh && x.loaded && x !== FOCUSED) fit(x); });
+  if (on && t) window.scrollTo(0, 0);
+}
+(function(){
+  var ft = document.getElementById("ftabs");
+  st.order.forEach(function(id){ var t = byId(id); if (!t || t.soon) return; var b = document.createElement("button"); b.textContent = t.name; b.setAttribute("data-id", t.id); b.addEventListener("click", function(){ setFocus(true, t); }); ft.appendChild(b); });
+  applyOrder();
+})();
 document.addEventListener("keydown", function(e){ if (e.key === "Escape" && document.body.classList.contains("focus")) setFocus(false); });
 document.getElementById("fexit").addEventListener("click", function(){ setFocus(false); });
 function fixTop(){ document.documentElement.style.setProperty("--topH", Math.ceil(document.getElementById("top").getBoundingClientRect().height + 6) + "px"); }
@@ -477,7 +504,7 @@ function renderFind(){
   if (!st.nc && M.length > shown.length) b.appendChild(ce("div", "mu", "…and " + (M.length - shown.length) + " more. Keep typing to narrow it."));
   if (wait && ftry++ < 8) setTimeout(renderFind, 600);
 }
-function renderAll(){ sandReconcile(); renderSell(); renderWait(); renderMix(); renderFind(); fixTop(); TOOLS.forEach(function(t){ if (t.vh && t.loaded) fit(t); }); }
+function renderAll(){ sandReconcile(); renderSell(); renderWait(); renderMix(); renderFind(); fixTop(); TOOLS.forEach(function(t){ if ((t.vh || t === FOCUSED) && t.loaded) fit(t); }); }
 function pushFind(){
   ftry = 0; var q = gFind.value.trim(), b = fw("base"), p = fw("paths");
   try { if (b && b.baseFind) b.baseFind(q); } catch (e) {}
@@ -488,7 +515,7 @@ function pushFind(){
 gFind.addEventListener("input", pushFind);
 document.getElementById("gfc").addEventListener("click", function(){ gFind.value = ""; pushFind(); gFind.focus(); });
 window.addEventListener("storage", function(){ setTimeout(renderAll, 200); });
-window.addEventListener("resize", function(){ fixTop(); TOOLS.forEach(function(t){ if (t.vh && t.loaded) fit(t); }); });
+window.addEventListener("resize", function(){ fixTop(); TOOLS.forEach(function(t){ if ((t.vh || t === FOCUSED) && t.loaded) fit(t); }); });
 
 /* ---- voice: say a droid name ---- */
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false, mic = document.getElementById("gmic");
