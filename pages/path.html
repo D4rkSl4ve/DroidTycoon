@@ -122,6 +122,31 @@ summary{cursor:pointer;color:var(--mute);padding:2px 0}
 #reset.undo,#preset.undo{background:#12304a;border-color:var(--accent)}
 body.emb .gctl,body.emb #preset,body.emb .qw,body.emb .sellbar,body.emb .fusbar{display:none}
 .ps{flex:1 1 200px;min-width:0;min-height:30px;background:#0a1020;border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:2px 6px;font-size:.8rem}
+
+.vbar{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:2px 0 4px;font-size:.72rem;color:var(--mute)}
+.vbar .seg{display:flex;gap:3px}.vbar .seg button{min-height:24px;padding:0 9px;font-size:.72rem}
+.vbar .seg button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:700}
+#later{column-gap:12px}
+.rw{container-type:inline-size;break-inside:avoid}
+@media (min-width:621px){@container (max-width:430px){.rw .row{grid-template-columns:48px minmax(0,1fr)}.rw .row .rn{grid-row:1/span 3}}}
+body.dc .row{padding:1px 0;gap:3px}
+body.dc .chip{padding:1px 5px}
+body.dc .chip .cn{font-size:.7rem}
+body.dc .ct .vb{font-size:.66rem;padding:0 6px}
+body.dc .rn{font-size:.78rem}body.dc .rn small{font-size:.58rem}
+body.dc .lt{margin-top:1px}body.dc .lt .vb{font-size:.58rem;padding:0 4px}
+body.dc .next{padding:4px}
+body.dc .cards{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px}
+body.dc .card{padding:2px 6px}
+body.dc .card .cl{font-size:.64rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+body.dc .ch .vb.big{font-size:.74rem;padding:0 6px}
+body.dc .go{min-height:28px;margin-top:4px}
+#nova{margin-top:8px;padding:4px 8px;background:#1c1a0c;border:1px solid #6b5a1c;border-radius:6px}
+#nova[hidden]{display:none}
+#nova .t{color:#ffdf82;font-size:.76rem;margin-bottom:3px}
+#nova .cs{display:flex;flex-wrap:wrap;gap:4px}
+#nova .ic{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #6b5a1c;border-radius:6px;padding:0 8px;min-height:26px;background:var(--panel);color:var(--ink);font-weight:600;font-size:.78rem}
+#nova .ic.got{border-color:#3ddc97;background:#123d28}
 </style>
 </head>
 <body>
@@ -139,7 +164,9 @@ body.emb .gctl,body.emb #preset,body.emb .qw,body.emb .sellbar,body.emb .fusbar{
 <div class="fusbar" id="fus" hidden></div>
 <details id="own"><summary id="osum"></summary><div class="olist" id="olist"></div></details>
 <section class="next" id="next"></section>
+<div class="vbar" id="vbar"><span>Later rebirths</span><span>Columns</span><span class="seg" id="vcols"></span><span>Rows</span><span class="seg" id="vdens"></span></div>
 <div id="later"></div>
+<div id="nova" hidden></div>
 </div>
 <script>
 ["../data/paths_data.js","../data/credits_data.js","../data/droids.js","../data/fusion_data.js","../data/chips_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
@@ -467,7 +494,7 @@ function card(d, vi, r, F){
   var need = badge(vi, d); need.classList.add("big"); ch.appendChild(need); ch.appendChild(el("span", "sp"));
   var m = el("span", "cm"); m.appendChild(el("span", "c " + inf[0], inf[0])); m.appendChild(el("span", "r", inf[1])); ch.appendChild(m); b.appendChild(ch);
   var l = el("span", "cl");
-  l.appendChild(el("span", ok ? "yes" : "no", (ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : (floorVars(d).length ? "bought · craft and place" : "not owned"))) + (w ? " · " + w : "") + bpText(d))); b.appendChild(l);
+  l.appendChild(el("span", ok ? "yes" : "no", (ok ? "✓ have " + VARIANTS[h] : (h !== undefined ? "have " + VARIANTS[h] : (floorVars(d).length ? "bought · craft and place" : "not owned"))) + (w ? " · " + w : "") + bpText(d))); if (VIEW.dens === "c") ch.insertBefore(l, ch.querySelector(".sp")); else b.appendChild(l);
   var lt = later(d, r, vi, F); if (lt) b.appendChild(lt);
   var vh = viaHint(d, ok); if (vh) b.appendChild(vh);
   if (!ok && floorVars(d).length) ch.insertBefore(craftIco(d), ch.querySelector(".sp"));
@@ -581,9 +608,9 @@ function render(){
     row.appendChild(rn);
     reqs(k).forEach(function(q){ row.appendChild(chip(q[0], q[1], key, k, F)); });
     if (pick && pick.key === key) row.appendChild(picker(pick.d));
-    lt.appendChild(row);
+    var rw = el("div", "rw"); rw.appendChild(row); lt.appendChild(rw);
   })(k);
-  renderSearch();
+  renderSearch(); applyView(); novaDraw();
   try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near}, need:stationNeeds(F), costs:costTotals()})); } catch (e) {}
 }
 
@@ -654,6 +681,44 @@ window.addEventListener("message", function(ev){
   var m = ev.data; if (!m || m.type !== "placed") return;
   delete st.owned[m.d]; pend = null; pick = null; save(); render();
 });
+/* ---- view options: columns and row density (own key, so game resets never touch it) ---- */
+var VKEY = "pathGuide.view.v1", VIEW = {cols:0, dens:"n"};
+try { var vv = JSON.parse(localStorage.getItem(VKEY)); if (vv) { VIEW.cols = vv.cols | 0; VIEW.dens = vv.dens === "c" ? "c" : "n"; } } catch (e) {}
+function viewCols(){ if (VIEW.cols) return VIEW.cols; var W = $("later").clientWidth || window.innerWidth; return W >= 1300 ? 3 : W >= 860 ? 2 : 1; }
+function applyView(){
+  document.body.classList.toggle("dc", VIEW.dens === "c");
+  $("later").style.columnCount = (window.matchMedia && window.matchMedia("(max-width:620px)").matches) ? 1 : viewCols();
+  Array.prototype.forEach.call($("vcols").children, function(b){ b.className = String(b.getAttribute("data-c")) === String(VIEW.cols) ? "on" : ""; });
+  Array.prototype.forEach.call($("vdens").children, function(b){ b.className = b.getAttribute("data-d") === VIEW.dens ? "on" : ""; });
+}
+function saveView(){ try { localStorage.setItem(VKEY, JSON.stringify(VIEW)); } catch (e) {} }
+[["Auto", 0], ["1", 1], ["2", 2], ["3", 3]].forEach(function(c){ var b = el("button", "", c[0]); b.setAttribute("data-c", c[1]); b.onclick = function(){ VIEW.cols = c[1]; saveView(); applyView(); }; $("vcols").appendChild(b); });
+[["Comfortable", "n"], ["Compact", "c"]].forEach(function(c){ var b = el("button", "", c[0]); b.setAttribute("data-d", c[1]); b.onclick = function(){ VIEW.dens = c[1]; saveView(); render(); }; $("vdens").appendChild(b); });
+window.addEventListener("resize", applyView);
+
+/* ---- Nova Shop strip: Iconic droids can be bought at any moment ---- */
+var ICON_FIRST = ["R2-D2", "BB-8", "CB-23", "Chopper", "Scourge Prime", "C-3P0"], ICONIC = [];
+(window.BASE_DROIDS || []).forEach(function(d){ if (d.Rarity === "Iconic" && ICONIC.indexOf(d["Droid Name"]) < 0) ICONIC.push(d["Droid Name"]); });
+ICONIC.sort(function(a, b){ var x = ICON_FIRST.indexOf(a), y = ICON_FIRST.indexOf(b); x = x < 0 ? 99 : x; y = y < 0 ? 99 : y; return x - y || a.localeCompare(b); });
+function setSandBought(d, arr){
+  try {
+    var s = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {}; s.bought = s.bought || {}; s.bought[st.path] = s.bought[st.path] || {};
+    if (!arr.length) delete s.bought[st.path][d]; else s.bought[st.path][d] = arr;
+    localStorage.setItem("sandcrawler.v1", JSON.stringify(s));
+  } catch (e) {}
+}
+function novaDraw(){
+  var box = $("nova"); box.innerHTML = ""; if (!ICONIC.length) { box.hidden = true; return; }
+  var any = false, cs = el("div", "cs");
+  ICONIC.forEach(function(d){
+    if (BMS && Object.keys(BMS).some(function(c){ return BMS[c] && BMS[c].d === d; }) || st.owned[d] !== undefined) return;
+    any = true; var got = sandBought(d) >= 0, c = el("button", "ic" + (got ? " got" : ""), "🛒 " + d + (got ? " ✓" : "")); c.title = got ? "Missing Droid" : "Acquired";
+    c.onclick = function(){ setSandBought(d, got ? [] : [0]); render(); };
+    cs.appendChild(c);
+  });
+  box.hidden = !any; if (!any) return;
+  box.appendChild(el("div", "t", "Iconic droids can be purchased at Nova Shop for 1M Credits.")); box.appendChild(cs);
+}
 render();
 </script>
 </body>

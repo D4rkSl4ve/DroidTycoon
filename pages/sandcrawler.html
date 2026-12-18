@@ -211,7 +211,7 @@ function render(){
   var idx = 0; if (!q) { while (idx < rows.length && firstRb(rows[idx]) < from) idx++; }
   var win = rows.slice(idx, idx + cap * cols); lastView = {rows:rows, idx:idx, cap:cap, cols:cols, shown:win.length};
   list.innerHTML = ""; list.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
-  if (!win.length) list.appendChild(el("div", "empty", q ? "No droid matching that." : "Nothing to show here. Try a later start, or more rarities."));
+  if (!win.length) list.appendChild(el("div", "empty", q ? "No droid matching that." : (!S.f.rar.length ? "No rarity selected. Pick one or more rarities, or press All." : "Nothing to show here. Try a later start, or more rarities.")));
   for (var c = 0; c < cols; c++) {
     var chunk = win.slice(c * cap, (c + 1) * cap); if (!chunk.length) continue;
     var colEl = el("div"); var hd = el("div", "colh"); hd.innerHTML = "Rebirth <b>" + firstRb(chunk[0]) + " &ndash; " + firstRb(chunk[chunk.length - 1]) + "</b>"; colEl.appendChild(hd);
@@ -363,7 +363,7 @@ $("bThis").onclick = function(){ loadS(); S.f.next = false; saveS(); render(); }
 $("bNext").onclick = function(){ loadS(); S.f.next = true; if (S.f.from == null) S.f.from = 1; saveS(); render(); };
 $("hide").onclick = function(){ loadS(); S.f.hide = !S.f.hide; saveS(); render(); };
 ["All"].concat(RARS).forEach(function(r){ var b = el("button", "rc", r); b.setAttribute("data-r", r); if (r !== "All") b.style.setProperty("--c", RC[r]); else b.style.setProperty("--c", "#2bb3f0");
-  b.onclick = function(){ loadS(); if (r === "All") S.f.rar = RARS.slice(); else { var i = S.f.rar.indexOf(r); if (i >= 0) S.f.rar.splice(i, 1); else S.f.rar.push(r); } saveS(); render(); }; $("rar").appendChild(b); });
+  b.onclick = function(){ loadS(); if (r === "All") S.f.rar = (S.f.rar.length === RARS.length) ? [] : RARS.slice(); else { var i = S.f.rar.indexOf(r); if (i >= 0) S.f.rar.splice(i, 1); else S.f.rar.push(r); } saveS(); render(); }; $("rar").appendChild(b); });
 [["Auto", 0], ["1", 1], ["2", 2], ["3", 3]].forEach(function(c){ var b = el("button", "", c[0]); b.setAttribute("data-c", c[1]); b.onclick = function(){ loadS(); S.f.cols = c[1]; saveS(); render(); }; $("cols").appendChild(b); });
 [["Comfortable", "n"], ["Compact", "c"]].forEach(function(c){ var b = el("button", "", c[0]); b.setAttribute("data-d", c[1]); b.onclick = function(){ loadS(); S.f.dens = c[1]; saveS(); render(); }; $("dens").appendChild(b); });
 window.sandFind = function(s){ q = nrm(s); render(); };
