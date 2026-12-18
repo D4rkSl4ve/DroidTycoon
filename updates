@@ -1,5 +1,12 @@
 2026-12-15 next set of instructions:
-----still needs to be processed: 2026-12-16 1150----
+
+
+----still needs to be processed: 
+I like the new changes and updates; let's have them ready for the next commit.
+At the Sandcrawler, the default is Rarity ALL to show, which is great. Can you make it that if I press ALL, and they are ALL selected, to DESELECT them ALL, so I can then chose the rarity/rarities that I want?  So the ALL button has the same effect as the other buttons, meaning, if I press any of the other they select/deselect that specific one. I think that would be a nice feature. No need for preview if that is possible, if it can, let's implement it on the next commmit.
+
+
+----2026-12-16 1150----
 I like what you have done. The following need to be adjusted or fixed.
 At any time in the game, if I press the Reset game at the top, after the confirmation, all tabs must be cleared, and the next path should be set for all tabs.
 At the Sandcrawler, I like the 1/2 when I purchase a droid that I may need multiple, but I need you to take into consideration that if a droid was purchased, and is needed for future Fusion Recipe, then that droid counts towards that, no need to show 1/2 or 2/2, as me seeing the 1/2 may make me buy a 2nd one, and I really don't need a second one, but to use that one for future Fusion Receipe within that same Path. For testing purpose, at Sandcrawler I have Path 1 selected, and I have purchased the first 9 droids, all Default, and I am seeing multiple of them showing 1/2 or 1/3. Then I searched why it's requesting 2 Pit for example, and I can only think it's because Pit is needed for 1, and Pit is needed for a Fusion Recipe for a RO-TOR, which is needed for 46. We need to take into consideration that I really don't need 2x Pit, but need to see the Fusion icon next to Pit to show me that it will be used for a future Fusion Recipe within that Path. When I hover over the Fusion icon, it would be nice to see the droid that it will create, what rebirth it is needed for, and what variant. Same with noticed A-LT; needed for 3,6,36 in multiple variants, so obviously the 1 purchased can be upgraded via chips, but it is also needed for a Fusion Recipe for a SKM-MR at 41; but 2 are needed, not 3; as again, the one that is built into the Fusion Recipe would count towards the plan A-LT needed at 3,6,36; I would need for that SKM-MR to be Kyber to count for 36, even though 41 needs a SKM-MR Stellar, I would have to upgrade to Kyber for 36. Get how they work?
