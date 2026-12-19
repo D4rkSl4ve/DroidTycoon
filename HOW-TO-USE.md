@@ -1,0 +1,154 @@
+# How to Use the Droid Tycoon Helper
+
+A plain-language guide to the site: what it is for, what each page does, and what to tap as you play.
+
+---
+
+## 1. What this project is
+
+You play **Star Wars Droid Tycoon** in Fortnite. The game has a lot to keep track of: six Paths, 50 rebirths each, droids with eight variants, chip costs, fusions and a base full of stations.
+
+This site is your **notebook and planner**. You tell it three things:
+
+1. **Which Path and rebirth you are on.**
+2. **Which droids you own** and which variant each one is.
+3. **Where each droid sits in your base.**
+
+From that, it works out what to buy, what you can sell, what you still need for the next rebirths, and what it will cost in chips and Kyber crystals. It never plays the game for you. You enter what happens in the game, and it does the math.
+
+Everything is saved in your own browser. The tablet and the PC each keep their own copy, so use the same device or enter things on both.
+
+---
+
+## 2. The big picture: how the pages work together
+
+The home page (the **hub**) holds every page as a tab. The pages share what they know:
+
+- You mark droids as owned in the **Path Guide**.
+- You place droids on the **Base Map**.
+- You buy droids at the **Sandcrawler** (or the Iconic strip).
+- The hub's **notices** then tell you what to do next: *Safe to Sell*, *Waiting to place*, and the *Fusion / Chips / Kyber* totals.
+
+Change something in one page and the others update.
+
+---
+
+## 3. The hub (home page)
+
+**Top bar**
+- **Path:** pick the Path you are on (1 to 6).
+- **Rebirth − / +:** set the rebirth you are on.
+- **Reset game:** use this when you do a **Super Rebirth**. It clears every tab and starts the next Path. The Path after 6 goes back to 1. It cannot be undone, so only tap it when you really have rebirthed.
+- **☀ Awake:** keeps the screen from turning off while you play.
+
+**Tabs:** Cantina Traders, Droidex, Mission Alert, Path Guide, Base Map, Sandcrawler. Open the ones you want. Each tab has buttons to expand it, open it on its own, close it and **⛶ Focus**.
+
+**⛶ Focus:** one tab takes the whole screen. The bar shows your tabs in the middle so you can switch, and Path, Rebirth and Awake stay on the right. **Exit focus** (or the Esc key) goes back.
+
+**Find a Droid:** type or use the mic, and it shows where that droid is in the Path Guide and on the Base Map. Tap a result to open that tab.
+
+**Notices** (tap the small arrow on one to collapse it)
+- **Safe to sell:** crafted droids in your base that your plan no longer needs. Sell one in the game, then **tap it here** to take it out of your base. An **Undo** button stays for a short time in case you tapped by mistake.
+- **Waiting to place:** droids you have bought but not put in your base yet. Tap one, choose the variant, the area and the station.
+- **Fusion / Chips / Kyber:** how many fusions, chips and Kyber crystals your plan needs.
+- **Find results:** the results of your last search.
+
+---
+
+## 4. What each page does
+
+### Path Guide
+Your plan. It shows **what you need for the next rebirth**, then a **window of later rebirths** so you can plan ahead. Each droid shows the variant needed, the chip and crystal cost to get there, and whether you already own it (green).
+
+- **Tap a droid** to open a small picker where you mark what you own and choose its variant.
+- **Window from rebirth − / +, Prev, Next:** move through the rebirths.
+- **🎯 Follow my rebirth:** starts the window at your next rebirth. It turns off when you move the window yourself, and tapping it turns it back on.
+- **Ruler (0 to 50):** the blue bar shows what you are looking at and the yellow marker shows where you are. Tap or drag it to jump.
+- **Columns (Auto, 1, 2, 3)** and **Rows (Comfortable, Compact):** change how much fits on the screen.
+- **Per column / Fit:** Fit works out how many rows fit your screen. Move the slider for a number you choose.
+- **Iconic strip (bottom):** see the Nova Shop section below.
+
+### Base Map
+A picture of your base with every area: **Worker, Fusion, Companion, Astromech, Battle and the three Lounges**.
+
+- **Tap a tile** to put a droid in that spot or change what is there.
+- **Layout: Rows / Free.** In **Free**, drag an area by its **⠿** grip anywhere on the screen. Areas never overlap. Turn an area off and its space stays free so you can put another area there. **Reset layout** puts everything back.
+- Droids you have **bought but not placed** appear in the hub under *Waiting to place*. Placing one removes it from that list.
+- **Iconic strip (bottom):** see the Nova Shop section below.
+
+### Sandcrawler
+Your **shopping list** for the Sandcrawler. It shows the droids you will want to buy, in the window of rebirths you choose, as a list that fits the screen.
+
+- **Window from / to and the ruler:** pick the stretch of rebirths to look at.
+- **Rarity buttons:** tap one to turn that rarity on or off. **All** selects everything, and tapping it again clears everything so you can pick just the ones you want.
+- **Columns, Rows, Hide bought:** control the layout and hide what you have already bought.
+- **Tap a droid's cart** to mark it as bought. It then counts as owned for costs and goes to *Waiting to place*.
+
+### Cantina Traders
+Keeps track of **what the four Cantina traders are selling right now**, so you can spot a droid you need.
+
+- Tap a trader's **🎤** and say the droid and the variant, for example "Mouse, gold" or "R2-D2 kyber". Saying only the droid uses Default.
+- Say "clear" to empty that trader, or "trader 3 clear" from any mic. "Trader 2 mouse gold" fills a different slot.
+- **🎤 All** is one mic for all of the traders. **Clear all** empties every trader.
+
+### Droidex
+A searchable list of **every droid** with its class and rarity. Type in the search box to filter it by name, class or rarity.
+
+### Mission Alert
+A **timer and alarm for world missions.**
+
+- **1. Next Mission Start Time:** type it, or use −5m / +5m, or *Now + 30m*.
+- **2. Missions to Alert:** choose which missions you want an alarm for.
+- **3. Cycle Interval:** Normal (35m), Event (15m) or Custom.
+- **4. Early Warning:** how long before the mission it should warn you.
+- **5. Alarm Ring Duration:** Until Stopped, 15 seconds or 30 seconds.
+- Tap **Activate Alerts**. The **Mission Schedule** shows the upcoming missions. You can **Skip** one or **Restore All Skips**. Tap **STOP ALARM** to silence it.
+- If the page says **Audio Locked**, tap anywhere on the page once. Browsers only allow sound after a tap.
+
+All of the pages with an **Auto / Phone / Tablet / PC** button let you choose a layout size. Leave it on Auto unless the page looks too big or too small.
+
+---
+
+## 5. Nova Shop Iconic strip
+
+Iconic droids (R2-D2, BB-8, CB-23, Chopper and others) are bought at the **Nova Shop** for 1M credits, and you can do that at any moment. The strip at the bottom of the **Path Guide** and **Base Map** lists the Iconics you do not have yet.
+
+- Tap a droid when you buy it in the game. It turns green with a ✓ and goes to *Waiting to place*.
+- Tap it again if you tapped by mistake.
+- Droids already in your base are hidden from the strip.
+
+---
+
+## 6. Keeping it up to date as you play
+
+| What happened in the game | What to do on the site |
+| --- | --- |
+| **You rebirthed** | Tap **Rebirth +** in the top bar. The Path Guide window follows you if *Follow my rebirth* is on. |
+| **You did a Super Rebirth** | Tap **Reset game**. It clears every tab and starts the next Path. |
+| **You bought a droid at the Sandcrawler** | Tap its cart in the **Sandcrawler**. It appears under *Waiting to place*. |
+| **You bought an Iconic at the Nova Shop** | Tap it in the **Iconic strip** (Path Guide or Base Map). |
+| **You placed a droid in your base** | Tap it in *Waiting to place* and pick its area and station, or tap the tile on the **Base Map**. |
+| **You upgraded a droid's variant** | Tap the droid in the **Path Guide** and pick the new variant. Its chip cost drops. |
+| **You fused a droid** | Place the fused droid on the **Base Map**. It covers its ingredients' needs up to its own variant. |
+| **You sold a droid** | Tap it in *Safe to sell* after you sell it in the game. It leaves your base list. |
+| **The Cantina traders changed** | Use the mic in **Cantina Traders** and say the droid and variant. |
+| **A mission is about to start** | Set the start time in **Mission Alert** and tap **Activate Alerts**. |
+
+A good habit is to update the site right after you do something in the game. It takes a few taps, and the plan stays correct.
+
+---
+
+## 7. Tips
+
+- **Tablet:** use **Focus** on the tab you are working in. Dragging on the Base Map only starts from the **⠿** grip, so scrolling is safe.
+- **PC second screen:** use **Open standalone** and choose **Free** layout on the Base Map to fill the screen.
+- **Layout choices** (columns, rows, window, Base Map layout) are saved per device. The tablet and the PC can look different.
+- **If you are on a phone,** the Path Guide shows one simple scrolling list.
+- **If something looks old after an update,** do a hard refresh in the browser.
+- **If the numbers look wrong,** check that the Path and Rebirth in the top bar match the game, then check what is marked as owned.
+
+---
+
+## 8. Keeping the site itself up to date
+
+The game data (droids, costs, fusions, chips, credits) lives in the CSV files in `csv-imports/`. When the game changes, upload a new dated CSV there and GitHub rebuilds the matching data file automatically. See `README.md` for the details.
