@@ -21,7 +21,7 @@ Open the site from GitHub Pages for this repo. The step-by-step guide is in **[H
 
 ## For developers
 
-How the pages work, what is saved and how the data is built: **[TECHNICAL-NOTES.md](TECHNICAL-NOTES.md)**.
+How the pages work, what is saved and how the data is built: **[TECHNICAL-NOTES.md](TECHNICAL-NOTES.md)**. Every set of updates is in **[CHANGELOG.md](CHANGELOG.md)**.
 
 ```
 index.html            the hub that holds every page

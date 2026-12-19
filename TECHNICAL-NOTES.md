@@ -97,6 +97,4 @@ updates                a notes file
 
 ## Version notes
 
-- **Set 7:** Hide bought, Waiting to place flow, flask hover cards, Sandcrawler Focus.
-- **Set 8:** Base Map Free layout, Path Guide Columns and Rows, Sandcrawler All toggle, Iconic strips on Path Guide and Base Map, Focus on every tab with the new focus bar.
-- **Set 9:** Base Map areas snap to the nearest free spot, and the Path Guide uses a fit-to-screen rebirth window with a ruler (replacing the long list).
+See `CHANGELOG.md` for every set of updates.
