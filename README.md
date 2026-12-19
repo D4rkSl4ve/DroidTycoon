@@ -28,4 +28,5 @@ index.html            the hub that holds every page
 pages/                the six pages
 data/                 generated game data (do not edit by hand)
 csv-imports/          source spreadsheets for the data
+notes/                working notes (not used by the site)
 ```

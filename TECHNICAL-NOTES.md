@@ -80,7 +80,7 @@ csv-imports/          source CSVs, one dated file per update
 scripts/              build_*.py
 .github/workflows/    build-*.yml
 images/               icons and logo (-128 files are the ones the site uses)
-updates                a notes file
+notes/                your own working notes and handoffs (nothing on the site reads them)
 ```
 
 ## Updating the site
