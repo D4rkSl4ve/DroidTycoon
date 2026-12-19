@@ -465,7 +465,7 @@ function toFlow(){
 function vis(id){ return !$("a-" + id).hidden; }
 function hit(id, x, y){
   var h = $("a-" + id), w = h.offsetWidth, hh = h.offsetHeight;
-  return AIDS.some(function(o){ if (o === id || !vis(o)) return false; var e = $("a-" + o); return x < e.offsetLeft + e.offsetWidth + 4 && x + w + 4 > e.offsetLeft && y < e.offsetTop + e.offsetHeight + 4 && y + hh + 4 > e.offsetTop; });
+  return AIDS.some(function(o){ if (o === id || !vis(o)) return false; var e = $("a-" + o); return x < e.offsetLeft + e.offsetWidth && x + w > e.offsetLeft && y < e.offsetTop + e.offsetHeight && y + hh > e.offsetTop; });
 }
 function findSpot(id){
   var h = $("a-" + id), W = $("canvas").clientWidth || 1200, w = h.offsetWidth;
@@ -503,6 +503,15 @@ function layoutApply(){
   if (AIDS.some(function(id){ return vis(id) && !LAY.pos[id]; })) defPos();
   canvasH();
 }
+function nearFree(id, x, y){
+  var W = $("canvas").clientWidth, w = $("a-" + id).offsetWidth, best = null, bd = 1e15;
+  for (var r = 1; r <= 14 && !best; r++) for (var dx = -r; dx <= r; dx++) for (var dy = -r; dy <= r; dy++) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+    var cx = x + dx * 8, cy = y + dy * 8; if (cx < 0 || cy < 0 || cx + w > W) continue;
+    if (!hit(id, cx, cy)) { var d = dx * dx + dy * dy; if (d < bd) { bd = d; best = [cx, cy]; } }
+  }
+  return best;
+}
 function startDrag(e, id){
   if (!freeOn() || !LAY.pos[id]) return; e.preventDefault();
   var g = e.currentTarget, h = $("a-" + id), cv = $("canvas"), W = cv.clientWidth, sx = e.clientX, sy = e.clientY, ox = LAY.pos[id][0], oy = LAY.pos[id][1], nx = ox, ny = oy;
@@ -513,7 +522,7 @@ function startDrag(e, id){
   };
   g.onpointerup = g.onpointercancel = function(){
     g.onpointermove = g.onpointerup = g.onpointercancel = null; h.classList.remove("drag");
-    if (hit(id, nx, ny)) { nx = ox; ny = oy; } h.classList.remove("bad");
+    if (hit(id, nx, ny)) { var q = nearFree(id, nx, ny); if (q) { nx = q[0]; ny = q[1]; } else { nx = ox; ny = oy; } } h.classList.remove("bad");
     h.style.left = nx + "px"; h.style.top = ny + "px"; LAY.pos[id] = [nx, ny]; saveLay(); canvasH();
   };
 }

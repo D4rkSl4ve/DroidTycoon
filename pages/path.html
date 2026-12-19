@@ -126,7 +126,13 @@ body.emb .gctl,body.emb #preset,body.emb .qw,body.emb .sellbar,body.emb .fusbar{
 .vbar{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:2px 0 4px;font-size:.72rem;color:var(--mute)}
 .vbar .seg{display:flex;gap:3px}.vbar .seg button{min-height:24px;padding:0 9px;font-size:.72rem}
 .vbar .seg button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:700}
-#later{column-gap:12px}
+.cols{display:grid;gap:12px;align-items:start}
+.ch2{font-size:.62rem;color:var(--mute);margin:0 0 2px;font-family:var(--mono,monospace)}
+.band{margin:10px 0 4px;padding-top:4px;border-top:1px dashed #6b5a1c;font-size:.72rem;color:#ffdf82}
+body.dc .band{margin:6px 0 2px}
+#vpw{display:inline-flex;gap:6px;align-items:center}#vpw[hidden]{display:none}#vper{width:140px}
+#vpv{min-width:7.5em;color:var(--ink);font-weight:600}
+#vfit.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:700}
 .rw{container-type:inline-size;break-inside:avoid}
 @media (min-width:621px){@container (max-width:430px){.rw .row{grid-template-columns:48px minmax(0,1fr)}.rw .row .rn{grid-row:1/span 3}}}
 body.dc .row{padding:1px 0;gap:3px}
@@ -164,7 +170,7 @@ body.dc .go{min-height:28px;margin-top:4px}
 <div class="fusbar" id="fus" hidden></div>
 <details id="own"><summary id="osum"></summary><div class="olist" id="olist"></div></details>
 <section class="next" id="next"></section>
-<div class="vbar" id="vbar"><span>Later rebirths</span><span>Columns</span><span class="seg" id="vcols"></span><span>Rows</span><span class="seg" id="vdens"></span></div>
+<div class="vbar" id="vbar"><span>Later rebirths</span><span>Columns</span><span class="seg" id="vcols"></span><span>Rows</span><span class="seg" id="vdens"></span><span id="vpw"><span>Rebirths per column</span><input type="range" id="vper" min="3" max="30"><b id="vpv"></b><button id="vfit" class="x" type="button">Fit to screen</button></span></div>
 <div id="later"></div>
 <div id="nova" hidden></div>
 </div>
@@ -601,14 +607,14 @@ function render(){
     go.onclick = function(){ st.rb = r; pick = null; save(); render(); }; nx.appendChild(go);
   }
 
-  var lt = $("later"); lt.innerHTML = "";
+  var lt = $("later"); lt.innerHTML = ""; ROWS = [];
   for (var k = st.rb + 2; k <= 50; k++) (function(k){
     var row = el("div", "row"), key = "r" + k, rn = el("div", "rn", String(k));
     if (D.credits[k]) rn.appendChild(el("small", "", D.credits[k]));
     row.appendChild(rn);
     reqs(k).forEach(function(q){ row.appendChild(chip(q[0], q[1], key, k, F)); });
     if (pick && pick.key === key) row.appendChild(picker(pick.d));
-    var rw = el("div", "rw"); rw.appendChild(row); lt.appendChild(rw);
+    var rw = el("div", "rw"); rw.appendChild(row); ROWS.push({k: k, el: rw});
   })(k);
   renderSearch(); applyView(); novaDraw();
   try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near}, need:stationNeeds(F), costs:costTotals()})); } catch (e) {}
@@ -682,18 +688,50 @@ window.addEventListener("message", function(ev){
   delete st.owned[m.d]; pend = null; pick = null; save(); render();
 });
 /* ---- view options: columns and row density (own key, so game resets never touch it) ---- */
-var VKEY = "pathGuide.view.v1", VIEW = {cols:0, dens:"n"};
-try { var vv = JSON.parse(localStorage.getItem(VKEY)); if (vv) { VIEW.cols = vv.cols | 0; VIEW.dens = vv.dens === "c" ? "c" : "n"; } } catch (e) {}
-function viewCols(){ if (VIEW.cols) return VIEW.cols; var W = $("later").clientWidth || window.innerWidth; return W >= 1300 ? 3 : W >= 860 ? 2 : 1; }
+var VKEY = "pathGuide.view.v1", VIEW = {cols:0, dens:"n", fit:true, p:12}, ROWS = [];
+try { var vv = JSON.parse(localStorage.getItem(VKEY)); if (vv) { VIEW.cols = vv.cols | 0; VIEW.dens = vv.dens === "c" ? "c" : "n"; VIEW.fit = vv.fit !== false; VIEW.p = Math.max(3, Math.min(30, vv.p | 0 || 12)); } } catch (e) {}
+function narrowScr(){ return !!(window.matchMedia && window.matchMedia("(max-width:620px)").matches); }
+function viewCols(){ if (narrowScr()) return 1; if (VIEW.cols) return VIEW.cols; var W = $("later").clientWidth || window.innerWidth; return W >= 1300 ? 3 : W >= 860 ? 2 : 1; }
+function frameInfo(){
+  try { if (window.parent && window.parent !== window && window.frameElement) return {h: window.parent.innerHeight, top: window.frameElement.getBoundingClientRect().top + (window.parent.pageYOffset || 0)}; } catch (e) {}
+  return {h: window.innerHeight, top: 0};
+}
+/* Rows go into bands: each band is n columns of P rebirths, filled left to right; the next band sits underneath. */
+function arrange(P, n){
+  var lt = $("later"); lt.innerHTML = ""; if (!ROWS.length) return;
+  var per = n * P, b = 0, i, c;
+  for (i = 0; i < ROWS.length; i += per, b++) {
+    var chunk = ROWS.slice(i, i + per);
+    if (b > 0) lt.appendChild(el("div", "band", "Next band: rebirths " + chunk[0].k + " to " + chunk[chunk.length - 1].k));
+    var g = el("div", "cols"); g.style.gridTemplateColumns = "repeat(" + n + ",minmax(0,1fr))";
+    for (c = 0; c < n; c++) {
+      var part = chunk.slice(c * P, (c + 1) * P); if (!part.length) break;
+      var col = el("div", "col"); if (n > 1) col.appendChild(el("div", "ch2", "Rebirths " + part[0].k + " to " + part[part.length - 1].k));
+      part.forEach(function(r){ col.appendChild(r.el); }); g.appendChild(col);
+    }
+    lt.appendChild(g);
+  }
+}
+function fitP(n){
+  arrange(10, n);
+  var t = 0, m = 0; ROWS.forEach(function(r){ if (r.el.parentNode) { t += r.el.offsetHeight; m++; } });
+  var avg = m ? t / m : 60, fi = frameInfo(), top = $("later").getBoundingClientRect().top + (window.pageYOffset || 0);
+  return Math.max(3, Math.min(30, Math.floor((fi.h - fi.top - top - 30) / avg)));
+}
 function applyView(){
   document.body.classList.toggle("dc", VIEW.dens === "c");
-  $("later").style.columnCount = (window.matchMedia && window.matchMedia("(max-width:620px)").matches) ? 1 : viewCols();
+  var n = viewCols(), P = ROWS.length;
+  $("vpw").hidden = n < 2;
+  if (n > 1) { P = VIEW.fit ? fitP(n) : VIEW.p; $("vper").value = P; $("vpv").textContent = P + " per column" + (VIEW.fit ? " (fit)" : ""); $("vfit").className = "x" + (VIEW.fit ? " on" : ""); }
+  arrange(P, n);
   Array.prototype.forEach.call($("vcols").children, function(b){ b.className = String(b.getAttribute("data-c")) === String(VIEW.cols) ? "on" : ""; });
   Array.prototype.forEach.call($("vdens").children, function(b){ b.className = b.getAttribute("data-d") === VIEW.dens ? "on" : ""; });
 }
 function saveView(){ try { localStorage.setItem(VKEY, JSON.stringify(VIEW)); } catch (e) {} }
 [["Auto", 0], ["1", 1], ["2", 2], ["3", 3]].forEach(function(c){ var b = el("button", "", c[0]); b.setAttribute("data-c", c[1]); b.onclick = function(){ VIEW.cols = c[1]; saveView(); applyView(); }; $("vcols").appendChild(b); });
 [["Comfortable", "n"], ["Compact", "c"]].forEach(function(c){ var b = el("button", "", c[0]); b.setAttribute("data-d", c[1]); b.onclick = function(){ VIEW.dens = c[1]; saveView(); render(); }; $("vdens").appendChild(b); });
+$("vper").addEventListener("input", function(){ VIEW.p = +this.value; VIEW.fit = false; saveView(); applyView(); });
+$("vfit").addEventListener("click", function(){ VIEW.fit = true; saveView(); applyView(); });
 window.addEventListener("resize", applyView);
 
 /* ---- Nova Shop strip: Iconic droids can be bought at any moment ---- */
