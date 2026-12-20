@@ -1,5 +1,7 @@
 next set of instructions:
-----still needs to be processed: 
+
+
+----2026-12-20 0254----
 So is the new data workflow from now on this style of csv data for import?  If so, I'm guessing you have to supply me a new workflow .py and .yml. Also I guess tell me which files I should remove off the folders then.
 On your questions:
 1. No need for a counter.
