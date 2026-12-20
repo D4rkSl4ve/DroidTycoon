@@ -9,6 +9,7 @@ On your questions:
 3. Yes, but at that point, it might be better to simply re-roll on the final fusion recipe, so I wouldn't even bother about it.
 Regarding the new flask icon for the Fusion Recipe droids, let's make that flask red, as the other one is green.  One will denote it's use for a recipe, the other one will denote it's the Fusion recipe itself.  For example, Groundmech would be green, as it's use for a recipe; whereas the SCRP-R would be red as that is a finished Fusion Recipe recipient.  If I hover over the flask, then show me what is needed to create it, and if some do exist already. Do not remove the information you already have at the Fusion Recipe droids, for example, that same SCRP-R shows (45) Stellar (16k) Gonk R6 Groundmech shared; don't remove that information, I like to see that on the screen quickly, but do include the red flask in the same location as I am seeing the green one for the Gunrunner, so keep all in order.
 At the Droidex tab, I need a All, by Rarity, by Class, Fusion Recipe selector. Also include the red flask from above for those droids that are Fusion Recipe droids; as well as their recipe if hover over just like at the other pages.
+At the Missions Alert, it seems that multiple of the buttons are not actually working, I don't see changes. I tried selecting the 15 Event, didn't see change, the 30 sec alarm, no change, etc. Please verify all of them!
 Show me the preview.
 
 ----2026-12-18 1432----
