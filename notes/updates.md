@@ -1,7 +1,22 @@
 next set of instructions:
 
+----2026-12-21 0000----
+They just announced that Kyber Red is coming next weekend. I'm sure they'll supply a new list of rebirths.
 
-----2026-12-20 0254----
+I did notice that at the Droidex, I selected Fusion Recipe, and hover over some of the red flask and it showed the recipe, but some didn't; is there a reason?  If the reason is because such droid is not part of that specific path, it's OK to still show the Fusion Recipe for to create that Fusion Droid in any path, even though it may not be used; for information purpose mainly.  Make that change for the next update.
+
+Also just noticed that the Droidex shows Auto, Phone, Tablet, PC; so does Cantina Traders, and who knows which others. Wouldn't it make sense to have it at the index header side for an "all" usage?
+If so, make that change for the next update. By the way, the Droidex should not be following what is purchased, sold, fusion, etc. That's just an informative page that we have not developed yet. It would be nice to also add what we have done to the others, Auto, 1,2,3, Comfortable, Compact, Per column, Fit. No need to have the Follow my rebirth or that other, as again, it's just an informative page regarding each droid; that we haven't developed just yet.
+
+Also noticed that each tab, when selected, it's showing the tab name twice, meaning, it shows the Cantina Trader 20261212-1306, and just below it then shows Cantina Trader nice header.  Wouldn't it make sense to show once, takes 1 less line off the header for that section. Seems that the top line is the necessary one, the ones that shows the tab name and the versioning timestamp, so remove the one just below it in all the other pages. Make that change for the next update.
+
+On the Mission Alert, which I think it's the only page that you did not create, let's make adjustments to make it look and feel like the other pages that you created. I do like how it looks, so not many changes might be needed, but it can surely use some adjustments to match the rest. First, I think you can make it tighter, no need to take so much screen area. I already gave you instructions to remove the Droid Tycoon World Mission Alert Tracker header, and the logo. The Auto, Phone, Tablet will go on the main index hub. I think keeping the Local time still a good thing, and I do like the rest of it, just would be nice to see the buttons do something; as not all seem to do anything. I pressed the Alarm Ring Duration, they did nothing. Same with the Early Warning, Cycle Interval. I do like the AUto-fill next :00/05, that is a great option! For example, I would imagine that if I had pressed the Normal (35m), the Now +30m would show, as it does now, but if I pressed the Event (15m), it should change to +15m, and the time intervals would also change; Custom doesn't do anything, would be nice if it did. Same with the Alarm Ring Duration, yet it always shows Until Stopped. Let's make those changes for the next update.
+
+When all tabs are closed, I always see at the bottom: Pick a tool above to open it here. I wonder if in that page some kind of whats-what regarding the tabs could be in place, maybe how-to, what they do, etc. Maybe that's something that can be worked on for future implementation.
+
+Show me the preview on the changes, and await for my response to commit.
+
+----2026-12-20 1910----
 So is the new data workflow from now on this style of csv data for import?  If so, I'm guessing you have to supply me a new workflow .py and .yml. Also I guess tell me which files I should remove off the folders then.
 On your questions:
 1. No need for a counter.
