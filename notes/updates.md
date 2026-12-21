@@ -1,6 +1,6 @@
 next set of instructions:
 
-----2026-12-21 0000----
+----2026-12-21 0013----
 They just announced that Kyber Red is coming next weekend. I'm sure they'll supply a new list of rebirths.
 
 I did notice that at the Droidex, I selected Fusion Recipe, and hover over some of the red flask and it showed the recipe, but some didn't; is there a reason?  If the reason is because such droid is not part of that specific path, it's OK to still show the Fusion Recipe for to create that Fusion Droid in any path, even though it may not be used; for information purpose mainly.  Make that change for the next update.
