@@ -2,6 +2,24 @@ next set of instructions:
 
 ----2026-12-21 xxxx----
 
+- Droidex: I like what I see. Make the default Per column at 4, as that is also how the screen looks at the game-side; if the user needs to change, we can do so. Not sure why your page 6, at setting it with 5 Columns and 4 per column, the last page is showing 4 columns for 2 rows, then the last 2 rows is showing 3 columns; so it doesn't match the screen at the game-side; weird.  Do you need me to show you a screenshot of the last page at the game-side so you can understand? Show me preview.
+
+- Mission Alert: ready for commit
+
+- Sandcrawler:
+
+- Path Guide:
+
+- Base Map:
+
+- Cantina Trader:
+
+- 
+
+- 
+
+----2026-12-21 1157----
+
 - Mission Alert tab, no need for the Audio Locked icon and the Local Time to take 2 visual lines. How about have the Audio Locked icon under the STANDBY - CONFIGURE, since it has to do with that altering screen, and also the Local Time, have it in betweewn the Standby - Configure and the Ready icon. I'm just trying to tighten up the visual. Show me preview.
 
 - Droidex, can you make it up to 5 columns, as that is exactly how the actual Droidex in the game is, so it would be easier to look at both screens to look for a difference; and make 5 the default view. I just saw the Ion Probe droid with the flask, hover over and see that Mouse has a green check (owned, Rainbow), and the other 2 showing needed. I thought I had mentioned that at the Droidex tab, I want to see the Fusion recipe, but not necessarily if I have any of them nor if it has been placed or not, as the Droidex is simply an informative tab that we haven't fully developed just yet. The Droidex will have very nice information in the coming future, I just haven't supplied you the .csv data yet. Show me preview.
