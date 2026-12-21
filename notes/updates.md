@@ -1,4 +1,5 @@
 next set of instructions:
+
 ----2026-12-21 xxxx----
 
 - Mission Alert tab, no need for the Audio Locked icon and the Local Time to take 2 visual lines. How about have the Audio Locked icon under the STANDBY - CONFIGURE, since it has to do with that altering screen, and also the Local Time, have it in betweewn the Standby - Configure and the Ready icon. I'm just trying to tighten up the visual. Show me preview.
@@ -27,6 +28,7 @@ When all tabs are closed, I always see at the bottom: Pick a tool above to open 
 Show me the preview on the changes, and await for my response to commit.
 
 ----2026-12-20 1910----
+
 So is the new data workflow from now on this style of csv data for import?  If so, I'm guessing you have to supply me a new workflow .py and .yml. Also I guess tell me which files I should remove off the folders then.
 On your questions:
 1. No need for a counter.
@@ -41,13 +43,14 @@ By the way, I have cloned the repo for -preview, and I'll probably upload there 
 Show me the preview.
 
 ----2026-12-18 1432----
+
 I like the new changes and updates; let's have them ready for the next commit.
 At the Sandcrawler, the default is Rarity ALL to show, which is great. Can you make it that if I press ALL, and they are ALL selected, to DESELECT them ALL, so I can then chose the rarity/rarities that I want?  So the ALL button has the same effect as the other buttons, meaning, if I press any of the other they select/deselect that specific one. I think that would be a nice feature. No need for preview if that is possible, if it can, let's implement it on the next commmit.
 I also like the idea at the Sandcrawler about purchasing the Iconics, but that truth is that could happen at any moment, as they are purchased at the Nova Shop area. Can that be added to the Path Guide and Base Map also, just like that, at the bottom side.  Show me a preview of each.
 I really like the Focus option at the Sandcrawler. I wonder if that could also be added to all the tabs, and to make it even better, when it goes into Focus mode, I noticed the Path and Rebirth option goes away. It would be very nice if the Path and Rebrith option gets moved just to the left of Awake button, and then have all the tabs available at the middle/top of the edge of the Focus, but only show on the Focus the one tab that has been selected.
 
-
 ----2026-12-16 1150----
+
 I like what you have done. The following need to be adjusted or fixed.
 At any time in the game, if I press the Reset game at the top, after the confirmation, all tabs must be cleared, and the next path should be set for all tabs.
 At the Sandcrawler, I like the 1/2 when I purchase a droid that I may need multiple, but I need you to take into consideration that if a droid was purchased, and is needed for future Fusion Recipe, then that droid counts towards that, no need to show 1/2 or 2/2, as me seeing the 1/2 may make me buy a 2nd one, and I really don't need a second one, but to use that one for future Fusion Receipe within that same Path. For testing purpose, at Sandcrawler I have Path 1 selected, and I have purchased the first 9 droids, all Default, and I am seeing multiple of them showing 1/2 or 1/3. Then I searched why it's requesting 2 Pit for example, and I can only think it's because Pit is needed for 1, and Pit is needed for a Fusion Recipe for a RO-TOR, which is needed for 46. We need to take into consideration that I really don't need 2x Pit, but need to see the Fusion icon next to Pit to show me that it will be used for a future Fusion Recipe within that Path. When I hover over the Fusion icon, it would be nice to see the droid that it will create, what rebirth it is needed for, and what variant. Same with noticed A-LT; needed for 3,6,36 in multiple variants, so obviously the 1 purchased can be upgraded via chips, but it is also needed for a Fusion Recipe for a SKM-MR at 41; but 2 are needed, not 3; as again, the one that is built into the Fusion Recipe would count towards the plan A-LT needed at 3,6,36; I would need for that SKM-MR to be Kyber to count for 36, even though 41 needs a SKM-MR Stellar, I would have to upgrade to Kyber for 36. Get how they work?
@@ -55,9 +58,11 @@ Let's also make some adjustments at the Path Guide based on Sandcrawler. Let's s
 Show me preview; really like what you have done.
 
 ----2026-12-15 2200----
+
 So you have an idea, this is how important this is for me, that I can see me making use of the 'Open standalone', as that is the beginning of the game, and at this time, with the last Github commit, I can see from 0-12; see screenshot. Not sure why you are showing such a small windows for PC/browser (0-3 / 3-8). I can forsee 0-12 / 12-42, if I use the Path 1 from the commit at the Github. Is ther a way that if I don't do the Open Standalone that the windows can be resized on the fly?  Is that what those Columns 1 3 Rows and Compact are for?
 
 ----2026-12-15 1700----
+
 I like the shopping cart, siren, and upgrade icons. I do see on the example that some are purchased, for example, 3 B-U4D, needs up to Diamond for rb 7, and the way I'm reading it is that I purchased a Default (as that's what I'm seeing all the way to the right), so I still need to upgrades (since it's showing the upgrade icon).  If so, then let's not gray out the future variants that it needs. If it clears the rebirth, then sure, gray that one out, again, the same example, gray out the 3 and B-U-4D as the Default will clear such, but keep the Gold and Diamond stamps bright, so I know what I would need to purchase; thus the repurchase icon is showing.
 
 At the Iconics, I like what you did, but let's use the following text: Iconic droids can be purchased at Nova Shop for 1M Credits.
@@ -68,4 +73,5 @@ Also, for the Fusion Recipe droids that are in the list, as they can't be purcha
 At the Base Map, for testing purposes, I placed a SKM-MR Stellar at AS5, which marked the SKM-MR at 41 as done, and the Snow Mouse at 35 as done. Visually I don't see the Snow Mouse on my base, as it's within the SKM-MR, but I do need to know that I must upgrade the SKM-MR to Kyber to meet RB 37, as that requires it. Not knowing will trigger me to go get a Snow Mouse and upgrade it, instead of simply upgrading the SKM-RM.  I need to know somehow that the SKM-MR at AS5 must be upgraded to Kyber to meet RB 37.
 
 Can you give me a preview of what it would look like if we did 2 columns for the PC and tablet mode, as I am seeing a lot of empty space at the Sandcrawler, and I would like to maximize my screen, as again, the belt does spool the blueprints fairly quick, I think it's like 40-45 seconds from the momenty they show up until they disappear. So if I can see more, it's easier to purchase what I need, if I see it on the belt.
+
 ---------------------
