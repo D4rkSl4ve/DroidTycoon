@@ -1,6 +1,16 @@
 next set of instructions:
+----2026-12-21 xxxx----
+
+- Mission Alert tab, no need for the Audio Locked icon and the Local Time to take 2 visual lines. How about have the Audio Locked icon under the STANDBY - CONFIGURE, since it has to do with that altering screen, and also the Local Time, have it in betweewn the Standby - Configure and the Ready icon. I'm just trying to tighten up the visual. Show me preview.
+
+- Droidex, can you make it up to 5 columns, as that is exactly how the actual Droidex in the game is, so it would be easier to look at both screens to look for a difference; and make 5 the default view. I just saw the Ion Probe droid with the flask, hover over and see that Mouse has a green check (owned, Rainbow), and the other 2 showing needed. I thought I had mentioned that at the Droidex tab, I want to see the Fusion recipe, but not necessarily if I have any of them nor if it has been placed or not, as the Droidex is simply an informative tab that we haven't fully developed just yet. The Droidex will have very nice information in the coming future, I just haven't supplied you the .csv data yet. Show me preview.
+
+- Sandcrawler, pressing and holding the + - is not triggering the continuous + or -, as most things in computers are. Can it do that. In fact, any + or - should have such feature, if the user press/hold said button, it should continue to move; nothing crazy that jumps from 45 down to 0 in a second, maybe whatever the normal is on most programs, .25 of a second, .50 of a second; don't really know. If a Kyber is active and it supersedes the one that is requested, no need to show both; said droid has been acquired. Show me preview.
+
+- Path Guide, noticed that in-game, I have Path 1, Rebirth 41 at the top of the index, so it is showing me 42 and the + - with 43. I needed to go to an earlier path, to check on something, and pressing the - did not allow me to get back. I need for the Path Guide to follow my rebirth, as you gave me that button, but if I do press the - +, I need it to react and move back/forth, and if I press the Follow my rebirth, then gets back into showing me the next. There are moments that I do need to see what was used before, and in fact, to show the Path Guide just as normal, meaning, to show if I own it, it's location, etc. Show me preview.
 
 ----2026-12-21 0013----
+
 They just announced that Kyber Red is coming next weekend. I'm sure they'll supply a new list of rebirths.
 
 I did notice that at the Droidex, I selected Fusion Recipe, and hover over some of the red flask and it showed the recipe, but some didn't; is there a reason?  If the reason is because such droid is not part of that specific path, it's OK to still show the Fusion Recipe for to create that Fusion Droid in any path, even though it may not be used; for information purpose mainly.  Make that change for the next update.
