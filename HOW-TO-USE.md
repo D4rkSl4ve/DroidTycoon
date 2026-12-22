@@ -39,6 +39,8 @@ Change something in one page and the others update.
 - **Path:** pick the Path you are on (1 to 6).
 - **Rebirth − / +:** set the rebirth you are on.
 - **Reset game:** use this when you do a **Super Rebirth**. It clears every tab and starts the next Path. The Path after 6 goes back to 1. It cannot be undone, so only tap it when you really have rebirthed.
+- **Layout (Auto / Phone / Tablet / PC):** one setting for **every** page. Leave it on Auto unless a page looks too big or too small.
+- **Pop-ups:** the color of the floating windows (six colors or your own color code) and the map window size. Only the window frame changes, so the variant, rarity, class and Kyber colors always stay the same.
 - **☀ Awake:** keeps the screen from turning off while you play.
 
 **Tabs:** Cantina Traders, Droidex, Mission Alert, Path Guide, Base Map, Sandcrawler. Open the ones you want. Each tab has buttons to expand it, open it on its own, close it and **⛶ Focus**.
@@ -61,12 +63,17 @@ Change something in one page and the others update.
 Your plan. It shows **what you need for the next rebirth**, then a **window of later rebirths** so you can plan ahead. Each droid shows the variant needed, the chip and crystal cost to get there, and whether you already own it (green).
 
 - **Tap a droid** to open a small picker where you mark what you own and choose its variant.
+- **The green pill** replaces the old check mark. It shows the variant you hold, then every rebirth that variant already covers. Hover a number for what that rebirth needs. Anything not covered stays as a badge.
+- **Location icons** (AS9, CS1 and so on) open the map pop-up window. See the section below.
+- **My Droids:** sort `#, A–Z`, Class, Rarity or Variant, and a **View** filter to show only some classes, rarities or variants.
+- **Needed-variant badges:** tap one to record that blueprint as bought.
 - **Window from rebirth − / +, Prev, Next:** move through the rebirths.
 - **🎯 Follow my rebirth:** starts the window at your next rebirth. It turns off when you move the window yourself, and tapping it turns it back on.
 - **Ruler (0 to 50):** the blue bar shows what you are looking at and the yellow marker shows where you are. Tap or drag it to jump.
 - **Columns (Auto, 1, 2, 3)** and **Rows (Comfortable, Compact):** change how much fits on the screen.
 - **Per column / Fit:** Fit works out how many rows fit your screen. Move the slider for a number you choose.
 - **Iconic strip (bottom):** see the Nova Shop section below.
+- **Kyber droids:** see *Kyber activation* and *The two flasks* below.
 
 ### Base Map
 A picture of your base with every area: **Worker, Fusion, Companion, Astromech, Battle and the three Lounges**.
@@ -82,6 +89,7 @@ Your **shopping list** for the Sandcrawler. It shows the droids you will want to
 - **Window from / to and the ruler:** pick the stretch of rebirths to look at.
 - **Rarity buttons:** tap one to turn that rarity on or off. **All** selects everything, and tapping it again clears everything so you can pick just the ones you want.
 - **Columns, Rows, Hide bought:** control the layout and hide what you have already bought.
+- **Tap a droid's blueprint icon** to choose the variant you bought. Tap the needed variant again for another copy (1/3, 2/3). The location icons open the map pop-up window. The Nova Shop strip can be sorted A–Z or in **My order** (drag to rearrange).
 - **Tap a droid's cart** to mark it as bought. It then counts as owned for costs and goes to *Waiting to place*.
 
 ### Cantina Traders
@@ -92,12 +100,16 @@ Keeps track of **what the four Cantina traders are selling right now**, so you c
 - **🎤 All** is one mic for all of the traders. **Clear all** empties every trader.
 
 ### Droidex
-A searchable list of **every droid** with its class and rarity. Type in the search box to filter it by name, class or rarity.
+A searchable list of **every droid** with its class and rarity. Type in the search box to filter it.
+
+- **Show:** **All**, **By Rarity**, **By Class** or **Fusion Recipe** (only the droids made by fusion).
+- **Columns, Rows, Per column / Fit:** the same controls as the Path Guide. The Droidex is for looking things up. It does not follow your purchases, sales or fusions, so it has no *Follow my rebirth* and no ruler.
+- A **red flask** marks a droid made by a Fusion Recipe. Hover (or tap) it to see the recipe.
 
 ### Mission Alert
 A **timer and alarm for world missions.**
 
-- **1. Next Mission Start Time:** type it, or use −5m / +5m, or *Now + 30m*.
+- **1. Next Mission Start Time:** type it, or use −5m / +5m, or **Now + Xm**. The button follows your cycle: Normal adds 30, Event adds 15, and Custom adds the minutes you typed.
 - **2. Missions to Alert:** choose which missions you want an alarm for.
 - **3. Cycle Interval:** Normal (35m), Event (15m) or Custom.
 - **4. Early Warning:** how long before the mission it should warn you.
@@ -105,7 +117,39 @@ A **timer and alarm for world missions.**
 - Tap **Activate Alerts**. The **Mission Schedule** shows the upcoming missions. You can **Skip** one or **Restore All Skips**. Tap **STOP ALARM** to silence it.
 - If the page says **Audio Locked**, tap anywhere on the page once. Browsers only allow sound after a tap.
 
-All of the pages with an **Auto / Phone / Tablet / PC** button let you choose a layout size. Leave it on Auto unless the page looks too big or too small.
+The layout size is the hub's **Layout** setting (see the top bar). There are no separate layout buttons on the pages.
+
+---
+
+## The map pop-up window
+
+Tap a **location icon** (for example **AS9**) anywhere in the Path Guide or the Sandcrawler and a window opens with the Base Map for that area, next to the icon you tapped.
+
+- The droid's station **glows** in your pop-up color and the other droids are dimmed. Empty stations stay bright.
+- **Move it:** tap an empty station. If a droid is already there, you are asked to **replace** it or **swap** places.
+- **Upgrade it:** tap the droid's own glowing station. A bar of variant buttons opens. A variant can only go up, so the lower ones are grayed out. A Kyber droid also shows its color row (re-roll up or down). Pick a variant and the bar closes.
+- **Remove it:** tap the **🗑️** by the ✕. You are asked first, and after it is removed an **↩ Undo** button brings it back. This is not the same as *Safe to Sell*, which only lists droids you no longer need.
+- **💰** (when it appears) takes back a blueprint you bought by mistake.
+- **Esc** closes the bar, then the window.
+- The **Pop-ups** button in the hub header sets the frame color (including your own color code such as `a8a83a`) and the window size (100%, 125% default, 150%). The "Pick a tool above" screen shows a live example.
+
+
+## Kyber activation
+
+A Kyber droid is bought **inactive** and counts only up to **Stellar**. It becomes **active** when you pay crystals at the activation location, which rolls a color: **Green, Blue, Purple, Yellow** (weakest to strongest).
+
+- A higher color covers a lower one. A droid that needs Blue is happy with Blue, Purple or Yellow.
+- If the roll is too low, **re-roll**. A re-roll costs the same crystals as the activation.
+- Fused droids can be activated too, or come out already activated.
+- If two copies need different colors, use the highest one or re-roll the final droid.
+- In the Path Guide, Base Map and Sandcrawler the Kyber droid shows its needed color, and a ⚡ (inactive) or 🔁 (re-roll) mark. Open the droid and set the color it rolled.
+- There is no roll counter. New colors (such as Red) appear automatically once the data is updated.
+
+## The two flasks
+
+- **Red flask:** this droid is **made by a Fusion Recipe**, in any variant (Default or Kyber).
+- **Green flask:** this droid is an **ingredient** in a recipe, for example Groundmech.
+- Hover or tap a flask to see the recipe and what you already have.
 
 ---
 

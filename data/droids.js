@@ -1,4 +1,4 @@
-// Auto-generated from csv-imports/droid-data-20261210.csv
+// Auto-generated from csv-imports/droid_data-20261219.csv
 window.BASE_DROIDS = [
   {
     "Droid Name": "Mouse",

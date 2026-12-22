@@ -2,6 +2,46 @@
 
 Every set of updates, newest first. A "set" is one batch of files uploaded to GitHub.
 
+## Set 12 · Dec 21, 2026
+**Map pop-up window (opens when you tap a location icon like AS9 or CS1)**
+- Every location icon in the **Path Guide** (Next card, future rebirth rows, My Droids) and the **Sandcrawler** now opens the Base Map for that area, right where you tapped. It shows the droid's station with a glow in your pop-up color and dims the other droids. Empty stations stay bright so you can move the droid there.
+- **Move or swap** a droid by tapping another station. **Tap the droid's own station** to change its variant: a bar of variant buttons (it only goes up, lower ones are grayed out, Kyber has its color row). The bar closes when you pick.
+- **🗑️ Remove** (by the ✕ at the top right): asks first, then offers **↩ Undo**. This is separate from *Safe to Sell*.
+- The window flips above or slides up so it is never cut off at the bottom, and **Esc** closes it step by step.
+- **Map window size:** 100%, **125% (default)** or 150%.
+- **Droid names are larger** on the Base Map and shrink only as much as needed to fit. The hover shows the full name.
+
+**Path Guide**
+- **Pill instead of the green check.** A droid you already cover shows the variant you hold, then every rebirth that variant covers (rebirth icon with its number). Needs it does not cover stay as badges, and an inactive Kyber shows the red power icon before its Kyber need.
+- **My Droids:** sort is now `#, A–Z`, plus a **View** filter (All, Class, Rarity, Variant) to find, for example, only your Commons. Two-line cards, one location chip per copy, and a dashed pin for droids not placed yet.
+- Tapping a **needed variant badge** records that blueprint as bought (Kyber comes in inactive). Droids you bought but have not crafted show as cards in My Droids.
+- The rebirth number is editable, and the − / + buttons repeat while you hold them.
+
+**Sandcrawler**
+- New row order (rebirth, name colored by rarity, variant, buy / alarm / re-roll icons, locations, needs) so it matches the Path Guide.
+- The cart is now the **Jawa blueprint** icon. The variant picker opens right under the icon you tapped and looks like the Path Guide one. Tap the needed variant to add another purchase (1/3, 2/3), and the 💰 in the pop-up window sells one by mistake.
+- **Nova Shop strip:** A–Z or **My order** (drag to rearrange).
+- Placing a droid clears the **matching** blueprint you bought, not just the lowest one.
+
+**Hub**
+- **Pop-ups** menu: frame color (Sky blue, Silver, Teal, Lime, Magenta, Sand, or **your own color code** like `a8a83a`) and map window size. The empty "Pick a tool above" screen shows a live example window. Only the frame color changes: variant, rarity, class and Kyber colors never do.
+- **Waiting to place** is sorted `#, A–Z` and uses the blueprint icon. When you place one, the window asks which blueprint you have in hand.
+- New rebirth icon (`images/rebirth.svg`) used across the pages.
+
+**Other**
+- Droidex can show 5 columns and keeps its own saved view. Mission Alert and the Cantina Trader were updated to the shared look.
+- Droid data and the Kyber colors were refreshed (`paths_data.js`, `droids.js`), and the build scripts were updated.
+- New files: `images/rebirth.svg`, `images/rebirth-128.png`, `images/jawa_blueprint_offer-128.png`.
+
+## Set 11 · Dec 21, 2026
+- **Kyber activation colors.** The droid data now has Kyber (Green, Blue, Purple, Yellow). A Kyber droid is inactive until activated, a higher color covers a lower one, and re-rolls are shown with their crystal cost. Path Guide, Base Map and Sandcrawler all follow it. A new color column (Kyber Red) is picked up automatically.
+- **Flasks.** A **red flask** marks any droid made by a Fusion Recipe (Default or Kyber), a **green flask** marks an ingredient. Hover or tap for the recipe. The tip is drawn in the hub so a small tab can't clip it.
+- **Droidex:** Show All / By Rarity / By Class / Fusion Recipe, plus Columns, Rows, Per column and Fit.
+- **One Layout selector** (Auto / Phone / Tablet / PC) in the hub header for every page. The copies on Droidex, Cantina Traders and Mission Alert are gone.
+- **Duplicate page titles** under the hub tabs are hidden.
+- **Mission Alert:** the buttons work again (they weren't connected to the script), the logo and subtitle are gone, it matches the other pages and is tighter. *Now + Xm* follows the cycle. How it works is unchanged.
+- **Data:** the droid CSV is now `droid_data-YYYYMMDD.csv`. Scripts and workflow updated. New `js/ty_shared.js` holds the code shared by the pages.
+
 ## Set 10 · Dec 19, 2026
 - **Path Guide:** the long list of later rebirths is replaced by a **window that fits your screen**, like the Sandcrawler. Move it with − / +, **Prev** and **Next**, or the **0 to 50 ruler**. **Follow my rebirth** keeps it at your next rebirth. Phones keep the single scrolling list.
 - Added `README.md`, `HOW-TO-USE.md`, `TECHNICAL-NOTES.md` and this file.

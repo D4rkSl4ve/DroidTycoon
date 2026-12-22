@@ -7,9 +7,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Droid Tycoon — World Mission Alert</title>
+  <title>Mission Alert</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="../js/ty_shared.js"></script>
+<script>TY.hold(".stepper-btn, .adjust-time-btn");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -561,6 +563,46 @@
     body.force-tablet .params-col-lead { grid-column: span 6 / span 6 !important; }
     body.force-tablet .params-col-duration { grid-column: span 7 / span 7 !important; }
     body.force-tablet .params-col-actions { grid-column: span 5 / span 5 !important; }
+    /* ---- Same look as the other pages: flat dark panels, small headings, no logo block ---- */
+    body, .bg-holo-grid { background: #070b14 !important; background-image: none !important; color: #e8eef8; padding-bottom: 0.5rem; }
+    #mainContainer { max-width: 34rem; padding: 0.4rem 0.5rem 0; }
+    @media (min-width: 768px) { body:not(.force-phone) #mainContainer { max-width: none; padding: 0.4rem 0.5rem 0; } }
+    header { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-bottom: 0.4rem; gap: 0.3rem 0.6rem; }
+    .page-title { font-family: 'Orbitron', 'Inter', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; white-space: nowrap; color: #e8eef8; }
+    #dashboardGrid { margin-top: 0.25rem; gap: 0.5rem; }
+    #countdownCard, #paramsCard, #scheduleCard { background: #0f1626; border: 1px solid #1f2c47; border-radius: 8px; padding: 0.55rem; box-shadow: none; }
+    #countdownCard { background: #0b1a24; border-color: #1d4a63; }
+    .mission-row-card { background: #0a1020; border-color: #1f2c47; border-radius: 6px; padding: 0.4rem 0.55rem; }
+    .mission-index-box { background: #0f1626; border-color: #1f2c47; border-radius: 6px; }
+    .choice-btn, .stepper-btn, .adjust-time-btn, .quick-btn, .view-mode-btn { border-radius: 6px; background: #0f1626; border: 1px solid #1f2c47; color: #8b9ab5; }
+    .view-mode-btn { padding: 2px 8px; min-height: 26px; font-size: 0.7rem; }
+    .view-mode-btn + .view-mode-btn { margin-left: 4px; }
+    [role="group"][aria-label="Layout Mode"] { background: none !important; border: 0 !important; padding: 0 !important; }
+    .choice-btn.is-active-sky { border-color: #2bb3f0; background: #2bb3f0; color: #04121c; }
+    .choice-btn.is-active-amber { border-color: #f0a02b; background: #f0a02b; color: #2a1700; }
+    #startAlertsBtn { border-radius: 6px; background: #f0a02b; color: #2a1700; }
+    #stopAlertsBtn { border-radius: 6px; }
+    input[type="time"], input[type="number"] { border-radius: 6px; }
+    body.emb .page-title { display: none; }
+    body.emb header { display: none; }
+    /* tighter: less height, same features */
+    #mainContainer { padding: 0.25rem 0.4rem 0; }
+    header { margin-bottom: 0.2rem; }
+    #dashboardGrid { gap: 0.4rem; margin-top: 0.1rem; }
+    #countdownCard, #paramsCard, #scheduleCard { padding: 0.4rem 0.5rem; }
+    .countdown-readout { margin: 0.35rem 0; padding: 0.4rem 0.5rem; border-radius: 6px; }
+    #countdownTimer { font-size: 2rem; line-height: 1.05; }
+    .quick-btn { padding: 0.25rem 0.6rem; min-height: 28px; font-size: 0.72rem; }
+    .choice-btn { padding: 0.25rem 0.3rem; font-size: 0.72rem; border-radius: 6px; }
+    .stepper-btn { width: 2rem; height: 2rem; font-size: 1rem; border-radius: 6px; }
+    .adjust-time-btn { padding: 0.2rem 0.45rem; min-height: 28px; border-radius: 6px; }
+    .field-label { margin-bottom: 0.15rem; font-size: 0.7rem; }
+    .params-row-top, .params-row-mid, .params-row-bot { gap: 0.4rem; }
+    .params-row-top.space-y-3 > * + *, .params-row-mid.space-y-3 > * + *, .params-row-bot.space-y-3 > * + * { margin-top: 0.35rem; }
+    .params-section-stack { gap: 0.4rem; }
+    #startAlertsBtn, #stopAlertsBtn { padding-top: 0.4rem; padding-bottom: 0.4rem; min-height: 32px; font-size: 0.8rem; }
+    .mission-row-card { padding: 0.2rem 0.5rem; gap: 0.4rem; }
+    #scheduleList { gap: 0.25rem; }
   </style>
 </head>
 <body class="bg-holo-grid antialiased selection:bg-sky-500/30 selection:text-sky-200">
@@ -569,46 +611,8 @@
 
     <!-- Header -->
     <header>
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 to-blue-700/30 border border-sky-400/40 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6 text-sky-400" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M7 23C7 14.7157 11.9249 8 18 8C24.0751 8 29 14.7157 29 23H7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-            <rect x="6" y="25.5" width="24" height="3.5" rx="1.75" fill="currentColor" fill-opacity="0.85"/>
-            <circle cx="18" cy="15.5" r="2.6" fill="#facc15"/>
-            <circle cx="23.5" cy="19.5" r="1.3" fill="#ef4444"/>
-            <path d="M11 19.5H14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="font-display text-base sm:text-lg font-bold tracking-wider text-white uppercase m-0">
-              Droid Tycoon
-            </h1>
-            <span id="audioStatusBadge" class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
-              Audio Locked
-            </span>
-          </div>
-          <p class="text-xs text-slate-400 m-0">World Mission Alert Tracker</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-3 sm:gap-4 ml-auto">
-        <div class="inline-flex items-center rounded-xl bg-space-950/90 border border-slate-800 p-1" role="group" aria-label="Layout Mode">
-          <button type="button" data-view-mode="auto" class="view-mode-btn px-2 py-1 rounded-lg text-[10px] font-display font-bold uppercase tracking-wider text-slate-400">
-            Auto
-          </button>
-          <button type="button" data-view-mode="phone" class="view-mode-btn px-2 py-1 rounded-lg text-[10px] font-display font-bold uppercase tracking-wider text-slate-400">
-            Phone
-          </button>
-          <button type="button" data-view-mode="tablet" class="view-mode-btn px-2 py-1 rounded-lg text-[10px] font-display font-bold uppercase tracking-wider text-slate-400">
-            Tablet
-          </button>
-        </div>
-
-        <div class="text-right">
-          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Local Time</div>
-          <div id="liveClock" class="font-mono text-sm sm:text-base font-bold text-sky-300">--:--:--</div>
-        </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <h1 class="page-title">Mission Alert</h1>
       </div>
     </header>
 
@@ -662,9 +666,18 @@
       <!-- 1. Top-Left on Tablet: Countdown / Standby Card -->
       <section id="countdownCard">
         <div class="flex items-center justify-between gap-2">
-          <span id="countdownStatusLabel" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400">
-            <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-slate-500 inline-block"></span>
-            <span id="statusText">Standby — Configure</span>
+          <span class="flex flex-col items-start gap-1">
+            <span id="countdownStatusLabel" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-400">
+              <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-slate-500 inline-block"></span>
+              <span id="statusText">Standby — Configure</span>
+            </span>
+            <span id="audioStatusBadge" class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
+              Audio Locked
+            </span>
+          </span>
+          <span class="text-center leading-tight">
+            <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Local Time</span>
+            <span id="liveClock" class="block font-mono text-sm sm:text-base font-bold text-sky-300">--:--:--</span>
           </span>
           <span id="nextTargetBadge" class="text-xs font-mono text-slate-400 bg-space-800 px-2.5 py-1 rounded-lg border border-slate-700">
             Ready
@@ -748,9 +761,9 @@
             <div class="params-col-cycle">
               <label class="field-label">3. Cycle Interval</label>
               <div class="option-grid-3">
-                <button type="button" data-cycle="35" class="choice-btn">Normal (35m)</button>
-                <button type="button" data-cycle="15" class="choice-btn">Event (15m)</button>
-                <button type="button" data-cycle="custom" id="customCycleToggleBtn" class="choice-btn">Custom</button>
+                <button type="button" data-cycle="35" class="choice-btn cycle-btn">Normal (35m)</button>
+                <button type="button" data-cycle="15" class="choice-btn cycle-btn">Event (15m)</button>
+                <button type="button" data-cycle="custom" id="customCycleToggleBtn" class="choice-btn cycle-btn">Custom</button>
               </div>
               <div id="customCycleWrapper" class="hidden pt-1.5 flex items-center gap-2">
                 <input type="number" id="customCycleInput" min="2" max="180" value="35" class="w-20 px-2 py-1.5 text-sm" />
@@ -764,10 +777,10 @@
                 <span id="leadDisplayBadge" class="text-xs font-mono text-amber-300 font-semibold">90 sec before</span>
               </div>
               <div class="option-grid-4">
-                <button type="button" data-lead="60" class="choice-btn font-mono">60s</button>
-                <button type="button" data-lead="90" class="choice-btn font-mono">90s</button>
-                <button type="button" data-lead="120" class="choice-btn font-mono">2m</button>
-                <button type="button" data-lead="180" class="choice-btn font-mono">3m</button>
+                <button type="button" data-lead="60" class="choice-btn lead-btn font-mono">60s</button>
+                <button type="button" data-lead="90" class="choice-btn lead-btn font-mono">90s</button>
+                <button type="button" data-lead="120" class="choice-btn lead-btn font-mono">2m</button>
+                <button type="button" data-lead="180" class="choice-btn lead-btn font-mono">3m</button>
               </div>
             </div>
           </div>
@@ -779,9 +792,9 @@
                 <span id="alarmDurationBadge" class="text-xs font-mono text-sky-300 font-semibold">Until Stopped</span>
               </div>
               <div class="option-grid-3">
-                <button type="button" data-duration="0" class="choice-btn">Until Stopped</button>
-                <button type="button" data-duration="15" class="choice-btn">15 Seconds</button>
-                <button type="button" data-duration="30" class="choice-btn">30 Seconds</button>
+                <button type="button" data-duration="0" class="choice-btn duration-btn">Until Stopped</button>
+                <button type="button" data-duration="15" class="choice-btn duration-btn">15 Seconds</button>
+                <button type="button" data-duration="30" class="choice-btn duration-btn">30 Seconds</button>
               </div>
             </div>
 
@@ -970,18 +983,12 @@
 
       function applyViewMode() {
         document.body.classList.remove('force-phone', 'force-tablet');
-        if (state.viewMode === 'phone') {
+        var pref = window.TY ? TY.layoutPref() : 'auto';
+        if (pref === 'phone') {
           document.body.classList.add('force-phone');
-        } else if (state.viewMode === 'tablet') {
+        } else if (pref === 'tablet' || pref === 'pc') {
           document.body.classList.add('force-tablet');
         }
-
-        els.viewModeBtns.forEach(function (btn) {
-          var isSelected = btn.dataset.viewMode === state.viewMode;
-          btn.style.background = isSelected ? 'rgba(56, 189, 248, 0.25)' : 'transparent';
-          btn.style.color = isSelected ? '#e0f2fe' : '#94a3b8';
-          btn.style.border = isSelected ? '1px solid rgba(56, 189, 248, 0.5)' : '1px solid transparent';
-        });
       }
 
       function updateAudioBadge() {
@@ -1409,8 +1416,18 @@
         showToast('All skipped missions restored.');
       }
 
+      /* "Now + Xm" follows the Cycle Interval: Normal = 30, Event = 15, Custom = the minutes you typed */
+      function nowOffsetMinutes() {
+        if (state.isCustomCycle) return Math.max(1, parseInt(state.cycleMinutes, 10) || 1);
+        return state.cycleMinutes === 15 ? 15 : 30;
+      }
+
+      if (window.TY) TY.onLayout(function () { applyViewMode(); });
+      if (window.parent !== window) document.body.classList.add('emb');
+
       function syncControlStyles() {
         applyViewMode();
+        if (els.nowPlus30Btn) els.nowPlus30Btn.textContent = 'Now + ' + nowOffsetMinutes() + 'm';
 
         if (els.missionCount) els.missionCount.value = state.missionCount;
 
@@ -1735,11 +1752,12 @@
 
       if (els.nowPlus30Btn) {
         els.nowPlus30Btn.addEventListener('click', function () {
-          var d = new Date(Date.now() + 30 * 60 * 1000);
+          var mins = nowOffsetMinutes();
+          var d = new Date(Date.now() + mins * 60 * 1000);
           if (els.missionStartTime) els.missionStartTime.value = formatTimeInputValue(d);
           if (state.isActive) state.missions = buildMissionSchedule(true);
           renderScheduleList();
-          showToast('Set to 30 minutes from now');
+          showToast('Set to ' + mins + ' minutes from now');
         });
       }
 

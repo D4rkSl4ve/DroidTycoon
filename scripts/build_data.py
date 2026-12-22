@@ -1,12 +1,15 @@
 """Builds the droid and path data files from ONE spreadsheet export.
 
-Input : the newest csv-imports/droid-data-YYYYMMDD.csv
+Input : the newest csv-imports/droid_data-YYYYMMDD.csv
 Output: data/droids.js       (window.BASE_DROIDS)
         data/paths_data.js   (window.PATHS_DATA)
 
 The CSV columns are read by header name, so extra columns are ignored and
 column order doesn't matter. Needed headers: Droid Name, Default, Gold, Diamond,
-Rainbow, Beskar, Galactic, Stellar, Kyber, Class, Rarity.
+Rainbow, Beskar, Galactic, Stellar, Class, Rarity, and the Kyber column(s).
+Kyber comes in colors: "Kyber (Green)", "Kyber (Blue)", "Kyber (Purple)", "Kyber (Yellow)"...
+listed weakest to strongest (the column order is the ranking, so a new "Kyber (Red)"
+column is picked up automatically). A plain "Kyber" column still works.
 Problems are printed as warnings (yellow notes in the GitHub Actions summary).
 """
 import glob
@@ -17,6 +20,7 @@ import re
 import pandas as pd
 
 VARIANTS = ["Default", "Gold", "Diamond", "Rainbow", "Beskar", "Galactic", "Stellar", "Kyber"]
+KYBER_COL_RE = re.compile(r"^Kyber\s*\(\s*(.+?)\s*\)$")
 CLASSES = {"Worker", "Battle", "Astromech", "Protocol"}
 RARITIES = {"Common", "Rare", "Epic", "Legendary", "Mythic", "Iconic"}
 NAME_COLUMNS = ("Droid Name", "Droid Blueprint Name")
@@ -35,9 +39,9 @@ def warn(msg):
 
 
 def pick_latest_csv(import_dir="csv-imports"):
-    matches = sorted(glob.glob(os.path.join(import_dir, "droid-data-*.csv")))
+    matches = sorted(glob.glob(os.path.join(import_dir, "droid_data-*.csv")))
     if not matches:
-        raise FileNotFoundError("No droid-data-*.csv found in " + import_dir + "/")
+        raise FileNotFoundError("No droid_data-*.csv found in " + import_dir + "/")
     return matches[-1]
 
 
@@ -47,14 +51,25 @@ def read_sheet(csv_path):
     name_col = next((c for c in NAME_COLUMNS if c in df.columns), None)
     if name_col is None:
         raise ValueError("The CSV needs a 'Droid Name' column.")
-    missing = [c for c in ["Class", "Rarity"] + VARIANTS if c not in df.columns]
+    # Kyber columns: [(column header, color or None)], in sheet order = weakest to strongest
+    kyber_cols = []
+    for c in df.columns:
+        m = KYBER_COL_RE.match(c)
+        if m:
+            kyber_cols.append((c, m.group(1)))
+        elif c == "Kyber":
+            kyber_cols.append((c, None))
+    needed = [c for c in VARIANTS if c != "Kyber"]
+    missing = [c for c in ["Class", "Rarity"] + needed if c not in df.columns]
+    if not kyber_cols:
+        missing.append("Kyber (Green)")
     if missing:
         raise ValueError("The CSV is missing column(s): " + ", ".join(missing))
-    return df, name_col
+    return df, name_col, kyber_cols
 
 
 def build(csv_path):
-    df, name_col = read_sheet(csv_path)
+    df, name_col, kyber_cols = read_sheet(csv_path)
     droids, seen = [], {}
     paths_map = {str(p): {str(r): [] for r in range(1, REBIRTHS + 1)} for p in range(1, PATHS + 1)}
     entries = 0
@@ -80,8 +95,9 @@ def build(csv_path):
         seen[name] = line
         droids.append({"Droid Name": name, "Class": cls, "Rarity": rar})
 
-        for variant in VARIANTS:
-            for token in row[variant].split(","):
+        cells = [(v, None, row[v]) for v in VARIANTS if v != "Kyber"] + [("Kyber", col, row[c]) for c, col in kyber_cols]
+        for variant, kcol, cell in cells:
+            for token in cell.split(","):
                 if not token.strip():
                     continue
                 m = TOKEN_RE.match(token)
@@ -92,8 +108,10 @@ def build(csv_path):
                 if not 1 <= rebirth <= REBIRTHS:
                     warn("Row %d: '%s' / %s has rebirth %d, outside 1-%d, so it was skipped." % (line, name, variant, rebirth, REBIRTHS))
                     continue
-                paths_map[str(path)][str(rebirth)].append(
-                    {"droid": name, "variant": variant, "class": cls, "rarity": rar})
+                entry = {"droid": name, "variant": variant, "class": cls, "rarity": rar}
+                if kcol:
+                    entry["kcolor"] = kcol
+                paths_map[str(path)][str(rebirth)].append(entry)
                 entries += 1
 
     for p in range(1, PATHS + 1):
@@ -103,7 +121,8 @@ def build(csv_path):
                 warn("Path %d, rebirth %d lists %d droid(s); expected %d. Check for a typo in the sheet." % (p, r, n, DROIDS_PER_REBIRTH))
 
     paths = {"sourceFile": os.path.basename(csv_path), "totalDroids": len(droids),
-             "totalEntries": entries, "variants": VARIANTS, "paths": paths_map}
+             "totalEntries": entries, "variants": VARIANTS,
+             "kyberColors": [col for _, col in kyber_cols if col], "paths": paths_map}
     return droids, paths
 
 

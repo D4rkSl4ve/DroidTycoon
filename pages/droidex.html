@@ -14,24 +14,35 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25}
 .wrap{padding:6px}
-header{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:6px}
+header{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:4px}
 h1{font-family:'Orbitron','Inter',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0;white-space:nowrap}
+body.emb h1{display:none}
 #count{font-size:.75rem;color:var(--mute);flex:1 1 60px}
 button,input{font:inherit;color:var(--ink)}
 button{background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:2px 8px;min-height:26px;font-size:.75rem}
 button:hover{border-color:var(--accent)}
 button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:600}
-input{background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 8px;min-height:26px;font-size:.8rem;width:140px}
+input[type=search]{background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 8px;min-height:26px;font-size:.8rem;width:140px}
 :focus-visible{outline:2px solid var(--warm);outline-offset:1px}
-.bar{display:flex;gap:4px}
-.grid{display:grid;gap:5px}
-.grid.phone{grid-template-columns:repeat(2,1fr);max-width:430px}
-.grid.tablet,.grid.pc{grid-template-columns:repeat(5,1fr)}
+.views{display:flex;gap:4px 8px;flex-wrap:wrap;margin:0 0 6px;align-items:center;font-size:.72rem;color:var(--mute)}
+.seg{display:flex;gap:3px}
+#per{width:120px}#pv{min-width:5.5em;color:var(--ink);font-weight:600}
+.cols{display:grid;gap:6px;align-items:start}
+.col{display:flex;flex-direction:column;gap:5px}
+.gh{display:flex;gap:8px;align-items:baseline;margin:8px 0 4px;padding-top:4px;border-top:1px solid var(--line);font-size:.8rem;font-weight:700}
+.gh:first-child{margin-top:0;border-top:0;padding-top:0}.gh span{font-weight:400;font-size:.72rem;color:var(--mute)}
+.band{margin:8px 0 4px;padding-top:4px;border-top:1px dashed #6b5a1c;font-size:.72rem;color:#ffdf82}
 .d{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--rc,var(--line));border-radius:6px;padding:3px 6px;min-width:0;display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 .n{flex:1;min-width:0;font-size:.8rem;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .m{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;font-size:.66rem;color:var(--mute);white-space:nowrap}
 .r{color:var(--rc);font-weight:600}
 .c{padding:0 7px;border-radius:8px;background:var(--cc);color:#071018;font-weight:700}
+.d .ty-fl{margin:1px 0 0}
+body.dc .col{gap:3px}
+body.dc .d{padding:1px 5px;align-items:center;gap:5px}
+body.dc .n{font-size:.74rem;-webkit-line-clamp:1}
+body.dc .m{flex-direction:row;align-items:center;gap:6px}
+body.dc .d .ty-fl{margin:0;height:17px;width:20px}
 .Worker{--cc:#4cd07d}.Battle{--cc:#ff5a5a}.Astromech{--cc:#a46bff}.Protocol{--cc:#c9a227}
 .Common{--rc:#8b9ab5}.Rare{--rc:#2bb3f0}.Epic{--rc:#b88cff}.Legendary{--rc:#f0a02b}.Mythic{--rc:#ff6b8a}.Iconic{--rc:#ffd84a}
 .none{color:var(--mute);font-size:.85rem;padding:8px 2px}
@@ -43,50 +54,96 @@ input{background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:
   <h1>Droidex</h1>
   <span id="count"></span>
   <input id="q" type="search" placeholder="Search" aria-label="Search droids" autocomplete="off">
-  <div class="bar" role="group" aria-label="Layout">
-    <button data-mode="auto">Auto</button><button data-mode="phone">Phone</button><button data-mode="tablet">Tablet</button><button data-mode="pc">PC</button>
-  </div>
 </header>
-<div id="grid" class="grid pc"></div>
+<div class="views" role="group" aria-label="Show"><span>Show</span><span class="seg" id="vw"></span>
+  <span>Columns</span><span class="seg" id="vc"></span>
+  <span>Rows</span><span class="seg" id="vd"></span>
+  <span id="vpw" style="display:inline-flex;gap:6px;align-items:center"><span>Per column</span><input type="range" id="per" min="3" max="60"><b id="pv"></b><button id="fitb" type="button">Fit</button></span>
+</div>
+<div id="grid"></div>
 </div>
 <script>
-["../data/droids.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["../data/droids.js","../data/fusion_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
+<script src="../js/ty_shared.js"></script>
 <script>
 /* Data comes from ../data/droids.js (loaded above), in CSV order. */
+if (window.parent !== window) document.body.classList.add("emb");
 var FALLBACK = [];
 var rows = (window.BASE_DROIDS && window.BASE_DROIDS.length) ? window.BASE_DROIDS.map(function(d){ return [d["Droid Name"], d["Class"], d["Rarity"]]; }) : FALLBACK;
 var seen = {}; rows = rows.filter(function(r){ if (seen[r[0]]) return false; seen[r[0]] = 1; return true; });
 
-var KEY = "droidex.v1", mode = "auto";
-try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.mode) mode = s.mode; } catch (e) {}
-var grid = document.getElementById("grid"), count = document.getElementById("count"), q = document.getElementById("q");
-
+var KEY = "droidex.v2", V = {view:"all", cols:5, dens:"n", fit:true, p:20};
+try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv) { if (sv.view) V.view = sv.view; V.cols = Math.max(0, Math.min(5, sv.cols | 0)); V.dens = sv.dens === "c" ? "c" : "n"; V.fit = sv.fit !== false; V.p = Math.max(3, Math.min(60, sv.p | 0 || 20)); } } catch (e) {}
+function saveV(){ try { localStorage.setItem(KEY, JSON.stringify(V)); } catch (e) {} }
+var grid = document.getElementById("grid"), count = document.getElementById("count"), q = document.getElementById("q"), per = document.getElementById("per");
+function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
 function norm(x){ return String(x).toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
-function draw(){
-  var k = norm(q.value), list = rows.filter(function(r){ return !k || norm(r[0]).indexOf(k) > -1 || norm(r[1]).indexOf(k) > -1 || norm(r[2]).indexOf(k) > -1; });
-  var f = document.createDocumentFragment();
-  list.forEach(function(r){
-    var c = document.createElement("div"); c.className = "d " + r[2]; c.title = r[0];
-    var n = document.createElement("div"); n.className = "n"; n.textContent = r[0];
-    var m = document.createElement("div"); m.className = "m";
-    var a = document.createElement("span"); a.className = "c " + r[1]; a.textContent = r[1];
-    var b = document.createElement("span"); b.className = "r"; b.textContent = r[2];
-    m.appendChild(a); m.appendChild(b); c.appendChild(n); c.appendChild(m); f.appendChild(c);
+var RAR_ORDER = ["Common", "Rare", "Epic", "Legendary", "Mythic", "Iconic"], CLS_ORDER = ["Worker", "Battle", "Astromech", "Protocol"];
+function card(r){
+  var c = mk("div", "d " + r[2]); c.title = r[0];
+  var n = mk("div", "n", r[0]), m = mk("div", "m");
+  m.appendChild(mk("span", "c " + r[1], r[1])); m.appendChild(mk("span", "r", r[2]));
+  c.appendChild(n); var fl = window.TY ? TY.flask(r[0], "r", {info:true}) : null; if (fl) c.appendChild(fl); c.appendChild(m); return c;
+}
+function head(txt, n){ var h = mk("div", "gh", txt); h.appendChild(mk("span", "", n + (n === 1 ? " droid" : " droids"))); return h; }
+/* columns: 1 to 5 (5 is the default, like the in-game Droidex). Auto follows the layout chosen in the hub header: Phone 1, Tablet 3, PC 5. */
+function ncols(){ if (V.cols) return V.cols; var l = window.TY ? TY.layout() : "pc"; return l === "phone" ? 1 : l === "tablet" ? 3 : 5; }
+function frameInfo(){
+  try { if (window.parent && window.parent !== window && window.frameElement) return {h: window.parent.innerHeight, top: window.frameElement.getBoundingClientRect().top + (window.parent.pageYOffset || 0)}; } catch (e) {}
+  return {h: window.innerHeight, top: 0};
+}
+function groups(list){
+  if (V.view === "rarity" || V.view === "class") {
+    var idx = V.view === "rarity" ? 2 : 1, order = V.view === "rarity" ? RAR_ORDER : CLS_ORDER, g = {};
+    list.forEach(function(r){ (g[r[idx]] = g[r[idx]] || []).push(r); });
+    return order.concat(Object.keys(g).filter(function(k){ return order.indexOf(k) < 0; })).filter(function(k){ return g[k]; }).map(function(k){ return {t:k, rows:g[k]}; });
+  }
+  return [{t:"", rows:list}];
+}
+/* each group flows down its columns; more than columns x per-column continues in a "Next band" underneath */
+function paint(gs, P, N){
+  grid.innerHTML = "";
+  gs.forEach(function(g){
+    if (g.t) grid.appendChild(head(g.t, g.rows.length));
+    var n = g.rows.length, cn = Math.max(1, Math.min(N, n)), r = Math.min(P, Math.ceil(n / cn)), per = cn * r;
+    for (var i = 0, b = 0; i < n; i += per, b++) {
+      var chunk = g.rows.slice(i, i + per);
+      if (b > 0) grid.appendChild(mk("div", "band", "Next band: " + (i + 1) + " to " + Math.min(n, i + per)));
+      var gr = mk("div", "cols"); gr.style.gridTemplateColumns = "repeat(" + N + ",minmax(0,1fr))";
+      var rr = Math.max(1, Math.ceil(chunk.length / cn)); /* a short last band still spreads across every column */
+      for (var c = 0; c < cn; c++) { var part = chunk.slice(c * rr, (c + 1) * rr); if (!part.length) break; var col = mk("div", "col"); part.forEach(function(x){ col.appendChild(card(x)); }); gr.appendChild(col); }
+      grid.appendChild(gr);
+    }
   });
-  grid.innerHTML = ""; grid.appendChild(f);
-  if (!list.length) { var p = document.createElement("div"); p.className = "none"; p.textContent = rows.length ? "No droids match." : "Couldn’t load ../data/droids.js."; grid.appendChild(p); }
-  count.textContent = list.length === rows.length ? rows.length + " droids" : list.length + " of " + rows.length;
 }
-function applyMode(){
-  var w = window.innerWidth, m = mode === "auto" ? (w < 560 ? "phone" : w < 1000 ? "tablet" : "pc") : mode;
-  grid.className = "grid " + m;
-  document.querySelectorAll("[data-mode]").forEach(function(b){ b.classList.toggle("on", b.dataset.mode === mode); });
+function draw(){
+  document.body.classList.toggle("dc", V.dens === "c");
+  var k = norm(q.value), list = rows.filter(function(r){ return !k || norm(r[0]).indexOf(k) > -1 || norm(r[1]).indexOf(k) > -1 || norm(r[2]).indexOf(k) > -1; });
+  if (V.view === "fusion") list = list.filter(function(r){ return window.TY && TY.madeBy(r[0]); });
+  var gs = groups(list), N = ncols(), P = V.fit ? 10 : V.p;
+  paint(gs, P, N);
+  if (V.fit && list.length) {
+    var cards = grid.querySelectorAll(".d"), t = 0, gap = V.dens === "c" ? 3 : 5; cards.forEach(function(c){ t += c.offsetHeight + gap; });
+    var avg = cards.length ? t / cards.length : 40, fi = frameInfo(), top = grid.getBoundingClientRect().top + (window.pageYOffset || 0);
+    P = Math.max(3, Math.min(60, Math.floor((fi.h - fi.top - top - 16) / avg))); paint(gs, P, N);
+  }
+  per.value = P; document.getElementById("pv").textContent = P + (V.fit ? " (fit)" : "");
+  document.getElementById("fitb").className = V.fit ? "on" : "";
+  if (!list.length) { var p = mk("div", "none", rows.length ? (V.view === "fusion" && !k ? "No Fusion Recipe droids found (couldn\u2019t load ../data/fusion_data.js)." : "No droids match.") : "Couldn\u2019t load ../data/droids.js."); grid.appendChild(p); }
+  var total = V.view === "fusion" ? rows.filter(function(r){ return window.TY && TY.madeBy(r[0]); }).length : rows.length;
+  count.textContent = (V.view === "fusion" ? "Fusion Recipe: " : "") + (list.length === total ? total + " droids" : list.length + " of " + total);
+  [["vw", "view"], ["vc", "cols"], ["vd", "dens"]].forEach(function(p){ Array.prototype.forEach.call(document.getElementById(p[0]).children, function(b){ b.className = String(b.dataset.v) === String(V[p[1]]) ? "on" : ""; }); });
 }
-document.querySelectorAll("[data-mode]").forEach(function(b){ b.addEventListener("click", function(){ mode = b.dataset.mode; applyMode(); try { localStorage.setItem(KEY, JSON.stringify({mode:mode})); } catch (e) {} }); });
+function seg(id, list){ var e = document.getElementById(id); list.forEach(function(x){ var b = mk("button", "", x[0]); b.dataset.v = x[1]; b.onclick = function(){ V[x[2]] = x[1]; saveV(); draw(); }; e.appendChild(b); }); }
+seg("vw", [["All", "all", "view"], ["By Rarity", "rarity", "view"], ["By Class", "class", "view"], ["Fusion Recipe", "fusion", "view"]]);
+seg("vc", [["Auto", 0, "cols"], ["1", 1, "cols"], ["2", 2, "cols"], ["3", 3, "cols"], ["4", 4, "cols"], ["5", 5, "cols"]]);
+seg("vd", [["Comfortable", "n", "dens"], ["Compact", "c", "dens"]]);
+per.addEventListener("input", function(){ V.p = +per.value; V.fit = false; saveV(); draw(); });
+document.getElementById("fitb").addEventListener("click", function(){ V.fit = true; saveV(); draw(); });
 q.addEventListener("input", draw);
-window.addEventListener("resize", applyMode);
-draw(); applyMode();
+if (window.TY) TY.onLayout(draw); else window.addEventListener("resize", draw);
+draw();
 </script>
 </body>
 </html>

@@ -12,8 +12,9 @@ It works on a tablet, a phone or a PC, needs no account, and saves your progress
 - **Base Map:** a picture of your base to place your droids
 - **Sandcrawler:** your shopping list
 - **Cantina Traders:** what the traders are selling
-- **Droidex:** every droid, searchable
+- **Droidex:** every droid, searchable, with fusion recipes
 - **Mission Alert:** a timer and alarm for world missions
+- **Map pop-up window:** tap any location icon to see, move, upgrade or remove that droid
 
 ## Using it
 
@@ -26,6 +27,7 @@ How the pages work, what is saved and how the data is built: **[TECHNICAL-NOTES.
 ```
 index.html            the hub that holds every page
 pages/                the six pages
+js/                   code shared by the pages
 data/                 generated game data (do not edit by hand)
 csv-imports/          source spreadsheets for the data
 notes/                working notes (not used by the site)

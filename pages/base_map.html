@@ -56,7 +56,7 @@ button:hover{border-color:var(--accent)}
 .tile.craft{border-style:dotted;opacity:.7}
 .tile .tc{font-size:.8em;line-height:1;color:var(--mute);font-weight:700}.tile.crafted .tc,.tile.blueprint .tc{color:var(--ink)}
 .tile:not(.crafted):not(.blueprint) .tc{font-size:1em}
-.tile .tn{max-width:100%;font-size:.92em;line-height:1.05;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .tn{max-width:100%;font-size:clamp(11px,4cqw,15px);line-height:1.1;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tile.holder{flex-direction:row;gap:4px}.tile.holder .tn{flex:1;min-width:0;text-align:left}
 .tile.fus{border-color:#ffc857;background:color-mix(in srgb,#ffc857 26%,var(--panel))}
 .tile.fus.set{border-color:#3ddc97;background:color-mix(in srgb,#3ddc97 26%,var(--panel))}
@@ -79,14 +79,17 @@ button:hover{border-color:var(--accent)}
 .seg button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:700}
 .pk input,.pk select{flex:1 1 110px;min-width:0;min-height:30px;background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:.82rem}
 .pk{position:relative}.pk .pt{padding-right:22px}.pk button{min-height:30px;padding:0 10px;font-size:.9rem}
+.pvr{display:flex;flex-wrap:nowrap;gap:4px;flex:1 1 100%;overflow-x:auto}.pk .pvr button{flex:none;min-height:28px;padding:0 8px;font-size:.72rem;font-weight:700;background:var(--vb);color:var(--vt);border:1px solid transparent;border-radius:6px;white-space:nowrap}.pk .pvr button.cur{box-shadow:0 0 0 2px var(--accent)}.pk .pvr button:disabled{opacity:.45}.pk .ty-kr{flex:1 1 100%;margin:2px 0 0}
+.pk.pkf{position:fixed;z-index:80;margin:0;padding:8px;width:max-content;max-width:min(560px,calc(100vw - 12px));background:#0c1426;border-radius:10px;box-shadow:0 10px 28px #000d,0 0 0 1px #2bb3f066}.pk.pkf{border:1px solid var(--line);gap:4px}.pk.pkf .pt{max-width:100%;flex:1 1 100%;font-size:.75rem;font-weight:400;color:var(--mute)}.pk.pkf .pt b{color:var(--ink)}
 .pk .x{position:absolute;top:1px;right:3px;min-height:0;padding:0 6px;border:0;background:none;color:var(--mute);font-size:1.1rem;line-height:1.2}
 .pk .mic{background:#12304a;border-color:var(--accent)}.pk .mic.live{background:var(--bad);border-color:var(--bad)}
 .err{flex:1 1 100%;color:var(--bad);font-size:.72rem}
 .leg{margin-top:2px;font-size:.68rem;color:var(--mute);display:flex;gap:12px;flex-wrap:wrap}
 @media (max-width:620px){.tile{font-size:10.5px}.tile.holder{font-size:9px;border-width:1px}#r3{flex-direction:column}#r3>div{flex:none!important;width:100%}.qw{max-width:none}}
 body.emb #reset{display:none}
-@media (max-width:620px){.tile .tn{font-size:.85em}}
-.tile .tv{flex:none;max-width:100%;font-size:clamp(8px,2.1cqw,10.5px);font-weight:700;padding:0 3px;line-height:1.35;white-space:nowrap}
+body.emb h1{display:none}
+
+.tile .tv{flex:none;max-width:100%;font-size:clamp(8px,2.3cqw,10px);font-weight:700;padding:0 3px;line-height:1.25;white-space:nowrap;margin-top:1px}
 .vb.sb{display:inline-flex;align-items:center;gap:3px}.vb.sb img{height:14px;width:auto;display:block}.vn{display:inline-flex}.vn i{font-style:normal;overflow:hidden;text-overflow:ellipsis;min-width:0}.vn u{text-decoration:none;flex:none;margin-left:3px}
 body.emb .sellbar,body.emb .fusbar{display:none!important}
 .tile.filled .tc{display:none}
@@ -101,16 +104,19 @@ body.emb .sellbar,body.emb .fusbar{display:none!important}
 .hc.inl{margin:6px 8px 2px;flex:1 1 100%}.hc.inl .ics{top:3px;right:4px}
 .tip{position:fixed;z-index:30;pointer-events:none;width:max-content;max-width:280px}
 .pcbar{margin:0 0 6px;padding:5px 8px;font-size:.78rem;background:#3d1111;border:1px solid #d05555;border-radius:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.pcbar button{padding:1px 10px;min-height:26px}
+.pcbar button{padding:1px 10px;min-height:26px}.pcbar.pv{background:#0c1426;border-color:var(--pop,#2bb3f0)}.pcbar .ty-vr{flex:1 1 100%}
+.tile.from{outline:3px solid var(--pop,#2bb3f0);outline-offset:2px;box-shadow:0 0 16px 4px var(--popg,#2bb3f099);z-index:5;animation:frompulse 1s ease-out 2}@keyframes frompulse{0%{box-shadow:0 0 0 0 var(--popg,#2bb3f099)}60%{box-shadow:0 0 30px 12px var(--popg,#2bb3f099)}100%{box-shadow:0 0 16px 4px var(--popg,#2bb3f099)}}.tile.dimo{opacity:.5;filter:saturate(.7)}.tile.dimo:hover{opacity:.85}
 body.place header,body.place .sellbar,body.place .fusbar,body.place .found,body.place .leg{display:none}
 #flow[hidden],#canvas[hidden]{display:none}
 #canvas{position:relative;margin-bottom:8px}
 .grip{display:none;cursor:grab;touch-action:none;color:var(--mute);font-size:1rem;line-height:1;padding:0 3px;user-select:none;-webkit-user-select:none}
 body.free .grip{display:inline-block}
 body.free .ah{align-items:center}
+body.free .area:has(.pk){z-index:60}body.free .area:has(.pk) .pk{box-shadow:0 10px 26px #000c,0 0 0 1px #2bb3f066}
 .area.drag{z-index:6;box-shadow:0 8px 24px #000a;border-color:var(--accent)}
 .area.bad{border-color:var(--bad)}
 .lay{display:flex;gap:3px;align-items:center;font-size:.7rem;color:var(--mute)}
+header .areas{margin-right:14px}header #sum{order:4;margin-right:14px}header .lay{order:5;margin-left:0;padding-left:14px;border-left:1px solid var(--line)}header #lrs{order:6;margin-left:4px}header #reset{order:7;margin-left:10px}@media (max-width:640px){header .lay{padding-left:0;border-left:0}header .areas{margin-right:0}header #sum{order:8}}
 .lay button{min-height:28px;padding:0 9px;font-size:.72rem}
 .lay button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:700}
 #lrs{min-height:28px;padding:0 9px;font-size:.72rem}
@@ -146,8 +152,9 @@ body.place .nova{display:none}
 <div class="nova" id="nova" hidden></div>
 <datalist id="dl-all"></datalist><datalist id="dl-prot"></datalist>
 <script>
-["../data/droids.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["../data/droids.js", "../data/paths_data.js", "../data/chips_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
+<script src="../js/ty_shared.js"></script>
 <script>
 var VARIANTS = ["Default","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"];
 var FALLBACK = [];
@@ -174,6 +181,7 @@ function normalize(){ Object.keys(data.slots).forEach(function(c){ var s = data.
 normalize();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
 function $(id){ return document.getElementById(id); }
+function kyIc(kyT, d){ if (kyT < 0 && d) return TY.kyNeedTag(d); var e = document.createElement("span"); e.className = "ic"; e.innerHTML = TY.kySvg(kyT < 0 ? "inactive" : "low", kyT); e.title = kyT < 0 ? "Inactive · Activate it (counts only up to Stellar until then)" : "Active: " + TY.kyName(kyT) + " · Re-roll for a higher color"; return e; }
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
 NAMES.forEach(function(n){ var o = el("option"); o.value = n; $("dl-all").appendChild(o); });
 PROT.forEach(function(n){ var o = el("option"); o.value = n; $("dl-prot").appendChild(o); });
@@ -190,9 +198,10 @@ function showGroup(g){
   else { var o = {}; GROUPS.forEach(function(x){ o[x[0]] = (data.open && data.open[x[0]] === 0) ? 0 : 1; }); o[g] = 1; data.open = o; }
 }
 if (window.parent !== window) document.body.classList.add("emb");
-var NEED = {}, FRX = {}, PLACE = null, pcode = null;
-try { var qs = new URLSearchParams(location.search); if (qs.get("place")) PLACE = {d:qs.get("d") || "", v:parseInt(qs.get("v"), 10) || 0, group:qs.get("group") || "worker"}; } catch (e) {}
+var NEED = {}, FRX = {}, PLACE = null, pcode = null, pvar = null, ptr = null, gone = null;
+try { var qs = new URLSearchParams(location.search); if (qs.get("place")) PLACE = {d:qs.get("d") || "", v:parseInt(qs.get("v"), 10) || 0, group:qs.get("group") || "worker", from:qs.get("from") || ""}; } catch (e) {}
 if (PLACE) document.body.classList.add("place");
+if (PLACE && PLACE.from && ALL[PLACE.from]) { PLACE.group = ALL[PLACE.from].group; try { window.parent.postMessage({type:"place-group-set", group:PLACE.group}, "*"); } catch (e) {} }
 var FLASK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.1 14h11.8l2.7 5.1a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9z" fill="#3ddc97"/><circle cx="10" cy="17.5" r="1" fill="#e8eef8"/><circle cx="14" cy="16" r=".8" fill="#e8eef8"/><path d="M9 2h6v6.5l5.6 10.6a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9L9 8.5z" fill="#0f1626" fill-opacity=".4" stroke="#e8eef8" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.8 2h8.4" stroke="#e8eef8" stroke-width="1.6" stroke-linecap="round"/></svg>';
 function flaskEl(){ var s = el("span", "ic"); s.innerHTML = FLASK; return s; }
 function vbd(d, name, num){ var ic = isIconic(d); return el("span", "vb " + (ic ? "vi" : "v" + Math.max(0, VARIANTS.indexOf(name))), (ic ? "Iconic" : name) + (num ? " (" + num + ")" : "")); }
@@ -203,10 +212,11 @@ function icoImg(src, alt){ var i = el("img"); i.src = src; i.alt = alt; return i
 function stepLines(c, d, steps){
   steps.forEach(function(s){
     var l = el("div"), ic = isIconic(d), bg = el("span", "vb sb " + (ic ? "vi" : "v" + s.v));
-    bg.appendChild(document.createTextNode("(" + s.r + ") " + (ic ? "Iconic" : VARIANTS[s.v])));
+    var kcol = (s.v === 7 && s.kc >= 0) ? TY.kyStyle(s.kc) : null; if (kcol) { bg.style.background = kcol[0]; bg.style.color = kcol[1]; }
+    bg.appendChild(TY.iconNum("rb", s.r)); bg.appendChild(document.createTextNode((ic ? "Iconic" : VARIANTS[s.v])));
     if (s.c != null) {
-      bg.appendChild(icoImg("../images/chips-128.png", "chips")); bg.appendChild(document.createTextNode("(" + fmtN(s.c) + ")"));
-      if (s.k) { bg.appendChild(icoImg("../images/kyber_crystal-128.png", "Kyber crystals")); bg.appendChild(document.createTextNode("[" + s.k + "]")); }
+      if (s.c) { bg.appendChild(icoImg("../images/chips-128.png", "chips")); bg.appendChild(document.createTextNode("(" + fmtN(s.c) + ")")); }
+      if (s.k) { bg.appendChild(TY.iconNum("cry", s.k)); }
     }
     l.appendChild(bg); if (s.via) l.appendChild(document.createTextNode(" for " + s.via)); c.appendChild(l);
   });
@@ -215,7 +225,7 @@ function infoCard(code, inl){
   var sl = data.slots[code], a = ALL[code], x = NEED[code] || {}, c = el("div", "hc" + (SELL[code] ? " s" : "")), ics = el("span", "ics"), rows = 0, l;
   if (!inl) c.appendChild(el("div", "m", code + " · " + a.t));
   if (sl && sl.d) {
-    if (!inl) { l = el("div", "", sl.d + " "); l.appendChild(vbd(sl.d, sl.v)); c.appendChild(l); }
+    if (!inl) { l = el("div", "", sl.d + " "); var ka = (sl.v === "Kyber" && sl.k !== "blueprint") ? TY.kyGet(sl.d) : -2; if (ka >= 0) { var kb = vbd(sl.d, "Kyber"), kcs = TY.kyStyle(ka); kb.textContent = "Kyber"; kb.title = "Kyber " + TY.kyName(ka) + " (active)"; kb.style.background = kcs[0]; kb.style.color = kcs[1]; l.appendChild(kb); } else if (ka === -1) { l.appendChild(TY.kyNeedTag(sl.d)); } else { l.appendChild(vbd(sl.d, sl.v)); } c.appendChild(l); }
     if (SELL[code]) { ics.appendChild(el("span", "ic", "💰")); rows++; }
     else if (sl.k === "blueprint") {
       if (x.none) { ics.appendChild(el("span", "ic", "↔️")); rows++; }
@@ -237,12 +247,42 @@ function tipShow(t, code){
   if (y + h > window.innerHeight - 4) y = Math.max(4, r.top - h - 16);
   TIP.style.left = x + "px"; TIP.style.top = y + "px";
 }
+function trashDo(code){
+  var sl = data.slots[code]; if (!sl) { ptr = null; render(); return; }
+  gone = {code:code, slot:JSON.parse(JSON.stringify(sl))}; ptr = null; pvar = null; pcode = null;
+  delete data.slots[code]; save(); render();
+}
+function trashUndo(){
+  if (!gone) return; var g = gone;
+  /* tell the Sandcrawler this droid was already counted, so putting it back never clears a purchase */
+  try {
+    var VL = VARIANTS, gm = JSON.parse(localStorage.getItem("tycoon.game.v1")) || {}, P = String(gm.path || "1"), S = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {};
+    S.seen = S.seen || {}; S.seenV = S.seenV || {}; S.seen[P] = S.seen[P] || {}; S.seenV[P] = S.seenV[P] || {};
+    S.seen[P][g.slot.d] = (S.seen[P][g.slot.d] || 0) + 1; (S.seenV[P][g.slot.d] = S.seenV[P][g.slot.d] || []).push(VL.indexOf(g.slot.v));
+    localStorage.setItem("sandcrawler.v1", JSON.stringify(S));
+  } catch (e) {}
+  data.slots[g.code] = g.slot; gone = null; save(); render();
+}
+/* each droid name starts large; a long one steps down just enough to fit its tile (never below 9px), the hover shows it in full */
+function fitNames(){
+  Array.prototype.forEach.call(document.querySelectorAll(".tile.filled .tn"), function(n){
+    n.style.fontSize = ""; var fs = parseFloat(getComputedStyle(n).fontSize), g = 0;
+    while (n.scrollWidth > n.clientWidth + 0.5 && fs > 9 && g++ < 20) { fs -= 0.5; n.style.fontSize = fs + "px"; }
+    n.title = n.scrollWidth > n.clientWidth + 0.5 ? n.textContent : "";
+  });
+}
+window.addEventListener("resize", function(){ fitNames(); });
 function placeOk(code){ var k = ALL[code].k; return k !== "craft" && (k !== "protocol" || CLS[PLACE.d] === "Protocol"); }
-function placeDo(code){ fill(code, PLACE.d, VARIANTS[PLACE.v]); pcode = null; try { window.parent.postMessage({type:"placed", d:PLACE.d, code:code}, "*"); } catch (e) {} render(); }
-function placeClick(code){ if (!placeOk(code)) return; if (data.slots[code] && data.slots[code].d) { pcode = code; render(); return; } placeDo(code); }
-window.addEventListener("message", function(e){ var m = e.data; if (PLACE && m && m.type === "place-group") { PLACE.group = m.group; pcode = null; render(); } else if (PLACE && m && m.type === "place-variant") { PLACE.v = m.v | 0; pcode = null; render(); } });
+function swapOk(){ var ex = data.slots[pcode], k = ALL[PLACE.from].k; return !!(ex && ex.d && k !== "craft" && (k !== "protocol" || CLS[ex.d] === "Protocol")); }
+function placeDo(code, swap){
+  var from = PLACE.from, old = data.slots[code];
+  if (from && from === code) { pcode = null; render(); return; }
+  if (from) { delete data.slots[from]; if (swap && old && old.d) fill(from, old.d, old.v); }
+  fill(code, PLACE.d, VARIANTS[PLACE.v]); if (from) PLACE.from = code; pcode = null; try { window.parent.postMessage({type:"placed", d:PLACE.d, code:code}, "*"); } catch (e) {} render(); }
+function placeClick(code){ if (gone || ptr) return; if (!placeOk(code)) return; if (PLACE.from && PLACE.from === code) { var sx = data.slots[code]; if (sx && sx.d && !isIconic(sx.d)) { pvar = pvar === code ? null : code; pcode = null; render(); } return; } if (data.slots[code] && data.slots[code].d) { pcode = code; render(); return; } placeDo(code); }
+window.addEventListener("message", function(e){ var m = e.data; if (PLACE && m && m.type === "place-size") { render(); } else if (PLACE && m && m.type === "place-group") { PLACE.group = m.group; pcode = null; pvar = null; render(); } else if (PLACE && m && m.type === "place-trash") { var tsl = PLACE.from && data.slots[PLACE.from]; if (tsl && tsl.d && !gone) { ptr = PLACE.from; pvar = null; pcode = null; render(); } } else if (PLACE && m && m.type === "place-variant") { PLACE.v = m.v | 0; pcode = null; render(); } });
 window.baseFind = function(q){ qv = q || ""; var h = search(); if (h && h.length) { var g = ALL[h[0]].group, o = openSet(); if (!o[g]) showGroup(g); } render(); };
-var FOCUS_VAR = null, SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
+var SCROLLED = null, FOCUS_VAR = null, SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
 var ALIAS = {cyber:"kyber", kiber:"kyber", kibber:"kyber", bescar:"beskar", besker:"beskar", baskar:"beskar", normal:"default", base:"default", regular:"default"};
 function isIconic(d){ return RAR[d] === "Iconic"; }
 function variantFrom(rest){
@@ -283,8 +323,7 @@ function picker(code){
   if (s.k === "craft") { pk.appendChild(el("div", "hint", "A craft table: where you start crafts, so it doesn’t hold a droid here.")); return pk; }
   var inp = el("input"); inp.placeholder = hold ? "Blueprint name" : (prot ? "Protocol droid" : "Droid name"); inp.setAttribute("list", prot ? "dl-prot" : "dl-all");
   inp.value = cur ? cur.d : ""; inp.autocomplete = "off"; inp.setAttribute("aria-label", hold ? "Blueprint name" : "Droid name");
-  var vs = el("select"); vs.setAttribute("aria-label", "Variant"); VARIANTS.forEach(function(v){ var o = el("option", "", v); o.value = v; vs.appendChild(o); });
-  vs.value = cur ? cur.v : "Default"; vs.disabled = !cur || isIconic(cur.d); if (cur && isIconic(cur.d)) vs.title = "Iconic droids are always Default";
+  var vs = TY.varRow(cur ? VARIANTS.indexOf(cur.v) : -1, function(i){ var v = VARIANTS[i]; if (data.slots[code]) { if (v === "Kyber" && data.slots[code].v !== "Kyber") TY.kySet(data.slots[code].d, -1); data.slots[code].v = v; save(); render(); } }, {nowrap:true, disabled:!cur || isIconic(cur.d), title:(cur && isIconic(cur.d)) ? "Iconic droids are always Default" : ""});
   var accepted = false;
   function accept(){
     if (accepted) return;
@@ -299,11 +338,11 @@ function picker(code){
   inp.onkeydown = function(e){ if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); accept(); } };
   inp.addEventListener("input", function(e){ if (e.inputType === undefined || e.inputType === "insertReplacementText") { var h = NORM[norm(inp.value)]; if (h && list.indexOf(h) > -1) accept(); } });
   inp.enterKeyHint = "next";
-  vs.onchange = function(){ if (data.slots[code]) { data.slots[code].v = vs.value; save(); render(); } };
   var mic = el("button", "mic", "🎤"); mic.title = "Say the droid and variant, like “Mouse gold”"; mic.setAttribute("aria-label", "Voice entry"); mic.onclick = function(){ listenFor(code, mic); };
   var tr = el("button", "emp", "🗑️"); tr.title = "Empty"; tr.setAttribute("aria-label", "Empty this station"); tr.onclick = function(){ delete data.slots[code]; save(); render(); };
-  pk.appendChild(inp); pk.appendChild(vs); pk.appendChild(mic); pk.appendChild(tr);
-  if (FOCUS_VAR === code) { FOCUS_VAR = null; setTimeout(function(){ vs.focus(); try { if (vs.showPicker) vs.showPicker(); } catch (e) {} }, 0); }
+  pk.appendChild(inp); pk.appendChild(mic); pk.appendChild(tr); pk.appendChild(vs);
+  if (cur && !hold && !isIconic(cur.d)) pk.appendChild(TY.kyRow(cur.d, render, function(){ if (data.slots[code] && data.slots[code].v !== "Kyber") { data.slots[code].v = "Kyber"; save(); } }));
+  if (FOCUS_VAR === code) { FOCUS_VAR = null; setTimeout(function(){ var fb = vs.querySelector(".ty-vb.cur") || vs.querySelector(".ty-vb"); if (fb && !fb.disabled) fb.focus(); }, 0); }
   else if (!cur) setTimeout(function(){ inp.focus(); }, 0);
   return pk;
 }
@@ -313,7 +352,23 @@ function search(){
   hits.sort(function(a, b){ return ORDER[a] - ORDER[b]; });
   return hits;
 }
+/* the droid questionnaire floats next to the tile you pressed, like the Path Guide popups */
+function floatPk(pk, code){
+  document.body.appendChild(pk);
+  /* fixed to the screen: it can never make the page taller, scroll it, or shift the hub's frame */
+  function place(){
+    var t = document.querySelector('.tile[data-code="' + code + '"]'); if (!t || !pk.isConnected) return;
+    var r = t.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight, w = pk.offsetWidth, h = pk.offsetHeight;
+    var x = Math.max(6, Math.min(r.left, vw - w - 6)), y = r.bottom + 6;
+    if (y + h > vh - 4) y = (r.top - h - 6 > 4) ? r.top - h - 6 : Math.max(4, vh - h - 4);
+    pk.style.left = x + "px"; pk.style.top = y + "px";
+  }
+  setTimeout(place, 0); setTimeout(place, 150);
+}
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sel && !/INPUT|SELECT|TEXTAREA/.test((e.target && e.target.tagName) || "")) { sel = null; render(); } });
 function render(){
+  Array.prototype.forEach.call(document.querySelectorAll(".pk.pkf"), function(n){ n.remove(); });
+  if (!sel) SCROLLED = null;
   var open = openSet(), tc = 0, tb = 0, hits = search(), M = null, SB = 0;
   try { DER = JSON.parse(localStorage.getItem(DKEY)) || {sell:[]}; } catch (e) { DER = {sell:[]}; }
   SELL = {}; (DER.sell || []).forEach(function(x){ var sl = data.slots[x.code]; if (x.code && sl && sl.k === "crafted" && sl.d === x.d) SELL[x.code] = x; });
@@ -398,16 +453,18 @@ function render(){
     list.forEach(function(s){
       var code = s[0], sl = data.slots[code], d = sl && sl.d, full = !!(sl && sl.k && d);
       var fc = FDC[code];
-      var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (fc ? " fus " + fc : "") + (sel === code || pcode === code ? " sel" : "") + (SELL[code] ? " sell" : "") + (PLACE ? (placeOk(code) ? (full ? "" : " pl") : " nope") : "") + (M ? (M[code] ? " hit" : " dim") : ""));
-      var tc = el("span", "tc", code); t.appendChild(tc); if (full) t.appendChild(el("span", "tn", d));
+      var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (fc ? " fus " + fc : "") + (sel === code || pcode === code ? " sel" : "") + (PLACE && PLACE.from === code ? " from" : "") + (PLACE && PLACE.from && full && PLACE.from !== code && pcode !== code ? " dimo" : "") + (SELL[code] ? " sell" : "") + (PLACE ? (placeOk(code) ? (full ? "" : " pl") : " nope") : "") + (M ? (M[code] ? " hit" : " dim") : ""));
+      t.setAttribute("data-code", code); var tc = el("span", "tc", code); t.appendChild(tc); if (full) t.appendChild(el("span", "tn", d));
       var ttl = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", ttl);
       if (full) {
         var nd = NEED[code] || {}, isH = s[2] === "holder"; t.classList.add("filled");
-        if (!isH) t.appendChild(vtile(d, sl.v, !SELL[code] && nd.last ? nd.last : 0));
+        var kyT = (sl.v === "Kyber" && !isH) ? TY.kyGet(d) : null;
+        if (!isH) { var vt = vtile(d, sl.v, !SELL[code] && nd.last ? nd.last : 0); if (kyT !== null && kyT >= 0) { var kcs = TY.kyStyle(kyT); vt.style.background = kcs[0]; vt.style.color = kcs[1]; vt.title = "Active: " + TY.kyName(kyT); } t.appendChild(vt); }
         else if (nd.none) { /* held for later or trade: the arrow icon below */ }
         else if (nd.nr != null) { var hb = vbadge(VARIANTS[nd.nv], "(" + nd.nr + ")"); hb.classList.add("tv"); t.appendChild(hb); }
         var ics = [];
-        if (!SELL[code] && nd.up && !isH) ics.push(el("span", "ic", "⬆️"));
+        if (!SELL[code] && nd.up && !isH) ics.push(kyT !== null && nd.up.v === 7 ? kyIc(kyT, d) : el("span", "ic", "⬆️"));
+        else if (!SELL[code] && !isH && kyT !== null && kyT < 0) ics.push(kyIc(kyT, d));
         if (isH && nd.up && !nd.none) ics.push(el("span", "ic", "⬆️"));
         if (fc) ics.push(flaskEl());
         if (isH && nd.none) ics.push(el("span", "ic", "↔️"));
@@ -425,21 +482,34 @@ function render(){
     tc += c; tb += bp;
     var h = el("div", "ah"); var gp = el("span", "grip", "⠿"); gp.title = "Drag to move this area"; gp.addEventListener("pointerdown", function(e){ startDrag(e, a.id); }); h.appendChild(gp); h.appendChild(el("b", "", a.name)); h.appendChild(el("span", "", c + " crafted" + (bp ? " · " + bp + " BP" : "")));
     host.appendChild(h); host.appendChild(g);
-    if (sel && ALL[sel].area === a.id) host.appendChild(picker(sel));
+    if (sel && ALL[sel].area === a.id) { var pkEl = picker(sel); pkEl.classList.add("pkf"); floatPk(pkEl, sel); }
   });
   $("s1").style.flex = narrow.matches ? "1 1 100%" : "0 1 " + (SB || 286) + "px"; $("s1").hidden = !(open.fusion || open.companion);
   $("r1").hidden = !(open.worker || open.fusion || open.companion); $("r2").hidden = !(open.astromech || open.battle); $("r3").hidden = !open.lounges;
   layoutApply();
-  var pb = $("pcbar"); pb.hidden = !(PLACE && pcode);
-  if (PLACE && pcode) {
-    var ex = data.slots[pcode]; pb.innerHTML = ""; pb.appendChild(document.createTextNode("Replace " + ex.d + " (" + ex.v + ") at " + pcode + " with " + PLACE.d + " (" + VARIANTS[PLACE.v] + ")?"));
-    var yb = el("button", "", "Replace"); yb.onclick = function(){ placeDo(pcode); }; var nb = el("button", "", "Cancel"); nb.onclick = function(){ pcode = null; render(); }; pb.appendChild(yb); pb.appendChild(nb);
+  var pb = $("pcbar"); if (pvar && !(PLACE && PLACE.from === pvar && data.slots[pvar] && data.slots[pvar].d)) pvar = null; pb.hidden = !(PLACE && (pcode || pvar || ptr || gone)); pb.className = "pcbar" + (pvar && !pcode ? " pv" : "");
+  if (PLACE && gone) {
+    pb.innerHTML = ""; pb.className = "pcbar pv"; pb.appendChild(el("div", "", gone.slot.d + " (" + gone.slot.v + ") was removed from " + gone.code + "."));
+    var ub = el("button", "", "↩ Undo"); ub.onclick = function(){ trashUndo(); }; pb.appendChild(ub);
+  } else if (PLACE && ptr) {
+    var tx = data.slots[ptr]; pb.innerHTML = ""; pb.className = "pcbar"; pb.appendChild(el("div", "", "Remove " + tx.d + " (" + tx.v + ") from " + ptr + "? It leaves your Base Map. You can undo it right after."));
+    var yb2 = el("button", "", "🗑️ Yes, remove it"); yb2.onclick = function(){ trashDo(ptr); }; var nb2 = el("button", "", "Cancel"); nb2.onclick = function(){ ptr = null; render(); }; pb.appendChild(yb2); pb.appendChild(nb2);
+  } else if (PLACE && pvar && !pcode) {
+    var vx = data.slots[pvar]; pb.innerHTML = ""; pb.appendChild(el("div", "", vx.d + " at " + pvar + " is " + vx.v + ". Which variant is it now?"));
+    pb.appendChild(TY.varRow(VARIANTS.indexOf(vx.v), function(i){ var v = VARIANTS[i], sl = data.slots[pvar]; if (!sl) return; if (v === "Kyber" && sl.v !== "Kyber") TY.kySet(sl.d, -1); sl.v = v; if (PLACE.from === pvar) PLACE.v = i; pvar = null; save(); render(); }, {nowrap:true, min:VARIANTS.indexOf(vx.v)}));
+    if (vx.v === "Kyber" && vx.k !== "blueprint") pb.appendChild(TY.kyRow(vx.d, render));
   }
-  if (PLACE) { try { window.parent.postMessage({type:"place-h", h:Math.ceil(document.querySelector(".wrap").getBoundingClientRect().height) + 8}, "*"); } catch (e) {} }
-  novaDraw();
+  if (PLACE && pcode) {
+    var ex = data.slots[pcode]; pb.innerHTML = ""; pb.appendChild(document.createTextNode((PLACE.from ? "Move " + PLACE.d + " (" + VARIANTS[PLACE.v] + ") to " + pcode + ", where " + ex.d + " (" + ex.v + ") is?" : "Replace " + ex.d + " (" + ex.v + ") at " + pcode + " with " + PLACE.d + " (" + VARIANTS[PLACE.v] + ")?")));
+    if (PLACE.from && swapOk()) { var sw = el("button", "", "Swap places"); sw.title = "Put " + ex.d + " into " + PLACE.from; sw.onclick = function(){ placeDo(pcode, true); }; pb.appendChild(sw); }
+    var yb = el("button", "", PLACE.from ? "Replace it" : "Replace"); if (PLACE.from) yb.title = ex.d + " is removed from " + pcode; yb.onclick = function(){ placeDo(pcode); }; var nb = el("button", "", "Cancel"); nb.onclick = function(){ pcode = null; render(); }; pb.appendChild(yb); pb.appendChild(nb);
+  }
+  if (PLACE) { try { var wr = document.querySelector(".wrap").getBoundingClientRect(), mr = 0; Array.prototype.forEach.call(document.querySelectorAll("[id^=a-]"), function(h2){ if (!h2.hidden && h2.firstChild) mr = Math.max(mr, h2.getBoundingClientRect().right); }); window.parent.postMessage({type:"place-h", h:Math.ceil(wr.height) + 8, w:Math.ceil(mr) + 18}, "*"); } catch (e) {} }
+  fitNames(); novaDraw();
   $("sum").textContent = tc + " crafted · " + tb + " blueprint" + (tb === 1 ? "" : "s");
 }
-window.addEventListener("storage", function(e){ if (e.key === DKEY) render(); });
+document.addEventListener("keydown", function(e){ if (e.key !== "Escape" || !PLACE) return; if (ptr) { ptr = null; render(); } else if (pvar) { pvar = null; render(); } else if (pcode) { pcode = null; render(); } else { try { window.parent.postMessage({type:"place-esc"}, "*"); } catch (x) {} } });
+window.addEventListener("storage", function(e){ if (e.key === DKEY || e.key === TY.KY_KEY) render(); });
 window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots) { data = sv; normalize(); render(); } } catch (x) {} });
 var rsT = null, rsUndo = null;
 function rsIdle(){ rsT = null; rsUndo = null; var b = $("reset"); b.className = ""; b.textContent = "↺ Reset"; }
@@ -447,7 +517,7 @@ $("reset").addEventListener("click", function(){
   var b = this;
   if (rsUndo) { data.slots = rsUndo; clearTimeout(rsT); rsIdle(); save(); render(); return; }
   if (!rsT) { b.className = "arm"; b.textContent = "Tap again: clear every station"; rsT = setTimeout(rsIdle, 5000); return; }
-  clearTimeout(rsT); rsUndo = data.slots; data.slots = {}; sel = null; lastSold = null; save(); render();
+  clearTimeout(rsT); rsUndo = data.slots; data.slots = {}; TY.kyClear(); sel = null; lastSold = null; save(); render();
   b.className = "undo"; b.textContent = "↶ Undo reset"; rsT = setTimeout(rsIdle, 12000);
 });
 narrow.addEventListener("change", render);
@@ -539,7 +609,7 @@ function novaDraw(){
   var P = String(lsj("tycoon.game.v1").path || "1"), s = lsj("sandcrawler.v1"), b = (s.bought || {})[P] || {}, ow = lsj("pathGuide.v1").owned || {}, cs = el("div", "cs"), any = false;
   ICONIC.forEach(function(d){
     if (Object.keys(data.slots).some(function(c){ return data.slots[c] && data.slots[c].d === d; }) || ow[d] !== undefined) return;
-    any = true; var got = b[d] !== undefined && (!Array.isArray(b[d]) || b[d].length > 0), c = el("button", "nic" + (got ? " got" : ""), "🛒 " + d + (got ? " ✓" : "")); c.title = got ? "Missing Droid" : "Acquired";
+    any = true; var got = b[d] !== undefined && (!Array.isArray(b[d]) || b[d].length > 0), c = el("button", "nic" + (got ? " got" : "")); c.appendChild(document.createTextNode("🛒 ")); var nsp = el("span", "", d); nsp.style.color = TY.classColor(CLS[d]); c.appendChild(nsp); if (got) c.appendChild(document.createTextNode(" ✓")); c.title = got ? "Missing Droid" : "Acquired";
     c.onclick = function(){
       var q = lsj("sandcrawler.v1"); q.bought = q.bought || {}; q.bought[P] = q.bought[P] || {};
       if (got) delete q.bought[P][d]; else q.bought[P][d] = [0];

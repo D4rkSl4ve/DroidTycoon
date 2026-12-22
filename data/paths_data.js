@@ -1,6 +1,6 @@
-// Auto-generated from csv-imports/droid-data-20261210.csv
+// Auto-generated from csv-imports/droid_data-20261219.csv
 window.PATHS_DATA = {
-  "sourceFile": "droid-data-20261210.csv",
+  "sourceFile": "droid_data-20261219.csv",
   "totalDroids": 114,
   "totalEntries": 900,
   "variants": [
@@ -12,6 +12,12 @@ window.PATHS_DATA = {
     "Galactic",
     "Stellar",
     "Kyber"
+  ],
+  "kyberColors": [
+    "Green",
+    "Blue",
+    "Purple",
+    "Yellow"
   ],
   "paths": {
     "1": {
@@ -720,19 +726,22 @@ window.PATHS_DATA = {
           "droid": "BDX Explorer",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         },
         {
           "droid": "2BB",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         },
         {
           "droid": "A-LT",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         }
       ],
       "37": [
@@ -740,19 +749,22 @@ window.PATHS_DATA = {
           "droid": "Groundmech",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "BB",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "B1 Heavy",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         }
       ],
       "38": [
@@ -760,19 +772,22 @@ window.PATHS_DATA = {
           "droid": "R2",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "R6",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "BB9",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         }
       ],
       "39": [
@@ -780,19 +795,22 @@ window.PATHS_DATA = {
           "droid": "Proto-Roller",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "R7",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "IG",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "40": [
@@ -800,19 +818,22 @@ window.PATHS_DATA = {
           "droid": "Snow Mouse",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "DRFT-R",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "Cyclens",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "41": [
@@ -832,7 +853,8 @@ window.PATHS_DATA = {
           "droid": "TDA",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "42": [
@@ -840,13 +862,15 @@ window.PATHS_DATA = {
           "droid": "LNG-Shot",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "PLNK",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "HV-EE",
@@ -860,7 +884,8 @@ window.PATHS_DATA = {
           "droid": "Gunrunner",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "ARM-Core",
@@ -872,7 +897,8 @@ window.PATHS_DATA = {
           "droid": "ECG",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         }
       ],
       "44": [
@@ -880,19 +906,22 @@ window.PATHS_DATA = {
           "droid": "EGL",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "FUS-3",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "LEP",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         }
       ],
       "45": [
@@ -900,13 +929,15 @@ window.PATHS_DATA = {
           "droid": "B2 Heavy",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "Haul-R",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "SRV-O",
@@ -920,19 +951,22 @@ window.PATHS_DATA = {
           "droid": "MPH",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "RO-TOR",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "PZ",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Blue"
         }
       ],
       "47": [
@@ -940,19 +974,22 @@ window.PATHS_DATA = {
           "droid": "BI-Bit",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "Strike-Orb",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "TRI-TEK",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         }
       ],
       "48": [
@@ -960,19 +997,22 @@ window.PATHS_DATA = {
           "droid": "Sen-Tri",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "STRD-3",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "Util-Tec",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         }
       ],
       "49": [
@@ -980,19 +1020,22 @@ window.PATHS_DATA = {
           "droid": "Trak-R",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "B2 Super",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "OPT-AR",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         }
       ],
       "50": [
@@ -1000,19 +1043,22 @@ window.PATHS_DATA = {
           "droid": "N-UL",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "JO9-4MN",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Yellow"
         },
         {
           "droid": "RIC-1200",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Yellow"
         }
       ]
     },
@@ -1722,19 +1768,22 @@ window.PATHS_DATA = {
           "droid": "R4",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         },
         {
           "droid": "R9",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         },
         {
           "droid": "B1 Security",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         }
       ],
       "37": [
@@ -1742,19 +1791,22 @@ window.PATHS_DATA = {
           "droid": "L0",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Trak-R",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Orb-Walker",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         }
       ],
       "38": [
@@ -1762,19 +1814,22 @@ window.PATHS_DATA = {
           "droid": "B2 Super",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "B2 Heavy",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "B2-RP",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         }
       ],
       "39": [
@@ -1782,19 +1837,22 @@ window.PATHS_DATA = {
           "droid": "Mecha-Droid",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "Cyclo-Grav",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "KX",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "40": [
@@ -1802,19 +1860,22 @@ window.PATHS_DATA = {
           "droid": "RIC",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "Loadlifter",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "LEP",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "41": [
@@ -1828,7 +1889,8 @@ window.PATHS_DATA = {
           "droid": "LOM",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "X-ONK",
@@ -1842,13 +1904,15 @@ window.PATHS_DATA = {
           "droid": "EGL",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "JO9-4MN",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "QIK-Bit",
@@ -1862,13 +1926,15 @@ window.PATHS_DATA = {
           "droid": "BB",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "LNG-Shot",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "OPT-AR",
@@ -1882,19 +1948,22 @@ window.PATHS_DATA = {
           "droid": "Sen-Tri",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "KT",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "BI-Bit",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         }
       ],
       "45": [
@@ -1902,7 +1971,8 @@ window.PATHS_DATA = {
           "droid": "PLNK",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Blue"
         },
         {
           "droid": "LOW-MO",
@@ -1914,7 +1984,8 @@ window.PATHS_DATA = {
           "droid": "Cyclens",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         }
       ],
       "46": [
@@ -1922,19 +1993,22 @@ window.PATHS_DATA = {
           "droid": "Haul-R",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "ECG",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         },
         {
           "droid": "KL-NK",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "47": [
@@ -1942,19 +2016,22 @@ window.PATHS_DATA = {
           "droid": "N-UL",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "RIC-1200",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         },
         {
           "droid": "MO-Trak",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         }
       ],
       "48": [
@@ -1962,19 +2039,22 @@ window.PATHS_DATA = {
           "droid": "Groundmech",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "IG",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "AX-L",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         }
       ],
       "49": [
@@ -1982,19 +2062,22 @@ window.PATHS_DATA = {
           "droid": "Opti-Pod",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "STRD-3",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "B1 Heavy",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         }
       ],
       "50": [
@@ -2002,19 +2085,22 @@ window.PATHS_DATA = {
           "droid": "Util-Tec",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "MPH",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "RO-TOR",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Purple"
         }
       ]
     },
@@ -2724,19 +2810,22 @@ window.PATHS_DATA = {
           "droid": "ARG",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         },
         {
           "droid": "Senate Hovercam",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         },
         {
           "droid": "B-U4D",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         }
       ],
       "37": [
@@ -2744,19 +2833,22 @@ window.PATHS_DATA = {
           "droid": "AMP Walker",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Util-Tec",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Strike-Orb",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         }
       ],
       "38": [
@@ -2764,19 +2856,22 @@ window.PATHS_DATA = {
           "droid": "Haul-R",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "LNG-Shot",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Opti-STRK",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         }
       ],
       "39": [
@@ -2784,19 +2879,22 @@ window.PATHS_DATA = {
           "droid": "Mono-WLKR",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "BB9",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "RIC-1200",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "40": [
@@ -2804,19 +2902,22 @@ window.PATHS_DATA = {
           "droid": "MO-Trak",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "TRI-TEK",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "IG",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "41": [
@@ -2836,7 +2937,8 @@ window.PATHS_DATA = {
           "droid": "TDA",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "42": [
@@ -2844,7 +2946,8 @@ window.PATHS_DATA = {
           "droid": "L0",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "STRD-3",
@@ -2856,7 +2959,8 @@ window.PATHS_DATA = {
           "droid": "R6",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         }
       ],
       "43": [
@@ -2870,13 +2974,15 @@ window.PATHS_DATA = {
           "droid": "B1 Heavy",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "JO9-4MN",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Blue"
         }
       ],
       "44": [
@@ -2884,19 +2990,22 @@ window.PATHS_DATA = {
           "droid": "Opti-Pod",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "MPH",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "SRV-O",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "45": [
@@ -2904,13 +3013,15 @@ window.PATHS_DATA = {
           "droid": "Gunrunner",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "EGL",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "FUS-3",
@@ -2924,19 +3035,22 @@ window.PATHS_DATA = {
           "droid": "KT",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "R2",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "ORB-XL",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         }
       ],
       "47": [
@@ -2944,19 +3058,22 @@ window.PATHS_DATA = {
           "droid": "Snow Mouse",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         },
         {
           "droid": "RIV-3T",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         },
         {
           "droid": "Cyclens",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         }
       ],
       "48": [
@@ -2964,19 +3081,22 @@ window.PATHS_DATA = {
           "droid": "PLNK",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Purple"
         },
         {
           "droid": "PZ",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Yellow"
         },
         {
           "droid": "MO-TRO",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         }
       ],
       "49": [
@@ -2984,19 +3104,22 @@ window.PATHS_DATA = {
           "droid": "Orb-Walker",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "LOW-MO",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         },
         {
           "droid": "ECG",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Yellow"
         }
       ],
       "50": [
@@ -3004,19 +3127,22 @@ window.PATHS_DATA = {
           "droid": "BB",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "HV-EE",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Purple"
         },
         {
           "droid": "KX",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Yellow"
         }
       ]
     },
@@ -3726,19 +3852,22 @@ window.PATHS_DATA = {
           "droid": "BAL-Core",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         },
         {
           "droid": "NAV-EX",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         },
         {
           "droid": "Vect-Arm",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         }
       ],
       "37": [
@@ -3746,19 +3875,22 @@ window.PATHS_DATA = {
           "droid": "Sen-Tri",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Opti-Pod",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Gunrunner",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         }
       ],
       "38": [
@@ -3766,19 +3898,22 @@ window.PATHS_DATA = {
           "droid": "Groundmech",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "B1 Heavy",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "R7",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         }
       ],
       "39": [
@@ -3786,19 +3921,22 @@ window.PATHS_DATA = {
           "droid": "Proto-Roller",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "B2-RP",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "Snow Mouse",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "40": [
@@ -3806,19 +3944,22 @@ window.PATHS_DATA = {
           "droid": "DRFT-R",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "Cyclens",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "KX",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "41": [
@@ -3826,7 +3967,8 @@ window.PATHS_DATA = {
           "droid": "LNG-Shot",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "PZ",
@@ -3846,13 +3988,15 @@ window.PATHS_DATA = {
           "droid": "Orb-Walker",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Util-Tec",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "ORB-XL",
@@ -3866,7 +4010,8 @@ window.PATHS_DATA = {
           "droid": "PLNK",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Blue"
         },
         {
           "droid": "Tor-Q",
@@ -3878,7 +4023,8 @@ window.PATHS_DATA = {
           "droid": "RIC",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "44": [
@@ -3886,19 +4032,22 @@ window.PATHS_DATA = {
           "droid": "L0",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "SCRP-R",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "ECG",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         }
       ],
       "45": [
@@ -3906,13 +4055,15 @@ window.PATHS_DATA = {
           "droid": "BB",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "JO9-4MN",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Purple"
         },
         {
           "droid": "AXI-Pod",
@@ -3926,19 +4077,22 @@ window.PATHS_DATA = {
           "droid": "AMP Walker",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "R6",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "MO-TRO",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "47": [
@@ -3946,19 +4100,22 @@ window.PATHS_DATA = {
           "droid": "EGL",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "MPH",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "X-ONK",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         }
       ],
       "48": [
@@ -3966,19 +4123,22 @@ window.PATHS_DATA = {
           "droid": "KT",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "R2",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "BI-Bit",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         }
       ],
       "49": [
@@ -3986,19 +4146,22 @@ window.PATHS_DATA = {
           "droid": "Haul-R",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "SRV-O",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         },
         {
           "droid": "TDA",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         }
       ],
       "50": [
@@ -4006,19 +4169,22 @@ window.PATHS_DATA = {
           "droid": "Strike-Orb",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "Loadlifter",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "SKM-MR",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         }
       ]
     },
@@ -4728,19 +4894,22 @@ window.PATHS_DATA = {
           "droid": "Mouse",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Common"
+          "rarity": "Common",
+          "kcolor": "Green"
         },
         {
           "droid": "ROLL-R",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         },
         {
           "droid": "HOV-R",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         }
       ],
       "37": [
@@ -4748,19 +4917,22 @@ window.PATHS_DATA = {
           "droid": "BB",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "R2",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "R6",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         }
       ],
       "38": [
@@ -4768,19 +4940,22 @@ window.PATHS_DATA = {
           "droid": "L0",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Trak-R",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Mecha-Droid",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         }
       ],
       "39": [
@@ -4788,19 +4963,22 @@ window.PATHS_DATA = {
           "droid": "Cyclo-Grav",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "Opti-STRK",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "RIC",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "40": [
@@ -4808,19 +4986,22 @@ window.PATHS_DATA = {
           "droid": "Loadlifter",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "LEP",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "RIC-1200",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "41": [
@@ -4840,7 +5021,8 @@ window.PATHS_DATA = {
           "droid": "ECG",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "42": [
@@ -4854,13 +5036,15 @@ window.PATHS_DATA = {
           "droid": "KT",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "MPH",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         }
       ],
       "43": [
@@ -4868,7 +5052,8 @@ window.PATHS_DATA = {
           "droid": "Orb-Walker",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "LOW-MO",
@@ -4880,7 +5065,8 @@ window.PATHS_DATA = {
           "droid": "KX",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         }
       ],
       "44": [
@@ -4888,19 +5074,22 @@ window.PATHS_DATA = {
           "droid": "B1 Heavy",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "PZ",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Blue"
         },
         {
           "droid": "LUG-G",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "45": [
@@ -4908,13 +5097,15 @@ window.PATHS_DATA = {
           "droid": "Sen-Tri",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "Gunrunner",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "SCRP-R",
@@ -4928,19 +5119,22 @@ window.PATHS_DATA = {
           "droid": "Opti-Pod",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "LOM",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "QIK-Bit",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         }
       ],
       "47": [
@@ -4948,19 +5142,22 @@ window.PATHS_DATA = {
           "droid": "ARM-Core",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "JO9-4MN",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Purple"
         },
         {
           "droid": "DRFT-R",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         }
       ],
       "48": [
@@ -4968,19 +5165,22 @@ window.PATHS_DATA = {
           "droid": "AMP Walker",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "Mono-WLKR",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Purple"
         },
         {
           "droid": "AXI-Pod",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         }
       ],
       "49": [
@@ -4988,19 +5188,22 @@ window.PATHS_DATA = {
           "droid": "LNG-Shot",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "PLNK",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Yellow"
         },
         {
           "droid": "ORB-XL",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Purple"
         }
       ],
       "50": [
@@ -5008,19 +5211,22 @@ window.PATHS_DATA = {
           "droid": "EGL",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "Tor-Q",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Purple"
         },
         {
           "droid": "Snow Mouse",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Yellow"
         }
       ]
     },
@@ -5730,19 +5936,22 @@ window.PATHS_DATA = {
           "droid": "Gonk",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Common"
+          "rarity": "Common",
+          "kcolor": "Green"
         },
         {
           "droid": "ROLL-R",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         },
         {
           "droid": "EG-58",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Rare"
+          "rarity": "Rare",
+          "kcolor": "Green"
         }
       ],
       "37": [
@@ -5750,19 +5959,22 @@ window.PATHS_DATA = {
           "droid": "EGL",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "R2",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "B2 Super",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         }
       ],
       "38": [
@@ -5770,19 +5982,22 @@ window.PATHS_DATA = {
           "droid": "KT",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "MPH",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Snow Mouse",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "39": [
@@ -5790,19 +6005,22 @@ window.PATHS_DATA = {
           "droid": "JO9-4MN",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "Cyclo-Grav",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "TRI-TEK",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "40": [
@@ -5810,19 +6028,22 @@ window.PATHS_DATA = {
           "droid": "PLNK",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "DRFT-R",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         },
         {
           "droid": "ECG",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "41": [
@@ -5836,7 +6057,8 @@ window.PATHS_DATA = {
           "droid": "B1 Heavy",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "MO-TRO",
@@ -5850,7 +6072,8 @@ window.PATHS_DATA = {
           "droid": "Haul-R",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "AX-L",
@@ -5862,7 +6085,8 @@ window.PATHS_DATA = {
           "droid": "TDA",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Green"
         }
       ],
       "43": [
@@ -5870,13 +6094,15 @@ window.PATHS_DATA = {
           "droid": "Sen-Tri",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "Opti-Pod",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "RIV-3T",
@@ -5890,19 +6116,22 @@ window.PATHS_DATA = {
           "droid": "Util-Tec",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "OPT-AR",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Green"
         },
         {
           "droid": "RIC-1200",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         }
       ],
       "45": [
@@ -5910,7 +6139,8 @@ window.PATHS_DATA = {
           "droid": "R6",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "SKM-MR",
@@ -5922,7 +6152,8 @@ window.PATHS_DATA = {
           "droid": "KX",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         }
       ],
       "46": [
@@ -5930,19 +6161,22 @@ window.PATHS_DATA = {
           "droid": "Orb-Walker",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "Tor-Q",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Green"
         },
         {
           "droid": "RIC",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Blue"
         }
       ],
       "47": [
@@ -5950,19 +6184,22 @@ window.PATHS_DATA = {
           "droid": "LNG-Shot",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "HV-EE",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Blue"
         },
         {
           "droid": "Loadlifter",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         }
       ],
       "48": [
@@ -5970,19 +6207,22 @@ window.PATHS_DATA = {
           "droid": "L0",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "ARM-Core",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Blue"
         },
         {
           "droid": "LEP",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Mythic"
+          "rarity": "Mythic",
+          "kcolor": "Purple"
         }
       ],
       "49": [
@@ -5990,19 +6230,22 @@ window.PATHS_DATA = {
           "droid": "Gunrunner",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Purple"
         },
         {
           "droid": "B2 Heavy",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "QIK-Bit",
           "variant": "Kyber",
           "class": "Astromech",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Purple"
         }
       ],
       "50": [
@@ -6010,19 +6253,22 @@ window.PATHS_DATA = {
           "droid": "LOM",
           "variant": "Kyber",
           "class": "Protocol",
-          "rarity": "Epic"
+          "rarity": "Epic",
+          "kcolor": "Yellow"
         },
         {
           "droid": "FUS-3",
           "variant": "Kyber",
           "class": "Worker",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Purple"
         },
         {
           "droid": "Opti-STRK",
           "variant": "Kyber",
           "class": "Battle",
-          "rarity": "Legendary"
+          "rarity": "Legendary",
+          "kcolor": "Yellow"
         }
       ]
     }

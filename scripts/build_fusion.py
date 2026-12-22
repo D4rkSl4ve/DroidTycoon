@@ -2,7 +2,7 @@
 
 CSV columns (read by header name): Droid Name (the fused droid), Droid 1, Droid 2, Droid 3
 (the three droids it is made from, a droid may appear twice), Class, Rarity (of the fused droid).
-Droid names are matched to your droid list (the newest csv-imports/droid-data-*.csv) ignoring
+Droid names are matched to your droid list (the newest csv-imports/droid_data-*.csv) ignoring
 capital letters, so "BI-BIT" and "BI-Bit" are treated as the same droid. Problems are printed as
 warnings (yellow notes in the GitHub Actions summary); the data is still built.
 """
@@ -30,9 +30,9 @@ def newest(pattern):
 
 
 def load_droid_list():
-    path = newest(os.path.join("csv-imports", "droid-data-*.csv"))
+    path = newest(os.path.join("csv-imports", "droid_data-*.csv"))
     if not path:
-        warn("No droid-data-*.csv found, so droid names in the recipes can't be checked.")
+        warn("No droid_data-*.csv found, so droid names in the recipes can't be checked.")
         return {}
     droids = {}
     with open(path, "r", encoding="utf-8-sig", newline="") as f:

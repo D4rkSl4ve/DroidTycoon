@@ -19,6 +19,7 @@ h1{font-family:'Orbitron','Inter',sans-serif;font-size:.82rem;font-weight:700;le
 #status{flex:1 1 140px;min-width:0;font-size:.75rem;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #status.err{color:var(--bad)}
 .bar{display:flex;gap:4px}
+body.emb h1{display:none}
 button,input,select{font:inherit;color:var(--ink)}
 button{background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer}
 button:hover{border-color:var(--accent)}
@@ -49,7 +50,7 @@ select:disabled{opacity:.5}
   <h1>Cantina Traders</h1>
   <span id="status" role="status"></span>
   <div class="bar" role="group" aria-label="Layout">
-    <button data-mode="auto">Auto</button><button data-mode="phone">Phone</button><button data-mode="tablet">Tablet</button><button data-mode="pc">PC</button><button id="micAll" title="Voice for all traders: say trader 1, mouse, gold">🎤 All</button><button id="clearAll">Clear all</button>
+    <button id="micAll" title="Voice for all traders: say trader 1, mouse, gold">🎤 All</button><button id="clearAll">Clear all</button>
   </div>
 </header>
 <div id="grid" class="grid pc"></div>
@@ -60,6 +61,7 @@ select:disabled{opacity:.5}
 <script>
 ["../data/droids.js","../data/paths_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
+<script src="../js/ty_shared.js"></script>
 <script>
 /*PURE*/
 /* Data comes from ../data/droids.js and ../data/paths_data.js (loaded above). */
@@ -129,9 +131,9 @@ for (var i = 0; i < 4; i++) { (function(i){
     '<button class="ic mic" aria-label="Voice entry for trader ' + (i+1) + '">🎤</button>' +
     '<button class="ic clr" aria-label="Clear trader ' + (i+1) + '">🗑️</button></div>' +
     '<input list="droidlist" placeholder="Droid name" aria-label="Trader ' + (i+1) + ' droid" autocomplete="off">' +
-    '<select aria-label="Trader ' + (i+1) + ' variant"></select>';
+    '<div class="vslot" aria-label="Trader ' + (i+1) + ' variant"></div>';
   grid.appendChild(s);
-  var e = {box:s, inp:s.querySelector("input"), sel:s.querySelector("select"), mic:s.querySelector(".mic"), clr:s.querySelector(".clr")};
+  var e = {box:s, inp:s.querySelector("input"), sel:s.querySelector(".vslot"), mic:s.querySelector(".mic"), clr:s.querySelector(".clr")};
   els.push(e);
   e.inp.addEventListener("change", function(){
     var m = findDroid(e.inp.value);
@@ -139,7 +141,6 @@ for (var i = 0; i < 4; i++) { (function(i){
     if (!m && e.inp.value) status("Trader " + (i+1) + ": no droid named “" + e.inp.value + "”.", true); else status("");
     render(); save();
   });
-  e.sel.addEventListener("change", function(){ state.slots[i].v = e.sel.value; render(); save(); });
   e.clr.addEventListener("click", function(){ state.slots[i] = {}; status(""); render(); save(); });
   e.mic.addEventListener("click", function(){ listen(i); });
 })(i); }
@@ -148,10 +149,7 @@ function render(){
   for (var i = 0; i < 4; i++) {
     var s = state.slots[i] || {}, e = els[i];
     e.inp.value = s.d || "";
-    e.sel.innerHTML = "";
-    var ph = document.createElement("option"); ph.value = ""; ph.textContent = "Variant"; e.sel.appendChild(ph);
-    VARIANTS.forEach(function(v){ var o = document.createElement("option"); o.value = v; o.textContent = v; e.sel.appendChild(o); });
-    e.sel.value = s.v || ""; e.sel.disabled = !s.d;
+    e.sel.innerHTML = ""; (function(i){ e.sel.appendChild(TY.varRow(s.v ? VARIANTS.indexOf(s.v) : -1, function(k){ if (!state.slots[i] || !state.slots[i].d) return; state.slots[i].v = VARIANTS[k]; render(); save(); }, {disabled:!s.d})); })(i);
     e.box.classList.toggle("set", !!(s.d && s.v));
   }
 }
@@ -213,15 +211,12 @@ function handle(i, alts){
 }
 
 /* ---- layout ---- */
-function applyMode(){
-  var w = window.innerWidth, m = state.mode === "auto" ? (w < 560 ? "phone" : w < 1000 ? "tablet" : "pc") : state.mode;
-  grid.className = "grid " + m;
-  document.querySelectorAll("[data-mode]").forEach(function(b){ b.classList.toggle("on", b.dataset.mode === state.mode); });
-}
-document.querySelectorAll("[data-mode]").forEach(function(b){ b.addEventListener("click", function(){ state.mode = b.dataset.mode; applyMode(); save(); }); });
+/* Auto / Phone / Tablet / PC is chosen once, in the hub header, and used by every page */
+function applyMode(){ grid.className = "grid " + (window.TY ? TY.layout() : "pc"); }
 document.getElementById("micAll").addEventListener("click", function(){ listen("all"); });
 document.getElementById("clearAll").addEventListener("click", function(){ state.slots = [{},{},{},{}]; status(""); render(); save(); });
-window.addEventListener("resize", applyMode);
+if (window.TY) TY.onLayout(applyMode); else window.addEventListener("resize", applyMode);
+if (window.parent !== window) document.body.classList.add("emb");
 window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots && sv.slots.length === 4) { state = sv; render(); applyMode(); } } catch (x) {} });
 if (!NAMES.length) status("Couldn’t load ../data/droids.js.", true);
 render(); applyMode();
