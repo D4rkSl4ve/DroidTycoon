@@ -2,21 +2,7 @@ next set of instructions:
 
 ----2026-12-21 xxxx----
 
-- Droidex: I like what I see. Make the default Per column at 4, as that is also how the screen looks at the game-side; if the user needs to change, we can do so. Not sure why your page 6, at setting it with 5 Columns and 4 per column, the last page is showing 4 columns for 2 rows, then the last 2 rows is showing 3 columns; so it doesn't match the screen at the game-side; weird.  Do you need me to show you a screenshot of the last page at the game-side so you can understand? Show me preview.
-
-- Mission Alert: ready for commit
-
-- Sandcrawler:
-
-- Path Guide:
-
-- Base Map:
-
-- Cantina Trader:
-
-- 
-
-- 
+All the updates for today were directly to the prompt; thus no text here.
 
 ----2026-12-21 1157----
 
