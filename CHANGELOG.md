@@ -2,6 +2,30 @@
 
 Every set of updates, newest first. A "set" is one batch of files uploaded to GitHub.
 
+## Set 13 · Dec 22, 2026
+**New page: Fusion Plan** (a new tab in the hub)
+- One **card per Fusion Recipe droid your path needs**, the closest to complete first. Each card shows the recipe's rebirths and cost, the ingredients with what you hold (variant, location pin that opens the Base Map), what is **missing**, and the **Upgrade Path for Fusion Recipe** ladder. Missing droids show the **Jawa blueprint icon** (always on the left of the ingredient). Tap it when you have acquired the blueprint: the same *Acquired X; select variant* pop-up as the Sandcrawler.
+- **Best Route** tells you the cheapest way to get the recipe (which ingredients to raise first, then fuse, then upgrade the fused droid) and what it saves. It works from what you hold and, for droids you still have to get, **"once you have them"**. A red **See Notes** pill shows up when upgrading first pays: on the green button when the recipe is ready, and in the same spot **before** the button appears. Hover it for every way to get the droid, the cost of each (the ★ is the cheapest) and why. A green box and amber glow on the upgrade pills point at the droids to raise.
+- **Fusion Recipe Droid Ready** button opens the **Fusing dialog**: pick which copy of each ingredient goes in, tap a location pin to see it on the Base Map, then **Confirm** (or **Cancel**, or press **Esc**). It takes the ingredients off your base and places the fused droid.
+- **Already made / Done:** a recipe you hold shows *Already made* (and turns green *Done* when it covers everything), with a ✓ on each ingredient.
+- **Locks:** a copy belongs to one recipe only. A recipe the path needs keeps its copies first, the next one only sees what is left. A ⚠ warns when another recipe uses the same droid.
+- **Fusion Recipes (28)** at the bottom lists every recipe in the Droidex order. Tap a name to see its card and its *Needed in: Path n*. **★** marks a spare copy of the recipe droid in your base.
+- **Track this Fusion Recipe** (on/off slider, off by default) on recipes your path does not need: tracked recipes show in a **Tracking** group and in the hub's Fusion notification, even if you hold none of the ingredients. Copies your path needs are never counted for them.
+
+**Hub**
+- **Fusion notification** is now one line per recipe with the green **Fusion Ready** button (opens the Fusing dialog), the merge arrow and the outcome. The header counts *ready*, *close* (one droid away) and *tracking*. Only recipes your **path needs** (and the ones you track) are listed, so you are never sent to get a droid for a recipe the path does not need.
+- **Upgrades box:** a notification for droids you hold that should be raised first, with the standard pills and Kyber colors.
+- New **TIPS card** "The Fusion Plan does the thinking for you".
+
+**Everywhere**
+- The flasks are now the **yellow fusion icon** (ingredient of a recipe your path needs) and the **red fusion icon** (made by a Fusion Recipe). Same hover cards on every page.
+- The **Jawa blueprint icon** means *not owned yet* on the Path Guide, Sandcrawler and Fusion Plan, and tapping it does the same thing everywhere (shared `TY.acquirePick`).
+- **Kyber colors** now follow the color you set in the Path Guide, Fusion Plan cards, ladders and the Upgrades box (an inactive Kyber stays white).
+- Droid hover cards can show the droid's **perk** (new data: `perks_data.js`, built from `csv-imports/droid_perks-*.csv`).
+- Sandcrawler: need pills tap to record a purchase, and the *already made* hover is fixed. Trader: droid names in their rarity color. Base Map: new icons.
+- Fix: the Droid Data workflow now watches `droid_data-*.csv` (the name the build script reads).
+- New files: `pages/fusion_plan.html`, `scripts/build_perks.py`, `.github/workflows/build-perks.yml`, `data/perks_data.js`.
+
 ## Set 12 · Dec 21, 2026
 **Map pop-up window (opens when you tap a location icon like AS9 or CS1)**
 - Every location icon in the **Path Guide** (Next card, future rebirth rows, My Droids) and the **Sandcrawler** now opens the Base Map for that area, right where you tapped. It shows the droid's station with a glow in your pop-up color and dims the other droids. Empty stations stay bright so you can move the droid there.

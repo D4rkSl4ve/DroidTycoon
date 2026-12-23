@@ -123,6 +123,9 @@ var grid = document.getElementById("grid");
 var dl = document.getElementById("droidlist");
 NAMES.forEach(function(n){ var o = document.createElement("option"); o.value = n; dl.appendChild(o); });
 
+/* droid names are shown in their rarity color, same as the other pages */
+var RARC = {Common:"#8b9ab5",Rare:"#2bb3f0",Epic:"#b88cff",Legendary:"#f0a02b",Mythic:"#ff6b8a",Iconic:"#ffd84a"}, RARN = {};
+(window.BASE_DROIDS || []).forEach(function(d){ RARN[d["Droid Name"]] = d["Rarity"]; });
 var els = [];
 for (var i = 0; i < 4; i++) { (function(i){
   var s = document.createElement("section"); s.className = "slot";
@@ -148,7 +151,7 @@ for (var i = 0; i < 4; i++) { (function(i){
 function render(){
   for (var i = 0; i < 4; i++) {
     var s = state.slots[i] || {}, e = els[i];
-    e.inp.value = s.d || "";
+    e.inp.value = s.d || ""; e.inp.style.color = (s.d && RARC[RARN[s.d]]) || "";
     e.sel.innerHTML = ""; (function(i){ e.sel.appendChild(TY.varRow(s.v ? VARIANTS.indexOf(s.v) : -1, function(k){ if (!state.slots[i] || !state.slots[i].d) return; state.slots[i].v = VARIANTS[k]; render(); save(); }, {disabled:!s.d})); })(i);
     e.box.classList.toggle("set", !!(s.d && s.v));
   }

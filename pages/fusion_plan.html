@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Fusion Plan</title>
+<style>
+:root{--bg:#070b14;--panel:#0f1626;--line:#1f2c47;--ink:#e8eef8;--mute:#8b9ab5;--accent:#2bb3f0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25}
+h1{font-family:'Orbitron','Inter',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0;white-space:nowrap}
+button{font-family:inherit}
+#app{padding:6px;font-size:.78rem}
+.hd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:6px}
+h2{margin:0 0 2px;font-size:.9rem}
+.mu{color:var(--mute)}
+.sum{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.sum .box{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:3px 9px}
+.sum .short{border-color:#8a3340;color:#ff9aa6}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;margin:0 0 8px}
+.card.done{background:#10291f;border-color:#1f7a4a}.card.first{border-color:#1f7a4a;box-shadow:0 0 0 1px #1f7a4a55}
+.head{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rt{margin-left:auto;display:inline-flex;align-items:center;gap:6px}.cpill{padding:0 7px;border-radius:8px;color:#071018;font-weight:700;font-size:.72rem}.rtx{font-weight:700;font-size:.72rem}
+.tag{font-size:.68rem;font-weight:800;padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.tag.go{background:#1f7a4a;border-color:#1f7a4a;color:#eafff3}
+.tag.opt{color:var(--mute);border-style:dashed}
+.ing{margin:4px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:start}.ing .il{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}.ing>.rt{margin-left:0;margin-top:2px}
+.hl{border:2px solid #3ddc97!important;box-shadow:0 0 0 3px #3ddc9744,0 0 16px #3ddc9755}.tag.upfirst{display:inline-flex;align-items:center;gap:4px;background:#3a2a08;color:#ffd98a;border:2px solid #f0b23a;box-shadow:0 0 0 3px #f0b23a44,0 0 14px #f0b23a66;font-weight:800;cursor:help}.step.hl{border-width:1px!important}.step.up.hl{box-shadow:0 0 0 3px #f0b23a66,0 0 12px #f0b23a88;border-color:#f0b23a!important}.fusebtn.ghost{background:transparent!important;border-color:transparent!important;color:transparent!important;box-shadow:none!important;pointer-events:none;cursor:default}.fusebtn.ghost .seenotes{pointer-events:auto}.seenotes.mid{position:static;display:inline-block;margin:0 auto;font-size:.85rem;padding:4px 18px;box-shadow:0 0 0 2px rgba(214,47,58,.25),0 0 12px #d62f3a99}.hasnote{position:relative}.fusebtn.hasnote{overflow:visible}button.trk{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.74rem;font-weight:700;color:#cfd8e8;background:#101a30;border:1px solid #2a3b5e;border-radius:999px;padding:2px 10px 2px 3px;cursor:pointer}button.trk .knob{position:relative;width:30px;height:16px;border-radius:999px;background:#33425f;flex:none;transition:background .15s}button.trk .knob:after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#e8eef8;transition:left .15s}button.trk.tk{color:#eafff3;border-color:#3ddc97;background:#10291f}button.trk.tk .knob{background:#1f9a5e}button.trk.tk .knob:after{left:16px}@media (prefers-reduced-motion:reduce){button.trk .knob,button.trk .knob:after{transition:none}}.seenotes{position:absolute;top:-9px;right:-6px;background:#d62f3a;color:#fff;border:1px solid #ff9aa0;border-radius:999px;padding:0 7px;font-size:.62rem;line-height:1.5;font-weight:800;cursor:help;box-shadow:0 0 8px #d62f3a99;z-index:2}.pth{margin:2px 8px;font-size:.76rem}.rl{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}.rn{display:inline-flex;gap:5px;align-items:center;font:inherit;font-size:.8rem;font-weight:700;border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:3px 10px;cursor:pointer}.rn.on{background:#173a2e;border-color:#2e8f6a}.mk{font-size:.8rem;font-weight:900}.mk.go{color:#5fe0a0}.mk.warn{color:#f0b23a}.wb{margin:4px 8px;padding:4px 8px;border:1px solid #b9852b;background:#2a2112;border-radius:6px;font-size:.78rem}
+.rr{border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:3px 0}.rr .rh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 8px;cursor:pointer}.rr .rh .sp{flex:1}.rr .rbd{padding:2px 10px 7px 26px;font-size:.78rem}.rr .ig2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:3px 0}.tick.sub{font-size:.82rem;font-weight:700;margin:6px 0 2px;padding:3px 10px;width:auto;display:block}.tag.dim{background:#1b2740;color:#9fb0cf}
+.tick{display:block;width:100%;text-align:left;margin:12px 0 4px;font:inherit;font-size:.9rem;font-weight:800;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+.tb{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:4px 0 8px}
+.tb>button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 9px;min-height:26px;cursor:pointer}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;color:var(--ink);background:var(--panel);border:0;border-radius:0;min-height:26px;padding:2px 10px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#04121c;font-weight:600}
+.grid{display:grid;gap:8px;align-items:start}
+.ca .grid{grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr))}.c1 .grid{grid-template-columns:1fr}.c2 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.c3 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid .card{margin:0}
+.ctk{font:inherit;color:var(--ink);background:transparent;border:0;cursor:pointer;padding:0 4px;font-size:.85rem}
+.card.cl>.lad,.card.cl>.note,.card.cl .ing .step:not(.up){display:none}
+.dc .card{padding:4px 8px}.dc .ing{margin:2px 0}.dc .lad{margin-top:2px}.dc .note{margin-top:2px}.dc .head{gap:4px}
+button.fusebtn{font:inherit;font-size:.92rem;font-weight:800;color:#eafff3;background:#1f7a4a;border:1px solid #3ddc97;border-radius:999px;padding:5px 22px;margin:0 auto;cursor:pointer;box-shadow:0 0 0 2px rgba(61,220,151,.18)}.head.hasgo>.rt{margin-left:0}
+button.fusebtn:hover{background:#27995d}.warn{margin:8px 0;padding:6px 10px;border:1px solid #8a6a1c;background:#2a2108;border-radius:8px;color:#ffe3a1}.warn .row{margin:4px 0}.warn.good{border-color:#1f7a63;background:#0b2822;color:#d8fff0}
+.ov{position:fixed;inset:0;background:rgba(3,6,12,.82);z-index:50;overflow:auto;padding:12px}
+.dlg{max-width:760px;margin:0 auto;background:var(--panel);border:2px solid var(--pop,#2bb3f0);box-shadow:0 0 22px 3px var(--popg,#2bb3f099);border-radius:12px;padding:12px 14px}
+.dlg h3{margin:0 0 6px}.dlg .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.pk{cursor:pointer;opacity:.55}.pk.on{opacity:1;outline:2px solid #00fc70;outline-offset:1px}
+.dlg .go{font:inherit;font-weight:800;color:#04121c;background:#00fc70;border:0;border-radius:6px;padding:5px 14px;min-height:32px;cursor:pointer}
+.dlg .no{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 14px;min-height:32px;cursor:pointer}
+#msg{display:none;position:sticky;top:0;z-index:40;background:#10331f;border:1px solid #1f7a4a;border-radius:8px;padding:5px 10px;margin:0 0 8px}
+#msg button{margin-left:8px;font:inherit;border:1px solid #1f7a4a;background:transparent;color:var(--ink);border-radius:6px;padding:1px 10px;cursor:pointer}
+.ings{margin:5px 0 3px}.vcap{display:inline-flex;align-items:center;gap:4px;padding:1px 4px 1px 8px;border-radius:999px;font-size:.72rem;font-weight:800;line-height:1.3;border:1px solid rgba(0,0,0,.35)}.vcap.miss{background:transparent;border:1px dashed #8a3340;color:#ff9aa6;padding:1px 9px}.ing .i{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.ing .i.ok{border-color:#1f7a4a}.ing .i.no{border-color:#8a3340}
+.lad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px}
+.step{display:inline-flex;align-items:center;gap:4px;padding:1px 6px 1px 3px;border-radius:999px;font-size:.72rem;font-weight:800;border:1px solid rgba(0,0,0,.35)}
+.arrow{color:var(--mute)}
+.cum{font-size:.68rem;color:var(--mute)}
+.tbub{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:999px;background:#0b1220;border:1px solid #33496b;vertical-align:middle}.note{margin-top:5px;font-size:.72rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<div id="msg"></div><div id="app"><div class="mu">Loading…</div></div>
+<script>
+["../data/paths_data.js", "../data/chips_data.js", "../data/fusion_data.js", "../data/droids.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+</script>
+<script src="../js/ty_shared.js"></script>
+<script>
+(function(){
+var VN = ["Default","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"], $ = function(i){ return document.getElementById(i); };
+function lsj(k){ try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
+function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+var RCOL = {Common:"#8b9ab5", Rare:"#2bb3f0", Epic:"#b88cff", Legendary:"#f0a02b", Mythic:"#ff6b8a", Iconic:"#ffd84a"};
+function crTags(cls, rar){ var rt = el("span", "rt"), cp = el("span", "cpill", cls || "?"); cp.style.background = TY.classColor(cls); cp.title = "Class: " + cls; rt.appendChild(cp); var rp = el("span", "rtx", rar || ""); rp.style.color = RCOL[rar] || "#8b9ab5"; rp.title = "Rarity: " + rar; rt.appendChild(rp); return rt; }
+function vpill(v, kc){ var e = el("span", "vcap"); vstyle(e, v, kc); e.appendChild(document.createTextNode(VN[v])); return e; }
+function ln(){ var d = el("div"); d.style.marginTop = "3px"; function add(x){ if (x == null) return; if (Array.isArray(x)) { x.forEach(add); return; } d.appendChild(typeof x === "string" ? document.createTextNode(x) : x); } Array.prototype.slice.call(arguments).forEach(add); return d; }
+function rich(e, color, build){ e.removeAttribute("title"); e.style.cursor = "help"; TY.attachTip(e, function(){ var w = el("div"); build().forEach(function(l){ if (l) w.appendChild(l); }); return w; }, color || "#1f7a63"); }
+function nm(d, suffix){ var e = el("span", "nm", d + (suffix || "")); e.style.color = RCOL[RAR[d]] || "inherit"; e.style.fontWeight = "700"; return e; }
+function fmtN(n){ return n >= 1e6 ? (n / 1e6).toFixed(n % 1e6 ? 1 : 0) + "M" : n >= 1e3 ? (n / 1e3).toFixed(n % 1e3 ? 1 : 0).replace(/\.0$/, "") + "k" : String(n); }
+var P = window.PATHS_DATA || {paths: {}}, C = window.CHIPS_DATA, RECS = TY.recipes(), RAR = {};
+var CLS = {};
+(window.BASE_DROIDS || []).forEach(function(d){ RAR[d["Droid Name"]] = d["Rarity"]; CLS[d["Droid Name"]] = d["Class"]; });
+RECS.forEach(function(r){ RAR[r.name] = r.rarity; CLS[r.name] = r["class"]; });
+/* the cheapest way to get a fused droid to the end variant E, from the ingredient copies you hold (picks = [{d, v}]):
+   raise the lower ingredients to a variant t (paid at THEIR rarity), fuse (the fused droid takes the lowest ingredient variant), then raise the fused droid from t to E */
+function calcRoute(rar, picks, fuseV, E0){
+  if (!C || !C.totals || !rar || rar === "Iconic" || !C.totals[rar] || fuseV < 0) return null;
+  var Tc = function(r, a, b){ return (r && r !== "Iconic" && C.totals[r] && b > a) ? C.totals[r][a][b] : 0; }, E = Math.max(E0, fuseV), opts = [];
+  for (var t = fuseV; t <= E; t++) { var ic = 0, ups = []; picks.forEach(function(q){ if (q.v < t) { var cc = Tc(RAR[q.d], q.v, t); ic += cc; ups.push({d: q.d, from: q.v, c: cc}); } }); var fc = Tc(rar, t, E); opts.push({t: t, ing: ic, fused: fc, total: ic + fc, ups: ups}); }
+  var bst = opts[0]; opts.forEach(function(o){ if (o.total < bst.total) bst = o; });
+  return {best: bst, now: opts[0], opts: opts, E: E, picks: picks};
+}
+function routeDiv(rc, R, topKc, cls, kyF, pre){
+  var B = R.best, NOW = R.now, ad = el("div", cls || "note adv"); 
+  /* one pill: variant, then its chips (and crystals) inside it; Kyber carries the inactive icon like every other Kyber need */
+  function vp2(v, chips, cry, upg){ var e = el("span", "step"); vstyle(e, v, v === 7 ? topKc : -1); if (upg) e.appendChild(upBubble()); if (v === 7) { var ib = TY.kyOff(); ib.removeAttribute("title"); ib.style.cursor = "inherit"; ib.style.marginRight = "3px"; var sv = ib.querySelector("svg"); if (sv) { sv.setAttribute("width", "11"); sv.setAttribute("height", "11"); } e.appendChild(ib); } e.appendChild(document.createTextNode(VN[v])); if (chips) e.appendChild(TY.iconNum("chip", fmtN(chips))); if (cry) e.appendChild(TY.iconNum("cry", cry)); return e; }
+  ad.appendChild(el("b", "", pre || "Best Route: "));
+  if (B.ups.length) {
+    ad.appendChild(document.createTextNode("Upgrade "));
+    B.ups.forEach(function(u, k){ if (k) ad.appendChild(document.createTextNode(", ")); ad.appendChild(nm(u.d)); ad.appendChild(document.createTextNode(" " + VN[u.from] + " → ")); ad.appendChild(vp2(B.t, u.c, 0, true)); });
+    ad.appendChild(document.createTextNode(", then fuse to get ")); ad.appendChild(nm(rc.name)); ad.appendChild(document.createTextNode(" ")); ad.appendChild(vp2(B.t));
+  } else { ad.appendChild(document.createTextNode("Fuse now to get ")); ad.appendChild(nm(rc.name)); ad.appendChild(document.createTextNode(" ")); ad.appendChild(vp2(B.t)); }
+  if (R.E > B.t) { ad.appendChild(document.createTextNode(", then upgrade it to ")); ad.appendChild(vp2(R.E, B.fused, R.E === 7 ? kyF : 0, true)); }
+  ad.appendChild(document.createTextNode(". Total ")); var tb = el("span", "tbub"); tb.appendChild(TY.iconNum("chip", fmtN(B.total))); if (R.E === 7 && kyF) tb.appendChild(TY.iconNum("cry", kyF)); ad.appendChild(tb);
+  if (B.t > NOW.t) ad.appendChild(document.createTextNode(" (fusing now at " + VN[NOW.t] + " would cost " + fmtN(NOW.total) + ", so this saves " + fmtN(NOW.total - B.total) + ")."));
+  return ad;
+}
+function routeTip(rc, R){ var B = R.best, L = [ln("Every way to get ", nm(rc.name), " ", vpill(R.E), ": raise the lower ingredients, fuse, then upgrade the fused droid.")]; L[0].classList.add("tip-wide");   /* this list gets a wider card so the totals stay on their line */ R.opts.forEach(function(o){ L.push(ln(o === B ? "★ " : "", "Fuse at ", vpill(o.t), "  ingredients ", TY.iconNum("chip", fmtN(o.ing)), "  + fused droid ", TY.iconNum("chip", fmtN(o.fused)), "  = ", TY.iconNum("chip", fmtN(o.total)))); }); var m0 = R.now.t, lag = (R.picks || []).filter(function(q){ return q.v <= m0; }), Pr = rc.rarity, W = function(r, a, b){ return (r && r !== "Iconic" && C && C.totals && C.totals[r] && b > a) ? C.totals[r][a][b] : 0; };
+  if (lag.length && m0 < 7 && Pr !== "Iconic") { var lc0 = 0, seenN = {}, nms = []; lag.forEach(function(q){ lc0 += W(RAR[q.d], m0, m0 + 1); if (!seenN[q.d]) { seenN[q.d] = 1; nms.push(q.d); } }); var fc0 = W(Pr, m0, m0 + 1);
+    L.push(ln("Why: first step up from ", vpill(m0), ". Raising ", nms.map(function(n, i){ return [i ? ", " : "", nm(n)]; }), " costs ", TY.iconNum("chip", fmtN(lc0)), " (paid at their rarity); upgrading ", nm(rc.name), " the same step costs ", TY.iconNum("chip", fmtN(fc0)), " (", Pr, "). ", lc0 < fc0 ? "Raising the ingredients first is cheaper." : "Fusing first, then upgrading, is cheaper (an ingredient as rare as the end droid costs the same to raise, so it saves nothing).")); }
+  L.push(ln("The fused droid takes the lowest ingredient variant, and upgrade prices depend on each droid's rarity. An ingredient you hold higher than the fuse variant gives nothing extra.")); return L; }
+/* Fuse Outcome: the fused droid at the variant it will have, with every rebirth need it clears, then one pill per upgrade step after it (the same on the card and in the Fusing dialog) */
+function outcomeEl(p, outV, why){
+  var rc = p.rc, top = p.steps[p.steps.length - 1], fn = el("div", "note outc");
+  function needsIn(lo, hi){ var seen = {}, L = []; p.needs.filter(function(n){ return n.v >= lo && n.v <= hi; }).sort(function(a, b){ return a.r - b.r; }).forEach(function(n){ if (!seen[n.r]) { seen[n.r] = []; L.push(n.r); } seen[n.r].push(n); }); return {L: L, by: seen}; }
+  function rbHover(e, r, by, label){ rich(e, "#1f7a4a", function(){ var L = by[r].map(function(n){ return ln("Rebirth ", TY.iconNum("rb", r), " needs ", nm(n.d), " ", vpill(n.v, n.kc), n.own ? " (the fused droid itself)" : ""); }); L.push(ln(label)); return L; }); }
+  fn.appendChild(el("b", "", "Fuse Outcome: ")); fn.appendChild(nm(rc.name)); fn.appendChild(document.createTextNode(" "));
+  var c1 = needsIn(0, outV), fp = el("span", "step"); vstyle(fp, outV, -1);
+  c1.L.forEach(function(r){ var rb1 = TY.iconNum("rb", r); rbHover(rb1, r, c1.by, "Cleared by the fused " + rc.name + " at " + VN[outV] + "."); fp.appendChild(rb1); });
+  fp.appendChild(document.createTextNode(VN[outV]));
+  rich(fp, "#1f7a63", function(){ return [ln(nm(rc.name), " ", vpill(outV), " comes out of the fusion."), ln(why), c1.L.length ? ln("It clears the needs of Rebirth ", c1.L.map(function(r){ return [TY.iconNum("rb", r), " "]; })) : ln("It does not clear a rebirth need on this path yet.")]; });
+  fn.appendChild(fp);
+  var prevV = outV;
+  p.steps.filter(function(sx){ return sx.v > outV; }).forEach(function(sx){
+    fn.appendChild(document.createTextNode(" "));
+    var c2 = needsIn(prevV + 1, sx.v), kp = el("span", "step"), lo = prevV, sc = (C && C.totals && rc.rarity !== "Iconic" && C.totals[rc.rarity]) ? C.totals[rc.rarity][lo][sx.v] : 0; vstyle(kp, sx.v, sx.kc); kp.appendChild(upBubble());
+    c2.L.forEach(function(r){ var rb2 = TY.iconNum("rb", r); rbHover(rb2, r, c2.by, "Cleared once the fused " + rc.name + " is upgraded to " + VN[sx.v] + (sx.v === 7 ? " and activated" : "") + "."); kp.appendChild(rb2); });
+    kp.appendChild(document.createTextNode(VN[sx.v]));
+    if (sc) kp.appendChild(TY.iconNum("chip", fmtN(sc))); if (sx.v === 7 && p.kyF) kp.appendChild(TY.iconNum("cry", p.kyF));
+    rich(kp, "#1f7a63", function(){ return [ln("Then upgrade ", nm(rc.name), " ", vpill(lo), " to ", vpill(sx.v, sx.kc), sc ? [" for ", TY.iconNum("chip", fmtN(sc))] : null, sx.v === 7 && p.kyF ? [" and ", TY.iconNum("cry", p.kyF), " to activate it once"] : null), c2.L.length ? ln("That clears the needs of Rebirth ", c2.L.map(function(r){ return [TY.iconNum("rb", r), " "]; })) : null]; });
+    fn.appendChild(kp); prevV = sx.v;
+  });
+  return fn;
+}
+/* the hub's Fusion notification reads this: for every recipe that is ready to fuse, the guide (what to send, what to upgrade first, what the outcome clears, what to upgrade after) */
+function needRbs(p, lo, hi){ var seen = {}, L = []; p.needs.filter(function(n){ return n.v >= lo && n.v <= hi; }).sort(function(a, b){ return a.r - b.r; }).forEach(function(n){ if (!seen[n.r]) { seen[n.r] = 1; L.push(n.r); } }); return L; }
+function publishReady(plans, path, rb){
+  var out = [];
+  plans.forEach(function(p){
+    if (p.missing || p.made) return;
+    var rc = p.rc, picks = [], mn = 7, rar = rc.rarity, noRb = p.ref || (!p.own && !!TY.trackAll()[rc.name]);   /* a tracked recipe the path does not need: no rebirth numbers, no upgrade steps in the hub */
+    p.ing.forEach(function(i){ for (var k = 0; k < i.n && k < i.copies.length; k++) { var cp = i.copies[k]; picks.push({d: i.d, v: cp.v, code: cp.code || ""}); if (cp.v < mn) mn = cp.v; } });
+    var outV = p.route ? p.route.best.t : mn, Tc = function(r, a, b){ return (r && r !== "Iconic" && C && C.totals && C.totals[r] && b > a) ? C.totals[r][a][b] : 0; };
+    var ups = picks.filter(function(q){ return q.v < outV; }).map(function(q){ return {d: q.d, code: q.code, from: q.v, to: outV, c: Tc(RAR[q.d], q.v, outV)}; }), prev = outV, steps = [];
+    (noRb ? [] : p.steps).filter(function(sx){ return sx.v > outV; }).forEach(function(sx){ steps.push({v: sx.v, kc: sx.kc, rbs: needRbs(p, prev + 1, sx.v), c: Tc(rar, prev, sx.v), cry: sx.v === 7 ? p.kyF : 0}); prev = sx.v; });
+    out.push({name: rc.name, cls: rc["class"], rar: rar, outV: outV, c1: noRb ? [] : needRbs(p, 0, outV), picks: picks, ups: ups, steps: steps});
+  });
+  try { var js = JSON.stringify({path: path, rb: rb, list: out}); if (localStorage.getItem("tycoon.fusionready.v1") !== js) localStorage.setItem("tycoon.fusionready.v1", js); /* only when it really changed, so the other pages are not woken up for nothing */ } catch (e) {}
+}
+function render(){
+  var g = lsj("tycoon.game.v1"), path = String(g.path || "1"), rb = g.rb | 0, pd = P.paths[path] || {}, app = $("app"); app.innerHTML = "";
+  /* what the path needs, per droid: [{r, v}] after the current rebirth */
+  var NEED = {};
+  Object.keys(pd).forEach(function(r){ if (+r <= rb) return; (pd[r] || []).forEach(function(e){ var v = VN.indexOf(e.variant); (NEED[e.droid] = NEED[e.droid] || []).push({r: +r, v: v, kc: e.kcolor ? (P.kyberColors || []).indexOf(e.kcolor) : -1}); if (e.rarity) RAR[e.droid] = e.rarity; }); });
+  /* what you hold: crafted in the base, bought at the Sandcrawler, acquired in the Path Guide */
+  var HOLD = {}; function hold(d, v, code, src){ (HOLD[d] = HOLD[d] || []).push({v: v, code: code || "", src: src || "base"}); }
+  var sl = lsj("baseMap.v2").slots || {}; Object.keys(sl).forEach(function(c){ if (sl[c] && sl[c].d) hold(sl[c].d, Math.max(0, VN.indexOf(sl[c].v)), c, "base"); });
+  var sc = lsj("sandcrawler.v1").bought || {}; (sc[path] ? [sc[path]] : []).forEach(function(m){ Object.keys(m).forEach(function(d){ (Array.isArray(m[d]) ? m[d] : [m[d]]).forEach(function(v){ hold(d, v, "", "sand"); }); }); });
+  var pg = lsj("pathGuide.v1"); Object.keys(pg.owned || {}).forEach(function(d){ if (typeof pg.owned[d] === "number") hold(d, pg.owned[d], "", "owned"); });
+  /* the plans, worked out from the copies each recipe may use (LK gives a recipe its own hold map; none = everything you hold) */
+  function buildPlans(LK, REF){
+  var plans = [];
+  RECS.forEach(function(rc){
+    var HX = LK ? LK(rc.name) : HOLD;
+    var cnt = {}; rc.parts.forEach(function(p){ cnt[p] = (cnt[p] || 0) + 1; });
+    var all = [], own = NEED[rc.name] || [];
+    Object.keys(cnt).forEach(function(d){ (NEED[d] || []).forEach(function(n){ all.push({d: d, r: n.r, v: n.v, kc: n.kc}); }); });
+    own.forEach(function(n){ all.push({d: rc.name, r: n.r, v: n.v, kc: n.kc, own: true}); });
+    if (!all.length) { if (!REF) return; all.push({d: rc.name, r: 0, v: 0, kc: -1}); }
+    all.sort(function(a, b){ return a.r - b.r || a.v - b.v; });
+    /* the ladder: the fused droid has to be at least this variant by this rebirth; only rises are steps */
+    var steps = [], top = -1;
+    all.forEach(function(n){ if (n.v > top) { top = n.v; steps.push({r: n.r, v: n.v, d: n.d, kc: n.kc}); } else if (n.v === 7 && top === 7 && n.kc > steps[steps.length - 1].kc) steps[steps.length - 1].kc = n.kc; });
+    var cur = 0, held = (HX[rc.name] || []).map(function(x){ return x.v; }).sort(function(a, b){ return b - a; }); if (held.length) cur = held[0];
+    /* every ingredient in hand and no fused droid yet: it would be made at the lowest ingredient variant, so the ladder starts there (it follows what you hold live) */
+    var fuseV = 7; Object.keys(cnt).forEach(function(d){ var cs = (HX[d] || []).map(function(x){ return x.v; }).sort(function(a, b){ return b - a; }); if (cs.length < cnt[d]) fuseV = -1; else if (fuseV >= 0) fuseV = Math.min(fuseV, cs[cnt[d] - 1]); });
+    var startV = -1, route = null;
+    var rar0 = rc.rarity;
+    if (!held.length && fuseV >= 0 && C && C.totals && rar0 !== "Iconic" && C.totals[rar0]) {
+      /* every ingredient is in hand: what is the cheapest variant to fuse at? Raise the lower ingredients to it (paid at THEIR rarity), fuse, then raise the fused droid the rest of the way */
+      var picks = []; Object.keys(cnt).forEach(function(d){ (HX[d] || []).map(function(x){ return x.v; }).sort(function(a, b){ return b - a; }).slice(0, cnt[d]).forEach(function(v){ picks.push({d: d, v: v}); }); });
+      route = calcRoute(rar0, picks, fuseV, top); var bst = route.best;
+      startV = bst.t; cur = bst.t;
+    }
+    var proj = null;
+    if (!held.length && fuseV < 0 && C && C.totals && rar0 !== "Iconic" && C.totals[rar0]) {
+      /* droids still missing: treat each missing one as a Default copy and work out the cheapest route once you have them all (it tells you how high to craft the cheap ones) */
+      var pk = []; Object.keys(cnt).forEach(function(d){ var cs = (HX[d] || []).map(function(x){ return x.v; }).sort(function(a, b){ return b - a; }); for (var k = 0; k < cnt[d]; k++) pk.push({d: d, v: k < cs.length ? cs[k] : 0}); });
+      var mnp = Math.min.apply(null, pk.map(function(q){ return q.v; })); proj = calcRoute(rar0, pk, mnp, top);
+    }
+    var rar = rc.rarity, chips = 0, cum = 0, prev = cur;
+    steps.forEach(function(s){ var c = 0; if (C && C.totals && C.totals[rar] && s.v > prev && rar !== "Iconic") c = (s.v === 7 && prev >= 7) ? 0 : C.totals[rar][prev][s.v]; s.c = c; cum += c; s.cum = cum; if (s.v > prev) prev = s.v; });
+    chips = cum + (route ? route.best.ing : 0);
+    var tS = steps[steps.length - 1], done = held.length > 0 && held[0] >= tS.v && (tS.v < 7 || tS.kc < 0 || TY.kyGet(rc.name) >= tS.kc);   /* made, and already as high (and as active) as the path ever asks */
+    var kyF = (top === 7 && C && C.kyberCrystals && !done) ? (C.kyberCrystals[rar] || 0) : 0, kyI = 0;
+    Object.keys(cnt).forEach(function(d){ if ((NEED[d] || []).some(function(n){ return n.v === 7; }) && C && C.kyberCrystals) kyI += C.kyberCrystals[RAR[d]] || 0; });
+    var ing = Object.keys(cnt).map(function(d){ return {d: d, n: cnt[d], copies: (HX[d] || []).slice().sort(function(a, b){ return b.v - a.v; }), have: (HX[d] || []).length, needed: !!(NEED[d] || []).length}; });
+    plans.push({needs: all, rc: rc, ownFirst: own.length ? Math.min.apply(null, own.map(function(n){ return n.r; })) : 0, steps: steps, ing: ing, first: all[0].r, covers: all.length, chips: chips, kyF: kyF, kyI: kyI, own: own.length > 0, made: held.length > 0, done: done, heldCp: (HX[rc.name] || []).slice().sort(function(a, b){ return b.v - a.v; })[0], ref: !(NEED[rc.name] || []).length && !Object.keys(cnt).some(function(d){ return (NEED[d] || []).length; }), heldV: held.length ? held[0] : -1, startV: startV, route: route, proj: proj, missing: ing.reduce(function(a, i){ return a + Math.max(0, i.n - i.have); }, 0)});
+  });
+  return plans;
+  }
+  var plans = buildPlans(null);
+  plans.sort(function(a, b){ return (b.own - a.own) || (a.made ? -1 : a.missing) - (b.made ? -1 : b.missing) || a.first - b.first || b.covers - a.covers || a.chips - b.chips; });   /* the fusion droids the path itself needs come first; inside each group the closest to complete (fewest ingredient droids still to get) comes first */
+  /* lock the ingredients: the recipe that is ahead keeps the copies it needs, the next recipe only sees what is left (a BB9 sitting at AS7 cannot go into two fusions) */
+  var CLAIM = {}; /* recipe name -> {droid: [copies]} */
+  plans.forEach(function(q){ var mine = CLAIM[q.rc.name] = {}; if (q.made) return; q.ing.forEach(function(i){ var free = (HOLD[i.d] || []).filter(function(cp){ return !cp.by; }).sort(function(a, b){ return b.v - a.v; }); mine[i.d] = free.slice(0, i.n); mine[i.d].forEach(function(cp){ cp.by = q.rc.name; }); }); });
+  plans = buildPlans(function(name){ var hx = {}; Object.keys(HOLD).forEach(function(k){ hx[k] = HOLD[k]; }); var mine = CLAIM[name] || {}; Object.keys(mine).forEach(function(d){ hx[d] = (HOLD[d] || []).filter(function(cp){ return !cp.by || cp.by === name; }); }); return hx; });
+  plans.sort(function(a, b){ return (b.own - a.own) || (a.made ? -1 : a.missing) - (b.made ? -1 : b.missing) || a.first - b.first || b.covers - a.covers || a.chips - b.chips; });
+  plans.forEach(function(q){ q.ing.forEach(function(i){ i.lockedElse = (HOLD[i.d] || []).filter(function(cp){ return cp.by && cp.by !== q.rc.name; }); }); });
+  var nOwn = plans.filter(function(p){ return p.own; }).length;
+  LASTP = {plans: plans, path: path}; if (WANT) setTimeout(tryWant, 0);
+  var DER = lsj("tycoon.derived.v1"), stock = DER.costs && DER.costs.kyNow != null ? null : null;
+  var tKy = plans.reduce(function(a, p){ return a + p.kyF; }, 0), tCh = plans.reduce(function(a, p){ return a + p.chips; }, 0), tKyI = plans.reduce(function(a, p){ return a + p.kyI; }, 0);
+  var hd = el("header", "hd"); hd.appendChild(el("h1", "", "Fusion Plan")); hd.appendChild(el("span", "mu", "Path " + path + " · done " + rb)); app.appendChild(hd);
+  app.appendChild(el("div", "mu", "Every Fusion Recipe droid your path touches, the closest to complete first. Build each at Default as early as you can, then upgrade it with chips only when a rebirth asks for the next variant. It covers its ingredients while you go."));
+  var sum = el("div", "sum"); var b1 = el("span", "box", plans.length + " Fusion droids · " + nOwn + " needed on this path · " + (plans.length - nOwn) + " only for their ingredients"); b1.title = "Scroll down: the list is longer than this window."; sum.appendChild(b1);
+  var b2 = el("span", "box"); b2.appendChild(document.createTextNode("Chips for all ")); b2.appendChild(TY.iconNum("chip", fmtN(tCh))); sum.appendChild(b2);
+  var b3 = el("span", "box"); b3.appendChild(document.createTextNode("Kyber crystals ")); b3.appendChild(TY.iconNum("cry", tKy)); if (tKyI > tKy) b3.appendChild(document.createTextNode(" instead of " + tKyI + " activating each ingredient")); b3.title = "Activating the fused droid once costs less than activating each ingredient. Crystals are counted once per fused droid."; sum.appendChild(b3);
+  app.appendChild(sum);
+
+  function mkCard(p, idx, ref){
+    var UI = lsj("tycoon.fusionplan.v1"), upNotes = null;
+    var rc = p.rc, isOpen = ref ? true : (UI.open && UI.open[p.rc.name] !== undefined) ? UI.open[p.rc.name] : (!p.missing || p.made), c = el("div", "card" + (idx === 0 ? " first" : "") + (p.done && !ref ? " done" : "") + (isOpen ? "" : " cl")), h = el("div", "head");
+    var ctk = el("button", "ctk", isOpen ? "▾" : "▸"); ctk.title = isOpen ? "Tap to collapse." : "Tap to expand."; ctk.onclick = function(){ var nowOpen = c.classList.contains("cl"); c.classList.toggle("cl", !nowOpen); ctk.textContent = nowOpen ? "▾" : "▸"; ctk.title = nowOpen ? "Tap to collapse." : "Tap to expand."; if (!ref) { var o = (lsj("tycoon.fusionplan.v1").open) || {}; o[p.rc.name] = nowOpen; savePatch({open: o}); } }; h.appendChild(ctk); var rfl = TY.flask(rc.name, "r", {info: true}); if (rfl) h.appendChild(rfl);
+    var top = p.steps[p.steps.length - 1], np = el("span", "step"), vc = TY.VPAL[top.v] || TY.VPAL[0], hn = nm(rc.name);
+    hn.style.fontSize = ".85rem"; rich(hn, "#1f7a63", function(){ var L = [ln(nm(rc.name), " ", crTags(rc["class"], rc.rarity)), ln("Made from: ", p.ing.map(function(q){ return [nm(q.d, q.n > 1 ? " ×" + q.n : ""), "  "]; }))]; L.push(p.ref ? ln(nm(rc.name), " is not on this path. Make it only for the perks.") : p.own ? ln("Needed itself from ", TY.iconNum("rb", p.ownFirst), ".") : ln(nm(rc.name), " is not needed itself on this path. Its ingredients are next needed at ", TY.iconNum("rb", p.first), ".")); return L; });
+    vstyle(np, top.v, top.kc); if (p.ownFirst) np.appendChild(TY.iconNum("rb", p.ownFirst)); np.appendChild(document.createTextNode(VN[top.v]));
+    if (p.chips) np.appendChild(TY.iconNum("chip", fmtN(p.chips))); if (p.kyF) np.appendChild(TY.iconNum("cry", p.kyF));
+    rich(np, "#1f7a63", function(){ return [ln("End product: ", nm(rc.name), " ", vpill(top.v, top.kc)), p.ref ? ln("Not on this path; nothing asks for more than Default.") : p.own ? ln("Needed from ", TY.iconNum("rb", p.ownFirst)) : ln("Not needed itself; its ingredients are."), ln("Chips for the whole ladder" + (p.heldV >= 0 ? " from the " + VN[p.heldV] + " you hold" : p.route ? ": the cheapest route from what you hold now (ingredient upgrades + the fused droid)" : " from Default") + " ", TY.iconNum("chip", fmtN(p.chips))), p.kyF ? ln("Crystals to activate it once ", TY.iconNum("cry", p.kyF)) : null]; });
+    h.appendChild(hn); h.appendChild(np);
+    
+    if (p.made) { var wm = el("span", "tag go", p.done ? "Done" : "Already made"); rich(wm, "#1f7a4a", function(){ return [ln(nm(rc.name), " ", vpill(p.heldCp.v), " ", p.heldCp.code ? TY.loc(p.heldCp.code, "Crafted at ") : TY.noLoc()), ln("It is made, so its ingredients are inside it and count for the path.")]; }); h.appendChild(wm); }
+    else if (!p.missing && p.route && p.route.best.ups.length) { var RB = p.route.best, RN = p.route.now, uf = el("span", "tag upfirst"); uf.appendChild(upBubble()); uf.appendChild(document.createTextNode("Upgrade first"));
+      var NOTES = function(){ var L = [ln("Before you fuse, raise ", RB.ups.map(function(u, k){ return [k ? ", " : "", nm(u.d), " ", vpill(u.from)]; }), " to ", vpill(RB.t), ".")]; L.push(ln("Each costs ", RB.ups.map(function(u, k){ return [k ? " + " : "", TY.iconNum("chip", fmtN(u.c))]; }), "; the fused ", nm(rc.name), " then comes out ", vpill(RB.t), " instead of ", vpill(RN.t), ".")); if (RB.t > RN.t) L.push(ln("Fusing now would cost ", TY.iconNum("chip", fmtN(RN.total)), " in all; this way ", TY.iconNum("chip", fmtN(RB.total)), ". It saves ", TY.iconNum("chip", fmtN(RN.total - RB.total)), ".")); return L; };
+      upNotes = NOTES; }   /* the red See Notes pill on the green button carries these notes */
+    if (!p.made && p.missing && p.proj && p.proj.best.ups.length) { var gb = el("button", "tag go fusebtn hasnote ghost", "Fusion Recipe Droid Ready"); gb.tabIndex = -1; var mn = el("span", "seenotes", "See Notes"); rich(mn, "#1f7a63", function(){ return routeTip(rc, p.proj); }); gb.appendChild(mn); h.appendChild(gb); h.classList.add("hasgo"); }   /* where the green button will appear: the notes are there before it is */
+    if (!p.made && !p.missing) { var upN = !!(upNotes && p.route && p.route.best.ups.length), wg = el("button", "tag go fusebtn", "Fusion Recipe Droid Ready"); if (upN) { var sn = el("span", "seenotes", "See Notes"); rich(sn, "#1f7a63", function(){ return routeTip(rc, p.route); });   /* the same full Best Route list as hovering the Best Route box */ sn.addEventListener("click", function(ev){ ev.stopPropagation(); }); wg.classList.add("hasnote"); wg.appendChild(sn); } wg.title = "You hold every ingredient. Tap to fuse: it takes the ingredients off your base and places the fused droid."; wg.onclick = function(){ openFuse(p, path); }; h.appendChild(wg); h.classList.add("hasgo"); }
+    else if (!p.made && idx === 0 && !(p.missing && p.proj && p.proj.best.ups.length)) { var wg2 = el("span", "tag go", "Closest to complete"); wg2.title = "Fewest ingredient droids still to get."; h.appendChild(wg2); }
+    if (p.ref || !p.own) { var isT = !!TY.trackAll()[rc.name], sw = el("button", "trk" + (isT ? " tk" : "")); sw.setAttribute("role", "switch"); sw.setAttribute("aria-checked", isT ? "true" : "false"); sw.appendChild(el("span", "knob")); sw.appendChild(el("span", "tl", "Track this Fusion Recipe"));
+      rich(sw, "#1f7a4a", function(){ return [ln(nm(rc.name), p.ref ? " is not needed on this path." : " is not needed itself on this path (only its ingredients are)."), ln(isT ? "Tracking is ON: it shows in the Fusion notification on the main page, with what you still have to get." : "Turn it on to follow this recipe in the Fusion notification on the main page, even if you hold none of its ingredients."), ln("Droids your path needs come first: a copy a path recipe needs is never counted for this one. If you use one, you will have to get it again.")]; });
+      sw.onclick = function(ev){ ev.stopPropagation(); TY.trackSet(rc.name, !isT); render(); }; h.appendChild(sw); }
+    h.appendChild(crTags(rc["class"], rc.rarity));
+    c.appendChild(h);
+    if (ref) c.appendChild(pathsEl(rc));
+    if (p.conf && p.conf.length) c.appendChild(conflictEl(p));
+    var ig = el("div", "ings"), mxAll = -1;
+    p.ing.forEach(function(i){ for (var k = 0; k < i.n && k < i.copies.length; k++) if (i.copies[k].v > mxAll) mxAll = i.copies[k].v; });
+    if (p.made) { var fr = el("div", "ing"), fi = el("div", "il"), fy = TY.flask(rc.name, "r", {info: true}), hc = p.heldCp, hkc = (hc.v === 7) ? TY.kyGet(rc.name) : -1, hvp = hkc >= 0 ? TY.kyStyle(hkc) : (TY.VPAL[hc.v] || TY.VPAL[0]), fc = el("span", "vcap"); if (fy) fi.appendChild(fy); fi.appendChild(nm(rc.name)); fc.style.background = hvp[0]; fc.style.color = hvp[1]; fc.appendChild(document.createTextNode(VN[hc.v])); rich(fc, "#1f7a4a", function(){ return [ln(nm(rc.name), " you hold: ", vpill(hc.v, hkc), " ", hc.code ? TY.loc(hc.code, "Crafted at ") : TY.noLoc()), ln("It already contains ", p.ing.map(function(q){ return [nm(q.d, q.n > 1 ? " ×" + q.n : ""), " "]; }), "so they count for the path.")]; }); fc.appendChild(pinGo(hc.code ? TY.loc(hc.code) : TY.noLoc(), rc.name, hc.v, hc.code, hc.src)); fi.appendChild(fc); fr.appendChild(fi); fr.appendChild(crTags(rc["class"], rc.rarity)); ig.appendChild(fr); }
+    p.ing.forEach(function(i){
+      var row = el("div", "ing"), yfl = TY.flask(i.d, "g", {info: true}), rar = RAR[i.d], nd = (NEED[i.d] || []).slice().sort(function(a, b){ return a.r - b.r || a.v - b.v; }), best = i.copies.length ? i.copies[0].v : -1;
+      var nb = nm(i.d, i.n > 1 ? " ×" + i.n : ""); if (yfl) row.appendChild(yfl); row.appendChild(nb);
+      if (p.made) { var ck = el("span", "mk go", "✓"); rich(ck, "#1f7a4a", function(){ return [ln(nm(i.d), " is inside ", nm(rc.name), ": done, nothing to do here.")]; }); row.appendChild(ck); var il0 = el("div", "il"); while (row.firstChild) il0.appendChild(row.firstChild); row.appendChild(il0); row.appendChild(crTags(CLS[i.d], RAR[i.d])); ig.appendChild(row); return; }
+      var nMiss = i.n - Math.min(i.n, i.copies.length);   /* the missing ones (Jawa icons) stay on the left, next to the droid name, whatever you acquire */
+      for (var q = 0; q < i.n; q++) {
+        var k = q < nMiss ? -1 : q - nMiss, cp = k < 0 ? null : i.copies[k];
+        if (!cp) { var nv = nd.filter(function(n){ return n.v !== 7; }), ms = TY.notOwned(i.d, {sug: nv.length ? nv[0].v : nd.length ? nd[0].v : 0, done: render});   /* highlight the variant the path needs first, as the Sandcrawler does */ ms.style.height = "20px"; ms.style.width = "auto"; rich(ms, "#7a2f36", function(){ return [ln(nm(i.d), " is missing: not owned yet. Tap it when you have acquired it."), ln("Watch for it at the Sandcrawler. A ", vpill(0), " one is enough; upgrade it with chips later.")]; }); row.appendChild(ms); continue; }
+        var ikc = (cp.v === 7) ? TY.kyGet(i.d) : -1, vp = ikc >= 0 ? TY.kyStyle(ikc) : (TY.VPAL[cp.v] || TY.VPAL[0]), cs = el("span", "vcap"); cs.style.background = vp[0]; cs.style.color = vp[1]; cs.appendChild(document.createTextNode(VN[cp.v]));
+        if (k === 0) { var cov = nd.filter(function(n){ return n.v <= cp.v; }); cov.slice(0, 5).forEach(function(n){ var rbp = TY.iconNum("rb", n.r); rich(rbp, "#1f7a4a", function(){ return [ln("Rebirth " + n.r + " needs ", vpill(n.v, n.kc)), ln("Covered by what you hold ", vpill(cp.v), " ", cp.code ? ["at ", TY.loc(cp.code, "Crafted at ")] : ["(not placed yet)"])]; }); cs.appendChild(rbp); }); if (cov.length > 5) cs.appendChild(el("span", "", "+" + (cov.length - 5))); }
+        rich(cs, "#1f7a4a", function(){ var ncov = nd.filter(function(n){ return n.v <= cp.v; }), L = [ln(nm(i.d), " you hold: ", vpill(cp.v), " ", cp.code ? TY.loc(cp.code, "Crafted at ") : TY.noLoc())]; if (ncov.length) { var rl = ln("Covers "); ncov.slice(0, 8).forEach(function(n){ rl.appendChild(TY.iconNum("rb", n.r)); rl.appendChild(document.createTextNode(" ")); }); L.push(rl); } else L.push(ln("It does not cover a rebirth need on this path yet.")); if (!cp.code) L.push(ln("Not on the Base Map, so no station is emptied if you use it.")); return L; });
+        cs.appendChild(pinGo(cp.code ? TY.loc(cp.code) : TY.noLoc(), i.d, cp.v, cp.code, cp.src));
+        row.appendChild(cs);
+        if (cp.v < mxAll && rar && rar !== "Iconic" && C && C.totals && C.totals[rar]) { /* upgrade this copy to the best variant you hold, before fusing */
+          var up = el("span", "step up"), uc = TY.VPAL[mxAll] || TY.VPAL[0], ucost = C.totals[rar][cp.v][mxAll]; up.style.background = uc[0]; up.style.color = uc[1]; if (!p.missing && p.route && p.route.best.ups.some(function(u){ return u.d === i.d && u.from === cp.v; })) up.classList.add("hl");   /* these are the ones to raise before fusing */
+          up.appendChild(upBubble());
+          up.appendChild(document.createTextNode(VN[mxAll])); if (ucost) up.appendChild(TY.iconNum("chip", fmtN(ucost)));
+          rich(up, "#2b6cb0", function(){ return [ln("Upgrade ", nm(i.d), ": ", vpill(cp.v), " → ", vpill(mxAll), " for ", TY.iconNum("chip", fmtN(ucost))), ln("Do it before you fuse, so the fused droid comes out ", vpill(mxAll), " (your best ingredient).")]; });
+          row.appendChild(up);
+        }
+        var endTop = p.steps[p.steps.length - 1];   /* the end product: all the way up in one go */
+        if (cp.v < endTop.v && endTop.v !== mxAll && rar && rar !== "Iconic" && C && C.totals && C.totals[rar]) {
+          var ue = el("span", "step up"), ecost = (endTop.v === 7 && cp.v >= 7) ? 0 : C.totals[rar][cp.v][endTop.v]; vstyle(ue, endTop.v, endTop.kc);
+          ue.appendChild(upBubble());
+          ue.appendChild(document.createTextNode(VN[endTop.v])); if (ecost) ue.appendChild(TY.iconNum("chip", fmtN(ecost)));
+          rich(ue, "#2b6cb0", function(){ return [ln("All the way: ", nm(i.d), " ", vpill(cp.v), " → ", vpill(endTop.v, endTop.kc), " for ", TY.iconNum("chip", fmtN(ecost))), ln("That is the end product of ", nm(rc.name), endTop.v === 7 ? ". It goes in inactive; the fused droid is activated once." : ".")]; });
+          row.appendChild(ue);
+        }
+      }
+      /* a copy that is locked to a recipe ahead of this one: one short note, not the whole droid again */
+      if (i.lockedElse && i.lockedElse.length && i.copies.length < i.n) i.lockedElse.forEach(function(lc){ var ln1 = el("span", "mu"); ln1.appendChild(nm(i.d)); ln1.appendChild(document.createTextNode(" at ")); ln1.appendChild(lc.code ? TY.loc(lc.code) : TY.noLoc()); ln1.appendChild(document.createTextNode(" locked for " + lc.by)); row.appendChild(ln1); });
+      /* the needs the best copy does not cover: rebirth, the variant it needs, and what the upgrade costs from what you hold */
+      var seenV = {}; nd.forEach(function(n){
+        if (n.v <= best || seenV[n.v]) return; seenV[n.v] = 1;
+        var np2 = el("span", "step"); vstyle(np2, n.v, n.kc);
+        np2.appendChild(TY.iconNum("rb", n.r)); if (n.v === 7) { var ib = TY.kyOff(); ib.removeAttribute("title"); ib.style.cursor = "inherit"; var sv = ib.querySelector("svg"); if (sv) { sv.setAttribute("width", "11"); sv.setAttribute("height", "11"); } ib.style.marginRight = "3px"; np2.appendChild(ib); np2.appendChild(document.createTextNode("Kyber")); } else np2.appendChild(document.createTextNode(VN[n.v]));
+        var from = Math.max(0, best), ch = (C && C.totals && C.totals[rar] && rar !== "Iconic") ? C.totals[rar][from][n.v] : 0, ky = 0;   /* ingredients go into the fusion inactive, so no crystals here; the fused droid is activated once */
+        if (n.v === 7 && best >= 7) ch = 0;
+        if (ch) np2.appendChild(TY.iconNum("chip", fmtN(ch))); if (ky) np2.appendChild(TY.iconNum("cry", ky));
+        rich(np2, "#1f7a4a", function(){ return [ln("Rebirth " + n.r + " needs ", nm(i.d), " ", vpill(n.v, n.kc)), best >= 0 ? ln("You hold ", vpill(best), "; upgrading costs ", TY.iconNum("chip", fmtN(ch))) : ln("You don't hold one yet; costs counted from ", vpill(0), ": ", TY.iconNum("chip", fmtN(ch))), n.v === 7 ? ln("Fuse it inactive; the fused droid is activated once.") : null]; });
+        row.appendChild(np2);
+      });
+      if (!i.needed && !p.own) { var nn = el("span", "mu", "not needed on this path"); nn.title = i.d + " is not needed on this path, but the recipe needs it."; row.appendChild(nn); }
+      var il = el("div", "il"); while (row.firstChild) il.appendChild(row.firstChild); row.appendChild(il); row.appendChild(crTags(CLS[i.d], RAR[i.d])); /* the class and rarity stay on the first line; long pill lists wrap below */
+      ig.appendChild(row);
+    });
+    c.appendChild(ig);
+    if (!p.missing) { var mn = 7; p.ing.forEach(function(i){ for (var k = 0; k < i.n; k++) if (i.copies[k].v < mn) mn = i.copies[k].v; }); var low = []; p.ing.forEach(function(i){ for (var k = 0; k < i.n; k++) if (i.copies[k].v === mn && low.indexOf(i.d) < 0) low.push(i.d); });
+      var outV = p.route ? p.route.best.t : mn;
+      c.appendChild(outcomeEl(p, outV, "The fused droid takes the lowest ingredient variant" + (p.route && p.route.best.ups.length ? " after the upgrades in the Best Route" : ": " + low.join(", ") + " at " + VN[mn]) + "."));
+      /* the cheapest variant to fuse at, worked out from what you hold now */
+      if (p.route) { var ad = routeDiv(rc, p.route, top.kc, "", p.kyF); if (!p.route.best.ups.length) rich(ad, "#1f7a63", function(){ return routeTip(rc, p.route); }); c.appendChild(ad);   /* when upgrading first, the red See Notes pill carries the list */ }
+    }
+    if (p.missing && p.proj && p.proj.best.ups.length) { var pd = routeDiv(rc, p.proj, top.kc, "", p.kyF, "Best Route once you have them: "); c.appendChild(pd);   /* the See Notes pill in the header carries the list */ }
+    var ld = el("div", "lad");
+    var lb = el("span", "mu", "Upgrade Path for Fusion Recipe:"); lb.title = p.heldV >= 0 ? "You hold it as " + VN[p.heldV] + "." : p.startV > 0 ? "Fused from what you hold now, it starts at " + VN[p.startV] + "." : "Make it at Default, then raise it only when a rebirth asks."; ld.appendChild(lb);
+    p.steps.filter(function(s){ return !p.made || s.v > p.heldV || (s.v === 7 && p.kyF); }).forEach(function(s, i){
+      var st = el("span", "step"); vstyle(st, s.v, s.kc);
+      if (s.r) st.appendChild(TY.iconNum("rb", s.r)); st.appendChild(document.createTextNode(VN[s.v])); if (s.c) st.appendChild(TY.iconNum("chip", fmtN(s.c))); if (s.v === 7 && p.kyF) st.appendChild(TY.iconNum("cry", p.kyF));
+      rich(st, "#1f7a4a", function(){ return p.ref ? [ln(nm(rc.name), " at ", vpill(s.v), " is enough: nothing on this path asks for more.")] : [ln("By Rebirth " + s.r + " ", nm(rc.name), " has to be ", vpill(s.v, s.kc)), ln(nm(s.d), " asks for it."), s.c ? ln("This step costs ", TY.iconNum("chip", fmtN(s.c)), "; running total ", TY.iconNum("chip", fmtN(s.cum))) : ln("No chips for this step.")]; });
+      ld.appendChild(st);
+    });
+    if ((p.missing || p.made) && !p.done) c.appendChild(ld); /* a card that is ready to fuse has Fuse Outcome and Best Route above; this ladder is only for the ones still missing ingredients */
+    var nt = el("div", "note"); nt.appendChild(document.createTextNode("Droid ingredients for fusion recipe for ")); nt.appendChild(nm(rc.name)); nt.appendChild(document.createTextNode(p.ref ? ". Not on this path: make it for the perks." : ", covers " + p.covers + " rebirth requirement" + (p.covers === 1 ? "" : "s") + "."));
+    if (p.missing && !p.made) { var wd = el("div", "note"); wd.appendChild(document.createTextNode("Watch for at the Sandcrawler: ")); p.ing.filter(function(i){ return i.have < i.n; }).forEach(function(i, q){ if (q) wd.appendChild(document.createTextNode(", ")); wd.appendChild(nm(i.d, i.n - i.have > 1 ? " ×" + (i.n - i.have) : "")); }); wd.appendChild(document.createTextNode(". A Default one is enough; upgrade it with chips later.")); wd.title = "Still to get: " + p.missing + " ingredient droid" + (p.missing === 1 ? "" : "s") + "."; c.appendChild(nt); nt = wd; }
+    c.appendChild(nt); return c;
+  }
+  /* which paths need each recipe droid itself, and which only need its ingredients */
+  var PATHS = {}; Object.keys(P.paths || {}).forEach(function(pn){ Object.keys(P.paths[pn] || {}).forEach(function(r){ (P.paths[pn][r] || []).forEach(function(e){ var o = PATHS[e.droid] = PATHS[e.droid] || {}; o[pn] = 1; }); }); });
+  function pathsEl(rc){ var own = Object.keys(PATHS[rc.name] || {}), ing = {}; rc.parts.forEach(function(d){ Object.keys(PATHS[d] || {}).forEach(function(k){ if (own.indexOf(k) < 0) ing[k] = 1; }); });
+    var w = el("div", "pth"); w.appendChild(document.createTextNode("Needed in: ")); if (own.length) own.sort(function(a, b){ return a - b; }).forEach(function(k){ w.appendChild(el("span", "tag go", "Path " + k)); w.appendChild(document.createTextNode(" ")); }); else w.appendChild(el("span", "mu", "no path needs it itself"));
+    var ik = Object.keys(ing).sort(function(a, b){ return a - b; }); if (ik.length) { w.appendChild(document.createTextNode("  Ingredients needed in: ")); ik.forEach(function(k){ w.appendChild(el("span", "tag opt", "Path " + k)); w.appendChild(document.createTextNode(" ")); }); }
+    rich(w, "#1f7a63", function(){ return [ln(nm(rc.name), " itself: ", own.length ? "Path " + own.sort(function(a, b){ return a - b; }).join(", ") : "no path"), ik.length ? ln("Only its ingredients: Path " + ik.join(", ")) : null]; }); return w; }
+  /* the plans for recipes the path does not touch (same cards, copies locked for path recipes are left out) */
+  var OWNN = {}; plans.forEach(function(q){ if (q.own) OWNN[q.rc.name] = 1; });
+  var refP = buildPlans(function(name){ var hx = {}; Object.keys(HOLD).forEach(function(k){ hx[k] = HOLD[k].filter(function(cp){ return !cp.by || !OWNN[cp.by]; }); }); return hx; }, true);
+  var BYN = {}; plans.forEach(function(q){ BYN[q.rc.name] = q; }); refP.forEach(function(q){ if (!BYN[q.rc.name]) { BYN[q.rc.name] = q; q.ing.forEach(function(i){ i.lockedElse = (HOLD[i.d] || []).filter(function(cp){ return cp.by && OWNN[cp.by]; }); }); } });
+  var TRKM = TY.trackAll(), inPlans = {}; plans.forEach(function(q){ inPlans[q.rc.name] = 1; });
+  var trkP = refP.filter(function(q){ return TRKM[q.rc.name] && !inPlans[q.rc.name]; });   /* tracked recipes the path does not touch: their ready state goes to the hub too */
+  publishReady(plans.concat(trkP), path, rb); LASTP.plans = plans.concat(trkP);
+  /* a recipe that shares a droid with a path recipe that is not made yet, with too few copies for both: the path recipe comes first */
+  Object.keys(BYN).forEach(function(n){ var q = BYN[n]; if (q.own) return; q.conf = []; q.ing.forEach(function(i){ plans.forEach(function(P){ if (!P.own || P.heldV >= 0 || P.rc.name === n) return; P.ing.forEach(function(j){ if (j.d === i.d && (HOLD[i.d] || []).length < i.n + j.n) q.conf.push({p: P, d: i.d}); }); }); }); });
+  function conflictEl(p){ var w = el("div", "wb"); w.appendChild(el("b", "", "⚠ Path recipe first: ")); p.conf.forEach(function(c, k){ if (k) w.appendChild(document.createTextNode("; ")); w.appendChild(nm(c.p.rc.name)); w.appendChild(document.createTextNode(" needs the same ")); w.appendChild(nm(c.d)); }); w.appendChild(document.createTextNode(". Make it first. If you make " + p.rc.name + " anyway, you accept the consequences.")); rich(w, "#b9852b", function(){ return p.conf.map(function(c){ return ln(nm(c.p.rc.name), " is needed on this path and uses ", nm(c.d), ". You hold ", String((HOLD[c.d] || []).length), " and both recipes together need more, so ", nm(p.rc.name), " could take the one the path needs."); }); }); return w; }
+  /* the bottom list: every recipe, names only, in Droidex order; picking one shows the same card as above */
+  function trackSection(){
+    var names = Object.keys(TRKM).filter(function(n){ return BYN[n]; }); if (!names.length) return;
+    names.sort(function(a, b){ var x = BYN[a], y = BYN[b]; return ((x.made ? -1 : x.missing) - (y.made ? -1 : y.missing)) || x.first - y.first; });
+    var hh = el("h2", "", "Tracking (" + names.length + ")"); hh.title = "Fusion Recipes you chose to follow. They show in the Fusion notification on the main page."; app.appendChild(hh);
+    var g = el("div", "grid"); app.appendChild(g); names.forEach(function(n){ g.appendChild(mkCard(BYN[n], -1, true)); });
+  }
+  function refSection(){
+    var U = lsj("tycoon.fusionplan.v1"), ORD = {}, nord = 0; (window.BASE_DROIDS || []).forEach(function(d){ if (ORD[d["Droid Name"]] === undefined) ORD[d["Droid Name"]] = nord++; });
+    var all = RECS.slice().sort(function(a, b){ return (ORD[a.name] === undefined ? 9999 : ORD[a.name]) - (ORD[b.name] === undefined ? 9999 : ORD[b.name]); });
+    function patch(o){ try { var u = lsj("tycoon.fusionplan.v1"); Object.keys(o).forEach(function(k){ u[k] = o[k]; }); localStorage.setItem("tycoon.fusionplan.v1", JSON.stringify(u)); } catch (e) {} }
+    var topOpen = U.allOpen === true, tt = "Fusion Recipes (" + all.length + ")", tk = el("button", "tick", (topOpen ? "▾ " : "▸ ") + tt), box = el("div", ""); box.hidden = !topOpen;
+    tk.title = "Every Fusion Recipe droid in the game, in the Droidex order, in case you want one that your path does not need.";
+    tk.onclick = function(){ box.hidden = !box.hidden; tk.textContent = (box.hidden ? "▸ " : "▾ ") + tt; patch({allOpen: !box.hidden}); };
+    app.appendChild(tk); box.appendChild(el("div", "mu", "In the Droidex order. Tap a droid to see its card.")); app.appendChild(box);
+    var list = el("div", "rl"), cardHost = el("div", "grid"); box.appendChild(list); box.appendChild(cardHost);
+    var sel = U.sel && BYN[U.sel] ? U.sel : "";
+    function showSel(){ cardHost.innerHTML = ""; [].forEach.call(list.children, function(b){ b.classList.toggle("on", b.getAttribute("data-n") === sel); }); if (sel && BYN[sel]) cardHost.appendChild(mkCard(BYN[sel], -1, true)); }
+    all.forEach(function(r){
+      var q = BYN[r.name], b = el("button", "rn"); b.setAttribute("data-n", r.name);
+      var rf = TY.flask(r.name, "r", {info: true}); if (rf) b.appendChild(rf);
+      b.appendChild(nm(r.name));
+      var spare = !(q && q.own) && (HOLD[r.name] || []).some(function(cp){ return cp.code && (!cp.by || !OWNN[cp.by]); });
+      if (TRKM[r.name]) { var tm = el("span", "mk go", "◉"); rich(tm, "#1f7a4a", function(){ return [ln("You are tracking ", nm(r.name), ": it shows in the Fusion notification on the main page.")]; }); b.appendChild(tm); }
+      if (spare) { var m = el("span", "mk go", "★"); var cp0 = (HOLD[r.name] || []).filter(function(cp){ return cp.code; })[0]; rich(m, "#1f7a4a", function(){ return [ln(nm(r.name), " ", vpill(cp0.v), " is in your base at ", TY.loc(cp0.code, "Crafted at ")), ln("It is not needed on this path, so it is a spare. Some recipes give perks when you make them.")]; }); b.appendChild(m); }
+      if (q && q.conf && q.conf.length) { var w = el("span", "mk warn", "⚠"); rich(w, "#b9852b", function(){ return q.conf.map(function(c){ return ln(nm(c.p.rc.name), " (needed on this path) comes first: it uses ", nm(c.d), " too."); }); }); b.appendChild(w); }
+      b.onclick = function(){ sel = (sel === r.name) ? "" : r.name; patch({sel: sel}); showSel(); };
+      list.appendChild(b);
+    });
+    showSel();
+  }
+  if (!plans.length) { app.appendChild(el("div", "mu", "No Fusion Recipe droid touches this path after Rebirth " + rb + ".")); trackSection(); refSection(); return; }
+  var UI = lsj("tycoon.fusionplan.v1"), cols = UI.cols || "a", dens = UI.dens === "c" ? "c" : "n";
+  app.className = "c" + cols + (dens === "c" ? " dc" : "");
+  function savePatch(o){ try { var u = lsj("tycoon.fusionplan.v1"); Object.keys(o).forEach(function(k){ u[k] = o[k]; }); localStorage.setItem("tycoon.fusionplan.v1", JSON.stringify(u)); } catch (e) {} }
+  var tb = el("div", "tb");
+  function seg(label, opts, cur, on){ var w = el("span", "mu", label), g = el("span", "seg"); opts.forEach(function(o){ var b = el("button", cur === o[0] ? "on" : "", o[1]); b.onclick = function(){ on(o[0]); render(); }; g.appendChild(b); }); tb.appendChild(w); tb.appendChild(g); }
+  seg("Columns", [["a", "Auto"], ["1", "1"], ["2", "2"], ["3", "3"]], cols, function(v){ savePatch({cols: v}); });
+  seg("Rows", [["n", "Comfortable"], ["c", "Compact"]], dens, function(v){ savePatch({dens: v}); });
+  var ca = el("button", "", "Collapse all"), ea = el("button", "", "Expand all"); ca.onclick = function(){ var o = {}; plans.forEach(function(q){ o[q.rc.name] = false; }); savePatch({open: o}); render(); }; ea.onclick = function(){ var o = {}; plans.forEach(function(q){ o[q.rc.name] = true; }); savePatch({open: o}); render(); };
+  tb.appendChild(ca); tb.appendChild(ea); app.appendChild(tb);
+  var host = null; if (!nOwn) app.appendChild(el("div", "mu", "No Fusion Recipe droid is needed itself on this path. The ones that only feed it ingredients are in the Fusion Recipes list below."));
+  plans.forEach(function(p, idx){
+    if (idx === 0 && nOwn) { app.appendChild(el("h2", "", "Needed on this path (" + nOwn + ")")); host = el("div", "grid"); app.appendChild(host); }
+    if (idx >= nOwn) return; /* the recipes only needed for their ingredients live in the Fusion Recipes list below */
+    host.appendChild(mkCard(p, idx, false));
+  });
+  trackSection(); refSection();
+}
+
+var GRP = {Worker: "worker", Astromech: "astromech", Battle: "battle", Protocol: "lounges"}, LAST = null;
+function snap(){ return {b: localStorage.getItem("baseMap.v2"), s: localStorage.getItem("sandcrawler.v1"), g: localStorage.getItem("pathGuide.v1")}; }
+function unsnap(o){ ["baseMap.v2", "sandcrawler.v1", "pathGuide.v1"].forEach(function(k, i){ var v = [o.b, o.s, o.g][i]; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }); }
+function say(txt, undo){ var m = $("msg"); m.textContent = txt; m.style.display = "block"; if (undo) { var b = el("button", "", "Undo"); b.onclick = function(){ undo(); m.style.display = "none"; render(); }; m.appendChild(b); } }
+function vstyle(e, v, kc){ var c = (v === 7 && kc >= 0) ? TY.kyStyle(kc) : (TY.VPAL[v] || TY.VPAL[0]); e.style.background = c[0]; e.style.color = c[1]; }
+function vname(v, kc){ return (v === 7 && kc >= 0 && TY.kyName(kc)) ? "Kyber" : VN[v]; }
+function pill(v, txt){ var c = TY.VPAL[v] || TY.VPAL[0], e = el("span", "vcap"); e.style.background = c[0]; e.style.color = c[1]; e.appendChild(document.createTextNode(txt != null ? txt : VN[v])); return e; }
+/* the location pin does what it does everywhere else: it opens the Place window on the Base Map (move the droid, change its variant there; a droid that is not placed yet gets a station) */
+var PEND = null, LASTP = null, WANT = null, FUSEOPEN = null;
+/* the hub's green Fusion Ready button: the same as pressing Fusion Recipe Droid Ready on that recipe's card */
+function tryWant(){ if (!WANT || !LASTP) return; var n = WANT, q = null; LASTP.plans.forEach(function(x){ if (!q && !x.missing && x.rc.name === n) q = x; }); WANT = null; if (q && !document.querySelector(".ov")) openFuse(q, LASTP.path); }
+window.addEventListener("message", function(ev){ var m = ev.data; if (!m || m.type !== "fuse-open") return; WANT = m.name; tryWant(); });
+function placeOpen(d, v, code, src, pin){
+  var ar = null; try { var q = pin.getBoundingClientRect(); ar = {l: q.left, t: q.top, r: q.right, b: q.bottom}; } catch (e) {}
+  var g = GRP[CLS[d]] || "worker"; PEND = {d: d, v: v, src: src, move: !!code};
+  if (window.parent !== window) window.parent.postMessage({type: "place-open", d: d, v: v, group: g, rect: ar, from: code || ""}, "*");
+  else window.open("base_map.html?place=1&group=" + g + "&d=" + encodeURIComponent(d) + "&v=" + v + (code ? "&from=" + encodeURIComponent(code) : ""), "_blank");
+}
+function pinGo(pin, d, v, code, src){
+  pin.removeAttribute("title"); pin.style.cursor = "pointer"; pin.setAttribute("role", "button"); pin.tabIndex = 0;
+  TY.attachTip(pin, function(){ var w = el("div"); w.appendChild(ln(nm(d), " ", vpill(v), " ", code ? TY.loc(code, "Crafted at ") : TY.noLoc())); w.appendChild(ln(code ? "Tap to move it to another station, or to change its variant, on the Base Map." : "Not placed yet. Tap to give it a station on the Base Map.")); return w; }, "#1f7a63", true);
+  pin.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); TY.tipHide(); placeOpen(d, v, code, src, pin); });
+  pin.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); pin.click(); } });
+  return pin;
+}
+/* the standard bordered bubble around the upgrade arrow (same look as the other icon chips) */
+function upBubble(){ var b = el("span", "ty-in"); b.style.setProperty("--bc", "#4aa3ff"); b.style.padding = "0 3px"; b.innerHTML = '<svg viewBox="3 2 18 20" width="11" height="13" style="display:block"><path d="M12 2 3 13h5.5v9h7v-9H21z" fill="#2bb3f0" stroke="#04121c" stroke-width="1"/></svg>'; return b; }
+function openFuse(p, path){
+  var rc = p.rc, sel = {}, vOut = null, vAuto = true, ov = el("div", "ov"), dl = el("div", "dlg"); ov.appendChild(dl); FUSEOPEN = rc.name;
+  p.ing.forEach(function(i){ /* the default pick: an unplaced copy first, then the lowest variant */
+    var ix = i.copies.map(function(c, k){ return k; }).sort(function(a, b){ var A = i.copies[a], B = i.copies[b]; return ((A.code ? 1 : 0) - (B.code ? 1 : 0)) || (A.v - B.v) || (a - b); });
+    sel[i.d] = ix.slice(0, i.n);
+  });
+  function low(){ var m = 7; p.ing.forEach(function(i){ sel[i.d].forEach(function(k){ if (i.copies[k].v < m) m = i.copies[k].v; }); }); return m; }
+  function draw(){
+    dl.innerHTML = ""; if (vAuto) vOut = low();
+    var h3d = el("h3", "", "Fusion Recipe: "); h3d.appendChild(nm(rc.name)); h3d.appendChild(document.createTextNode(" "));
+    var tp = p.steps[p.steps.length - 1], tpp = el("span", "step"); vstyle(tpp, tp.v, tp.kc); if (p.ownFirst) tpp.appendChild(TY.iconNum("rb", p.ownFirst)); tpp.appendChild(document.createTextNode(VN[tp.v])); if (p.chips) tpp.appendChild(TY.iconNum("chip", fmtN(p.chips))); if (p.kyF) tpp.appendChild(TY.iconNum("cry", p.kyF));
+    rich(tpp, "#1f7a63", function(){ return [ln("End product: ", nm(rc.name), " ", vpill(tp.v, tp.kc)), p.own ? ln("Needed from ", TY.iconNum("rb", p.ownFirst)) : ln("Not needed itself; its ingredients are."), ln("Chips for the whole ladder ", TY.iconNum("chip", fmtN(p.chips))), p.kyF ? ln("Crystals to activate it once ", TY.iconNum("cry", p.kyF)) : null]; });
+    h3d.appendChild(tpp); var hrow = el("div", ""); hrow.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px"; hrow.appendChild(h3d); hrow.appendChild(crTags(rc["class"], rc.rarity)); dl.appendChild(hrow);
+    dl.appendChild(el("div", "mu", "Select the droids/locations sending to fusion table. The selected droids will come off your base when you confirm."));
+    p.ing.forEach(function(i){
+      var r = el("div", "row"); r.appendChild(nm(i.d, (i.n > 1 ? " ×" + i.n : "") + ":"));
+      i.copies.forEach(function(cp, k){ var e = pill(cp.v); e.className += " pk" + (sel[i.d].indexOf(k) > -1 ? " on" : ""); e.appendChild(pinGo(cp.code ? TY.loc(cp.code) : TY.noLoc(), i.d, cp.v, cp.code, cp.src));
+        e.title = cp.code ? "Take it off " + cp.code + "." : "Not placed on the Base Map, so no station is emptied.";
+        e.onclick = function(){ var a = sel[i.d]; if (a.indexOf(k) > -1) return; if (a.length >= i.n) a.shift(); a.push(k); draw(); };
+        r.appendChild(e); });
+      dl.appendChild(r);
+    });
+    var lowN = []; p.ing.forEach(function(i){ sel[i.d].forEach(function(k){ if (i.copies[k].v === vOut && lowN.indexOf(i.d) < 0) lowN.push(i.d); }); });
+    dl.appendChild(outcomeEl(p, vOut, "The fused droid takes the lowest variant of the droids you picked: " + lowN.join(", ") + " at " + VN[vOut] + "."));
+    var topS = p.steps[p.steps.length - 1];
+    var picks = []; p.ing.forEach(function(i){ sel[i.d].forEach(function(k){ picks.push({d: i.d, v: i.copies[k].v}); }); });
+    var mxv = -1, mnv = 7; picks.forEach(function(q){ if (q.v > mxv) mxv = q.v; if (q.v < mnv) mnv = q.v; });
+    if (mxv > mnv && C && C.totals) {
+      var wn = el("div", "warn"); wn.appendChild(el("b", "", "Heads up: these are not all the same variant."));
+      var hi = el("div", "row"); hi.appendChild(document.createTextNode("Your best is ")); hi.appendChild(pill(mxv)); hi.appendChild(document.createTextNode(", but fusing now makes the fused droid ")); hi.appendChild(pill(mnv)); hi.appendChild(document.createTextNode(", the lowest.")); wn.appendChild(hi);
+      dl.appendChild(wn);
+    }
+    var RT = calcRoute(rc.rarity, picks, mnv, topS.v);
+    if (RT) { var rd = routeDiv(rc, RT, topS.kc, "warn good", p.kyF); rich(rd, "#1f7a63", function(){ return routeTip(rc, RT); }); dl.appendChild(rd); }
+    dl.appendChild(el("div", "mu", "Verify your variants, as the lowest variant will dictate the outcome."));
+    var bt = el("div", "row"), go = el("button", "go", "Confirm / Station"), no = el("button", "no", "Cancel");
+    function escKey(ev){ if (!ov.isConnected) { document.removeEventListener("keydown", escKey); return; } if (ev.key === "Escape") { ev.preventDefault(); no.onclick(); } }   /* Esc closes the dialog, same as Cancel */
+    document.addEventListener("keydown", escKey);
+    no.onclick = function(){ document.removeEventListener("keydown", escKey); ov.remove(); FUSEOPEN = null; };
+    go.onclick = function(){ document.removeEventListener("keydown", escKey); ov.remove(); FUSEOPEN = null; doFuse(p, sel, vOut, path); };
+    bt.appendChild(go); bt.appendChild(no); dl.appendChild(bt);
+  }
+  draw(); document.body.appendChild(ov); ov.tabIndex = -1; try { ov.focus({preventScroll: true}); } catch (e) {}   /* so Esc works at once */
+}
+function doFuse(p, sel, v, path){
+  var rc = p.rc, before = snap(), gone = [];
+  var b = lsj("baseMap.v2"); b.slots = b.slots || {}; var sc = lsj("sandcrawler.v1"), pg = lsj("pathGuide.v1"); pg.owned = pg.owned || {};
+  p.ing.forEach(function(i){ sel[i.d].forEach(function(k){ var cp = i.copies[k];
+    if (cp.src === "base" && cp.code) { delete b.slots[cp.code]; gone.push(i.d + " from " + cp.code); }
+    else if (cp.src === "sand") { var m = (sc.bought || {})[path] || {}, a = Array.isArray(m[i.d]) ? m[i.d].slice() : (m[i.d] === undefined ? [] : [m[i.d]]), at = a.indexOf(cp.v); if (at > -1) a.splice(at, 1); if (a.length) m[i.d] = a; else delete m[i.d]; gone.push(i.d + " (bought, not placed)"); }
+    else if (cp.src === "owned") { delete pg.owned[i.d]; gone.push(i.d + " (acquired, not placed)"); } }); });
+  pg.owned[rc.name] = v;
+  localStorage.setItem("baseMap.v2", JSON.stringify(b)); localStorage.setItem("sandcrawler.v1", JSON.stringify(sc)); localStorage.setItem("pathGuide.v1", JSON.stringify(pg));
+  LAST = {d: rc.name, v: v}; say("Fused " + rc.name + " (" + VN[v] + "). Took off: " + gone.join(", ") + ".", function(){ unsnap(before); });
+  render();
+  var g = GRP[rc["class"]] || "worker"; PEND = {d: rc.name, v: v, src: "owned", move: false};
+  if (window.parent !== window) window.parent.postMessage({type: "place-open", d: rc.name, v: v, group: g, rect: null, from: ""}, "*");
+  else window.open("base_map.html?place=1&group=" + g + "&d=" + encodeURIComponent(rc.name) + "&v=" + v, "_blank");
+}
+window.addEventListener("message", function(ev){
+  var m = ev.data; if (!m || m.type !== "placed") return;
+  var q = PEND; PEND = null;
+  if (q && q.d === m.d && !q.move) { /* a droid that was not placed is on the map now: it is no longer "acquired" or "bought" */
+    if (q.src === "owned") { var pg = lsj("pathGuide.v1"); if (pg.owned && pg.owned[m.d] !== undefined) { delete pg.owned[m.d]; localStorage.setItem("pathGuide.v1", JSON.stringify(pg)); } }
+    else if (q.src === "sand") { var sc = lsj("sandcrawler.v1"), path = String((lsj("tycoon.game.v1").path) || "1"), bm = (sc.bought || {})[path] || {}, a = Array.isArray(bm[m.d]) ? bm[m.d].slice() : (bm[m.d] === undefined ? [] : [bm[m.d]]), at = a.indexOf(q.v); if (at < 0) at = 0; if (a.length) { a.splice(at, 1); if (a.length) bm[m.d] = a; else delete bm[m.d]; localStorage.setItem("sandcrawler.v1", JSON.stringify(sc)); } }
+  }
+  if (FUSEOPEN) { var oo = document.querySelector(".ov"); if (oo) oo.remove(); WANT = FUSEOPEN; FUSEOPEN = null; }   /* a droid was moved from inside the Fusing window: draw it again with the new places */
+  render();
+});
+render();
+window.addEventListener("storage", function(e){ if (e.key === "tycoon.fusionready.v1" || e.key === "tycoon.derived.v1") return; render(); }); document.addEventListener("visibilitychange", function(){ if (!document.hidden) render(); });
+})();
+</script>
+</body>
+</html>

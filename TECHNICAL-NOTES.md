@@ -27,6 +27,7 @@ One page that holds every tool as a tab.
 | `path.html` | **Path Guide.** The cost engine and source of the data shared with the other pages. Shows the next rebirth, then a **window of later rebirths** that fits your screen. Controls: *Window from rebirth* (− / +, Prev / Next, Follow my rebirth), a 0 to 50 ruler, **Columns** (Auto, 1, 2, 3), **Rows** (Comfortable, Compact), and *Per column* with **Fit**. Phones get a single scrolling list. Also has needs badges, fusion hints and the Nova Shop Iconic strip. |
 | `base_map.html` | **Base Map.** Tiles for every area (Worker, Fusion, Companion, Astromech, Battle, Lounges 1 to 3). **Layout: Rows / Free.** In Free, drag each area by its ⠿ grip anywhere on the screen. Cards snap to an 8px grid and never overlap (a drop on top of another card moves to the nearest free spot). Turned-off areas leave their space free. *Reset layout* restores the default. Also has the Nova Shop Iconic strip and place mode (`?place=1&group=&d=&v=`). |
 | `sandcrawler.html` | **Sandcrawler.** Buying list in a fit-to-screen window with a ruler. Multi-select rarity buttons (**All** selects everything, and pressing it again clears everything), Columns, Rows, Hide bought, fusion ingredient chips and the Iconic strip. |
+| `fusion_plan.html` | **Fusion Plan.** One card per Fusion Recipe droid, the Best Route, the Fusing dialog, the Fusion Recipes list and the Track switch (see *Set 13 additions*). |
 | `droidex.html` | Droidex. Show All / By Rarity / By Class / Fusion Recipe, Columns, Rows, Per column and Fit (key `droidex.v2`). Informational only: no Follow, no ruler. Red flask with recipe hover. |
 | `trader.html` | Cantina Traders. Follows the hub Layout setting. |
 | `mission_alert.html` | Mission Alert (Tailwind pinned to 3.4.17). Buttons are bound by class (`cycle-btn`, `lead-btn`, `duration-btn`). *Now + Xm* follows the cycle (Normal 30, Event 15, Custom = typed minutes). Layout follows the hub setting. |
@@ -57,6 +58,7 @@ One page that holds every tool as a tab.
 | `droidex.v2` | Droidex view, columns, rows, fit and per-column (5 columns) |
 | `pathGuide.osort.v1` / `pathGuide.ofilt.v1` | My Droids sort, and the View filter `{cls, rar, var}` |
 | `tycoon.theme.v1` | `{pop, custom, size}`: pop-up frame color, your own color code and map window size |
+| `tycoon.fusionplan.v1` / `tycoon.fusionready.v1` / `tycoon.fusiontrack.v1` | Fusion Plan view, the ready recipes shared with the hub, and the recipes you track |
 | `tycoon.derived.v1` | Totals shared between pages (sell, fusion, needs, costs) |
 | `droidHub.v1` | Open tabs, tab order and collapsed notices |
 
@@ -72,6 +74,15 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Sandcrawler:** row grid with computed location column (`locW`), `moveChip`/`placePin`, floating variant picker (`sheetAt`), Nova Shop order (`novaOrder`, `S.f.nm`, `S.f.no`).
 - **Base Map:** names use `fitNames()` (starts large, steps down to fit, hover shows the full name).
 - **Shared (`js/ty_shared.js`):** `TY.varRow`, `kyNeedTag`, `kyPlus`, `kyIcon`, `classColor`, `upNeed`, `badgeIc`, `iconNum`, `noLoc`, `notOwned`, `loc/locName/locIn`.
+
+## Set 13 additions
+
+- **`pages/fusion_plan.html`:** `buildPlans(LK, REF)` makes a plan per recipe (REF adds a synthetic Default need for recipes the path does not touch), `mkCard(p, idx, ref)` draws a card, `calcRoute`/`routeDiv`/`routeTip` are the Best Route (cheapest variant to fuse at: raise cheaper-rarity ingredients first), `publishReady` writes `tycoon.fusionready.v1`, `openFuse`/`doFuse` are the Fusing dialog (`FUSEOPEN` reopens it when a `placed` message arrives; Esc and Cancel share one handler). The ingredient lock (`CLAIM`, `HOLD[..].by`) keeps a copy in one recipe. `refSection`/`trackSection` draw the bottom list and the Tracking group.
+- **Tracking:** `TY.trackAll()/trackSet(name, on)` keep `tycoon.fusiontrack.v1 = {recipeName: 1}`. `computeFusion` in `pages/path.html` handles tracked recipes last (they never take a copy another recipe holds), with no rebirth numbers and T = Default, and marks list/near entries `track:true`. The hub (`renderMix`) shows an entry only if the path needs it (`fus.own`) or `track` is set; the Path Guide's own lists hide tracked entries.
+- **Keys:** `tycoon.fusionplan.v1` `{opt, cols, dens, open, allOpen, sel}`; `tycoon.fusionready.v1` (written only when it changes, so other pages are not woken); `tycoon.fusiontrack.v1`; `tycoon.derived.v1` `fus: {list, near, reserved, own}`.
+- **Shared (`js/ty_shared.js`):** `TY.flask(d, kind, extra)` ("r" red, "g" yellow), `ownRecipe`, `pathUsed`, `notOwned(d, o)` (Jawa icon), `acquirePick`/`addBought` (the one *Acquired X; select variant* pop-up, overlay `#ty-acq`), `upBubble`, `needTip/needCard`, `kyGet/kySet/kyStyle`. `TY.attachTip` adds the class `on` to its anchor while the hover card is open, so a control must not use `on` for its own state (the Track slider uses `tk`). A hover card can be wider with a `.tip-wide` child.
+- **Perks:** `scripts/build_perks.py` and `.github/workflows/build-perks.yml` build `data/perks_data.js` (`window.PERKS_DATA`) from `csv-imports/droid_perks-*.csv`.
+- **Preview inliner:** the preview build inlines each page and script as a literal; keep the `<script src>` lines in that exact form.
 
 ## Data pipeline
 

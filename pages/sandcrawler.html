@@ -16,7 +16,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font
 .mu{color:var(--mute)}
 .rc{border-left:4px solid var(--c);color:var(--mute)}
 .rc.sel{background:var(--c);border-color:var(--c);color:#0b0f18;font-weight:600}
-.pill{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+#hide{margin-left:14px}.floorg{display:inline-flex;align-items:center;gap:3px;min-height:24px;padding:0 4px 0 10px;border-radius:12px;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-left:4px}.floorg.l1{border-color:#c28a1e;background:#2a1f08;color:#ffdf82}.floorg.l2{border-color:#c0392b;background:#2a0f0f;color:#ffb4b4}.floorg .fl-s{min-height:22px;padding:0 6px;border-radius:10px;font-size:13px;margin-left:2px}.fl-row{display:flex;align-items:center;gap:8px;margin:4px 0}.fl-row .mu{min-width:120px}.pill{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .pill button{border:0;border-radius:0;background:none;width:30px;min-height:30px;padding:0;font-size:18px;color:var(--accent)}
 .pill b{min-width:28px;text-align:center;font-size:15px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -56,7 +56,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font
 #tip{position:fixed;z-index:20;background:#0a1020;border:1px solid #1f7a63;border-radius:8px;padding:7px 11px;line-height:1.7;max-width:400px;font-size:12px}
 #tip[hidden]{display:none}#tip h4{margin:0 0 3px;font-size:13px}#tip .rec{margin-top:4px;padding-top:4px;border-top:1px solid #16314a}
 .ingr{display:flex;align-items:center;gap:5px}.st{width:20px;text-align:center}.st img{width:16px;height:16px;vertical-align:middle}.ok{color:#3ddc97}.no{color:#ff8f8f}
-.fu{--bc:#1f7a63;--bg2:#0b2822}.ib svg{width:16px;height:16px}.ing img{width:13px;height:13px}
+.fu{--bc:#1f7a63;--bg2:#0b2822}.ib svg,.ib img{width:16px;height:16px;aspect-ratio:1}.ing img{width:13px;height:13px}
 .empty{padding:20px;text-align:center;color:var(--mute);grid-column:1/-1}
 #sheet{position:fixed;inset:0;background:transparent;z-index:9}
 #sheet[hidden]{display:none}
@@ -71,12 +71,12 @@ button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font
 <body>
 <div id="app">
 <div id="bar">
-  <div class="r"><button id="bThis">This Path</button><button id="bNext">Next Path</button><span class="mu" style="margin-left:6px">Rarity:</span><span class="r" id="rar"></span><span id="cnt" class="mu" style="margin-left:auto"></span></div>
+  <div class="r"><button id="bThis">This Path</button><button id="bNext">Next Path</button><span class="mu" style="margin-left:6px">Rarity:</span><span class="r" id="rar"></span></div>
   <div class="r" style="margin-top:4px">
     <span class="mu">Window from <img class="rbi" src="../images/rebirth.svg" alt="Rebirth" title="Rebirth"></span><span class="pill"><button id="fMinus" aria-label="Start one rebirth earlier">&minus;</button><b id="fVal"></b><button id="fPlus" aria-label="Start one rebirth later">+</button></span>
     <span class="mu">to</span><span class="pill"><button id="tMinus" aria-label="Lower the last rebirth">&minus;</button><b id="tVal"></b><button id="tPlus" aria-label="Raise the last rebirth">+</button></span>
     <button id="bPrev">&lsaquo; Prev</button><button id="bNextW">Next &rsaquo;</button><button id="bFollow" title="Start the window at your next rebirth">&#127919; Follow my rebirth</button>
-    <span class="mu">Columns</span><span class="seg" id="cols"></span><span class="mu">Rows</span><span class="seg" id="dens"></span><button id="hide">Hide bought</button>
+    <span class="mu">Columns</span><span class="seg" id="cols"></span><span class="mu">Rows</span><span class="seg" id="dens"></span><button id="hide" title="Hide the droids you have acquired and are holding on the floor, to make the list shorter.\nDroids you have not acquired stay.">Hide Acquired</button><span id="cnt" class="mu"></span><span id="floorG" class="floorg"></span>
     <span class="mu" id="showing" style="margin-left:auto"></span>
   </div>
   <div id="rul"></div>
@@ -86,7 +86,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font
 <div id="tip" hidden></div>
 <div id="sheet" hidden><div class="card"><div class="t" id="sT"></div><div class="vs" id="sV"></div></div></div>
 <script>
-["../data/paths_data.js", "../data/chips_data.js", "../data/fusion_data.js", "../data/droids.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["../data/paths_data.js", "../data/chips_data.js", "../data/fusion_data.js", "../data/droids.js", "../data/perks_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script src="../js/ty_shared.js"></script>
 <script>TY.hold("#fMinus, #fPlus, #tMinus, #tPlus");</script>
@@ -120,7 +120,7 @@ function setBought(P, d, arr){ loadS(); S.bought[P] = S.bought[P] || {}; if (!ar
 var BM = {}, OW = {}, BMC = {};
 function readWorld(P){
   BM = {}; OW = {}; BMC = {}; if (P !== game().path) return;
-  var sl = lsj(BKEY).slots || {}; Object.keys(sl).forEach(function(c){ var s = sl[c]; if (s && s.d) (BM[s.d] = BM[s.d] || []).push(VN.indexOf(s.v)); if (s && s.d) (BMC[s.d] = BMC[s.d] || []).push({code: c, v: VN.indexOf(s.v)}); });
+  var sl = lsj(BKEY).slots || {}; Object.keys(sl).forEach(function(c){ var s = sl[c]; if (s && s.d) (BM[s.d] = BM[s.d] || []).push(VN.indexOf(s.v)); if (s && s.d) (BMC[s.d] = BMC[s.d] || []).push({code: c, v: VN.indexOf(s.v), k: s.k}); });
   var o = lsj(PKEY).owned || {}; Object.keys(o).forEach(function(d){ OW[d] = o[d]; });
 }
 function copies(P, d){ var out = (BM[d] || []).slice(); if (OW[d] !== undefined) out.push(OW[d]); return out.concat(bought(P, d)); }
@@ -135,12 +135,26 @@ function build(P){
   });
   return order;
 }
+/* hover card on a covered need: what it needs and exactly what covers it, with its location */
+function vpill(v, kc, d){ var ic = v === 0 && m_ic(d), p = el("span", "vb " + (ic ? "vi" : "v" + v), ic ? "Iconic" : VN[v]), c = (v === 7 && kc >= 0) ? TY.kyStyle(kc) : null; if (c) { p.style.background = c[0]; p.style.color = c[1]; } return p; }
+function m_ic(d){ return false; }
+function coverNode(P, m, it){
+  var w = el("div"), cps = (BMC[m.d] || []).slice().sort(function(a, b){ return b.v - a.v; }), top = cps[0], ow = OW[m.d], bg = bought(P, m.d), bb = best(bg);
+  var hv = Math.max(top ? top.v : -1, ow !== undefined ? ow : -1, bb), held = vpill(hv, hv >= 7 ? TY.kyGet(m.d) : -1, m.d);
+  var nd = el("div"); nd.appendChild(document.createTextNode("Rebirth " + it.r + " needs ")); nd.appendChild(vpill(it.v, it.kc, m.d)); w.appendChild(nd);
+  var l = el("div"); l.style.cssText = "margin-top:3px"; l.appendChild(document.createTextNode("Covered by "));
+  if (top && top.v >= hv) { l.appendChild(document.createTextNode(top.k === "blueprint" ? "blueprint " : "crafted ")); l.appendChild(held); l.appendChild(document.createTextNode(" at ")); l.appendChild(TY.loc(top.code, top.k === "blueprint" ? "Blueprint at " : "Crafted at ")); }
+  else if (ow !== undefined && ow >= hv) { l.appendChild(document.createTextNode("what you own ")); l.appendChild(held); }
+  else { l.appendChild(document.createTextNode("bought blueprint ")); l.appendChild(held); l.appendChild(document.createTextNode("; craft and place it")); }
+  w.appendChild(l);
+  var h = el("div", "mu", "Tap again if you bought another " + VN[it.v] + " blueprint"); h.style.cssText = "margin-top:4px;font-size:.85em;opacity:.8"; w.appendChild(h); return w;
+}
 function needs(m, h, from){
   var C = window.CHIPS_DATA, hh = h < 0 ? 0 : h, mx = hh, out = [], k7 = false, ky = TY.kyGet(m.d);
   m.n.forEach(function(x){
     if (x.r < from) return;
     /* a Kyber need is only covered by an ACTIVE Kyber of that color or higher */
-    var it = {r:x.r, v:x.v, kc:x.kc, c:0, k:0, cov:(h >= 0 && x.v <= h && (x.v !== 7 || !(x.kc >= 0) || ky >= x.kc))};
+    var it = {r:x.r, v:x.v, kc:x.kc, via:x.via, c:0, k:0, cov:(h >= 0 && x.v <= h && (x.v !== 7 || !(x.kc >= 0) || ky >= x.kc))};
     if (C && m.rar !== "Iconic" && C.totals[m.rar] && x.v > mx) { it.c = C.totals[m.rar][hh][x.v]; it.k = x.v === 7 ? (C.kyberCrystals[m.rar] || 0) : 0; mx = x.v; if (x.v === 7) k7 = true; }
     else if (C && m.rar !== "Iconic" && x.v === 7 && !it.cov && !k7 && x.kc >= 0) { it.k = C.kyberCrystals[m.rar] || 0; k7 = true; }
     out.push(it);
@@ -151,7 +165,7 @@ function badge(m, it){
   var ic = m.rar === "Iconic" && it.v === 0, b = el("span", "vb " + (ic ? "vi" : "v" + it.v) + (it.cov ? " cv" : "")), kcol = (it.v === 7 && it.kc >= 0) ? TY.kyStyle(it.kc) : null;
   if (kcol) { b.style.background = kcol[0]; b.style.color = kcol[1]; }
   b.appendChild(TY.iconNum("rb", it.r)); b.appendChild(document.createTextNode((ic ? "Iconic" : VN[it.v])));
-  if (it.c) { b.appendChild(img("../images/chips-128.png")); b.appendChild(document.createTextNode("(" + fmtN(it.c) + ")")); }
+  if (it.c) { b.appendChild(TY.iconNum("chip", fmtN(it.c))); }
   if (it.k) { b.appendChild(TY.iconNum("cry", it.k)); }
   return b;
 }
@@ -211,11 +225,11 @@ function render(){
   var rows = [];
   all.forEach(function(m){
     var cp = copies(P, m.d), h = best(cp), bs = bought(P, m.d), L = needs(m, h, base); if (!L.length) return;
-    var need = needCopies[m.d] || 1, met = h >= 0 && cp.length >= need && L.every(function(it){ return it.cov || (it.v === 7 && h < 7); });
+    var need = needCopies[m.d] || 1, met = h >= 0 && cp.length >= need && L.every(function(it){ return it.cov; });
     var loop = bs.length > 0 && L.some(function(it){ return !it.cov && it.v !== 7; }), kyN = h >= 7 ? L.filter(function(it){ return it.v === 7 && !it.cov && it.kc >= 0; }) : [];
     if (q) { if (nrm(m.d).indexOf(q) < 0) return; }
-    else { if (S.f.rar.indexOf(m.rar) < 0) return; if (L[0].r > to) return; if (S.f.hide && met) return; }
-    rows.push({m:m, L:L, h:h, cp:cp, bs:bs, need:need, met:met, loop:loop, ky:kyN.length ? kyN : null, inBase:(BM[m.d] || OW[m.d] !== undefined) ? 1 : 0, recs:all.filter(function(f){ return f.ing && f.ing.some(function(g){ return g.d === m.d; }); })});
+    else { if (S.f.rar.indexOf(m.rar) < 0) return; if (L[0].r > to) return; if (S.f.hide && bs.length) return; }
+    rows.push({m:m, L:L, h:h, cp:cp, bs:bs, need:need, met:met, loop:loop, ky:kyN.length ? kyN : null, inBase:(BM[m.d] || OW[m.d] !== undefined) ? 1 : 0, recs:all.filter(function(f){ return f.ing && f.ing.some(function(g){ return g.d === m.d; }) && TY.ownRecipe(f.d); })});
   });
   rows.sort(function(a, b){ return firstRb(a) - firstRb(b) || a.m.d.localeCompare(b.m.d); });
   measure(rows.map(function(x){ return x.m.d; }));
@@ -235,7 +249,14 @@ function render(){
   $("showing").textContent = win.length ? "Showing " + win.length + " droids · rebirth " + a + " to " + z : "";
   $("fVal").textContent = from; $("tVal").textContent = to;
   var bc = 0; Object.keys(S.bought[P] || {}).forEach(function(d){ if (RARS.indexOf((all.filter(function(m){ return m.d === d; })[0] || {rar:"Iconic"}).rar) < 5) bc += bought(P, d).length; });
-  $("cnt").textContent = S.f.next ? "Pre-bought " + bc + " / 20" : "Bought " + bc; $("cnt").style.color = (S.f.next && bc > 20) ? "#ff8f8f" : "";
+  var FL = TY.floorState();
+  $("cnt").textContent = S.f.next ? "Pre-bought " + bc : "Bought " + bc; $("cnt").style.color = "";
+  var fg = $("floorG"); fg.innerHTML = ""; fg.className = "floorg l" + FL.level; fg.title = TY.floorTitle(FL);
+  fg.appendChild(el("span", "fl-t", "Floor ")); fg.appendChild(el("b", "", String(FL.n))); fg.appendChild(el("span", "fl-t", " / "));
+  var fpl = el("span", "pill"), fm = el("button", "", "\u2212"), fv = el("b", "", String(FL.limit)), fp = el("button", "", "+"); fm.type = fp.type = "button"; fm.title = "Lower the floor limit"; fp.title = "Raise the floor limit"; fv.title = "How many blueprints the floor holds before the oldest one disappears";
+  fm.onclick = function(){ var c = TY.floorCfg(); TY.floorSet(c.limit - 1, c.warn); render(); }; fp.onclick = function(){ var c = TY.floorCfg(); TY.floorSet(c.limit + 1, c.warn); render(); };
+  fpl.appendChild(fm); fpl.appendChild(fv); fpl.appendChild(fp); fg.appendChild(fpl);
+  var fs = el("button", "fl-s", "\u2699"); fs.type = "button"; fs.title = "Floor settings: when to warn, and blueprints on the floor that this app cannot see"; fs.onclick = function(e){ e.stopPropagation(); openFloor(fs); }; fg.appendChild(fs);
   $("bThis").className = S.f.next ? "" : "on"; $("bNext").className = S.f.next ? "on" : "";
   $("bThis").textContent = "This Path " + g.path; $("bNext").textContent = "Next Path " + ((parseInt(g.path, 10) % 6) + 1);
   $("hide").className = S.f.hide ? "on" : ""; $("bFollow").className = S.f.follow && !S.f.next ? "on" : "";
@@ -259,7 +280,7 @@ function placeOpen(d, v, kind, anchor, from){
 }
 function tapify(b, act){ b.style.cursor = "pointer"; b.setAttribute("role", "button"); b.tabIndex = 0; b.onclick = function(e){ e.stopPropagation(); act(b); }; b.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.onclick(e); } }; return b; }
 function placePin(d, v, kind){
-  var b = TY.noLoc(); b.title = kind === "manual" ? "Not placed yet.\nTap to pick its station on the Base Map" : "Bought, not placed yet.\nTap to pick its station on the Base Map";
+  var b = TY.noLoc(); b.title = (kind === "manual" ? "Not placed yet." : "Purchased at the Sandcrawler—not crafted or placed yet.") + "\nTap to assign it to a station on the Base Map.";
   return tapify(b, function(a){ placeOpen(d, v, kind || "bought", a); });
 }
 function moveChip(d, v, code){
@@ -278,10 +299,10 @@ document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("
 /* ---- one row ---- */
 function rowEl(P, x, rowH){
   var m = x.m, r = el("div", "row"); r.style.height = rowH + "px"; r.style.setProperty("--rc", RC[m.rar] || "#8b9ab5");
-  r.style.gridTemplateColumns = "28px " + nameW + "px 82px 8px 30px 26px 26px 8px " + locW + "px 26px 8px 1fr";
+  r.style.gridTemplateColumns = "28px " + nameW + "px " + (82 + locW) + "px 8px 30px 26px 26px 8px 26px 8px 1fr";
   var headDim = x.h >= 0 && x.L[0].cov;
   r.appendChild(el("div", "rb" + (headDim || x.met ? " dm" : ""), x.L[0].r)); var nmE = el("div", "nm" + (headDim || x.met ? " dm" : ""), m.d), rf = TY.flask(m.d, "r"); if (rf) nmE.appendChild(rf); r.appendChild(nmE);
-  var cart = el("button", "ib cart" + (x.cp.length ? " got" : "")); var cim = img("../images/jawa_blueprint_offer-128.png"); cim.alt = "Blueprint"; cart.appendChild(cim); cart.title = "Tap when you have bought this blueprint (acquired)";
+  var cart = el("button", "ib cart" + (x.cp.length ? " got" : "")); var cim = TY.notOwned(); cim.alt = "Blueprint"; cim.removeAttribute("title"); cart.appendChild(cim); cart.title = x.cp.length ? "Tap when you have acquired another blueprint." : "Not owned yet; acquire the blueprint.\nTap when you have acquired it.";
   if (x.need > 1 && x.cp.length) cart.appendChild(el("span", "n", Math.min(x.cp.length, x.need) + "/" + x.need));
   if (x.cp.length < x.need || !x.cp.length) cart.onclick = function(){ openPick(P, m, "add", x, cart); };
   r.appendChild(cart);
@@ -291,7 +312,7 @@ function rowEl(P, x, rowH){
   if (x.recs && x.recs.length) r.appendChild(flaskBtn(x)); else r.appendChild(el("div"));
   var ln = el("div", "ln" + (x.met ? " dm" : "")); /* an active Kyber that covers a requested Kyber color is shown once (the big badge on the right), not again as a need */
   x.L.forEach(function(it){ if (it.v === 7 && it.kc >= 0 && it.cov && x.h === 7) return; var nb = badge(m, it);
-    if (m.rar !== "Iconic") { nb.style.cursor = "pointer"; nb.title = (it.cov ? "Tap again if you bought another " : "Tap when you bought the ") + VN[it.v] + " blueprint" + (it.v === 7 ? " (Kyber comes inactive)" : ""); nb.onclick = function(e){ e.stopPropagation(); if (it.v === 7 && TY.kyGet(m.d) < 0) TY.kySet(m.d, -1); applyPick(P, m.d, "add", it.v); }; }
+    if (m.rar !== "Iconic") { nb.style.cursor = "pointer"; if (it.cov) { nb.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") TY.tipShow(nb, coverNode(P, m, it), "#1f7a4a"); }); nb.addEventListener("pointerleave", function(){ TY.tipHide(); }); } else TY.needTip(nb, {d:m.d, rar:m.rar, r:it.r, v:it.v, kc:it.kc, c:it.c, cs:it.c ? fmtN(it.c) : "", k:it.k, from:x.h, cov:false, iconic:m.rar === "Iconic" && it.v === 0, note:(it.via ? "Needed for " + it.via + ", which your path needs at Rebirth " + it.r + ". " : "") + "Tap when you bought the " + VN[it.v] + " blueprint" + (it.v === 7 ? " (Kyber comes inactive)" : "")}); nb.style.cursor = "pointer"; nb.onclick = function(e){ e.stopPropagation(); if (it.v === 7 && TY.kyGet(m.d) < 0) TY.kySet(m.d, -1); applyPick(P, m.d, "add", it.v); }; }
     ln.appendChild(nb); });
   (m.ing || []).forEach(function(g){
     var ok = g.got >= g.c, chip = el("span", "ing" + (ok ? " ok" : "") + (g.shared ? " sh" : ""));
@@ -313,45 +334,53 @@ function rowEl(P, x, rowH){
   pl.slice().sort(function(a, b){ return b.v - a.v || a.code.localeCompare(b.code, undefined, {numeric: true}); }).forEach(function(q){
     var mc = moveChip(m.d, m.rar === "Iconic" ? 0 : q.v, q.code); if (m.rar !== "Iconic") mc.title = mc.title.replace("\nTap", " (" + VN[q.v] + ")\nTap"); loc.appendChild(mc);
   });
-  if (x.bs.length) { var pp = placePin(m.d, x.bs.slice().sort(function(a, b){ return a - b; })[0], "bought"); if (tot > 1) pp.title += "\n" + nOff + " of your " + tot + " copies still need a station"; cnt(pp, nOff, false, nOff + " of your " + tot + " copies are not placed yet"); loc.appendChild(pp); }
+  if (x.bs.length) { var pp = placePin(m.d, x.bs.slice().sort(function(a, b){ return a - b; })[0], "bought"); if (tot > 1) pp.title = pp.title.replace("\nTap", "\nYou have " + tot + " copies; " + nOff + (nOff === 1 ? " still needs" : " still need") + " a station.\nTap"); cnt(pp, nOff, false, nOff + " of your " + tot + " copies are not placed yet"); loc.appendChild(pp); }
   else if (OW[m.d] !== undefined) { var pm = placePin(m.d, m.rar === "Iconic" ? 0 : OW[m.d], "manual"); cnt(pm, nOff, false, nOff + " of your " + tot + " copies are not placed yet"); loc.appendChild(pm); }
   var vst = el("div", "vst"); vst.appendChild(k[7]);
+  /* the variant pill carries where it is: a station pin for each placed copy, or the "no location yet" icon for a blueprint that is not crafted/placed */
+  if (x.h >= 0 && bb && loc.children.length) { bb.style.cssText += ";display:inline-flex;align-items:center;gap:5px;width:auto;max-width:none;overflow:visible"; while (loc.firstChild) bb.appendChild(loc.firstChild); }
   r.innerHTML = "";
-  [k[0], k[1], vst, el("i"), k[2], k[3], k[4], el("i"), loc, k[5], el("i"), k[6]].forEach(function(n){ r.appendChild(n); });
+  [k[0], k[1], vst, el("i"), k[2], k[3], k[4], el("i"), k[5], el("i"), k[6]].forEach(function(n){ r.appendChild(n); });
   return r;
 }
 function all_has(d){ return BM[d] || OW[d] !== undefined; }
 function infoOf(d){ var r = null; (window.BASE_DROIDS || []).some(function(x){ if (x["Droid Name"] === d) { r = {rar:x.Rarity, cls:x.Class}; return true; } return false; }); return r; }
 
 /* ---- fusion flask and its hover card ---- */
-var FLASK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.1 14h11.8l2.7 5.1a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9z" fill="#3ddc97"/><circle cx="10" cy="17.5" r="1" fill="#e8eef8"/><circle cx="14" cy="16" r=".8" fill="#e8eef8"/><path d="M9 2h6v6.5l5.6 10.6a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9L9 8.5z" fill="#0f1626" fill-opacity=".4" stroke="#e8eef8" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.8 2h8.4" stroke="#e8eef8" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var FLASK = '<img src="../images/fusion_recipe-128.png" alt="">';
 function tipShow(anchor, node){
-  var tp = $("tip"); tp.innerHTML = ""; tp.appendChild(node); tp.hidden = false;
+  var tp = $("tip"); tp.innerHTML = ""; tp.appendChild(node); tp.hidden = false; TY.tipMute(anchor);
   var r = anchor.getBoundingClientRect(), w = tp.offsetWidth, h = tp.offsetHeight, x = Math.min(Math.max(4, r.left), window.innerWidth - w - 4), y = r.bottom + 6;
   if (y + h > window.innerHeight - 4) y = Math.max(4, r.top - h - 6); tp.style.left = x + "px"; tp.style.top = y + "px";
 }
 function flaskBtn(x){
   var b = el("button", "ib fu"); b.innerHTML = FLASK; b.setAttribute("aria-label", "Used in a Fusion Recipe");
   b.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") tipShow(b, tipNode(x)); });
-  b.addEventListener("pointerleave", function(){ $("tip").hidden = true; });
+  b.addEventListener("pointerleave", function(){ TY.tipUnmute(), $("tip").hidden = true; });
   b.addEventListener("click", function(e){ e.stopPropagation(); tipShow(b, tipNode(x)); });
   return b;
 }
-document.addEventListener("click", function(){ $("tip").hidden = true; });
+document.addEventListener("click", function(){ TY.tipUnmute(), $("tip").hidden = true; });
 function costBadge(f, v, hF){
   var C = window.CHIPS_DATA, b = el("span", "vb v" + v, VN[v]); if (!C || !C.totals[f.rar]) return b;
-  b.appendChild(img("../images/chips-128.png")); b.appendChild(document.createTextNode("(" + fmtN(C.totals[f.rar][Math.max(0, hF)][v]) + ")"));
+  b.appendChild(TY.iconNum("chip", fmtN(C.totals[f.rar][Math.max(0, hF)][v])));
   if (v === 7 && hF < 7) { b.appendChild(TY.iconNum("cry", C.kyberCrystals[f.rar] || 0)); }
   return b;
 }
 function tipNode(x){
   var w = el("div"), P = CTX.P, base = CTX.base;
-  w.appendChild(el("h4", "", x.m.d + " is used in a Fusion Recipe" + (x.recs.length > 1 ? "s" : "")));
+  w.appendChild(el("h4", "", x.m.d + (x.recs.length > 1 ? " is used in Fusion Recipes" : " is used in a Fusion Recipe")));
   x.recs.forEach(function(f){
     var blk = el("div", "rec"), hF = best(copies(P, f.d)), hd = el("div");
     hd.appendChild(el("b", "", f.d)); hd.appendChild(document.createTextNode("  "));
     needs(f, hF, base).forEach(function(it){ hd.appendChild(badge(f, it)); hd.appendChild(document.createTextNode(" ")); }); blk.appendChild(hd);
-    f.ing.forEach(function(g){
+    var hp = (TY.holdings().placed[f.d] || []).length ? TY.holdings() : null;
+    if (hF >= 0) { /* the fused droid is already made: no ingredients are needed, it only has to be upgraded (the pills next to its name) */
+      var rowM = el("div", "ingr"), stM = el("span", "st ok", "✓"); rowM.appendChild(stM); rowM.appendChild(document.createTextNode(f.d + " ")); rowM.appendChild(el("span", "vb v" + hF, VN[hF])); rowM.appendChild(document.createTextNode(" "));
+      if (hp) rowM.appendChild(TY.loc(hp.pc[f.d][0], "")); else rowM.appendChild(el("span", "mu", "held, not placed yet"));
+      rowM.appendChild(document.createTextNode(" ")); rowM.appendChild(el("span", "mu", "already made, no ingredients needed")); blk.appendChild(rowM);
+    }
+    else f.ing.forEach(function(g){
       for (var i = 0; i < g.c; i++) {
         var row = el("div", "ingr"), st = el("span", "st");
         if (i < g.gp.length) { st.textContent = "✓"; st.className = "st ok"; row.appendChild(st); row.appendChild(document.createTextNode(g.d + " ")); row.appendChild(el("span", "mu", "in your base, " + VN[g.gp[i]])); }
@@ -384,10 +413,7 @@ function openPick(P, m, mode, x, anchor){
   if (m.rar === "Iconic") { var b0 = bought(P, m.d); b0.push(0); setBought(P, m.d, b0); return; }
   var h = x.h, sug = null; (x.L || []).forEach(function(it){ if (sug === null && it.v !== 7 && (mode === "better" ? it.v > h : true)) sug = it.v; });
   if (sug === null && x.L && x.L[0]) sug = x.L[0].v;
-  $("sT").textContent = (mode === "better" ? "New variant for " : "Acquired: ") + m.d; var box = $("sV"); box.innerHTML = "";
-  box.appendChild(TY.varRow(-1, function(i){ if (i === 7) TY.kySet(m.d, -1); $("sheet").hidden = true; applyPick(P, m.d, mode, i); }, {nowrap:true, sug:sug === null ? -1 : sug}));
-  box.appendChild(TY.kyRow(m.d, function(){ $("sheet").hidden = true; render(); }, function(){ applyPick(P, m.d, mode, 7); }));
-  sheetAt(anchor);
+  TY.acquirePick(m.d, anchor, {path: P, mode: mode, sug: sug === null ? -1 : sug, done: function(){ loadS(); render(); }});
 }
 function openKy(m, anchor){
   $("sT").textContent = "Kyber result for " + m.d; var box = $("sV"); box.innerHTML = "";
@@ -395,63 +421,17 @@ function openKy(m, anchor){
   box.appendChild(TY.kyRow(m.d, function(){ $("sheet").hidden = true; render(); }));
   sheetAt(anchor);
 }
-function applyPick(P, d, mode, v){
-  var b = bought(P, d);
-  if (mode === "better" && b.length) { var li = 0; b.forEach(function(x, i){ if (x < b[li]) li = i; }); b[li] = v; } else b.push(v);
-  setBought(P, d, b);
-}
+function applyPick(P, d, mode, v){ TY.addBought(P, d, mode, v); loadS(); render(); }
 $("sheet").onclick = function(e){ if (e.target === $("sheet")) $("sheet").hidden = true; };
 
-/* ---- Nova Shop strip for the Iconic droids ---- */
-function novaOrder(){
-  var all = ICONIC.slice().sort(function(a, b){ return a.localeCompare(b, undefined, {numeric: true, sensitivity: "base"}); });
-  if (S.f.nm !== "my") return all;
-  var sv = (S.f.no || []).filter(function(d){ return ICONIC.indexOf(d) >= 0; });
-  return sv.concat(all.filter(function(d){ return sv.indexOf(d) < 0; }));
-}
-var nvMoved = false;
-function novaDrag(c, cs, P){
-  var down = false, moved = false, sx = 0, sy = 0, seq = null;
-  c.addEventListener("pointerdown", function(e){ if (e.button) return; down = true; moved = false; sx = e.clientX; sy = e.clientY; });
-  c.addEventListener("pointermove", function(e){
-    if (!down) return;
-    if (!moved) { if (Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return; moved = true; c.classList.add("drag"); try { c.setPointerCapture(e.pointerId); } catch (x) {} seq = Array.prototype.slice.call(cs.children); }
-    seq.forEach(function(o){
-      if (o === c) return;
-      var r = o.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
-      var from = seq.indexOf(c), to = seq.indexOf(o), mid = r.left + r.width / 2;
-      if (from < to ? e.clientX < mid : e.clientX > mid) return;
-      seq.splice(from, 1); seq.splice(to, 0, c); seq.forEach(function(k, i){ k.style.order = i; });
-    });
-  });
-  function end(){
-    if (!down) return; down = false; c.classList.remove("drag");
-    if (!moved) return;
-    nvMoved = true; setTimeout(function(){ nvMoved = false; }, 0);
-    var shown = seq.map(function(k){ return k.getAttribute("data-d"); });
-    loadS(); S.f.no = shown.concat(novaOrder().filter(function(d){ return shown.indexOf(d) < 0; })); S.f.nm = "my"; saveS(); novaDraw(P);
-  }
-  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end);
-}
+/* ---- Nova Shop strip for the Iconic droids (the shared bar in js/ty_shared.js) ---- */
 function novaDraw(P){
-  var box = $("nova"); box.innerHTML = ""; var show = S.f.rar.indexOf("Iconic") >= 0 && !q; box.hidden = !show; if (!show) return;
-  var nh = el("div", "nh"); nh.appendChild(el("div", "t", "Iconic droids can be purchased at Nova Shop for 1M Credits."));
-  var sg = el("span", "seg"); nh.appendChild(sg); box.appendChild(nh);
-  [["az", "A\u2013Z", "Alphabetical order"], ["my", "My order", "Your own order: drag a droid to move it, to match the order you activate them in the Nova Shop"]].forEach(function(o){
-    var bt = el("button", S.f.nm === "my" ? (o[0] === "my" ? "on" : "") : (o[0] === "az" ? "on" : ""), o[1]); bt.title = o[2];
-    bt.onclick = function(){ loadS(); S.f.nm = o[0]; saveS(); novaDraw(P); }; sg.appendChild(bt);
-  });
-  nh.appendChild(el("span", "mu", "Drag a droid to put it where you want it."));
-  var cs = el("div", "cs"); box.appendChild(cs);
-  novaOrder().forEach(function(d){
-    if (BM[d] || OW[d] !== undefined) return;
-    var got = bought(P, d).length > 0, c = el("button", "ic" + (got ? " got" : "")); c.setAttribute("data-d", d);
-    c.appendChild(document.createTextNode("🛒 ")); var nsp = el("span", "", d); nsp.style.color = TY.classColor(ICLS[d]); c.appendChild(nsp); if (got) c.appendChild(document.createTextNode(" ✓")); c.title = (got ? "Missing Droid" : "Acquired") + "\nDrag to move";
-    c.onclick = function(){ if (nvMoved) return; setBought(P, d, got ? [] : [0]); };
-    novaDrag(c, cs, P);
-    cs.appendChild(c);
-  });
+  var box = $("nova"); var show = S.f.rar.indexOf("Iconic") >= 0 && !q; if (!show) { box.innerHTML = ""; box.hidden = true; return; }
+  TY.novaBar(box, {list: ICONIC, redraw: function(){ novaDraw(P); },
+    placed: function(d){ return !!BM[d] || OW[d] !== undefined; },
+    got: function(d){ return bought(P, d).length > 0; },
+    acquire: function(d){ setBought(P, d, [0]); },
+    resetAll: function(){ loadS(); S.bought[P] = S.bought[P] || {}; ICONIC.forEach(function(d){ if (BM[d] === undefined && OW[d] === undefined) delete S.bought[P][d]; }); saveS(); render(); }});
 }
 
 /* ---- ruler ---- */
@@ -476,6 +456,16 @@ $("bPrev").onclick = function(){ loadS(); var v = lastView, i = Math.max(0, v.id
 $("bFollow").onclick = function(){ loadS(); S.f.follow = !S.f.follow; S.f.next = false; saveS(); render(); };
 $("bThis").onclick = function(){ loadS(); S.f.next = false; saveS(); render(); };
 $("bNext").onclick = function(){ loadS(); S.f.next = true; if (S.f.from == null) S.f.from = 1; saveS(); render(); };
+function openFloor(anchor){
+  $("sT").textContent = "Floor blueprints"; var box = $("sV"); box.innerHTML = "";
+  function stepper(label, get, set){ var row = el("div", "fl-row"); row.appendChild(el("span", "mu", label)); var pl = el("span", "pill"), mi = el("button", "", "\u2212"), val = el("b", "", String(get())), pu = el("button", "", "+"); mi.type = pu.type = "button";
+    mi.onclick = function(){ set(get() - 1); val.textContent = String(get()); render(); }; pu.onclick = function(){ set(get() + 1); val.textContent = String(get()); render(); };
+    pl.appendChild(mi); pl.appendChild(val); pl.appendChild(pu); row.appendChild(pl); return row; }
+  box.appendChild(stepper("Warn when left", function(){ return TY.floorCfg().warn; }, function(v){ var c = TY.floorCfg(); TY.floorSet(c.limit, v); }));
+  box.appendChild(stepper("Already on the floor", function(){ return TY.floorCfg().extra; }, function(v){ var c = TY.floorCfg(); TY.floorSet(c.limit, c.warn, v); }));
+  box.appendChild(el("div", "mu", "Already on the floor: blueprints you hold that this app cannot see (for example, ones from another account). They count toward the limit. Every blueprint without a station in this app counts too."));
+  sheetAt(anchor);
+}
 $("hide").onclick = function(){ loadS(); S.f.hide = !S.f.hide; saveS(); render(); };
 ["All"].concat(RARS).forEach(function(r){ var b = el("button", "rc", r); b.setAttribute("data-r", r); if (r !== "All") b.style.setProperty("--c", RC[r]); else b.style.setProperty("--c", "#2bb3f0");
   b.onclick = function(){ loadS(); if (r === "All") S.f.rar = (S.f.rar.length === RARS.length) ? [] : RARS.slice(); else { var i = S.f.rar.indexOf(r); if (i >= 0) S.f.rar.splice(i, 1); else S.f.rar.push(r); } saveS(); render(); }; $("rar").appendChild(b); });

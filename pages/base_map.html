@@ -94,7 +94,7 @@ body.emb h1{display:none}
 body.emb .sellbar,body.emb .fusbar{display:none!important}
 .tile.filled .tc{display:none}
 .ic{position:absolute;top:-13px;right:-9px;font-size:22px;line-height:1;width:22px;height:22px;z-index:4;pointer-events:none}
-.ic svg{width:22px;height:22px;display:block}
+.ic svg,.ic img{width:22px;height:22px;display:block}
 .tile .ic.lft{right:auto;left:-9px}
 .tile.pl{border:2px dashed var(--accent)}.tile.nope{opacity:.3}
 .hc{position:relative;background:#0a1020;border:1px solid var(--accent);border-radius:8px;padding:6px 40px 6px 10px;line-height:1.6;font-size:.78rem;min-width:170px;color:var(--ink)}
@@ -133,7 +133,7 @@ body.place .nova{display:none}
 <header>
   <h1>Base Map</h1>
   <div class="areas" id="chips"></div>
-  <span class="lay" id="lay">Layout </span><button id="lrs" hidden title="Put the areas back where they start">Reset layout</button>
+  <span class="lay" id="lay">Layout </span>
   <span id="sum"></span>
   <button id="reset" title="Clear every station" aria-label="Reset the base map">↺ Reset</button>
 </header>
@@ -152,7 +152,7 @@ body.place .nova{display:none}
 <div class="nova" id="nova" hidden></div>
 <datalist id="dl-all"></datalist><datalist id="dl-prot"></datalist>
 <script>
-["../data/droids.js", "../data/paths_data.js", "../data/chips_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["../data/droids.js", "../data/paths_data.js", "../data/chips_data.js", "../data/perks_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script src="../js/ty_shared.js"></script>
 <script>
@@ -174,6 +174,7 @@ function find(t, list){
 var AREAS = [{"id":"worker","name":"Worker","abs":[["CS1","Chip Station 1","chip",319,20,91,49],["CS2","Chip Station 2","chip",416,20,91,49],["WS4","Worker Station 4","station",73,43,91,49],["WS3","Worker Station 3","station",169,43,91,49],["WS11","Worker Station 11","station",491,78,91,49],["WS5","Worker Station 5","station",19,97,91,50],["WS2","Worker Station 2","station",216,97,91,50],["WPC","Worker Protocol Craft Table (Protocol droids only)","protocol",367,97,91,49],["WS10","Worker Station 10","station",491,132,91,50],["WS6","Worker Station 6","station",19,152,91,50],["WS1","Worker Station 1","station",216,152,91,50],["WCT","Worker Craft Table","craft",367,152,91,49],["WS9","Worker Station 9","station",491,187,91,50],["WS7","Worker Station 7","station",73,207,91,50],["WS8","Worker Station 8","station",169,207,91,50],["WPB","Worker Protocol Base (Protocol droids only)","protocol",312,224,91,50],["WH1","Worker Holder 1","holder",493,246,91,23],["WH2","Worker Holder 2","holder",493,275,91,23],["WH3","Worker Holder 3","holder",493,304,91,23]]},{"id":"fusion","name":"Fusion","abs":[["FB2","Fusion Box 2","fusion",105,31,87,49],["FB1","Fusion Box 1","fusion",13,50,87,49],["FB3","Fusion Box 3","fusion",198,50,87,49],["FC1","Fusion Table slot 1","fusion",13,116,87,50],["FC2","Fusion Table slot 2","fusion",105,116,87,50],["FC3","Fusion Table slot 3","fusion",198,116,87,50]],"stack":true},{"id":"companion","name":"Companion","stack":true,"abs":[["CP1","Companion 1","companion",59,31,87,49],["CP2","Companion 2","companion",151,31,87,49]],"x0":13,"bw":272},{"id":"astromech","name":"Astromech","abs":[["AS1","Astromech Station 1","station",132,38,100,49],["AS9","Astromech Station 9","station",10,93,101,49],["AS2","Astromech Station 2","station",256,93,101,49],["AS8","Astromech Station 8","station",10,147,101,50],["AS3","Astromech Station 3","station",256,147,101,50],["AS7","Astromech Station 7","station",10,202,101,50],["AS4","Astromech Station 4","station",256,202,101,50],["APC","Astromech Protocol Craft Table (Protocol droids only)","protocol",132,232,100,50],["AS6","Astromech Station 6","station",10,257,101,50],["ACT","Astromech Craft Table","craft",132,288,100,49],["AS5","Astromech Station 5","station",256,257,101,50],["APB","Astromech Protocol Base (Protocol droids only)","protocol",10,328,101,49],["AH1","Astromech Holder 1","holder",256,346,101,27],["AH2","Astromech Holder 2","holder",256,378,101,27],["AH3","Astromech Holder 3","holder",256,410,101,27]]},{"id":"battle","name":"Battle","abs":[["BS1","Battle Station 1","station",11,37,100,49],["BS3","Battle Station 3","station",114,37,100,49],["BS5","Battle Station 5","station",219,37,100,49],["BS6","Battle Station 6","station",339,38,100,49],["BS2","Battle Station 2","station",64,92,101,49],["BS4","Battle Station 4","station",167,92,100,49],["BS7","Battle Station 7","station",339,93,100,49],["BS8","Battle Station 8","station",339,147,100,50],["BPB","Battle Protocol Base (Protocol droids only)","protocol",11,166,100,50],["BPC","Battle Protocol Craft Table (Protocol droids only)","protocol",123,207,100,50],["BCT","Battle Craft Table","craft",123,262,100,50],["BS9","Battle Station 9","station",339,220,100,50],["BH1","Battle Holder 1","holder",11,255,100,26],["BH2","Battle Holder 2","holder",11,287,100,26],["BH3","Battle Holder 3","holder",11,319,100,26],["BS10","Battle Station 10","station",339,275,100,49],["BS11","Battle Station 11","station",339,330,100,49]]},{"id":"lounge1","group":"lounges","name":"Lounge 1","half":true,"cols":6,"st":[["L1-4","Lounge 1 · Station 4","lounge",4,1],["L1-3","Lounge 1 · Station 3","lounge",5,3],["L1-2","Lounge 1 · Station 2","lounge",5,5],["L1-1","Lounge 1 · Station 1","lounge",4,7],["L1-5","Lounge 1 · Station 5","lounge",1,6]]},{"id":"lounge2","group":"lounges","name":"Lounge 2","half":true,"cols":10,"st":[["L2-9","Lounge 2 · Station 9","lounge",1,4],["L2-10","Lounge 2 · Station 10","lounge",1,6],["L2-8","Lounge 2 · Station 8","lounge",2,2],["L2-11","Lounge 2 · Station 11","lounge",2,8],["L2-7","Lounge 2 · Station 7","lounge",4,1],["L2-6","Lounge 2 · Station 6","lounge",6,1],["L2-5","Lounge 2 · Station 5","lounge",8,2],["L2-2","Lounge 2 · Station 2","lounge",8,8],["L2-1","Lounge 2 · Station 1","lounge",6,9],["L2-4","Lounge 2 · Station 4","lounge",9,4],["L2-3","Lounge 2 · Station 3","lounge",9,6]]},{"id":"lounge3","group":"lounges","name":"Lounge 3","half":true,"cols":9,"st":[["L3-5","Lounge 3 · Station 5","lounge",1,2],["L3-4","Lounge 3 · Station 4","lounge",3,1],["L3-3","Lounge 3 · Station 3","lounge",5,1],["L3-2","Lounge 3 · Station 2","lounge",7,2],["L3-1","Lounge 3 · Station 1","lounge",8,4]]}];
 var ALL = {}, ORDER = {}, n0 = 0;
 AREAS.forEach(function(a){ (a.abs || a.st).forEach(function(s){ ALL[s[0]] = {code:s[0], t:s[1], k:s[2], area:a.id, group:a.group || a.id}; ORDER[s[0]] = n0++; }); });
+var ACLS = {worker:"Worker", astromech:"Astromech", battle:"Battle"};
 var GROUPS = [["worker","Worker"],["fusion","Fusion"],["companion","Companion"],["astromech","Astromech"],["battle","Battle"],["lounges","Lounges"]];
 var KEY = "baseMap.v2", DKEY = "tycoon.derived.v1", data = {slots:{}, open:null}, sel = null, qv = "", DER = {sell:[]}, SELL = {}, lastSold = null;
 try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.slots) data = sv; } catch (e) {}
@@ -202,7 +203,7 @@ var NEED = {}, FRX = {}, PLACE = null, pcode = null, pvar = null, ptr = null, go
 try { var qs = new URLSearchParams(location.search); if (qs.get("place")) PLACE = {d:qs.get("d") || "", v:parseInt(qs.get("v"), 10) || 0, group:qs.get("group") || "worker", from:qs.get("from") || ""}; } catch (e) {}
 if (PLACE) document.body.classList.add("place");
 if (PLACE && PLACE.from && ALL[PLACE.from]) { PLACE.group = ALL[PLACE.from].group; try { window.parent.postMessage({type:"place-group-set", group:PLACE.group}, "*"); } catch (e) {} }
-var FLASK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.1 14h11.8l2.7 5.1a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9z" fill="#3ddc97"/><circle cx="10" cy="17.5" r="1" fill="#e8eef8"/><circle cx="14" cy="16" r=".8" fill="#e8eef8"/><path d="M9 2h6v6.5l5.6 10.6a2 2 0 0 1-1.8 2.9H5.2a2 2 0 0 1-1.8-2.9L9 8.5z" fill="#0f1626" fill-opacity=".4" stroke="#e8eef8" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.8 2h8.4" stroke="#e8eef8" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var FLASK = '<img src="../images/fusion_recipe-128.png" alt="">';
 function flaskEl(){ var s = el("span", "ic"); s.innerHTML = FLASK; return s; }
 function vbd(d, name, num){ var ic = isIconic(d); return el("span", "vb " + (ic ? "vi" : "v" + Math.max(0, VARIANTS.indexOf(name))), (ic ? "Iconic" : name) + (num ? " (" + num + ")" : "")); }
 function vtile(d, name, n){ var ic = isIconic(d), s = el("span", "vb tv vn " + (ic ? "vi" : "v" + Math.max(0, VARIANTS.indexOf(name)))); s.appendChild(el("i", "", ic ? "Iconic" : name)); if (n) s.appendChild(el("u", "", "(" + n + ")")); return s; }
@@ -215,7 +216,7 @@ function stepLines(c, d, steps){
     var kcol = (s.v === 7 && s.kc >= 0) ? TY.kyStyle(s.kc) : null; if (kcol) { bg.style.background = kcol[0]; bg.style.color = kcol[1]; }
     bg.appendChild(TY.iconNum("rb", s.r)); bg.appendChild(document.createTextNode((ic ? "Iconic" : VARIANTS[s.v])));
     if (s.c != null) {
-      if (s.c) { bg.appendChild(icoImg("../images/chips-128.png", "chips")); bg.appendChild(document.createTextNode("(" + fmtN(s.c) + ")")); }
+      if (s.c) { bg.appendChild(TY.iconNum("chip", fmtN(s.c))); }
       if (s.k) { bg.appendChild(TY.iconNum("cry", s.k)); }
     }
     l.appendChild(bg); if (s.via) l.appendChild(document.createTextNode(" for " + s.via)); c.appendChild(l);
@@ -225,7 +226,7 @@ function infoCard(code, inl){
   var sl = data.slots[code], a = ALL[code], x = NEED[code] || {}, c = el("div", "hc" + (SELL[code] ? " s" : "")), ics = el("span", "ics"), rows = 0, l;
   if (!inl) c.appendChild(el("div", "m", code + " · " + a.t));
   if (sl && sl.d) {
-    if (!inl) { l = el("div", "", sl.d + " "); var ka = (sl.v === "Kyber" && sl.k !== "blueprint") ? TY.kyGet(sl.d) : -2; if (ka >= 0) { var kb = vbd(sl.d, "Kyber"), kcs = TY.kyStyle(ka); kb.textContent = "Kyber"; kb.title = "Kyber " + TY.kyName(ka) + " (active)"; kb.style.background = kcs[0]; kb.style.color = kcs[1]; l.appendChild(kb); } else if (ka === -1) { l.appendChild(TY.kyNeedTag(sl.d)); } else { l.appendChild(vbd(sl.d, sl.v)); } c.appendChild(l); }
+    if (!inl) { l = el("div", ""); l.appendChild(rarTint(el("span", "", sl.d), sl.d)); l.appendChild(document.createTextNode(" ")); var ka = (sl.v === "Kyber" && sl.k !== "blueprint") ? TY.kyGet(sl.d) : -2; if (ka >= 0) { var kb = vbd(sl.d, "Kyber"), kcs = TY.kyStyle(ka); kb.textContent = "Kyber"; kb.title = "Kyber " + TY.kyName(ka) + " (active)"; kb.style.background = kcs[0]; kb.style.color = kcs[1]; l.appendChild(kb); } else if (ka === -1) { l.appendChild(TY.kyNeedTag(sl.d)); } else { l.appendChild(vbd(sl.d, sl.v)); } c.appendChild(l); }
     if (SELL[code]) { ics.appendChild(el("span", "ic", "💰")); rows++; }
     else if (sl.k === "blueprint") {
       if (x.none) { ics.appendChild(el("span", "ic", "↔️")); rows++; }
@@ -239,9 +240,9 @@ function infoCard(code, inl){
   if (inl && !rows) return null;
   c.appendChild(ics); return c;
 }
-var TIP = el("div", "tip"); TIP.hidden = true; document.body.appendChild(TIP);
+var TIP = el("div", "tip"); TY.tipUnmute(), TIP.hidden = true; document.body.appendChild(TIP);
 function tipShow(t, code){
-  TIP.innerHTML = ""; TIP.appendChild(infoCard(code)); TIP.hidden = false;
+  TIP.innerHTML = ""; TIP.appendChild(infoCard(code)); TIP.hidden = false; TY.tipMute(t);
   var r = t.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight;
   var x = Math.min(Math.max(4, r.left + r.width / 2 - w / 2), window.innerWidth - w - 4), y = r.bottom + 16;
   if (y + h > window.innerHeight - 4) y = Math.max(4, r.top - h - 16);
@@ -284,6 +285,8 @@ window.addEventListener("message", function(e){ var m = e.data; if (PLACE && m &
 window.baseFind = function(q){ qv = q || ""; var h = search(); if (h && h.length) { var g = ALL[h[0]].group, o = openSet(); if (!o[g]) showGroup(g); } render(); };
 var SCROLLED = null, FOCUS_VAR = null, SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
 var ALIAS = {cyber:"kyber", kiber:"kyber", kibber:"kyber", bescar:"beskar", besker:"beskar", baskar:"beskar", normal:"default", base:"default", regular:"default"};
+var RARC = {Common:"#8b9ab5",Rare:"#2bb3f0",Epic:"#b88cff",Legendary:"#f0a02b",Mythic:"#ff6b8a",Iconic:"#ffd84a"};
+function rarTint(n, d){ if (RARC[RAR[d]]) n.style.color = RARC[RAR[d]]; return n; }
 function isIconic(d){ return RAR[d] === "Iconic"; }
 function variantFrom(rest){
   var k = norm(rest); if (!k) return "Default"; k = ALIAS[k] || k; var i, v;
@@ -341,6 +344,18 @@ function picker(code){
   var mic = el("button", "mic", "🎤"); mic.title = "Say the droid and variant, like “Mouse gold”"; mic.setAttribute("aria-label", "Voice entry"); mic.onclick = function(){ listenFor(code, mic); };
   var tr = el("button", "emp", "🗑️"); tr.title = "Empty"; tr.setAttribute("aria-label", "Empty this station"); tr.onclick = function(){ delete data.slots[code]; save(); render(); };
   pk.appendChild(inp); pk.appendChild(mic); pk.appendChild(tr); pk.appendChild(vs);
+  if (cur && hold && !isIconic(cur.d)) {
+    var cb = TY.loc(code, "Blueprint at "); cb.title += "\nBlueprint requires crafting and location; move it from the holder station.\nNot crafted yet, so it can't count for a rebirth.\nTap to pick its station";
+    cb.style.cursor = "pointer"; cb.setAttribute("role", "button"); cb.tabIndex = 0;
+    var go = function(e){
+      if (e) e.stopPropagation();
+      var g = ALL[code].group || "worker", d = cur.d, v = VARIANTS.indexOf(cur.v);
+      if (window.parent !== window) { var ar = null; try { var q = cb.getBoundingClientRect(); ar = {l:q.left, t:q.top, r:q.right, b:q.bottom}; } catch (x) {} window.parent.postMessage({type:"place-open", d:d, v:v, group:g, rect:ar, from:code}, "*"); }
+      else window.open("base_map.html?place=1&group=" + g + "&d=" + encodeURIComponent(d) + "&v=" + v + "&from=" + encodeURIComponent(code), "_blank");
+    };
+    cb.onclick = go; cb.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } };
+    var hl = el("div", "hint", "Blueprint requires crafting and location; move from holder station. "); hl.appendChild(cb); pk.appendChild(hl);
+  }
   if (cur && !hold && !isIconic(cur.d)) pk.appendChild(TY.kyRow(cur.d, render, function(){ if (data.slots[code] && data.slots[code].v !== "Kyber") { data.slots[code].v = "Kyber"; save(); } }));
   if (FOCUS_VAR === code) { FOCUS_VAR = null; setTimeout(function(){ var fb = vs.querySelector(".ty-vb.cur") || vs.querySelector(".ty-vb"); if (fb && !fb.disabled) fb.focus(); }, 0); }
   else if (!cur) setTimeout(function(){ inp.focus(); }, 0);
@@ -427,8 +442,8 @@ function render(){
     if (FN.length > 3) fb.appendChild(el("div", "fl mute", "…and " + (FN.length - 3) + " more in the Path Guide."));
   }
   var chips = $("chips"); chips.innerHTML = "";
-  GROUPS.forEach(function(g){
-    var b = el("button", open[g[0]] ? "on" : "", g[1]);
+  TY.areaOrder().forEach(function(g){
+    var b = el("button", open[g[0]] ? "on" : "", g[1]); b.setAttribute("data-g", g[0]); b.title = "Show or hide " + g[1] + "\nDrag to change the order (every map follows it)"; TY.areaBtn(b, g[0], !!open[g[0]]);
     b.onclick = function(){
       if (narrow.matches) data.pick = g[0];
       else { var o = {}; GROUPS.forEach(function(x){ o[x[0]] = (data.open && data.open[x[0]] === 0) ? 0 : 1; }); o[g[0]] = o[g[0]] ? 0 : 1; data.open = o; }
@@ -436,6 +451,7 @@ function render(){
     };
     chips.appendChild(b);
   });
+  TY.dragOrder(chips, function(k){ return k.getAttribute("data-g"); }, function(ids){ TY.areaOrderSet(ids); render(); });
   AREAS.forEach(function(a){
     var host = $("a-" + a.id); host.innerHTML = ""; var key = a.group || a.id; host.hidden = !open[key]; if (!open[key]) return;
     host.className = "area";
@@ -454,7 +470,7 @@ function render(){
       var code = s[0], sl = data.slots[code], d = sl && sl.d, full = !!(sl && sl.k && d);
       var fc = FDC[code];
       var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (fc ? " fus " + fc : "") + (sel === code || pcode === code ? " sel" : "") + (PLACE && PLACE.from === code ? " from" : "") + (PLACE && PLACE.from && full && PLACE.from !== code && pcode !== code ? " dimo" : "") + (SELL[code] ? " sell" : "") + (PLACE ? (placeOk(code) ? (full ? "" : " pl") : " nope") : "") + (M ? (M[code] ? " hit" : " dim") : ""));
-      t.setAttribute("data-code", code); var tc = el("span", "tc", code); t.appendChild(tc); if (full) t.appendChild(el("span", "tn", d));
+      t.setAttribute("data-code", code); var tc = el("span", "tc", code); t.appendChild(tc); if (full) t.appendChild(rarTint(el("span", "tn", d), d));
       var ttl = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", ttl);
       if (full) {
         var nd = NEED[code] || {}, isH = s[2] === "holder"; t.classList.add("filled");
@@ -471,16 +487,16 @@ function render(){
         var rt = !!SELL[code];
         ics.forEach(function(ic){ if (rt) ic.classList.add("lft"); else rt = true; t.appendChild(ic); });
         t.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") tipShow(t, code); });
-        t.addEventListener("pointerleave", function(){ TIP.hidden = true; });
+        t.addEventListener("pointerleave", function(){ TY.tipUnmute(), TIP.hidden = true; });
       } else t.title = ttl;
       if (a.abs) { var p = s._p; t.style.left = p.l + "%"; t.style.top = p.t + "%"; t.style.width = p.w + "%"; t.style.height = p.h + "%"; }
       else { t.style.gridColumn = s[3] + " / span 2"; t.style.gridRow = s[4] + " / span 2"; }
       if (full) { if (sl.k === "crafted") c++; else bp++; }
-      t.onclick = function(){ if (PLACE) { placeClick(code); return; } TIP.hidden = true; sel = (sel === code) ? null : code; render(); };
+      t.onclick = function(){ if (PLACE) { placeClick(code); return; } TY.tipUnmute(), TIP.hidden = true; sel = (sel === code) ? null : code; render(); };
       g.appendChild(t);
     });
     tc += c; tb += bp;
-    var h = el("div", "ah"); var gp = el("span", "grip", "⠿"); gp.title = "Drag to move this area"; gp.addEventListener("pointerdown", function(e){ startDrag(e, a.id); }); h.appendChild(gp); h.appendChild(el("b", "", a.name)); h.appendChild(el("span", "", c + " crafted" + (bp ? " · " + bp + " BP" : "")));
+    var h = el("div", "ah"); var gp = el("span", "grip", "⠿"); gp.title = "Drag to move this area"; gp.addEventListener("pointerdown", function(e){ startDrag(e, a.id); }); h.appendChild(gp); var an = el("b", "", a.name); if (ACLS[a.id]) an.style.color = TY.classColor(ACLS[a.id]); h.appendChild(an); h.appendChild(el("span", "", c + " crafted" + (bp ? " · " + bp + " BP" : "")));
     host.appendChild(h); host.appendChild(g);
     if (sel && ALL[sel].area === a.id) { var pkEl = picker(sel); pkEl.classList.add("pkf"); floatPk(pkEl, sel); }
   });
@@ -496,6 +512,7 @@ function render(){
     var yb2 = el("button", "", "🗑️ Yes, remove it"); yb2.onclick = function(){ trashDo(ptr); }; var nb2 = el("button", "", "Cancel"); nb2.onclick = function(){ ptr = null; render(); }; pb.appendChild(yb2); pb.appendChild(nb2);
   } else if (PLACE && pvar && !pcode) {
     var vx = data.slots[pvar]; pb.innerHTML = ""; pb.appendChild(el("div", "", vx.d + " at " + pvar + " is " + vx.v + ". Which variant is it now?"));
+    if (ALL[pvar].k === "holder") pb.appendChild(el("div", "", "It is only a blueprint on a holder, so it is not crafted yet. To craft it, just tap the station where it should go."));
     pb.appendChild(TY.varRow(VARIANTS.indexOf(vx.v), function(i){ var v = VARIANTS[i], sl = data.slots[pvar]; if (!sl) return; if (v === "Kyber" && sl.v !== "Kyber") TY.kySet(sl.d, -1); sl.v = v; if (PLACE.from === pvar) PLACE.v = i; pvar = null; save(); render(); }, {nowrap:true, min:VARIANTS.indexOf(vx.v)}));
     if (vx.v === "Kyber" && vx.k !== "blueprint") pb.appendChild(TY.kyRow(vx.d, render));
   }
@@ -509,8 +526,8 @@ function render(){
   $("sum").textContent = tc + " crafted · " + tb + " blueprint" + (tb === 1 ? "" : "s");
 }
 document.addEventListener("keydown", function(e){ if (e.key !== "Escape" || !PLACE) return; if (ptr) { ptr = null; render(); } else if (pvar) { pvar = null; render(); } else if (pcode) { pcode = null; render(); } else { try { window.parent.postMessage({type:"place-esc"}, "*"); } catch (x) {} } });
-window.addEventListener("storage", function(e){ if (e.key === DKEY || e.key === TY.KY_KEY) render(); });
-window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots) { data = sv; normalize(); render(); } } catch (x) {} });
+window.addEventListener("storage", function(e){ if (e.key === DKEY || e.key === TY.KY_KEY || e.key === TY.AREA_KEY) render(); });
+window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots) { if (sel && data.slots[sel] && data.slots[sel].d && !(sv.slots[sel] && sv.slots[sel].d)) sel = null; data = sv; normalize(); render(); } } catch (x) {} });
 var rsT = null, rsUndo = null;
 function rsIdle(){ rsT = null; rsUndo = null; var b = $("reset"); b.className = ""; b.textContent = "↺ Reset"; }
 $("reset").addEventListener("click", function(){
@@ -543,16 +560,22 @@ function findSpot(id){
   return [0, 0];
 }
 function setPos(id){ var h = $("a-" + id); h.style.left = LAY.pos[id][0] + "px"; h.style.top = LAY.pos[id][1] + "px"; }
+/* first-fit packing: each area goes to the earliest spot, scanning left to right across the screen first, then down, so the screen is used as fully as possible */
+function pack(){
+  var W = $("canvas").clientWidth || 1200, g = 8, placed = [];
+  LAY.pos = {};
+  AIDS.forEach(function(id){
+    if (!vis(id)) return;
+    var h = $("a-" + id), w = h.offsetWidth, hh = h.offsetHeight, best = null;
+    for (var y = 0; y < 6000 && !best; y += 8) for (var x = 0; x + w <= Math.max(W, w); x += 8) {
+      if (!placed.some(function(r){ return x < r[0] + r[2] + g && x + w + g > r[0] && y < r[1] + r[3] + g && y + hh + g > r[1]; })) { best = [x, y]; break; }
+    }
+    best = best || [0, 0]; LAY.pos[id] = best; placed.push([best[0], best[1], w, hh]); setPos(id);
+  });
+  saveLay();
+}
 function defPos(){
-  var all = AIDS.every(vis), g = 8, sz = {};
-  if (all) {
-    AIDS.forEach(function(id){ var h = $("a-" + id); sz[id] = [h.offsetWidth, h.offsetHeight]; });
-    var P = LAY.pos, y2 = Math.max(sz.worker[1], sz.fusion[1] + g + sz.companion[1]) + g, y3 = y2 + Math.max(sz.astromech[1], sz.battle[1]) + g;
-    P.worker = [0, 0]; P.fusion = [sz.worker[0] + g, 0]; P.companion = [sz.worker[0] + g, sz.fusion[1] + g];
-    P.astromech = [0, y2]; P.battle = [sz.astromech[0] + g, y2];
-    P.lounge1 = [0, y3]; P.lounge2 = [sz.lounge1[0] + g, y3]; P.lounge3 = [sz.lounge1[0] + sz.lounge2[0] + 2 * g, y3];
-    AIDS.forEach(setPos);
-  }
+  if (!Object.keys(LAY.pos).length) { pack(); return; }
   AIDS.forEach(function(id){ if (!LAY.pos[id] && vis(id)) { LAY.pos[id] = findSpot(id); setPos(id); } });
   saveLay();
 }
@@ -561,7 +584,6 @@ function layoutApply(){
   var on = freeOn(), cv = $("canvas");
   document.body.classList.toggle("free", on);
   Array.prototype.forEach.call($("lay").querySelectorAll("button"), function(b){ b.className = b.getAttribute("data-l") === LAY.mode ? "on" : ""; });
-  $("lrs").hidden = !on;
   if (!on) {
     toFlow(); AIDS.forEach(function(id){ var h = $("a-" + id); h.style.position = ""; h.style.left = ""; h.style.top = ""; h.style.width = ""; h.classList.remove("drag", "bad"); });
     cv.hidden = true; $("flow").hidden = false; return;
@@ -596,8 +618,7 @@ function startDrag(e, id){
     h.style.left = nx + "px"; h.style.top = ny + "px"; LAY.pos[id] = [nx, ny]; saveLay(); canvasH();
   };
 }
-[["rows", "Rows"], ["free", "Free"]].forEach(function(c){ var b = el("button", "", c[1]); b.setAttribute("data-l", c[0]); b.onclick = function(){ LAY.mode = c[0]; saveLay(); render(); }; $("lay").appendChild(b); });
-$("lrs").addEventListener("click", function(){ LAY.pos = {}; saveLay(); render(); });
+[["reset", "Reset", "Reset: neatly re-arranges the Base area map sections to use as much of your screen as possible, filling across first, then below."], ["free", "DnD", "DnD (Drag-and-Drop): Move the Base Map areas freely."]].forEach(function(c){ var b = el("button", "", c[1]); b.setAttribute("data-l", c[0]); b.title = c[2]; b.onclick = function(){ if (c[0] === "reset") { LAY.pos = {}; } LAY.mode = "free"; saveLay(); render(); }; $("lay").appendChild(b); });
 window.addEventListener("resize", function(){ if (freeOn()) layoutApply(); });
 
 /* ---- Nova Shop strip: Iconic droids can be bought at any moment ---- */
@@ -605,20 +626,15 @@ var ICON_FIRST = ["R2-D2", "BB-8", "CB-23", "Chopper", "Scourge Prime", "C-3P0"]
 ICONIC.sort(function(a, b){ var x = ICON_FIRST.indexOf(a), y = ICON_FIRST.indexOf(b); x = x < 0 ? 99 : x; y = y < 0 ? 99 : y; return x - y || a.localeCompare(b); });
 function lsj(k){ try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
 function novaDraw(){
-  var box = $("nova"); box.innerHTML = ""; if (!ICONIC.length) { box.hidden = true; return; }
-  var P = String(lsj("tycoon.game.v1").path || "1"), s = lsj("sandcrawler.v1"), b = (s.bought || {})[P] || {}, ow = lsj("pathGuide.v1").owned || {}, cs = el("div", "cs"), any = false;
-  ICONIC.forEach(function(d){
-    if (Object.keys(data.slots).some(function(c){ return data.slots[c] && data.slots[c].d === d; }) || ow[d] !== undefined) return;
-    any = true; var got = b[d] !== undefined && (!Array.isArray(b[d]) || b[d].length > 0), c = el("button", "nic" + (got ? " got" : "")); c.appendChild(document.createTextNode("🛒 ")); var nsp = el("span", "", d); nsp.style.color = TY.classColor(CLS[d]); c.appendChild(nsp); if (got) c.appendChild(document.createTextNode(" ✓")); c.title = got ? "Missing Droid" : "Acquired";
-    c.onclick = function(){
-      var q = lsj("sandcrawler.v1"); q.bought = q.bought || {}; q.bought[P] = q.bought[P] || {};
-      if (got) delete q.bought[P][d]; else q.bought[P][d] = [0];
-      try { localStorage.setItem("sandcrawler.v1", JSON.stringify(q)); } catch (e) {} novaDraw();
-    };
-    cs.appendChild(c);
-  });
-  box.hidden = !any; if (!any) return;
-  box.appendChild(el("div", "t", "Iconic droids can be purchased at Nova Shop for 1M Credits.")); box.appendChild(cs);
+  var box = $("nova"); if (!ICONIC.length) { box.hidden = true; return; }
+  var P = String(lsj("tycoon.game.v1").path || "1");
+  function bgt(){ var s = lsj("sandcrawler.v1"); s.bought = s.bought || {}; s.bought[P] = s.bought[P] || {}; return s; }
+  function put(s){ try { localStorage.setItem("sandcrawler.v1", JSON.stringify(s)); } catch (e) {} novaDraw(); }
+  TY.novaBar(box, {list: ICONIC, redraw: novaDraw,
+    placed: function(d){ return Object.keys(data.slots).some(function(c){ return data.slots[c] && data.slots[c].d === d; }) || (lsj("pathGuide.v1").owned || {})[d] !== undefined; },
+    got: function(d){ var b = (lsj("sandcrawler.v1").bought || {})[P] || {}; return b[d] !== undefined && (!Array.isArray(b[d]) || b[d].length > 0); },
+    acquire: function(d){ var s = bgt(); s.bought[P][d] = [0]; put(s); },
+    resetAll: function(){ var s = bgt(); ICONIC.forEach(function(d){ delete s.bought[P][d]; }); put(s); }});
 }
 window.addEventListener("storage", function(e){ if (e.key === "sandcrawler.v1" || e.key === "tycoon.game.v1" || e.key === "pathGuide.v1" || e.key === KEY) novaDraw(); });
 render();

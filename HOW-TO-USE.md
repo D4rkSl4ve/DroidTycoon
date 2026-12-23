@@ -73,7 +73,7 @@ Your plan. It shows **what you need for the next rebirth**, then a **window of l
 - **Columns (Auto, 1, 2, 3)** and **Rows (Comfortable, Compact):** change how much fits on the screen.
 - **Per column / Fit:** Fit works out how many rows fit your screen. Move the slider for a number you choose.
 - **Iconic strip (bottom):** see the Nova Shop section below.
-- **Kyber droids:** see *Kyber activation* and *The two flasks* below.
+- **Kyber droids:** see *Kyber activation* and *The two fusion icons* below.
 
 ### Base Map
 A picture of your base with every area: **Worker, Fusion, Companion, Astromech, Battle and the three Lounges**.
@@ -99,12 +99,24 @@ Keeps track of **what the four Cantina traders are selling right now**, so you c
 - Say "clear" to empty that trader, or "trader 3 clear" from any mic. "Trader 2 mouse gold" fills a different slot.
 - **🎤 All** is one mic for all of the traders. **Clear all** empties every trader.
 
+### Fusion Plan
+Helps you **make the Fusion Recipe droids your path needs** (and any you choose to track) without wasting chips.
+
+- **One card per recipe**, closest to complete first. Tap ▸ / ▾ to open or close a card. Each ingredient shows the variant you hold and where (tap the pin to see it on the Base Map).
+- **Jawa icon** = you do not own that ingredient yet. Tap it when you have acquired it and pick the variant. Missing ones stay on the left.
+- **Upgrade Path for Fusion Recipe** is the list of upgrades the fused droid will need, rebirth by rebirth.
+- **Best Route** says what to do and what it saves. When it is cheaper to raise some ingredients **before** you fuse, a red **See Notes** pill appears (on the green button, or where the button will be, before you even own everything). Hover it for the full list of ways to get the droid. Raise the glowing ingredients first, then fuse.
+- **Fusion Recipe Droid Ready:** all ingredients are in. Tap it to choose the copies to use, then **Confirm**. **Cancel** or **Esc** closes it without changing anything.
+- **Already made / Done:** a recipe you already hold. A made recipe covers its ingredients' needs.
+- **Fusion Recipes (28)** at the bottom lists every recipe. Tap one to see its card. Recipes your path does not need have a **Track this Fusion Recipe** slider (off by default): turn it on to follow that recipe in the hub's Fusion notification.
+- Each droid copy belongs to **one** recipe. If you use a copy a path recipe needs, you will have to get it again, so the recipes your path needs always come first.
+
 ### Droidex
 A searchable list of **every droid** with its class and rarity. Type in the search box to filter it.
 
 - **Show:** **All**, **By Rarity**, **By Class** or **Fusion Recipe** (only the droids made by fusion).
 - **Columns, Rows, Per column / Fit:** the same controls as the Path Guide. The Droidex is for looking things up. It does not follow your purchases, sales or fusions, so it has no *Follow my rebirth* and no ruler.
-- A **red flask** marks a droid made by a Fusion Recipe. Hover (or tap) it to see the recipe.
+- A **red fusion icon** marks a droid made by a Fusion Recipe. Hover (or tap) it to see the recipe.
 
 ### Mission Alert
 A **timer and alarm for world missions.**
@@ -145,11 +157,16 @@ A Kyber droid is bought **inactive** and counts only up to **Stellar**. It becom
 - In the Path Guide, Base Map and Sandcrawler the Kyber droid shows its needed color, and a ⚡ (inactive) or 🔁 (re-roll) mark. Open the droid and set the color it rolled.
 - There is no roll counter. New colors (such as Red) appear automatically once the data is updated.
 
-## The two flasks
+## The two fusion icons
 
-- **Red flask:** this droid is **made by a Fusion Recipe**, in any variant (Default or Kyber).
-- **Green flask:** this droid is an **ingredient** in a recipe, for example Groundmech.
-- Hover or tap a flask to see the recipe and what you already have.
+- **Red fusion icon:** this droid is **made by a Fusion Recipe**, in any variant (Default or Kyber).
+- **Yellow fusion icon:** this droid is an **ingredient** of a Fusion Recipe your path needs.
+- Hover or tap one to see the recipe and what you already have.
+- **Jawa blueprint icon:** you do not own that droid yet. Tap it when you acquire it and pick the variant (same on the Path Guide, Sandcrawler and Fusion Plan).
+
+## The Fusion notification (hub)
+
+When a recipe your path needs is ready, the hub shows one line with a green **Fusion Ready** button. A recipe that is one droid away shows **One droid away**, and the ones you track show **Tracking** with what you still have to get. A separate **Upgrades** box lists droids you hold that should be raised first.
 
 ---
 
