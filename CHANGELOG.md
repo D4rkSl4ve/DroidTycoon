@@ -2,6 +2,41 @@
 
 Every set of updates, newest first. A "set" is one batch of files uploaded to GitHub.
 
+## Set 14 · Dec 24, 2026
+**One Undo for the whole site**
+- New **↶ Undo** button in the hub header. Hover (or tap) it to see the **last 30 changes you made**: removed or placed droids, moves, owned/bought droids, variant changes, rebirth and path changes, Kyber changes and resets. Each line shows the droid, its variant and its location with the standard pills.
+- **Tap a line to bring back just that one change**, not everything after it. If the station now holds something else, it asks *Put it back anyway?* before replacing it. A change that is already back shows as *Already back*.
+- Resets, **Super Rebirth** and **Fused X** are recorded as one named line each.
+- The old Undo buttons are gone (Reset game, Rebirth ready, Safe to Sell, Base Map remove and reset, Fusion Plan fuse). Their notes now say *The Undo button at the top lists it.* Mission Alert's *Undo Skip* stays (it is not game data).
+
+**Path Guide notification (hub)**
+- **Missing Requirements** now has the same hover card as the Next card (droids, what you have, credits) and the same red button.
+- **Next / Future cards** are the same mini cards as the Path Guide: line 1 is the droid and the variant it needs; line 2 groups *what you hold* (one capsule per copy with variant, rebirths and location pin), *Fusion*, *Upgrade needed* and *Later* steps.
+- **Free layout:** drag the parts into the order you like, switch each part on or off (new part: **Upgrade needed**), and **Reset layout**. Sample notifications in the options window are all demo data.
+- **Chips and Kyber** moved to the end of the Path Guide line (they are what its upgrades cost). They take the height of the cards beside them, with the same text size.
+- The sample states in the options window are realistic (for example R4 holding Gold and needing Diamond).
+
+**Notifications, standardized**
+- **Fusion Plan** notification: the name opens the Fusion Plan tab; the count (*1 ready · 1 close*) opens and closes the recipes.
+- **Fusion Recipes for Path (11 Recipes)** replaces *Get for fusion*.
+- **Safe to Sell** and **Assign to Station** use the standard droid name (bold, rarity color) and the standard capsule: variant, rebirth numbers, location pin, plus the purchase icon in Assign to Station.
+- Every notification icon sits in the same box, so **all labels start at the same place and in the same size** (Path Guide, Safe to Sell, Assign to Station, Sandcrawler, Suggestions, Fusion Plan).
+
+**Sandcrawler notification**
+- New **Notification Options** and **View Options** windows (shared look with the Path Guide ones), **Follow Active Rebirth**, suggestions line, and the Assign to Station box.
+
+**Path Guide page**
+- **My Droids cards are one line** so many more fit: name, flask, the variant you hold, location pin, lock or upgrade, fusion icon, sell, and last the class and rarity. Long names are cut with … and the hover shows the full name.
+- Every My Droids card has the **rarity color on its left edge**, like the Next and Future cards.
+- **Future Rebirths:** heading above the list, the same size as **Next:**; the Next card and the Future cards use the same text sizes.
+- Droid in the Next card: line 1 never changes with what you hold.
+- A droid you **bought at the Sandcrawler is not counted as covered** until you craft and place it.
+
+**Shared**
+- `TY.hist` (the history behind Undo), `TY.missCard` (the Missing Requirements card), `TY.optionsDialog`/`optSwitch`/`craftIco` (shared option windows and purchase icon). Hover cards sit above everything (z-index 9100).
+- Files changed: `index.html`, `js/ty_shared.js`, `pages/path.html`, `pages/sandcrawler.html`, `pages/base_map.html`, `pages/fusion_plan.html`.
+- Delete from `images/` (unused since Set 13): `jawa_blueprint_shop-128.png`, `jawa_blueprint_shop-original.png`, `sandcrawler_blueprint-128.png`, `sandcrawler_blueprint-original.png`.
+
 ## Set 13 · Dec 22, 2026
 **New page: Fusion Plan** (a new tab in the hub)
 - One **card per Fusion Recipe droid your path needs**, the closest to complete first. Each card shows the recipe's rebirths and cost, the ingredients with what you hold (variant, location pin that opens the Base Map), what is **missing**, and the **Upgrade Path for Fusion Recipe** ladder. Missing droids show the **Jawa blueprint icon** (always on the left of the ingredient). Tap it when you have acquired the blueprint: the same *Acquired X; select variant* pop-up as the Sandcrawler.

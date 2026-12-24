@@ -73,9 +73,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font
 <div id="bar">
   <div class="r"><button id="bThis">This Path</button><button id="bNext">Next Path</button><span class="mu" style="margin-left:6px">Rarity:</span><span class="r" id="rar"></span></div>
   <div class="r" style="margin-top:4px">
-    <span class="mu">Window from <img class="rbi" src="../images/rebirth.svg" alt="Rebirth" title="Rebirth"></span><span class="pill"><button id="fMinus" aria-label="Start one rebirth earlier">&minus;</button><b id="fVal"></b><button id="fPlus" aria-label="Start one rebirth later">+</button></span>
-    <span class="mu">to</span><span class="pill"><button id="tMinus" aria-label="Lower the last rebirth">&minus;</button><b id="tVal"></b><button id="tPlus" aria-label="Raise the last rebirth">+</button></span>
-    <button id="bPrev">&lsaquo; Prev</button><button id="bNextW">Next &rsaquo;</button><button id="bFollow" title="Start the window at your next rebirth">&#127919; Follow my rebirth</button>
+    <button id="bFollow" title="Start the window at your next rebirth. Press it again to turn it off and choose what you see.">&#127919; Follow Active Rebirth</button>
     <span class="mu">Columns</span><span class="seg" id="cols"></span><span class="mu">Rows</span><span class="seg" id="dens"></span><button id="hide" title="Hide the droids you have acquired and are holding on the floor, to make the list shorter.\nDroids you have not acquired stay.">Hide Acquired</button><span id="cnt" class="mu"></span><span id="floorG" class="floorg"></span>
     <span class="mu" id="showing" style="margin-left:auto"></span>
   </div>
@@ -89,7 +87,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font
 ["../data/paths_data.js", "../data/chips_data.js", "../data/fusion_data.js", "../data/droids.js", "../data/perks_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script src="../js/ty_shared.js"></script>
-<script>TY.hold("#fMinus, #fPlus, #tMinus, #tPlus");</script>
+
 <script>
 var SKEY = "sandcrawler.v1", GKEY = "tycoon.game.v1", BKEY = "baseMap.v2", PKEY = "pathGuide.v1";
 var RARS = ["Common", "Rare", "Epic", "Legendary", "Mythic", "Iconic"];
@@ -200,11 +198,8 @@ function sandReconcile(){
     if (ch) { s.bought[P] = b; localStorage.setItem("sandcrawler.v1", JSON.stringify(s)); }
   } catch (e) {}
 }
-var CTX = {};
-function render(){
-  sandReconcile();
-  loadS();
-  var g = game(), P = target(), base = S.f.next ? 1 : Math.max(1, g.rb + 1), from = Math.max(base, fromRb(g)), to = S.f.to, rowH = S.f.dens === "c" ? 23 : 28;
+/* every row of a path, before any filter: what the window shows and what the hub notification reads */
+function computeRows(P, base){
   readWorld(P);
   var all = build(P), rowsAll = [], needCopies = {}, direct = {}, uses = {}, held = {};
   all.forEach(function(m){ direct[m.d] = 1; });
@@ -221,17 +216,26 @@ function render(){
       needCopies[p] = (needCopies[p] || 0) + c; return {d:p, c:c, gp:gp, gf:gf, got:gp.length + gf.length, shared:(uses[p] || 0) > 1};
     });
   });
-  var byName = {}; all.forEach(function(m){ byName[m.d] = m; }); CTX = {P:P, base:base, byName:byName};
+  var byName = {}; all.forEach(function(m){ byName[m.d] = m; }); 
   var rows = [];
   all.forEach(function(m){
     var cp = copies(P, m.d), h = best(cp), bs = bought(P, m.d), L = needs(m, h, base); if (!L.length) return;
     var need = needCopies[m.d] || 1, met = h >= 0 && cp.length >= need && L.every(function(it){ return it.cov; });
     var loop = bs.length > 0 && L.some(function(it){ return !it.cov && it.v !== 7; }), kyN = h >= 7 ? L.filter(function(it){ return it.v === 7 && !it.cov && it.kc >= 0; }) : [];
-    if (q) { if (nrm(m.d).indexOf(q) < 0) return; }
-    else { if (S.f.rar.indexOf(m.rar) < 0) return; if (L[0].r > to) return; if (S.f.hide && bs.length) return; }
     rows.push({m:m, L:L, h:h, cp:cp, bs:bs, need:need, met:met, loop:loop, ky:kyN.length ? kyN : null, inBase:(BM[m.d] || OW[m.d] !== undefined) ? 1 : 0, recs:all.filter(function(f){ return f.ing && f.ing.some(function(g){ return g.d === m.d; }) && TY.ownRecipe(f.d); })});
   });
   rows.sort(function(a, b){ return firstRb(a) - firstRb(b) || a.m.d.localeCompare(b.m.d); });
+  return {all: all, rows: rows, byName: byName};
+}
+var CTX = {}, VIEW = null;
+function render(){
+  sandReconcile();
+  loadS();
+  var g = game(), P = target(), base = S.f.next ? 1 : Math.max(1, g.rb + 1), from = Math.max(base, fromRb(g)), to = S.f.to, rowH = S.f.dens === "c" ? 23 : 28;
+  var CR = computeRows(P, base), all = CR.all, byName = CR.byName, rows; CTX = {P:P, base:base, byName:byName};
+  rows = CR.rows.filter(function(x){ if (q) return nrm(x.m.d).indexOf(q) >= 0; if (S.f.rar.indexOf(x.m.rar) < 0) return false; if (x.L[0].r > to) return false; if (S.f.hide && x.bs.length) return false; return true; });
+  VIEW = {P: P, names: CR.rows.filter(function(x){ return S.f.rar.indexOf(x.m.rar) > -1 && x.L[0].r <= to && !(S.f.hide && x.bs.length) && firstRb(x) >= from; }).map(function(x){ return x.m.d; })};
+  (function(){ var vs = {}; VIEW.names.forEach(function(n){ vs[n] = 1; }); VIEW.list = wantList(P, CR).filter(function(e){ return vs[e.d]; }); })();   /* what the window is set to show (its rarities, end rebirth, hide-bought and start), not the search box: the hub notification can follow it */
   measure(rows.map(function(x){ return x.m.d; }));
   var list = $("list"), W = list.clientWidth || window.innerWidth, Hh = list.clientHeight || Math.max(200, window.innerHeight - 160);
   var cols = S.f.cols || (W >= 900 ? 2 : 1), cap = Math.max(3, Math.floor((Hh - 20) / (rowH + 1)));
@@ -247,24 +251,70 @@ function render(){
   }
   var a = win.length ? firstRb(win[0]) : from, z = win.length ? firstRb(win[win.length - 1]) : from;
   $("showing").textContent = win.length ? "Showing " + win.length + " droids · rebirth " + a + " to " + z : "";
-  $("fVal").textContent = from; $("tVal").textContent = to;
   var bc = 0; Object.keys(S.bought[P] || {}).forEach(function(d){ if (RARS.indexOf((all.filter(function(m){ return m.d === d; })[0] || {rar:"Iconic"}).rar) < 5) bc += bought(P, d).length; });
   var FL = TY.floorState();
   $("cnt").textContent = S.f.next ? "Pre-bought " + bc : "Bought " + bc; $("cnt").style.color = "";
   var fg = $("floorG"); fg.innerHTML = ""; fg.className = "floorg l" + FL.level; fg.title = TY.floorTitle(FL);
   fg.appendChild(el("span", "fl-t", "Floor ")); fg.appendChild(el("b", "", String(FL.n))); fg.appendChild(el("span", "fl-t", " / "));
-  var fpl = el("span", "pill"), fm = el("button", "", "\u2212"), fv = el("b", "", String(FL.limit)), fp = el("button", "", "+"); fm.type = fp.type = "button"; fm.title = "Lower the floor limit"; fp.title = "Raise the floor limit"; fv.title = "How many blueprints the floor holds before the oldest one disappears";
-  fm.onclick = function(){ var c = TY.floorCfg(); TY.floorSet(c.limit - 1, c.warn); render(); }; fp.onclick = function(){ var c = TY.floorCfg(); TY.floorSet(c.limit + 1, c.warn); render(); };
-  fpl.appendChild(fm); fpl.appendChild(fv); fpl.appendChild(fp); fg.appendChild(fpl);
-  var fs = el("button", "fl-s", "\u2699"); fs.type = "button"; fs.title = "Floor settings: when to warn, and blueprints on the floor that this app cannot see"; fs.onclick = function(e){ e.stopPropagation(); openFloor(fs); }; fg.appendChild(fs);
+  fg.appendChild(el("b", "", String(FL.limit)));
+  var fs = el("button", "fl-s", "\u2699"); fs.type = "button"; fs.setAttribute("aria-label", "Sandcrawler View Options"); TY.attachTip(fs, function(){ var w = el("div"); w.textContent = "Sandcrawler View Options"; return w; }, "#2f6fb5", true); fs.onclick = function(e){ e.stopPropagation(); openOpts(fs); }; fg.appendChild(fs);
   $("bThis").className = S.f.next ? "" : "on"; $("bNext").className = S.f.next ? "on" : "";
   $("bThis").textContent = "This Path " + g.path; $("bNext").textContent = "Next Path " + ((parseInt(g.path, 10) % 6) + 1);
-  $("hide").className = S.f.hide ? "on" : ""; $("bFollow").className = S.f.follow && !S.f.next ? "on" : "";
+  $("hide").className = S.f.hide ? "on" : ""; $("bFollow").className = followOn() ? "on" : "";
   rulerDraw(a, z, g.rb, S.f.next);
+  if (OPT && OPT.isOpen()) OPT.sync();
   Array.prototype.forEach.call($("rar").children, function(b){ var r = b.getAttribute("data-r"); b.className = "rc" + (r === "All" ? (S.f.rar.length === RARS.length ? " sel" : "") : (S.f.rar.indexOf(r) >= 0 ? " sel" : "")); });
   Array.prototype.forEach.call($("cols").children, function(b){ b.className = String(b.getAttribute("data-c")) === String(S.f.cols) ? "on" : ""; });
   Array.prototype.forEach.call($("dens").children, function(b){ b.className = b.getAttribute("data-d") === S.f.dens ? "on" : ""; });
   novaDraw(P);
+  publishWant();
+}
+/* the hub notification reads this: the droids this path still needs to get at the Sandcrawler, in the Sandcrawler order (no window or rarity filter, current path only) */
+/* the droids still to acquire on path P, from rows computed for it (what the hub notification lists) */
+function wantList(P, CR){
+  var out = [], own = P === game().path;
+  CR.rows.forEach(function(x){
+    if (x.m.rar === "Iconic" || x.cp.length >= x.need) return;
+    var held = []; (BMC[x.m.d] || []).forEach(function(c){ held.push({v: c.v, code: c.code, src: c.k === "blueprint" ? "blueprint" : "base"}); });
+    if (OW[x.m.d] !== undefined) held.push({v: OW[x.m.d], code: "", src: "owned"}); bought(P, x.m.d).forEach(function(v){ held.push({v: v, code: "", src: "bought"}); });
+    var rc = own ? x.recs : CR.all.filter(function(f){ return f.ing && f.ing.some(function(g){ return g.d === x.m.d; }); });   /* another path (Next Path): its own recipes, not the ones of the path being played */
+    out.push({d: x.m.d, cls: x.m.cls, rar: x.m.rar, r: x.L[0].r, v: x.L[0].v, kc: x.L[0].kc, left: x.need - x.cp.length, need: x.need,
+      needs: x.L.slice(0, 12).map(function(it){ return {r: it.r, v: it.v, kc: it.kc, cov: !!it.cov}; }), held: held,
+      recs: rc.map(function(f){ return {name: f.d, rb: f.n && f.n.length ? f.n[0].r : 0}; }).concat(trackedUse(x.m.d, rc))});
+  });
+  return out;
+}
+/* Common and Rare droids sitting on a station with no rebirth needing them for a long stretch (and no Fusion Recipe using them in it): they come around often, so they could be sold and bought again later */
+var FREE_GAP = 5;   /* publish everything idle for 5+ rebirths: the hub notification picks its own number (the gear), 15 to start */
+function freeList(CR, rb){
+  var out = [];
+  CR.rows.forEach(function(x){
+    if (x.m.rar !== "Common" && x.m.rar !== "Rare") return;
+    var cps = (BMC[x.m.d] || []).filter(function(c){ return c.k === "crafted"; }).sort(function(a, b){ return a.v - b.v; }); if (!cps.length || !x.L.length) return;
+    var next = x.L[0].r, why = "path", fname = "", skip = false;
+    x.recs.map(function(f){ return {name: f.d, rb: f.n && f.n.length ? f.n[0].r : 0}; }).concat(trackedUse(x.m.d, x.recs)).forEach(function(f){
+      if (!(f.rb > rb)) { skip = true; return; }   /* a tracked recipe, or one already due: the droid is needed now */
+      if (f.rb < next) { next = f.rb; why = "fusion"; fname = f.name; } });
+    if (skip || next - rb < FREE_GAP) return;
+    out.push({d: x.m.d, cls: x.m.cls, rar: x.m.rar, code: cps[0].code, v: cps[0].v, next: next, nv: x.L[0].v, nkc: x.L[0].kc, gap: next - rb, why: why, fname: fname});
+  });
+  out.sort(function(a, b){ return b.gap - a.gap; }); return out;
+}
+function publishWant(){
+  try {
+    var g = game(), P0 = g.path, Pt = target(), CRg = computeRows(P0, Math.max(1, g.rb + 1)), out = wantList(P0, CRg), free = freeList(CRg, g.rb);
+    readWorld(Pt);   /* the window goes on showing the path it was showing */
+    var vw = VIEW ? {vp: VIEW.P, vnext: S.f.next ? 1 : 0, view: VIEW.names, vlist: VIEW.list} : {};   /* what the window is showing (also Next Path), for "follow the Sandcrawler view" */
+    var nr = {}; CRg.rows.forEach(function(x){ if (x.L && x.L[0]) nr[x.m.d] = x.L[0].r; });   /* the first rebirth that needs each droid, so the Assign to Station box can sort by rebirth */
+    var js = JSON.stringify({v: 1, path: P0, rb: g.rb, nr: nr, list: out, view: vw.view || null, vp: vw.vp || null, vnext: vw.vnext || 0, vlist: vw.vlist || null, free: free});
+    if (localStorage.getItem("tycoon.sandwant.v1") !== js) localStorage.setItem("tycoon.sandwant.v1", js);
+  } catch (e) {}
+}
+/* Fusion Recipes the player tracks that this path does not need itself: if the droid is one of their ingredients it counts too */
+function trackedUse(d, own){
+  var out = [], tk = {}; try { tk = TY.trackAll(); } catch (e) {}
+  Object.keys(tk).forEach(function(n){ var r = FR[n]; if (!r || TY.ownRecipe(n) || own.some(function(f){ return f.d === n; })) return; if ((r.parts || []).indexOf(d) > -1) out.push({name: n, rb: 0, track: true}); });
+  return out;
 }
 function fromRb(g){ if (S.f.follow && !S.f.next) return Math.max(1, g.rb + 1); return S.f.from != null ? S.f.from : 1; }
 
@@ -316,7 +366,7 @@ function rowEl(P, x, rowH){
     ln.appendChild(nb); });
   (m.ing || []).forEach(function(g){
     var ok = g.got >= g.c, chip = el("span", "ing" + (ok ? " ok" : "") + (g.shared ? " sh" : ""));
-    chip.appendChild(document.createTextNode(g.d + (g.c > 1 ? " ×" + g.c : ""))); if (g.shared) chip.appendChild(el("u", "", "shared")); if (!ok && g.got > 0) chip.appendChild(el("u", "", g.got + "/" + g.c)); if (g.gf && g.gf.length) { var ci = placePin(g.d, g.gf.slice().sort(function(a, b){ return a - b; })[0]); chip.appendChild(ci); }
+    chip.appendChild(document.createTextNode(g.d + (g.c > 1 ? " ×" + g.c : ""))); if (g.shared) chip.appendChild(el("u", "", "shared")); if (!ok && g.got > 0) chip.appendChild(el("u", "", g.got + "/" + g.c)); if (g.gf && g.gf.length) { var ci = placePin(g.d, g.gf.slice().sort(function(a, b){ return a - b; })[0]); chip.appendChild(ci); chip.appendChild(TY.craftIco(g.d, {vars: g.gf.slice().sort(function(a, b){ return a - b; }), act: function(an){ placeOpen(g.d, g.gf.slice().sort(function(a, b){ return a - b; })[0], "bought", an); }})); }
     chip.title = ok ? "Acquired" : "Tap when acquired";
     chip.onclick = function(){ if (!ok) openPick(P, {d:g.d, rar:(infoOf(g.d) || {}).rar || "Common", n:[]}, "add", {L:[], h:-1}, chip); else { var b = bought(P, g.d); if (b.length && !(all_has(g.d))) { b.pop(); setBought(P, g.d, b); } } };
     ln.appendChild(chip);
@@ -334,7 +384,7 @@ function rowEl(P, x, rowH){
   pl.slice().sort(function(a, b){ return b.v - a.v || a.code.localeCompare(b.code, undefined, {numeric: true}); }).forEach(function(q){
     var mc = moveChip(m.d, m.rar === "Iconic" ? 0 : q.v, q.code); if (m.rar !== "Iconic") mc.title = mc.title.replace("\nTap", " (" + VN[q.v] + ")\nTap"); loc.appendChild(mc);
   });
-  if (x.bs.length) { var pp = placePin(m.d, x.bs.slice().sort(function(a, b){ return a - b; })[0], "bought"); if (tot > 1) pp.title = pp.title.replace("\nTap", "\nYou have " + tot + " copies; " + nOff + (nOff === 1 ? " still needs" : " still need") + " a station.\nTap"); cnt(pp, nOff, false, nOff + " of your " + tot + " copies are not placed yet"); loc.appendChild(pp); }
+  if (x.bs.length) { var pp = placePin(m.d, x.bs.slice().sort(function(a, b){ return a - b; })[0], "bought"); if (tot > 1) pp.title = pp.title.replace("\nTap", "\nYou have " + tot + " copies; " + nOff + (nOff === 1 ? " still needs" : " still need") + " a station.\nTap"); cnt(pp, nOff, false, nOff + " of your " + tot + " copies are not placed yet"); loc.appendChild(pp); var bsv = x.bs.slice().sort(function(a, b){ return a - b; }); loc.appendChild(TY.craftIco(m.d, {vars: bsv, iconic: m.rar === "Iconic", act: function(an){ placeOpen(m.d, bsv[0], "bought", an); }})); }
   else if (OW[m.d] !== undefined) { var pm = placePin(m.d, m.rar === "Iconic" ? 0 : OW[m.d], "manual"); cnt(pm, nOff, false, nOff + " of your " + tot + " copies are not placed yet"); loc.appendChild(pm); }
   var vst = el("div", "vst"); vst.appendChild(k[7]);
   /* the variant pill carries where it is: a station pin for each placed copy, or the "no location yet" icon for a blueprint that is not crafted/placed */
@@ -449,24 +499,29 @@ $("rul").addEventListener("pointerup", function(){ dragging = false; });
 
 /* ---- controls ---- */
 function nudge(key, d){ loadS(); var g = game(); if (key === "from") { S.f.from = Math.max(0, Math.min(50, fromRb(g) + d)); S.f.follow = false; } else S.f.to = Math.max(0, Math.min(50, S.f.to + d)); saveS(); render(); }
-$("fMinus").onclick = function(){ nudge("from", -1); }; $("fPlus").onclick = function(){ nudge("from", 1); };
-$("tMinus").onclick = function(){ nudge("to", -1); }; $("tPlus").onclick = function(){ nudge("to", 1); };
-$("bNextW").onclick = function(){ loadS(); var v = lastView, nx = v.rows[v.idx + v.shown]; if (nx) { S.f.from = firstRb(nx); S.f.follow = false; saveS(); render(); } };
-$("bPrev").onclick = function(){ loadS(); var v = lastView, i = Math.max(0, v.idx - v.cap * v.cols), p = v.rows[i]; S.f.from = p ? firstRb(p) : 1; S.f.follow = false; saveS(); render(); };
-$("bFollow").onclick = function(){ loadS(); S.f.follow = !S.f.follow; S.f.next = false; saveS(); render(); };
+function winNext(){ loadS(); var v = lastView, nx = v.rows[v.idx + v.shown]; if (nx) { S.f.from = firstRb(nx); S.f.follow = false; saveS(); render(); } }
+function winPrev(){ loadS(); var v = lastView, i = Math.max(0, v.idx - v.cap * v.cols), p = v.rows[i]; S.f.from = p ? firstRb(p) : 1; S.f.follow = false; saveS(); render(); }
+function followOn(){ return !!S.f.follow && !S.f.next; }
+function followSet(on){ loadS(); if (!on && followOn()) S.f.from = Math.max(1, game().rb + 1); S.f.follow = on; S.f.next = false; saveS(); render(); }
+$("bFollow").onclick = function(){ loadS(); if (followOn()) { followSet(false); openOpts($("bFollow")); } else { followSet(true); if (OPT && OPT.isOpen()) OPT.close(); } };   /* turning it off opens the options, to choose what to see */
 $("bThis").onclick = function(){ loadS(); S.f.next = false; saveS(); render(); };
 $("bNext").onclick = function(){ loadS(); S.f.next = true; if (S.f.from == null) S.f.from = 1; saveS(); render(); };
-function openFloor(anchor){
-  $("sT").textContent = "Floor blueprints"; var box = $("sV"); box.innerHTML = "";
-  function stepper(label, get, set){ var row = el("div", "fl-row"); row.appendChild(el("span", "mu", label)); var pl = el("span", "pill"), mi = el("button", "", "\u2212"), val = el("b", "", String(get())), pu = el("button", "", "+"); mi.type = pu.type = "button";
-    mi.onclick = function(){ set(get() - 1); val.textContent = String(get()); render(); }; pu.onclick = function(){ set(get() + 1); val.textContent = String(get()); render(); };
-    pl.appendChild(mi); pl.appendChild(val); pl.appendChild(pu); row.appendChild(pl); return row; }
-  box.appendChild(stepper("Warn when left", function(){ return TY.floorCfg().warn; }, function(v){ var c = TY.floorCfg(); TY.floorSet(c.limit, v); }));
-  box.appendChild(stepper("Already on the floor", function(){ return TY.floorCfg().extra; }, function(v){ var c = TY.floorCfg(); TY.floorSet(c.limit, c.warn, v); }));
-  box.appendChild(el("div", "mu", "Already on the floor: blueprints you hold that this app cannot see (for example, ones from another account). They count toward the limit. Every blueprint without a station in this app counts too."));
-  sheetAt(anchor);
-}
 $("hide").onclick = function(){ loadS(); S.f.hide = !S.f.hide; saveS(); render(); };
+/* the floor settings, in the same options dialog as the hub notifications */
+var OPT = null;
+function openOpts(anchor){
+  function fl(set){ return function(v){ var c = TY.floorCfg(); set(c, v); render(); }; }
+  function win(set){ return function(v){ loadS(); set(v); saveS(); render(); }; }
+  OPT = TY.optionsDialog({title: "Sandcrawler View Options", anchor: anchor, rows: [
+    {label: "Follow Active Rebirth", hint: "Start the window at your next rebirth and keep it there", build: function(c){ return TY.optChoices(c, [{label: "Off", sel: function(){ return !followOn(); }, pick: function(){ followSet(false); }}, {label: "On", sel: function(){ return followOn(); }, pick: function(){ followSet(true); }}]); }},
+    {label: "Window starts at rebirth", hint: "The first rebirth you see", build: function(c){ return TY.optStepper(c, function(){ return fromRb(game()); }, win(function(v){ S.f.from = v; S.f.follow = false; }), 0, function(){ return 50; }, ""); }},
+    {label: "Window ends at rebirth", hint: "The last rebirth you see", build: function(c){ return TY.optStepper(c, function(){ return S.f.to; }, win(function(v){ S.f.to = v; }), 0, function(){ return 50; }, ""); }},
+    {label: "Move the window", hint: "Page back or forward by what is on the screen", build: function(c){ return TY.optChoices(c, [{label: "\u2039 Prev", sel: function(){ return false; }, pick: winPrev}, {label: "Next \u203A", sel: function(){ return false; }, pick: winNext}]); }},
+    {label: "Floor limit", hint: "How many blueprints the floor holds before the oldest one disappears", build: function(c){ return TY.optStepper(c, function(){ return TY.floorCfg().limit; }, fl(function(f, v){ TY.floorSet(v, f.warn, f.extra); }), 1, function(){ return 99; }, "blueprints"); }},
+    {label: "Warn when left", hint: "The Floor counter turns amber when this many spots are left", build: function(c){ return TY.optStepper(c, function(){ return TY.floorCfg().warn; }, fl(function(f, v){ TY.floorSet(f.limit, v, f.extra); }), 0, function(){ return 99; }, "left"); }},
+    {label: "Already on the floor", hint: "Blueprints you hold that this app cannot see (for example, ones from another account). They count toward the limit. Every blueprint without a station in this app counts too.", build: function(c){ return TY.optStepper(c, function(){ return TY.floorCfg().extra; }, fl(function(f, v){ TY.floorSet(f.limit, f.warn, v); }), 0, function(){ return 99; }, "blueprints"); }}
+  ]});
+}
 ["All"].concat(RARS).forEach(function(r){ var b = el("button", "rc", r); b.setAttribute("data-r", r); if (r !== "All") b.style.setProperty("--c", RC[r]); else b.style.setProperty("--c", "#2bb3f0");
   b.onclick = function(){ loadS(); if (r === "All") S.f.rar = (S.f.rar.length === RARS.length) ? [] : RARS.slice(); else { var i = S.f.rar.indexOf(r); if (i >= 0) S.f.rar.splice(i, 1); else S.f.rar.push(r); } saveS(); render(); }; $("rar").appendChild(b); });
 [["Auto", 0], ["1", 1], ["2", 2], ["3", 3]].forEach(function(c){ var b = el("button", "", c[0]); b.setAttribute("data-c", c[1]); b.onclick = function(){ loadS(); S.f.cols = c[1]; saveS(); render(); }; $("cols").appendChild(b); });

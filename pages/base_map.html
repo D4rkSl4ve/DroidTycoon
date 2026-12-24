@@ -176,7 +176,7 @@ var ALL = {}, ORDER = {}, n0 = 0;
 AREAS.forEach(function(a){ (a.abs || a.st).forEach(function(s){ ALL[s[0]] = {code:s[0], t:s[1], k:s[2], area:a.id, group:a.group || a.id}; ORDER[s[0]] = n0++; }); });
 var ACLS = {worker:"Worker", astromech:"Astromech", battle:"Battle"};
 var GROUPS = [["worker","Worker"],["fusion","Fusion"],["companion","Companion"],["astromech","Astromech"],["battle","Battle"],["lounges","Lounges"]];
-var KEY = "baseMap.v2", DKEY = "tycoon.derived.v1", data = {slots:{}, open:null}, sel = null, qv = "", DER = {sell:[]}, SELL = {}, lastSold = null;
+var KEY = "baseMap.v2", DKEY = "tycoon.derived.v1", data = {slots:{}, open:null}, sel = null, qv = "", DER = {sell:[]}, SELL = {};
 try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.slots) data = sv; } catch (e) {}
 function normalize(){ Object.keys(data.slots).forEach(function(c){ var s = data.slots[c], a = ALL[c]; if (!s || !a || !s.d) { delete data.slots[c]; return; } s.k = a.k === "holder" ? "blueprint" : "crafted"; if (!s.v || RAR[s.d] === "Iconic") s.v = "Default"; }); }
 normalize();
@@ -252,17 +252,6 @@ function trashDo(code){
   var sl = data.slots[code]; if (!sl) { ptr = null; render(); return; }
   gone = {code:code, slot:JSON.parse(JSON.stringify(sl))}; ptr = null; pvar = null; pcode = null;
   delete data.slots[code]; save(); render();
-}
-function trashUndo(){
-  if (!gone) return; var g = gone;
-  /* tell the Sandcrawler this droid was already counted, so putting it back never clears a purchase */
-  try {
-    var VL = VARIANTS, gm = JSON.parse(localStorage.getItem("tycoon.game.v1")) || {}, P = String(gm.path || "1"), S = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {};
-    S.seen = S.seen || {}; S.seenV = S.seenV || {}; S.seen[P] = S.seen[P] || {}; S.seenV[P] = S.seenV[P] || {};
-    S.seen[P][g.slot.d] = (S.seen[P][g.slot.d] || 0) + 1; (S.seenV[P][g.slot.d] = S.seenV[P][g.slot.d] || []).push(VL.indexOf(g.slot.v));
-    localStorage.setItem("sandcrawler.v1", JSON.stringify(S));
-  } catch (e) {}
-  data.slots[g.code] = g.slot; gone = null; save(); render();
 }
 /* each droid name starts large; a long one steps down just enough to fit its tile (never below 9px), the hover shows it in full */
 function fitNames(){
@@ -388,15 +377,14 @@ function render(){
   try { DER = JSON.parse(localStorage.getItem(DKEY)) || {sell:[]}; } catch (e) { DER = {sell:[]}; }
   SELL = {}; (DER.sell || []).forEach(function(x){ var sl = data.slots[x.code]; if (x.code && sl && sl.k === "crafted" && sl.d === x.d) SELL[x.code] = x; });
   var sb = $("sell"); sb.innerHTML = ""; var sc = Object.keys(SELL).sort(function(a, b){ return ORDER[a] - ORDER[b]; });
-  sb.hidden = !(sc.length || lastSold);
-  if (sc.length || lastSold) {
+  sb.hidden = !sc.length;
+  if (sc.length) {
     sb.appendChild(el("b", "", "💰 Safe to sell"));
     sc.forEach(function(code){
       var x = SELL[code], b = el("button", "", x.d + " (" + code + ") · " + (data.slots[code].v) + (x.extra ? " · extra" : "")); b.title = "Tap after you sell it";
-      b.onclick = function(){ lastSold = {code:code, slot:data.slots[code], d:x.d}; delete data.slots[code]; save(); render(); setTimeout(function(){ lastSold = null; render(); }, 12000); };
+      b.onclick = function(){ delete data.slots[code]; save(); render(); };
       sb.appendChild(b);
     });
-    if (lastSold) { var u = el("button", "", "Undo: put " + lastSold.d + " back in " + lastSold.code); u.onclick = function(){ data.slots[lastSold.code] = lastSold.slot; lastSold = null; save(); render(); }; sb.appendChild(u); }
   }
   if (sel && !open[ALL[sel].group]) sel = null;
   if (hits) { M = {}; hits.forEach(function(c){ M[c] = 1; }); }
@@ -506,9 +494,10 @@ function render(){
   var pb = $("pcbar"); if (pvar && !(PLACE && PLACE.from === pvar && data.slots[pvar] && data.slots[pvar].d)) pvar = null; pb.hidden = !(PLACE && (pcode || pvar || ptr || gone)); pb.className = "pcbar" + (pvar && !pcode ? " pv" : "");
   if (PLACE && gone) {
     pb.innerHTML = ""; pb.className = "pcbar pv"; pb.appendChild(el("div", "", gone.slot.d + " (" + gone.slot.v + ") was removed from " + gone.code + "."));
-    var ub = el("button", "", "↩ Undo"); ub.onclick = function(){ trashUndo(); }; pb.appendChild(ub);
+    pb.appendChild(el("div", "", "Changed your mind? The Undo button at the top of the page lists it."));
+    var okb = el("button", "", "OK"); okb.onclick = function(){ gone = null; render(); }; pb.appendChild(okb);
   } else if (PLACE && ptr) {
-    var tx = data.slots[ptr]; pb.innerHTML = ""; pb.className = "pcbar"; pb.appendChild(el("div", "", "Remove " + tx.d + " (" + tx.v + ") from " + ptr + "? It leaves your Base Map. You can undo it right after."));
+    var tx = data.slots[ptr]; pb.innerHTML = ""; pb.className = "pcbar"; pb.appendChild(el("div", "", "Remove " + tx.d + " (" + tx.v + ") from " + ptr + "? It leaves your Base Map. The Undo button at the top of the page can bring it back."));
     var yb2 = el("button", "", "🗑️ Yes, remove it"); yb2.onclick = function(){ trashDo(ptr); }; var nb2 = el("button", "", "Cancel"); nb2.onclick = function(){ ptr = null; render(); }; pb.appendChild(yb2); pb.appendChild(nb2);
   } else if (PLACE && pvar && !pcode) {
     var vx = data.slots[pvar]; pb.innerHTML = ""; pb.appendChild(el("div", "", vx.d + " at " + pvar + " is " + vx.v + ". Which variant is it now?"));
@@ -528,14 +517,12 @@ function render(){
 document.addEventListener("keydown", function(e){ if (e.key !== "Escape" || !PLACE) return; if (ptr) { ptr = null; render(); } else if (pvar) { pvar = null; render(); } else if (pcode) { pcode = null; render(); } else { try { window.parent.postMessage({type:"place-esc"}, "*"); } catch (x) {} } });
 window.addEventListener("storage", function(e){ if (e.key === DKEY || e.key === TY.KY_KEY || e.key === TY.AREA_KEY) render(); });
 window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots) { if (sel && data.slots[sel] && data.slots[sel].d && !(sv.slots[sel] && sv.slots[sel].d)) sel = null; data = sv; normalize(); render(); } } catch (x) {} });
-var rsT = null, rsUndo = null;
-function rsIdle(){ rsT = null; rsUndo = null; var b = $("reset"); b.className = ""; b.textContent = "↺ Reset"; }
+var rsT = null;
+function rsIdle(){ rsT = null; var b = $("reset"); b.className = ""; b.textContent = "\u21BA Reset"; }
 $("reset").addEventListener("click", function(){
   var b = this;
-  if (rsUndo) { data.slots = rsUndo; clearTimeout(rsT); rsIdle(); save(); render(); return; }
   if (!rsT) { b.className = "arm"; b.textContent = "Tap again: clear every station"; rsT = setTimeout(rsIdle, 5000); return; }
-  clearTimeout(rsT); rsUndo = data.slots; data.slots = {}; TY.kyClear(); sel = null; lastSold = null; save(); render();
-  b.className = "undo"; b.textContent = "↶ Undo reset"; rsT = setTimeout(rsIdle, 12000);
+  clearTimeout(rsT); rsIdle(); TY.hist.label("Cleared every station (Base Map reset)"); data.slots = {}; TY.kyClear(); sel = null; save(); render();
 });
 narrow.addEventListener("change", render);
 /* ---- free layout: place every area anywhere on the screen (own key; the Rows layout stays the default) ---- */

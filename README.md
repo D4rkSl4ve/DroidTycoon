@@ -15,6 +15,7 @@ It works on a tablet, a phone or a PC, needs no account, and saves your progress
 - **Fusion Plan:** make your Fusion Recipe droids the cheapest way, with a track switch for recipes you want
 - **Droidex:** every droid, searchable, with fusion recipes
 - **Mission Alert:** a timer and alarm for world missions
+- **Undo:** one button for the whole site that lists your last 30 changes and brings back just the one you pick
 - **Map pop-up window:** tap any location icon to see, move, upgrade or remove that droid
 
 ## Using it

@@ -70,7 +70,9 @@ input.rbin{width:3.4ch;min-width:38px;min-height:28px;padding:0 2px;text-align:c
 .row .pk{grid-column:1/-1}
 .pk.wide{max-width:min(640px,calc(100% - 4px))!important;flex-direction:column;align-items:flex-start;flex-wrap:nowrap}.pk.wide .pl{flex:none}.pvr{display:flex;flex-wrap:nowrap;gap:4px;flex:none;max-width:100%;overflow-x:auto}.pvr .pb{flex:none;white-space:nowrap;padding:0 8px;min-height:28px;font-size:.72rem}.pk .ty-kr{flex:none;margin:2px 0 0}.pvr .pb:not(.vb){background:#0f1626;color:#e8eef8;border:1px solid #1f2c47;border-radius:6px;font-weight:700}.pk .pb{font-weight:700}@media (max-width:480px){.pvr .pb{padding:0 5px;font-size:.66rem}.pvr{gap:3px}}
 .chip{display:block;width:100%;text-align:left;padding:2px 6px;border-left:3px solid var(--rc,var(--line));min-width:0}
-.chip .cn{font-size:.76rem;flex:0 1 auto;min-width:0}.tl{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%}.tl .or1 .cm{margin-left:auto}.or{position:relative}.or .rmx{position:absolute;right:5px;bottom:4px;width:18px;height:18px;min-height:0;padding:0;line-height:1;font-size:.72rem;font-weight:800;color:#ff6b6b;background:transparent;border:1px solid #7a2a2a;border-radius:5px;cursor:pointer}.or .rmx:hover{background:#3d1111;border-color:#ff6b6b}.tl .or1 .cn{flex:0 0 auto!important}.chip .tl .or1 .cn{font-size:.82rem}.chip .or1,.chip .or2{gap:5px}.chip .tl .cm{font-size:.62rem;gap:4px}.chip .tl .cm .c{padding:0 6px}.tl .or2{font-size:.66rem;color:var(--ok);min-height:20px}.tl .or2 .lt{margin-top:0;flex:1 1 auto;min-width:0}.tl .or2 .cloc{display:inline-flex}.card .tl .or2{font-size:.72rem}
+.chip .cn{font-size:.76rem;flex:0 1 auto;min-width:0}.tl{display:flex;flex-direction:column;gap:3px;min-width:0;width:100%}.tl .or1 .cm{margin-left:auto}.or{position:relative}.or .rmx{position:absolute;right:5px;bottom:4px;width:18px;height:18px;min-height:0;padding:0;line-height:1;font-size:.72rem;font-weight:800;color:#ff6b6b;background:transparent;border:1px solid #7a2a2a;border-radius:5px;cursor:pointer}.or .rmx:hover{background:#3d1111;border-color:#ff6b6b}.tl .or1 .cn{flex:0 0 auto!important}.chip .tl .or1 .cn,#next .tl .or1 .cn{font-size:.82rem}
+#next .or1 .vb.big{font-size:.66rem;padding:0 6px}
+#next .or1 .cm,#next .or1 .cm .c,#next .or1 .cm .r{font-size:.62rem}#next .or2 .no,#next .or2 .ty-fl{font-size:.66rem}   /* the Next card uses the Future card sizes: name and the needed-variant pill */.chip .or1,.chip .or2{gap:5px}.chip .tl .cm{font-size:.62rem;gap:4px}.chip .tl .cm .c{padding:0 6px}.tl .or2{font-size:.66rem;color:var(--ok);min-height:20px}.tl .or2 .lt{margin-top:0;flex:1 1 auto;min-width:0}.tl .or2 .cloc{display:inline-flex}.card .tl .or2{font-size:.72rem}
 .ct{display:flex;align-items:center;gap:6px}
 .ct .vb{font-size:.76rem;padding:0 8px;flex:none}
 .chip .cb{display:flex;gap:4px;align-items:center;font-size:.66rem;color:var(--ok)}
@@ -194,6 +196,9 @@ body.dc .go{min-height:28px;margin-top:4px}
 #nova .cs{display:flex;flex-wrap:wrap;gap:4px}
 #nova .ic{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #6b5a1c;border-radius:6px;padding:0 8px;min-height:26px;background:var(--panel);color:var(--ink);font-weight:600;font-size:.78rem}
 #nova .ic.got{border-color:#3ddc97;background:#123d28}
+.fut[hidden]{display:none}
+.fut{font-weight:700;font-size:.85rem;margin:10px 2px 2px;color:var(--ink,#e8ecf4)}   /* the same size and weight as "Next:" (.nh) */
+.or{border-left:3px solid var(--rc,var(--line))}.or.one{padding:4px 8px}.or.one .or1{flex-wrap:nowrap;min-width:0;gap:4px}.or.one .or1 .cn{font-size:.82rem}   /* the same name size as the Next and Future cards */.or.one .or1 .cn{flex:0 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis}.or.one .or1 .cm{margin-left:auto;flex:none}.or.one .rmx{position:static;margin:0 0 0 4px;flex:none}.or.one .ty-loc,.or.one .vb,.or.one .mic{white-space:nowrap;flex:none}
 </style>
 </head>
 <body>
@@ -211,6 +216,7 @@ body.dc .go{min-height:28px;margin-top:4px}
 <div class="fusbar" id="fus" hidden></div>
 <details id="own"><summary id="osum"></summary><div class="osort vbar" id="osort"><span class="mute">Sort</span><div class="seg" id="osegs"></div><span class="mute vgap">View</span><div class="seg" id="ovsegs"></div></div><div class="ofilt" id="ofilt" hidden></div><div class="olist" id="olist"></div></details>
 <section class="next" id="next"></section>
+<div class="fut" id="futl">Future Rebirths:</div>
 <div class="vbar" id="vbar">
   <span id="vwin"><span>Window from <img class="rbi" src="../images/rebirth.svg" alt="Rebirth" title="Rebirth"></span><span class="pill"><button id="vmin" type="button" aria-label="Start one rebirth earlier">&minus;</button><input id="vfv" class="vin" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="Window starts at rebirth (type a number)" title="Type a rebirth number and press Enter"><button id="vplus" type="button" aria-label="Start one rebirth later">+</button></span><button id="vprev" type="button">&lsaquo; Prev</button><button id="vnext" type="button">Next &rsaquo;</button><button id="vfol" type="button" title="Start the window at your next rebirth">&#127919; Follow my rebirth</button></span>
   <span>Columns</span><span class="seg" id="vcols"></span><span>Rows</span><span class="seg" id="vdens"></span>
@@ -452,13 +458,12 @@ function tipShowAt(anchor, node){
   var r = anchor.getBoundingClientRect(), w = TIPD.offsetWidth, h = TIPD.offsetHeight, x = Math.min(Math.max(4, r.left), window.innerWidth - w - 4), y = r.bottom + 6;
   if (y + h > window.innerHeight - 4) y = Math.max(4, r.top - h - 6); TIPD.style.left = x + "px"; TIPD.style.top = y + "px";
 }
-function craftTip(d){
-  var fl = floorVars(d), w = el("div"); w.appendChild(el("b", "", "Bought at the Sandcrawler: " + fl.map(function(v){ return isIc(d) && v === 0 ? "Iconic" : VARIANTS[v]; }).join(", ")));
-  w.appendChild(el("div", "mute", "Waiting to be crafted and placed."));
+function craftExtra(d){
+  var w = el("div");
   var ln = later(d, 0, 0, FUT); if (ln) { var l2 = el("div"); l2.appendChild(document.createTextNode("Needs: ")); l2.appendChild(ln); w.appendChild(l2); }
   var ru = []; Object.keys(RBY).forEach(function(n){ if (RBY[n].parts.indexOf(d) >= 0) { var f = (FUT[n] || [])[0]; ru.push(n + (f ? " (" + f.r + ") " + VARIANTS[f.v] : "")); } });
   if (ru.length) w.appendChild(el("div", "mute", "Also for the recipe: " + ru.join(", ")));
-  return w;
+  return w.firstChild ? w : null;
 }
 /* My Droids: tap the "not placed" pin (or the purchase icon) to pick its station on the Base Map */
 var PP = null, GRPOF = {Worker:"worker", Astromech:"astromech", Battle:"battle", Protocol:"lounges"};
@@ -491,13 +496,7 @@ function tapMove(lc, d, v, code, note){
   lc.onclick = function(e){ e.stopPropagation(); placeFor(d, v, "move", lc, code); };
   lc.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lc.onclick(e); } };
 }
-function craftIco(d, act){
-  var i = el("img", "cft"); i.src = "../images/sandcrawler_blueprint2-128.png"; i.alt = "Bought at the Sandcrawler, waiting to be crafted and placed";
-  i.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") tipShowAt(i, craftTip(d)); });
-  i.addEventListener("pointerleave", function(){ if (TIPD) { TIPD.hidden = true; TY.tipUnmute(); } });
-  i.addEventListener("click", function(e){ e.stopPropagation(); if (act) act(i); else tipShowAt(i, craftTip(d)); });
-  return i;
-}
+function craftIco(d, act){ return TY.craftIco(d, {vars: floorVars(d), iconic: isIc(d), act: act, extra: function(){ return craftExtra(d); }}); }
 document.addEventListener("click", function(){ if (TIPD) { TIPD.hidden = true; TY.tipUnmute(); } });
 function sandReconcile(){
   try {
@@ -556,6 +555,7 @@ function needBadge(d, it){
     var C0 = CD(), rar0 = info(d)[1], h0 = Math.max(heldIdx(d), 0);
     if (C0 && rar0 !== "Iconic" && C0.totals[rar0] && it.v > h0) it.s = {r:it.r, v:it.v, kc:it.kc, c:C0.totals[rar0][h0][it.v], k:it.v === 7 ? (C0.kyberCrystals[rar0] || 0) : 0};
   }
+  if (!icl && heldIdx(d) >= 0 && it.v > heldIdx(d) && !covered(d, it.v, it.kc)) b.appendChild(TY.upBubble());   /* you hold a lower variant: this is an upgrade of what you have */
   b.appendChild(TY.iconNum("rb", it.r)); b.appendChild(document.createTextNode((icl ? "Iconic" : VARIANTS[it.v]))); needTip(b, d, it.r, it.v, it.kc, it.s && it.s.c, it.s && it.s.k, it.s && it.s.via);
   if (it.s) {
     if (it.s.c || !it.s.k) { b.appendChild(TY.iconNum("chip", fmtN(it.s.c))); }
@@ -586,9 +586,8 @@ function costTotals(){
 }
 function setVar(code, i){ var dd = BMS[code] && BMS[code].d; if (i === 7 && dd && !(BMS[code].v === "Kyber")) TY.kySet(dd, -1); writeBase(function(sl){ if (sl[code]) sl[code].v = VARIANTS[i]; }); render(); }
 function fut(){ var F = {}; for (var r = st.rb + 1; r <= 50; r++) reqs(r).forEach(function(q){ (F[q[0]] = F[q[0]] || []).push({r:r, v:q[1], kc:q[2]}); }); return F; }
-function note(txt, undo){
+function note(txt){
   var m = $("msg"); m.textContent = txt || "";
-  if (undo) { var b = el("button", "", "Undo"); b.onclick = function(){ undo(); save(); render(); }; m.appendChild(b); }
 }
 function setOwn(d, i){ if (i === null) delete st.owned[d]; else st.owned[d] = i; pick = null; save(); render(); }
 var STN = [["CS1","Chip Station 1","chip","Worker"],["CS2","Chip Station 2","chip","Worker"],["WS4","Worker Station 4","station","Worker"],["WS3","Worker Station 3","station","Worker"],["WS11","Worker Station 11","station","Worker"],["WS5","Worker Station 5","station","Worker"],["WS2","Worker Station 2","station","Worker"],["WPC","Worker Protocol Craft Table (Protocol droids only)","protocol","Worker"],["WS10","Worker Station 10","station","Worker"],["WS6","Worker Station 6","station","Worker"],["WS1","Worker Station 1","station","Worker"],["WCT","Worker Craft Table","craft","Worker"],["WS9","Worker Station 9","station","Worker"],["WS7","Worker Station 7","station","Worker"],["WS8","Worker Station 8","station","Worker"],["WPB","Worker Protocol Base (Protocol droids only)","protocol","Worker"],["WH1","Worker Holder 1","holder","Worker"],["WH2","Worker Holder 2","holder","Worker"],["WH3","Worker Holder 3","holder","Worker"],["FB2","Fusion Box 2","fusion","Fusion"],["FB1","Fusion Box 1","fusion","Fusion"],["FB3","Fusion Box 3","fusion","Fusion"],["FC1","Fusion Table slot 1","fusion","Fusion"],["FC2","Fusion Table slot 2","fusion","Fusion"],["FC3","Fusion Table slot 3","fusion","Fusion"],["CP1","Companion 1","companion","Companion"],["CP2","Companion 2","companion","Companion"],["AS1","Astromech Station 1","station","Astromech"],["AS9","Astromech Station 9","station","Astromech"],["AS2","Astromech Station 2","station","Astromech"],["AS8","Astromech Station 8","station","Astromech"],["AS3","Astromech Station 3","station","Astromech"],["AS7","Astromech Station 7","station","Astromech"],["AS4","Astromech Station 4","station","Astromech"],["APC","Astromech Protocol Craft Table (Protocol droids only)","protocol","Astromech"],["AS6","Astromech Station 6","station","Astromech"],["ACT","Astromech Craft Table","craft","Astromech"],["AS5","Astromech Station 5","station","Astromech"],["APB","Astromech Protocol Base (Protocol droids only)","protocol","Astromech"],["AH1","Astromech Holder 1","holder","Astromech"],["AH2","Astromech Holder 2","holder","Astromech"],["AH3","Astromech Holder 3","holder","Astromech"],["BS1","Battle Station 1","station","Battle"],["BS3","Battle Station 3","station","Battle"],["BS5","Battle Station 5","station","Battle"],["BS6","Battle Station 6","station","Battle"],["BS2","Battle Station 2","station","Battle"],["BS4","Battle Station 4","station","Battle"],["BS7","Battle Station 7","station","Battle"],["BS8","Battle Station 8","station","Battle"],["BPB","Battle Protocol Base (Protocol droids only)","protocol","Battle"],["BPC","Battle Protocol Craft Table (Protocol droids only)","protocol","Battle"],["BCT","Battle Craft Table","craft","Battle"],["BS9","Battle Station 9","station","Battle"],["BH1","Battle Holder 1","holder","Battle"],["BH2","Battle Holder 2","holder","Battle"],["BH3","Battle Holder 3","holder","Battle"],["BS10","Battle Station 10","station","Battle"],["BS11","Battle Station 11","station","Battle"],["L1-4","Lounge 1 · Station 4","lounge","Lounge 1"],["L1-3","Lounge 1 · Station 3","lounge","Lounge 1"],["L1-2","Lounge 1 · Station 2","lounge","Lounge 1"],["L1-1","Lounge 1 · Station 1","lounge","Lounge 1"],["L1-5","Lounge 1 · Station 5","lounge","Lounge 1"],["L2-9","Lounge 2 · Station 9","lounge","Lounge 2"],["L2-10","Lounge 2 · Station 10","lounge","Lounge 2"],["L2-8","Lounge 2 · Station 8","lounge","Lounge 2"],["L2-11","Lounge 2 · Station 11","lounge","Lounge 2"],["L2-7","Lounge 2 · Station 7","lounge","Lounge 2"],["L2-6","Lounge 2 · Station 6","lounge","Lounge 2"],["L2-5","Lounge 2 · Station 5","lounge","Lounge 2"],["L2-2","Lounge 2 · Station 2","lounge","Lounge 2"],["L2-1","Lounge 2 · Station 1","lounge","Lounge 2"],["L2-4","Lounge 2 · Station 4","lounge","Lounge 2"],["L2-3","Lounge 2 · Station 3","lounge","Lounge 2"],["L3-5","Lounge 3 · Station 5","lounge","Lounge 3"],["L3-4","Lounge 3 · Station 4","lounge","Lounge 3"],["L3-3","Lounge 3 · Station 3","lounge","Lounge 3"],["L3-2","Lounge 3 · Station 2","lounge","Lounge 3"],["L3-1","Lounge 3 · Station 1","lounge","Lounge 3"]];
@@ -681,17 +680,17 @@ function coverTip(d, x){
   else { l.appendChild(document.createTextNode("what you own ")); l.appendChild(held); }
   w.appendChild(l); return w;
 }
-function coverPill(d, r, vi, kc, F, part){
-  var h = have(d), w = el("span", "cvp" + (part ? " part" : "")), st0;
+function coverPill(d, r, vi, kc, F, part, hOver){
+  var h = hOver !== undefined ? hOver : have(d), w = el("span", "cvp" + (part ? " part" : "")), st0;
   if (h >= 7) { var ke = kyEff(d); if (ke < 0) { st0 = el("span", "vb v7 cvoff"); st0.appendChild(TY.kyOff("Inactive Kyber: counts only up to Stellar until you activate it")); st0.appendChild(document.createTextNode("Kyber")); } else { st0 = TY.kyTag(ke); st0.lastChild.nodeValue = "Kyber"; st0.title = "Active: " + TY.kyName(ke); } }
   else st0 = badge(h, d);
   st0.title = (st0.title ? st0.title + "\n" : "") + "You have this one"; w.appendChild(st0);
   coverList(d, r, vi, kc, F).forEach(function(x){
-    if (!covered(d, x.v, x.kc)) return;
+    if (hOver !== undefined || !covered(d, x.v, x.kc)) return;   /* a bought, unplaced pill covers nothing yet */
     var n = TY.iconNum("rb", x.r); n.classList.add("cvn"); n.setAttribute("title", ""); /* empty on purpose: the rich card replaces the capsule's plain hover text */
     TY.attachTip(n, function(){ return coverTip(d, x); }, "#1f7a4a"); w.appendChild(n);
   });
-  if (!part) { /* the capsule itself wears the color of the variant you hold (no pill inside a pill): variant name, then the rebirths it covers */
+  { /* the capsule itself wears the color of the variant you hold (also when it is lower than the need: Gold and its station are one Gold pill, like Beskar) (no pill inside a pill): variant name, then the rebirths it covers */
     var vc = (h >= 7 && kyEff(d) >= 0) ? TY.kyStyle(kyEff(d)) : (TY.VPAL[h] || TY.VPAL[0]);
     w.style.background = vc[0]; w.style.borderColor = "rgba(0,0,0,.35)"; w.style.color = vc[1];
     st0.style.background = "transparent"; st0.style.color = vc[1]; st0.style.padding = "0 2px"; st0.style.border = "0"; st0.style.boxShadow = "none";
@@ -706,9 +705,9 @@ function twoLine(d, vi, r, F, kc, need, big){
   buyTap(need, d, vi, kc); l1.appendChild(need);
   if (kyL) { var kv = TY.kyVerdict(d, kc); if (kv.state === "inactive") l1.appendChild(TY.kyNeedTag(d, kc)); else if (kv.state !== "ok") l1.appendChild(TY.kyIcon("low", kv.have, kyIconTitle(d, kc, kv))); }
   var cm = el("span", "cm " + inf[1]); cm.appendChild(el("span", "c " + inf[0], inf[0])); cm.appendChild(el("span", "r", inf[1])); l1.appendChild(cm);
-  var cvpEl = null;
+  var cvpEl = null, fvCap = false;   /* fvCap: the only pill is the one for a bought, unplaced copy */
   if (ok) { cvpEl = coverPill(d, r, vi, kc, F); l2.appendChild(cvpEl); }
-  else if (kyL) { if (kyL.textContent || kyL.children.length) l2.appendChild(kyL); } else if (h !== undefined) l2.appendChild(coverPill(d, r, vi, kc, F, true)); else l2.appendChild(stText(d, r, vi, kc, ok, h));
+  else if (kyL) { if (kyL.textContent || kyL.children.length) l2.appendChild(kyL); } else if (h !== undefined) { cvpEl = coverPill(d, r, vi, kc, F, true); l2.appendChild(cvpEl); } else if (floorVars(d).length && info(d)[1] !== "Iconic") { cvpEl = coverPill(d, r, vi, kc, F, true, floorVars(d)[0]); fvCap = true; l2.appendChild(cvpEl); } else l2.appendChild(stText(d, r, vi, kc, ok, h));
   if (w) {
     var lh = TY.locIn(el("span", "cloc"), w), lc = lh.querySelector(".ty-loc"), bb = best(d), vv = VIA[d];
     if (lc) {
@@ -727,62 +726,67 @@ function twoLine(d, vi, r, F, kc, need, big){
   }
   else {
     var fv0 = floorVars(d), ownv = st.owned[d];
-    if (ownv !== undefined) l2.appendChild(placePin(d, info(d)[1] === "Iconic" ? 0 : ownv, "manual"));
-    else if (fv0.length) l2.appendChild(placePin(d, fv0[0], "bought"));
-    else if (!ok && big) l2.appendChild(TY.noLoc());
+    function nestPin(pn){ if (cvpEl && !cvpEl.__loc) { cvpEl.__loc = 1; cvpEl.appendChild(pn); } else l2.appendChild(pn); }   /* what you have and its (not placed) pin live in one capsule */
+    if (ownv !== undefined) nestPin(placePin(d, info(d)[1] === "Iconic" ? 0 : ownv, "manual"));
+    else if (!fv0.length && !ok && big && h !== undefined) nestPin(TY.noLoc());   /* the "not placed" pin only when you actually have it; a droid not bought yet shows the Jawa alone */
   }
-  if (w && floorVars(d).length) l2.appendChild(placePin(d, floorVars(d)[0], "bought"));
-  if (!ok && floorVars(d).length && !kyL) l2.appendChild(craftIco(d, big ? function(a){ placeFor(d, floorVars(d)[0], "bought", a); } : null));
+  if (floorVars(d).length && !kyL) {   /* a bought, unplaced copy: its own pill (the variant you bought) holds the unplaced pin and the purchase icon, apart from the pill of what you have placed */
+    var bcap = fvCap ? cvpEl : coverPill(d, r, vi, kc, F, true, floorVars(d)[0]); if (!fvCap) l2.appendChild(bcap);
+    var bpin = placePin(d, floorVars(d)[0], "bought"); bcap.appendChild(bpin);
+    var cfi = craftIco(d, function(a){ placeFor(d, floorVars(d)[0], "bought", a); }); bcap.appendChild(cfi);
+  }
   var gf = TY.flask(d, "g", {set: !!(FS.star[d] && FS.star[d].state === "set")}); if (gf) l2.appendChild(gf);
   if (!kyL && !ok && BP[d]) { var bpe = el("span", "bpt", "BP " + BP[d].map(function(c){ return c.code; }).join(", ")); bpe.title = "You hold only the blueprint of this droid, not a crafted one.\nBlueprint at " + BP[d].map(function(c){ return TY.locName(c.code) + " (" + VARIANTS[c.v] + ")"; }).join(", "); l2.appendChild(bpe); }
   var lt = later(d, r, vi, F, big && need.__stp ? {kc: kc} : null, ok); if (lt) l2.appendChild(lt);
   tl.appendChild(l1); tl.appendChild(l2); return tl;
 }
 /* hover card on "Missing Requirements": the droids (drawn like the cards below) and the credits */
-function missTip(r, list, hasCr, crOn){
-  var n = document.createElement("div"), P = TY.VPAL, IB = TY.imgBase || "../images/";
-  function pic(file, h){ var i = el("img"); i.src = IB + file; i.alt = ""; i.style.cssText = "height:" + (h || 14) + "px;width:auto;vertical-align:-3px;margin:0 2px"; return i; }
-  function chip(vi, kc, d){ var kcs = (vi === 7 && kc >= 0) ? TY.kyStyle(kc) : null, c = kcs || P[vi] || P[0], t = el("span", "ty-v", (vi === 0 && isIc(d)) ? "Iconic" : needName(vi, kc)); t.style.cssText = "background:" + c[0] + ";color:" + c[1] + ";display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:6px;font-weight:700"; return t; }
-  function row(){ var x = el("div", "ing"); x.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0"; for (var i = 0; i < arguments.length; i++) if (arguments[i]) x.appendChild(typeof arguments[i] === "string" ? document.createTextNode(arguments[i]) : arguments[i]); return x; }
-  function head(t){ var h = el("div", "sub", t); h.style.cssText = "text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;margin-top:6px"; return h; }
-  var miss = list.filter(function(q){ return !covered(q[0], q[1], q[2]); });
-  var h4 = el("h4", "", "Missing Requirements"); n.appendChild(h4);
-  if (miss.length) n.appendChild(head("Droids"));
-  miss.forEach(function(q){
-    var d = q[0], vi = q[1], kc = q[2], rec = el("div", "rec"), hI = heldIdx(d), cps = (INV[d] || []).concat(BP[d] || []).sort(function(a, b){ return b.v - a.v; });
-    var stp = upSteps(d, hI).filter(function(s){ return s.r === r && s.v === vi && (vi !== 7 || s.kc === kc); })[0];
-    var nm = rarTint(el("b", "", d), d), need = chip(vi, kc, d);
-    if (stp) { if (stp.c) { need.appendChild(TY.iconNum("chip", fmtN(stp.c))); } if (stp.k) need.appendChild(TY.iconNum("cry", stp.k)); }
-    needTip(need, d, r, vi, kc, stp && stp.c, stp && stp.k);
-    rec.appendChild(row(nm, need));
-    if (cps.length || hI >= 0) {
-      var held;
-      if (hI >= 7) { var ke = TY.kyGet(d); if (ke < 0) { held = el("span", "ty-v", "Kyber"); held.style.cssText = "background:#2a2f3a;color:#e8ecf4;display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:6px;font-weight:700"; held.insertBefore(TY.kyOff(), held.firstChild); } else held = chip(7, ke, d); }
-      else held = chip(Math.max(0, hI), -1, d);
-      var items = [el("span", "", "You have"), held];
-      cps.forEach(function(c){ var lc = TY.loc(c.code, BP[d] && BP[d].indexOf(c) >= 0 ? "Blueprint at " : "Working at "); items.push(lc); });
-      if (!(INV[d] || []).length && !(BP[d] || []).length) items.push(el("span", "", "(bought, not placed yet)"));
-      rec.appendChild(row.apply(null, items));
-    } else {
-      var no = TY.notOwned(); no.style.height = "18px"; no.style.width = "auto"; rec.appendChild(row(no, "Not owned yet; acquire the blueprint."));
-    }
-    n.appendChild(rec);
+/* what stops the next rebirth, for the Path Guide bar at the top of the hub: every droid of the Next line, with what the Next card shows */
+function laterData(d, r, vi, F, skip, hideCov){
+  var steps = upSteps(d, heldIdx(d)), sm = {}, seen = {}, L = [];
+  steps.forEach(function(s){ sm[s.r + ":" + s.v] = s; });
+  steps.forEach(function(s){ if (s.r === r && !(skip && s.v === vi && (vi !== 7 || s.kc === skip.kc))) { L.push({r: s.r, v: s.v, s: s, kc: s.kc}); seen[s.r + ":" + s.v + ":" + s.kc] = 1; } });
+  (F[d] || []).forEach(function(x){ var k = x.r + ":" + x.v; if (x.r > r && !seen[k + ":" + x.kc]) { L.push({r: x.r, v: x.v, s: sm[k], kc: x.kc}); seen[k + ":" + x.kc] = 1; } });
+  if (hideCov) L = L.filter(function(it){ return !covered(d, it.v, it.kc); });
+  L.sort(function(a, b){ return a.r - b.r || a.v - b.v; });
+  return L.map(function(it){ return {r: it.r, v: it.v, kc: it.kc === undefined ? -1 : it.kc, cov: covered(d, it.v, it.kc), c: it.s && it.s.c || 0, k: it.s && it.s.k || 0}; });
+}
+function nextReq(F){
+  if (st.rb >= 50) return null;
+  var r = st.rb + 1, list = reqs(r), ckey = st.path + ":" + r, hasCr = !!D.credits[r]; st.cred = st.cred || {}; F = F || {};
+  var items = list.map(function(q){
+    var d = q[0], vi = q[1], kc = q[2] === undefined ? -1 : q[2], ok = covered(d, vi, q[2]), hI = heldIdx(d), o = {d: d, v: vi, kc: kc, ok: ok};
+    o.h = hI; o.hp = have(d) === undefined ? -1 : have(d); o.ke = Math.max(hI, o.hp) >= 7 ? TY.kyGet(d) : -1; o.own = st.owned[d] === undefined ? -1 : st.owned[d]; o.fv = floorVars(d);
+    o.locs = (INV[d] || []).map(function(c){ return {code: c.code, v: c.v, bp: 0}; }).concat((BP[d] || []).map(function(c){ return {code: c.code, v: c.v, bp: 1}; }));
+    var stp = upSteps(d, hI).filter(function(s2){ return s2.r === r && s2.v === vi && (vi !== 7 || s2.kc === kc); })[0]; if (stp) { o.c = stp.c || 0; o.k = stp.k || 0; }
+    o.lt = laterData(d, r, vi, F, null, ok);
+    o.cv = hI >= 0 ? coverList(d, r, vi, kc, F).filter(function(x){ return covered(d, x.v, x.kc); }).map(function(x){ return x.r; }) : [];
+    return o;
   });
-  if (hasCr) {
-    n.appendChild(head("Credits"));
-    var cr = el("div", "rec"), amt = el("b", "", String(D.credits[r])), st2 = el("span", "", crOn ? "✓ marked as ready" : "not marked yet"); st2.style.color = crOn ? "#58e096" : "#ffdf82";
-    cr.appendChild(row(TY.iconNum("cr", String(D.credits[r])), st2));
-    n.appendChild(cr);
-    n.appendChild(el("div", "rule", crOn ? "The credits pill is green. Tap it again to undo." : "When you have the credits, tap the credits pill next to Next so it turns green. Once the droids are ready too, this button changes to Ready for Rebirth."));
-  }
-  return n;
+  var crOn = !!st.cred[ckey];
+  return {path: st.path, r: r, cr: hasCr ? D.credits[r] : 0, crOn: crOn, items: items, ready: items.every(function(x){ return x.ok; }) && (!hasCr || crOn)};
+}
+function missTip(r, list, hasCr, crOn){
+  var items = list.filter(function(q){ return !covered(q[0], q[1], q[2]); }).map(function(q){
+    var d = q[0], vi = q[1], kc = q[2], hI = heldIdx(d), stp = upSteps(d, hI).filter(function(s){ return s.r === r && s.v === vi && (vi !== 7 || s.kc === kc); })[0];
+    return {d: d, rar: info(d)[1], v: vi, kc: kc === undefined ? -1 : kc, c: stp && stp.c || 0, k: stp && stp.k || 0, iconic: isIc(d), h: hI, ke: hI >= 7 ? TY.kyGet(d) : -1,
+      locs: (INV[d] || []).map(function(c){ return {code: c.code, v: c.v, bp: 0}; }).concat((BP[d] || []).map(function(c){ return {code: c.code, v: c.v, bp: 1}; })),
+      tip: function(el){ needTip(el, d, r, vi, kc, stp && stp.c, stp && stp.k); }};
+  });
+  return TY.missCard({r: r, items: items, cr: hasCr ? D.credits[r] : 0, crOn: crOn});   /* the same card as the hub's Path Guide bar */
+}
+/* My Droids cards are one line (so more of them fit): name, flask, what you have, then location, lock / upgrade, fusion flask, sell, and last the class and rarity */
+function oneLine(r, r1, r2, rmx){
+  var cm = r1.querySelector(".cm"); while (r2.firstChild) r1.insertBefore(r2.firstChild, cm);
+  if (rmx) { rmx.parentNode && rmx.parentNode.removeChild(rmx); r1.appendChild(rmx); }
+  r.classList.add("one"); r.appendChild(r1);
 }
 function card(d, vi, r, F, kc){
   var inf = info(d), ok = covered(d, vi, kc);
   var b = el("button", "card " + inf[1] + (ok ? " ok" : "")); b.title = d;
   var need = badge(vi, d, kc); need.classList.add("big");
   var stp = upSteps(d, heldIdx(d)).filter(function(s){ return s.r === r && s.v === vi && (vi !== 7 || s.kc === kc); })[0];
-  if (stp) { need.__stp = 1; if (stp.c) { need.appendChild(TY.iconNum("chip", fmtN(stp.c))); } if (stp.k) { need.appendChild(TY.iconNum("cry", stp.k)); } }
+  /* line 1 is static: only the variant this rebirth requires. The upgrade (arrow and cost) is on line 2, with the later steps, like the Future cards */
   needTip(need, d, r, vi, kc, stp && stp.c, stp && stp.k);
   b.appendChild(twoLine(d, vi, r, F, kc, need, true));
   var vh = viaHint(d, ok); if (vh) b.appendChild(vh);
@@ -843,8 +847,8 @@ function render(){
   var sb = $("sell"); sb.innerHTML = ""; sb.hidden = !sell.length;
   function doSell(x){
     var d = x.d, cp = x.cp;
-    if (cp.code) { var prev = clearBase(cp.code); render(); note("Sold " + d + " from " + cp.code + ".", function(){ restoreBase(cp.code, prev); }); }
-    else { var v = cp.v; delete st.owned[d]; save(); render(); note("Sold " + d + ".", function(){ st.owned[d] = v; }); }
+    if (cp.code) { var prev = clearBase(cp.code); render(); note("Sold " + d + " from " + cp.code + ". The Undo button at the top lists it."); }
+    else { var v = cp.v; delete st.owned[d]; save(); render(); note("Sold " + d + ". The Undo button at the top lists it."); }
   }
   if (sell.length) {
     sb.appendChild(el("b", "", "💰 Safe to sell"));
@@ -864,7 +868,7 @@ function render(){
     function stepFor(rb, v){ return stps.filter(function(q){ return q.r === rb && q.v === v; })[0]; }
     x.copies.forEach(function(cp, ci){
       cardN++;
-      var r = el("div", "or"), r1 = el("div", "or1"), r2 = el("div", "or2"), r3 = el("div", "or3"), v0 = cp.v;
+      var r = el("div", "or " + rar), r1 = el("div", "or1"), r2 = el("div", "or2"), r3 = el("div", "or3"), v0 = cp.v;
       function mic(sym, num, title, cls, mid){ var m = el("span", "mic " + (cls || "")); m.title = title; if (num !== null) { m.appendChild(TY.badgeIc(cls === "up" ? "up" : "lock", num, {size: 18, title: title})); } else if (sym) m.appendChild(document.createTextNode(sym)); (mid || []).forEach(function(n){ m.appendChild(n); }); return m; }
       /* line 1: name, red flask, variant at the right */
       var nmE = nameEl(x.d, true); nmE.className += " " + rar; r1.appendChild(nmE);
@@ -903,7 +907,7 @@ function render(){
       if (sx) { var sb2 = el("button", "sellic", "💰"); sb2.title = (sx.extra ? "Extra copy: safe to sell" : "Safe to sell: no later rebirth needs it") + "\nTap after you sell it" + (cp.code ? " (" + TY.locName(cp.code) + ")" : ""); sb2.setAttribute("aria-label", "Sold " + x.d); sb2.onclick = function(e){ e.stopPropagation(); doSell(sx); }; r2.appendChild(sb2); }
       /* line 3: the extras */
       if (cp.manual) { var rm = el("button", "rmx", "✕"); rm.title = "Remove this droid from My Droids\n(added by hand, not placed on the Base Map)"; rm.setAttribute("aria-label", "Remove " + x.d); rm.onclick = function(){ setOwn(x.d, null); }; r.appendChild(rm); }
-      r.appendChild(r1); r.appendChild(r2);
+      oneLine(r, r1, r2, r.querySelector(".rmx"));
       oc.push({el: r, d: x.d, v: v0, n: x.iconic ? 999 : (ci === 0 && x.s && x.s.k ? x.s.r : 999)});
     });
   });
@@ -924,7 +928,7 @@ function render(){
         var gfb = TY.flask(d, "g", {set: !!(FS.star[d] && FS.star[d].state === "set")}); if (gfb) r2.appendChild(gfb);
         var rmb = el("button", "rmx", "✕"); rmb.title = "Remove this purchase from My Droids\n(also clears it in the Sandcrawler)"; rmb.setAttribute("aria-label", "Remove " + d);
         rmb.onclick = function(){ var a = floorVars(d); a.splice(a.indexOf(v), 1); setSandBought(d, a); render(); };
-        r.appendChild(r1); r.appendChild(r2); r.appendChild(rmb); oc.push({el: r, d: d, v: v, n: 999});
+        oneLine(r, r1, r2, rmb); oc.push({el: r, d: d, v: v, n: 999});
       });
     });
   } catch (e) {}
@@ -949,7 +953,7 @@ function render(){
     var ba = el("button", any ? "" : "on", "All"); ba.title = "Show every droid"; ba.onclick = function(){ OFILT = {cls: [], rar: [], var: []}; OOPEN = null; saveOF(); render(); }; vs.appendChild(ba);
     [["Class","cls","Pick which classes to show"],["Rarity","rar","Pick which rarities to show"],["Variant","var","Pick which variants to show"]].forEach(function(c){
       var n = OFILT[c[1]].length, b = el("button", (OOPEN === c[1] ? "on" : "") + (n ? " has" : ""), c[0] + (n ? " (" + n + ")" : "")); b.title = c[2];
-      b.onclick = function(){ OOPEN = OOPEN === c[1] ? null : c[1]; render(); }; vs.appendChild(b);
+      b.onclick = function(){ OOPEN = OOPEN === c[1] ? null : c[1]; render(); }; vs.appendChild(b); if (OOPEN === c[1]) OPB = b;
     });
     var fp = $("ofilt"); fp.innerHTML = ""; fp.hidden = !OOPEN;
     if (!OOPEN) return;
@@ -957,14 +961,17 @@ function render(){
     if (OOPEN === "cls") { var seen = {}; Object.keys(D.info).forEach(function(k){ seen[D.info[k][0]] = 1; }); opts = Object.keys(seen).filter(Boolean).sort().map(function(k){ return [k, k, "c " + k]; }); }
     else if (OOPEN === "rar") opts = RARO.map(function(k){ return [k, k, "r " + k]; });
     else opts = VARIANTS.map(function(k, i){ return [i, k, ""]; });
-    fp.appendChild(el("span", "mute", "Show only:"));
+    fp.appendChild(el("span", "mute", "View Selected:"));
     opts.forEach(function(o){
       var arr = OFILT[OOPEN], on = arr.indexOf(o[0]) >= 0, b = el("button", on ? "on" : "");
-      b.appendChild(o[2] ? el("span", o[2], o[1]) : document.createTextNode(o[1])); b.title = (on ? "Tap to stop filtering by " : "Tap to show only ") + o[1] + " (pick as many as you like)";
+      if (OOPEN === "cls") b.appendChild(el("span", o[2], o[1])); else b.appendChild(document.createTextNode(o[1]));
+      if (OOPEN !== "cls") tabColor(b, OOPEN === "var" ? o[0] : -1, OOPEN === "rar" ? o[1] : "", on);   /* the same colors as the pills */
+      b.title = (on ? "Tap to stop filtering by " : "Tap to show only ") + o[1] + " (pick as many as you like)";
       b.onclick = function(){ var k = arr.indexOf(o[0]); if (k >= 0) arr.splice(k, 1); else arr.push(o[0]); saveOF(); render(); };
       fp.appendChild(b);
     });
     var cl = el("button", "", "Clear"); cl.title = "Clear this filter"; cl.onclick = function(){ OFILT[OOPEN].length = 0; saveOF(); render(); }; fp.appendChild(cl);
+    placeOF();
   })();
   Array.prototype.forEach.call($("osegs").children, function(b){ b.className = b.getAttribute("data-k") === SK ? "on" : ""; });
   $("osum").textContent = "My Droids (" + (shownN < cardN ? shownN + " of " + cardN : cardN) + ")";
@@ -976,7 +983,7 @@ function render(){
     var sr = el("button", "go", srArm ? "Tap again to confirm: clears every droid that isn’t Iconic" : "Super Rebirth → Path " + nextPath);
     sr.onclick = function(){
       if (!srArm) { srArm = true; render(); return; }
-      srArm = false;
+      srArm = false; TY.hist.label("Super Rebirth (started Path " + nextPath + ")");
       writeBase(function(sl){ Object.keys(sl).forEach(function(c){ var s = sl[c]; if (s && s.d && info(s.d)[1] !== "Iconic") delete sl[c]; }); });
       Object.keys(st.owned).forEach(function(d){ if (info(d)[1] !== "Iconic") delete st.owned[d]; });
       TY.kyClear(); st.path = nextPath; st.rb = 0; st.cred = {}; pick = null; save(); render(); note("Super Rebirth done. Only Iconic droids were kept.", null);
@@ -1013,7 +1020,7 @@ function render(){
     var rw = el("div", "rw" + (k <= st.rb ? " past" : "")); rw.appendChild(row); ROWS.push({k: k, el: rw});
   })(k);
   renderSearch(); applyView(); novaDraw(); placePk();
-  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, kcolors:TY.colors(), sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near, reserved:FS.reserved, own:FS.own}, need:stationNeeds(F), costs:costTotals()})); } catch (e) {}
+  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, kcolors:TY.colors(), nextreq:nextReq(F), sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near, reserved:FS.reserved, own:FS.own}, need:stationNeeds(F), costs:costTotals()})); } catch (e) {}
 }
 
 var pq = "", srArm = false;
@@ -1061,15 +1068,13 @@ $("up").addEventListener("click", function(){ st.rb = Math.min(50, st.rb + 1); p
 allNames().sort().forEach(function(n){ var o = el("option"); o.value = n; $("pdl").appendChild(o); });
 $("psq").addEventListener("input", function(){ pq = this.value; renderSearch(); });
 $("psc").addEventListener("click", function(){ $("psq").value = ""; pq = ""; renderSearch(); $("psq").focus(); });
-var pT = null, pUndo = null;
-function pIdle(){ pT = null; pUndo = null; var b = $("preset"); b.className = ""; b.textContent = "↺ Reset"; }
+var pT = null;
+function pIdle(){ pT = null; var b = $("preset"); b.className = ""; b.textContent = "\u21BA Reset"; }
 $("preset").addEventListener("click", function(){
   var b = this;
-  if (pUndo) { st.path = pUndo.path; st.rb = pUndo.rb; st.owned = pUndo.owned; clearTimeout(pT); pIdle(); save(); render(); return; }
   if (!pT) { b.className = "arm"; b.textContent = "Tap again: back to Path 1, rebirth 0"; pT = setTimeout(pIdle, 5000); return; }
-  clearTimeout(pT); pUndo = {path:st.path, rb:st.rb, owned:JSON.parse(JSON.stringify(st.owned))};
+  clearTimeout(pT); pIdle(); TY.hist.label("Reset the Path Guide (back to Path 1, rebirth 0)");
   TY.kyClear(); st.path = "1"; st.rb = 0; st.owned = {}; st.cred = {}; pick = null; srArm = false; save(); render();
-  b.className = "undo"; b.textContent = "↶ Undo reset"; pT = setTimeout(pIdle, 12000);
 });
 window.addEventListener("storage", function(e){ if (e.key === BASE_KEY || e.key === "sandcrawler.v1" || e.key === TY.KY_KEY || e.key === TY.TRACK_KEY) render(); else if (e.key === KEY || e.key === GKEY) { pick = null; syncState(); render(); } });
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) render(); });
@@ -1092,6 +1097,25 @@ window.addEventListener("message", function(ev){
 });
 /* ---- view options: columns and row density (own key, so game resets never touch it) ---- */
 var OFILT = {cls: [], rar: [], var: []}, OOPEN = null; try { var of0 = JSON.parse(localStorage.getItem("pathGuide.ofilt.v1")); if (of0) ["cls","rar","var"].forEach(function(k){ if (Array.isArray(of0[k])) OFILT[k] = of0[k]; }); } catch (e) {}
+var OPB = null;
+var VACC = ["#8da2d0", "#f0b429", "#4dd8f0", "#ffd84a", "#aab4c0", "#6d7cff", "#c77dff", "#e8f4ff"];   /* a variant's tab edge and text: the color of its pill */
+function tabColor(b, vi, rar, on){
+  var acc, bg, fg;
+  if (rar) { acc = bg = TY.rarColor(rar); fg = "#10131c"; } else { var p = TY.VPAL[vi] || TY.VPAL[0]; acc = VACC[vi] || VACC[0]; bg = p[0]; fg = p[1]; }
+  b.style.color = acc; b.style.opacity = on ? "1" : ".8"; b.style.boxShadow = "none";
+  if (on) { b.style.background = bg; b.style.color = fg; b.style.fontWeight = "700"; b.style.borderColor = acc; }
+  else if (bg.indexOf("gradient") >= 0) { b.style.border = "1px solid transparent"; b.style.background = "linear-gradient(#0f1626,#0f1626) padding-box, " + bg + " border-box"; }
+  else b.style.borderColor = acc;
+}
+/* the options open right under the button that was pressed (Class, Rarity or Variant), as far left as still fits */
+function placeOF(){   /* the first option sits right under the pressed button, and "View Selected:" right beside it on the left */
+  var fp = $("ofilt"); if (!fp || fp.hidden || !OPB || !OPB.isConnected || fp.children.length < 2) return;
+  var lab = fp.children[0], c0 = fp.children[1]; lab.style.marginLeft = "0"; fp.style.flexWrap = "nowrap";
+  var need = fp.lastElementChild.getBoundingClientRect().right - lab.getBoundingClientRect().left; fp.style.flexWrap = "";
+  var fl = fp.getBoundingClientRect(), want = OPB.getBoundingClientRect().left - lab.getBoundingClientRect().left - lab.getBoundingClientRect().width - 5, room = fl.right - lab.getBoundingClientRect().left - need - 2;
+  lab.style.marginLeft = Math.max(0, Math.min(want, room)) + "px";
+}
+window.addEventListener("resize", placeOF);
 function saveOF(){ try { localStorage.setItem("pathGuide.ofilt.v1", JSON.stringify(OFILT)); } catch (e) {} }
 var OSORT = "az"; try { var os0 = localStorage.getItem("pathGuide.osort.v1"); if (["az","cls","rar","var"].indexOf(os0) >= 0) OSORT = os0; } catch (e) {}
 var VKEY = "pathGuide.view.v1", VIEW = {cols:1, dens:"n", fit:true, p:12, from:0, follow:true}, ROWS = [], CAPV = 10;
@@ -1132,7 +1156,7 @@ function applyView(){
   document.body.classList.toggle("dc", VIEW.dens === "c");
   var nar = narrowScr(), n = nar ? 1 : viewCols(), has = ROWS.length > 0, first = has ? ROWS[0].k : 0, last = has ? ROWS[ROWS.length - 1].k : 0;
   var from = curFrom();
-  $("vbar").hidden = !has || nar; $("vwin").hidden = nar; $("vpw").hidden = nar; $("prul").hidden = nar || !has;
+  $("vbar").hidden = !has || nar; $("futl").hidden = $("vbar").hidden; $("vwin").hidden = nar; $("vpw").hidden = nar; $("prul").hidden = nar || !has;
   var P = ROWS.length;
   if (!nar && has) P = VIEW.fit ? fitP(n, from) : VIEW.p;
   CAPV = P; var win = arrange(P, n, from);

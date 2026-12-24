@@ -60,7 +60,8 @@ One page that holds every tool as a tab.
 | `tycoon.theme.v1` | `{pop, custom, size}`: pop-up frame color, your own color code and map window size |
 | `tycoon.fusionplan.v1` / `tycoon.fusionready.v1` / `tycoon.fusiontrack.v1` | Fusion Plan view, the ready recipes shared with the hub, and the recipes you track |
 | `tycoon.derived.v1` | Totals shared between pages (sell, fusion, needs, costs) |
-| `droidHub.v1` | Open tabs, tab order and collapsed notices |
+| `droidHub.v1` | Open tabs, tab order, collapsed notices and the Path Guide notification view (`nws`, `nr`, `rbv`, `rbl`, `fx`, `ns`, `nw`) |
+| `tycoon.history.v1` | The last 30 changes behind the Undo button |
 
 Layout and view settings are per device and per browser, so the tablet and the PC can differ.
 
@@ -83,6 +84,15 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Shared (`js/ty_shared.js`):** `TY.flask(d, kind, extra)` ("r" red, "g" yellow), `ownRecipe`, `pathUsed`, `notOwned(d, o)` (Jawa icon), `acquirePick`/`addBought` (the one *Acquired X; select variant* pop-up, overlay `#ty-acq`), `upBubble`, `needTip/needCard`, `kyGet/kySet/kyStyle`. `TY.attachTip` adds the class `on` to its anchor while the hover card is open, so a control must not use `on` for its own state (the Track slider uses `tk`). A hover card can be wider with a `.tip-wide` child.
 - **Perks:** `scripts/build_perks.py` and `.github/workflows/build-perks.yml` build `data/perks_data.js` (`window.PERKS_DATA`) from `csv-imports/droid_perks-*.csv`.
 - **Preview inliner:** the preview build inlines each page and script as a literal; keep the `<script src>` lines in that exact form.
+
+## Set 14 additions
+
+- **Global Undo (`TY.hist` in `js/ty_shared.js`):** wraps `Storage.prototype.setItem/removeItem` for `pathGuide.v1`, `baseMap.v2`, `sandcrawler.v1`, `tycoon.game.v1`, `tycoon.kyber.v1` (and `cantinaTraders.v1` only while a label is active). Each write is diffed into events (`rm`, `pl`, `mv`, `own+/-`, `ownv`, `buy+/-`, `rb`, `path`, `cr`, `ky`) with ops `{k, p, b, a}`; entries `{id, t, ev, ops, l?}` go to `tycoon.history.v1` (cap 30; writes within 700 ms with the same label merge). `TY.hist.label(text)` names the next 1.5 s of writes (Reset game, resets, Super Rebirth, "Fused X"). API: `list/label/on/status/conflicts/apply(entry, force)/clear`. `apply` restores only that entry's ops, and bumps `sandcrawler.v1` `seen/seenV` first so a restored droid does not use up a purchase. The hub panel is `#hpanel`; the old per-page undo code was removed.
+- **`TY.missCard(o)`:** the shared Missing Requirements hover card (Path Guide Next card and the hub pill).
+- **Hub Path Guide notification:** `rbBuild`, `rbDroid` (mini cards), `heldPill`/`hubCap`/`nameB` (shared with Safe to Sell and Assign to Station), `rbTail` (chips and Kyber at the end of the line, sized to the cards), `RBV_PARTS` / `RBL_DEF` (parts and layout; `rbOn`), `pgDialog` (options with demo samples). `pages/path.html` publishes `nextreq` in `tycoon.derived.v1`: `{d,v,kc,ok,h,hp,ke,own,fv,locs,c,k,lt,cv}`.
+- **Rules:** a droid bought at the Sandcrawler is not "covered" until crafted and placed (`covered()`/`have()` use placed and owned; `heldIdx()` also counts bought).
+- **Path Guide My Droids:** `oneLine(r, r1, r2, rmx)` moves line 2 into line 1 (`.or.one`); the card carries the rarity class for the `--rc` left edge.
+- **Notification look:** the first icon of each `.nb .tx` is boxed to 26 px (`.i22`, `.i22img`, `.fl22`, `.ty-loc`), labels share one size; `#ty-tip` z-index 9100.
 
 ## Data pipeline
 

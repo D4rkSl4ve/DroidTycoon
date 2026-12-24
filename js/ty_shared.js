@@ -39,7 +39,7 @@ var css = ".ty-fl{display:inline-flex;align-items:center;justify-content:center;
 ".ty-fl svg{width:14px;height:14px;display:block}.ty-fl img{width:16px;height:16px;aspect-ratio:1;display:block}.ty-fl.on{outline:2px solid var(--b)}" +
 ".ty-fl.ty-g{--b:#1f7a63;--g:#0b2822}.ty-fl.ty-r{--b:#a8333f;--g:#2a1015}.ty-loc{display:inline-flex;align-items:center;gap:2px;cursor:help}.ty-loc svg{width:11px;height:11px;flex:none}.ty-fl.ty-k{--b:#6d4fc2;--g:#1d1236;font-size:12px;line-height:1;cursor:help}.ty-fl.ty-k svg{width:18px;height:18px}.ty-fl.ty-koff{--b:#a8333f;--g:#1a0709}.ty-off{display:inline-flex;align-items:center;gap:3px;padding:0 6px;border:1.5px solid #a8333f;border-radius:5px;background:#1a0709;color:#ff6b6b;font-weight:800;letter-spacing:.04em;font-size:.62rem;line-height:1.5;white-space:nowrap}.ty-off{padding:2px 4px}.ty-off svg{width:15px;height:15px}.ty-kn{display:inline-flex;align-items:center;gap:6px;height:26px;box-sizing:border-box;padding:0 7px 0 3px;border-radius:6px;border:1.5px solid;font-weight:800;font-size:.8rem;line-height:1;white-space:nowrap;cursor:help;vertical-align:middle}.ty-kn .d{display:inline-flex;align-items:center;gap:4px;height:19px;padding:0 4px;font-size:.9rem;border-radius:4px;background:#1a0709;border:1px solid #a8333f;color:#fff;font-weight:700}.ty-kn svg{width:16px;height:16px}.ty-kn img{width:auto;height:14px}.ty-kn .ty-in{margin:0}.ty-kn.big{height:28px;font-size:.9rem}" +
 ".ty-fl .ty-n{position:absolute;top:-6px;right:-5px;font-size:9px;font-weight:700;background:#0b0f18;border:1px solid #3ddc97;color:#3ddc97;border-radius:6px;padding:0 3px;line-height:1.3}" +
-"#ty-tip{position:fixed;z-index:60;background:#0a1020;border:1px solid var(--tb,#1f7a63);border-radius:8px;padding:8px 11px;line-height:1.6;max-width:380px;font-size:12px;color:#e8eef8;box-shadow:0 10px 28px #000b}" +
+"#ty-tip{position:fixed;z-index:9100;background:#0a1020;border:1px solid var(--tb,#1f7a63);border-radius:8px;padding:8px 11px;line-height:1.6;max-width:380px;font-size:12px;color:#e8eef8;box-shadow:0 10px 28px #000b}" +
 "#ty-tip:has(.tip-wide){max-width:min(580px,calc(100vw - 12px))}" +
 "#ty-tip[hidden]{display:none}#ty-tip h4{margin:0 0 2px;font-size:13px}#ty-tip .sub{color:#8b9ab5;margin-bottom:3px}" +
 "#ty-tip .rec{margin-top:5px;padding-top:5px;border-top:1px solid #16314a}#ty-tip .rec:first-of-type{border-top:0;margin-top:2px;padding-top:0}" +
@@ -56,6 +56,7 @@ var css = ".ty-fl{display:inline-flex;align-items:center;justify-content:center;
 ".ty-sp{display:inline-flex;align-items:center;gap:4px;padding:1px 6px 1px 3px;border-radius:999px;font-size:.72rem;font-weight:800;line-height:1.3;border:1px solid rgba(0,0,0,.35);vertical-align:middle}" +
 "#ty-tip .ty-vp{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.72rem;font-weight:800;line-height:1.3;border:1px solid rgba(0,0,0,.35)}" +
 ".ty-in{display:inline-flex!important;align-items:center;gap:3px;height:19px;box-sizing:border-box;padding:0 5px 0 3px;border:1.5px solid var(--bc,#00fc70);border-radius:6px;background:#0b1220;color:var(--bc,#00fc70);font-weight:800;font-size:.74rem;line-height:1;vertical-align:middle;white-space:nowrap;font-family:Inter,system-ui,sans-serif;margin:0 1px}.ty-in img{height:14px;width:auto;aspect-ratio:1;display:block}.ty-in.cry img{aspect-ratio:71/128}.ty-in b{display:inline!important;font-weight:800}.ty-in.rb img{width:14px}.ty-in .g{display:inline-flex;align-items:center;font-size:12px;line-height:1}.ty-in.gl{gap:3px;padding:0 5px 0 3px}"+
+".ty-cft{width:auto;height:15px;display:block;pointer-events:none;object-fit:contain}"+
 ".ty-loc{line-height:1;height:20px;box-sizing:border-box;padding:0 6px 0 4px;gap:3px;border:1.5px solid #6f7a93;border-radius:6px;background:#1a2133;color:#d3dae8;font-size:.76rem;font-weight:700}.ty-loc svg{width:13px;height:13px}.ty-loc.ty-no{border-style:dashed;border-color:#b8c2d8;padding:0 5px;background:#0b1220}";
 function injectCss(){ if (document.getElementById("ty-css")) return; var s = mk("style"); s.id = "ty-css"; s.textContent = css; (document.head || document.documentElement).appendChild(s); }
 injectCss();
@@ -124,7 +125,7 @@ var PINOFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22.5s7.2-
 TY.notOwned = function(d, o){
   var i = mk("img", "ty-own"); i.src = (TY.imgBase || "../images/") + "jawa_blueprint_offer-128.png"; i.alt = "Not owned yet"; i.title = "Not owned yet; acquire the blueprint.";
   if (d) { o = o || {}; i.style.cursor = "pointer"; i.setAttribute("role", "button"); i.tabIndex = 0;
-    i.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); if (TY.tipHide) TY.tipHide(); TY.acquirePick(d, i, {sug: o.sug === undefined ? 0 : o.sug, done: o.done}); });
+    i.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); var rc = null; try { rc = i.getBoundingClientRect(); } catch (x) {}   /* measured BEFORE a hover card around it closes, so the window opens next to the icon */ if (TY.tipHide) TY.tipHide(); TY.acquirePick(d, i, {sug: o.sug === undefined ? 0 : o.sug, done: o.done, rect: rc, path: o.path}); });
     i.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); i.click(); } }); }
   return i; };
 /* floor blueprints: the game keeps only so many bought blueprints on the floor (first in, first to vanish). Every blueprint without a station counts. */
@@ -155,6 +156,20 @@ var RRI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.07 8.75A9.5 9
 TY.classColor = function(c){ return ({Worker:"#4cd07d", Battle:"#ff5a5a", Astromech:"#a46bff", Protocol:"#c9a227"})[c] || "#e8eef8"; };
 TY.kyPlus = function(i){ return TY.kyName(i) + (i < TY.colors().length - 1 ? "+" : ""); };
 TY.kyTag = function(i, plus, reroll){ var c = TY.kyStyle(i), b = mk("span", "ty-kb" + (reroll ? " ty-rr" : "")); b.style.background = c[0]; b.style.color = c[1]; if (reroll) { var ri = mk("em"); ri.innerHTML = RRI; b.appendChild(ri); } else b.appendChild(mk("i")); b.appendChild(document.createTextNode((plus ? TY.kyPlus(i) : TY.kyName(i)))); return b; };
+/* the purchase icon: bought at the Sandcrawler, waiting to be crafted and placed. One icon and one hover everywhere; o = {vars:[variant indexes], iconic, act(anchor), extra() -> node} */
+TY.craftIco = function(d, o){
+  o = o || {}; var g = mk("img", "ty-cft"), i = mk("span", "ty-in ty-cfb"); i.style.setProperty("--bc", "#f0a02b"); i.style.padding = "0 3px"; i.style.cursor = "help"; g.src = (TY.imgBase || "../images/") + "sandcrawler_blueprint2-128.png"; g.alt = "Bought at the Sandcrawler, waiting to be crafted and placed"; i.appendChild(g);   /* in a bubble, like the upgrade arrow, so it reads on any colored pill */
+  TY.attachTip(i, function(){
+    var VN = TY.vnames(), vs = o.vars || (TY.holdings().bought[d] || []), w = mk("div");
+    w.appendChild(mk("b", "", "Bought at the Sandcrawler: " + vs.map(function(v){ return o.iconic && v === 0 ? "Iconic" : VN[v]; }).join(", ")));
+    var m = mk("div", "", "Waiting to be crafted and placed."); m.style.opacity = ".75"; w.appendChild(m);
+    if (o.act) { var tp = mk("div", "", "Tap to pick its station on the Base Map."); tp.style.opacity = ".75"; w.appendChild(tp); }
+    var x = o.extra && o.extra(); if (x) w.appendChild(x);
+    return w;
+  }, "#f0a02b");
+  if (o.act) { i.style.cursor = "pointer"; i.addEventListener("click", function(e){ e.stopPropagation(); TY.tipHide(); o.act(i); }); }
+  return i;
+};
 TY.flask = function(d, kind, extra){
   var has = kind === "r" ? !!TY.madeBy(d) : (extra && extra.info ? TY.usedIn(d) : TY.pathUsed(d)).length > 0; if (!has) return null;
   var b = mk("span", "ty-fl ty-" + kind); b.setAttribute("role", "button"); b.tabIndex = 0;
@@ -416,8 +431,9 @@ function tipMute(anchor){ tipUnmute(); for (var e = anchor; e && e.nodeType === 
 TY.tipMute = tipMute; TY.tipUnmute = tipUnmute;
 TY.tipShow = function(anchor, node, color){
   tipMute(anchor);
+  var r = anchor.getBoundingClientRect();   /* measured first: when the anchor is inside the card being replaced, clearing the card would take its position away */
   var c = hostCtx = ctx(), tp = tipEl(c); tp.innerHTML = ""; tp.appendChild(c.doc.adoptNode ? c.doc.adoptNode(node) : node); tp.style.setProperty("--tb", color || "#1f7a63"); tp.hidden = false;
-  var r = anchor.getBoundingClientRect(), f = c.fr ? c.fr.getBoundingClientRect() : {left:0, top:0};
+  var f = c.fr ? c.fr.getBoundingClientRect() : {left:0, top:0};
   var ax = r.left + f.left, ay = r.top + f.top, aw = r.width, ah = r.height, w = tp.offsetWidth, h = tp.offsetHeight, vw = c.win.innerWidth, vh = c.win.innerHeight, x, y;
   function fits(px, py){ return px >= 4 && py >= 4 && px + w <= vw - 4 && py + h <= vh - 4; }
   /* try below, above, to the right, to the left; never on top of the flask */
@@ -426,9 +442,17 @@ TY.tipShow = function(anchor, node, color){
   if (!got) got = [Math.min(Math.max(4, ax), Math.max(4, vw - w - 4)), Math.max(4, ay - h - 6)];
   tp.style.left = got[0] + "px"; tp.style.top = got[1] + "px"; tipFor = anchor; if (!anchor.classList.contains("ty-nv-i")) anchor.classList.add("on");
 };
-TY.attachTip = function(btn, build, color, hoverOnly){
-  btn.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") TY.tipShow(btn, build(), color); });
-  btn.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse") TY.tipHide(); });
+/* sticky (5th argument): the card has things to tap in it (a Jawa icon, a link), so with a mouse it stays open while the pointer travels from the icon into the card, and closes when the pointer leaves the card */
+var stickyT = 0;   /* one timer for all sticky icons, because they all share the one card */
+TY.attachTip = function(btn, build, color, hoverOnly, sticky){
+  btn.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") { clearTimeout(stickyT); TY.tipShow(btn, build(), color);
+    var tp = (hostCtx || ctx()).doc.getElementById("ty-tip");
+    if (sticky && tp && !tp._sticky) { tp._sticky = 1;
+      tp.addEventListener("pointerenter", function(){ clearTimeout(stickyT); });
+      tp.addEventListener("pointerleave", function(ev){ if (ev.pointerType === "mouse" && tp._stickyOn) TY.tipHide(); }); }
+    if (tp) tp._stickyOn = sticky ? 1 : 0; } });
+  btn.addEventListener("pointerleave", function(e){ if (e.pointerType !== "mouse") return;
+    if (sticky) { clearTimeout(stickyT); stickyT = setTimeout(function(){ if (tipFor === btn) TY.tipHide(); }, 350); } else TY.tipHide(); });
   if (hoverOnly) return; /* hover only: a tap still does what the thing itself does (open a card, mark a blueprint) */
   btn.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); if (tipFor === btn) TY.tipHide(); else { TY.tipHide(); TY.tipShow(btn, build(), color); } });
   btn.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); btn.click(); } });
@@ -453,10 +477,65 @@ TY.hold = function(selector){
       iv = setInterval(function(){ if (!btn || btn.disabled || !btn.isConnected) { stop(); return; } btn.click(); }, 125);
     }, 400);
   }, true);
-  ["pointerup", "pointercancel", "pointerleave", "blur"].forEach(function(t){ doc.addEventListener(t, function(e){ if (t === "pointerleave" && !match(e.target)) return; stop(); }, true); });
+  ["pointerup", "pointercancel", "pointerleave", "blur"].forEach(function(t){ doc.addEventListener(t, function(e){ if ((t === "pointerleave" || t === "blur") && !match(e.target)) return; stop();   /* only the held button leaving or blurring stops it (typing in a box next to it must not) */ }, true); });
   doc.addEventListener("click", function(e){ if (!e.isTrusted || !fired || !match(e.target)) return; fired = false; e.stopImmediatePropagation(); e.preventDefault(); }, true);
   doc.addEventListener("contextmenu", function(e){ if (match(e.target)) e.preventDefault(); });
   var st = doc.createElement("style"); st.textContent = selector + "{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}"; (doc.head || doc.documentElement).appendChild(st);
+};
+
+
+/* ---- one options dialog for every page: the same look (title, rows of label + controls, Done), next to the button that opened it ----
+   TY.optionsDialog({title, anchor, rows:[{label, hint, build:function(container){ ...; return syncFn; }}]}) -> {sync, close, isOpen}
+   TY.optStepper(container, get, set, lo, hi(), unit)  a - number + control: type a number, tap, or press and hold
+   TY.optChoices(container, [{label, title, sel(), pick()}])  a row of choice buttons (one is selected) */
+var optOpen = null;
+TY.optStepper = function(c, get, set, lo, hi, unit){
+  var doc = c.ownerDocument, m = doc.createElement("button"), p = doc.createElement("button"), i = doc.createElement("input");
+  m.type = p.type = "button"; m.className = p.className = "tyo-step"; m.textContent = "\u2212"; p.textContent = "+"; m.setAttribute("aria-label", "Less"); p.setAttribute("aria-label", "More"); i.type = "number"; i.min = String(lo);
+  function clamp(v){ return Math.max(lo, Math.min(hi(), v)); }
+  m.onclick = function(ev){ ev.stopPropagation(); set(clamp(get() - 1)); }; p.onclick = function(ev){ ev.stopPropagation(); set(clamp(get() + 1)); };
+  i.addEventListener("input", function(){ var v = parseInt(i.value, 10); if (v >= lo) set(clamp(v)); });
+  i.addEventListener("change", function(){ set(clamp(isNaN(parseInt(i.value, 10)) ? get() : parseInt(i.value, 10))); });
+  i.addEventListener("keydown", function(ev){ ev.stopPropagation(); if (ev.key === "Enter") i.blur(); });
+  c.appendChild(m); c.appendChild(i); c.appendChild(p); if (unit) { var u = doc.createElement("span"); u.textContent = " " + unit; c.appendChild(u); }
+  return function(){ i.max = String(hi()); if (doc.activeElement !== i) i.value = String(get()); };
+};
+TY.optChoices = function(c, list){
+  var doc = c.ownerDocument, bs = [];
+  list.forEach(function(o){ var b = doc.createElement("button"); b.type = "button"; b.className = "tyo-b"; b.textContent = o.label; if (o.title) b.title = o.title; b.onclick = function(ev){ ev.stopPropagation(); o.pick(); }; bs.push([b, o]); c.appendChild(b); });
+  return function(){ bs.forEach(function(x){ x[0].classList.toggle("sel", !!x[1].sel()); }); };
+};
+/* a slider switch for On/Off: get() -> bool, set(bool) */
+TY.optSwitch = function(c, get, set, label){
+  var doc = c.ownerDocument, b = doc.createElement("button"); b.type = "button"; b.className = "tyo-sw"; b.setAttribute("role", "switch"); if (label) b.setAttribute("aria-label", label);
+  b.onclick = function(ev){ ev.stopPropagation(); set(!get()); }; c.appendChild(b);
+  return function(){ var on = !!get(); b.setAttribute("aria-checked", on ? "true" : "false"); b.title = on ? "On: tap to turn off" : "Off: tap to turn on"; };
+};
+TY.optionsDialog = function(o){
+  var doc = document, win = window;
+  if (!doc.getElementById("ty-opt-css")) { var st = doc.createElement("style"); st.id = "ty-opt-css";
+    st.textContent = "#tyo{position:fixed;inset:0;z-index:9000;background:rgba(3,8,16,.4)}#tyo .tyo-box{position:absolute;width:min(94vw,520px);max-height:calc(100vh - 16px);overflow:auto;background:#0c1426;border:2px solid #2f6fb5;border-radius:12px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6);color:var(--ink,#e8eefc);font:16px/1.3 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#tyo .tyo-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:15.2px}#tyo .tyo-x{border:0;background:none;color:var(--mute,#8fa3c7);font-size:16px;cursor:pointer;padding:2px 6px}#tyo .tyo-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #1d2c4a}#tyo .tyo-l{font-size:13.6px;flex:1 1 0;min-width:0}#tyo .tyo-l .tyo-m{line-height:1.3;font-size:11.5px;margin-top:1px;color:var(--mute,#8fa3c7)}#tyo .tyo-c{display:flex;align-items:center;gap:6px;flex:0 0 auto;flex-wrap:nowrap;white-space:nowrap;justify-content:flex-end;font-size:13.1px}#tyo button{border:1px solid #2f4a78;background:#14233f;color:#9fd8ff;border-radius:999px;min-width:26px;min-height:26px;font-size:12.8px;cursor:pointer;padding:0 10px;font-family:inherit}#tyo button.sel{background:#2f6fb5;color:#fff;border-color:#7ec8ff}#tyo input{width:3.6em;text-align:center;border:1px solid #2f4a78;background:#0b1424;color:var(--ink,#e8eefc);border-radius:8px;font-size:13.6px;font-weight:700;padding:3px 2px;-moz-appearance:textfield}#tyo input::-webkit-outer-spin-button,#tyo input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}#tyo .tyo-f{display:flex;justify-content:flex-end;padding-top:8px;border-top:1px solid #1d2c4a}#tyo .tyo-done{background:#1f7a4a;color:#fff;border-color:#4cd07d;padding:0 18px}";
+    st.textContent += "#tyo .tyo-sw{position:relative;width:46px;height:26px;border-radius:999px;border:1.5px solid #4a5a7a;background:#1a2438;padding:0;cursor:pointer;flex:none;transition:background .12s,border-color .12s}#tyo .tyo-sw::after{content:\"\";position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#9fb0cc;transition:transform .12s,background .12s}#tyo .tyo-sw[aria-checked=true]{background:#1f7a4a;border-color:#4cd07d}#tyo .tyo-sw[aria-checked=true]::after{transform:translateX(20px);background:#fff}#tyo .tyo-sw:focus-visible{outline:2px solid #6fb3ff;outline-offset:2px}";
+    (doc.head || doc.documentElement).appendChild(st); }
+  if (TY.hold && !doc.__tyoHold) { doc.__tyoHold = 1; TY.hold(".tyo-step"); }
+  if (optOpen) optOpen.close();
+  var ov = doc.createElement("div"); ov.id = "tyo"; var bx = doc.createElement("div"); bx.className = "tyo-box"; bx.setAttribute("role", "dialog"); bx.setAttribute("aria-label", o.title); ov.appendChild(bx);
+  function mk(tag, cls, txt){ var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  var hd = mk("div", "tyo-h"); hd.appendChild(mk("b", "", o.title)); var xb = mk("button", "tyo-x", "\u2715"); xb.type = "button"; xb.setAttribute("aria-label", "Close"); hd.appendChild(xb); bx.appendChild(hd);
+  if (o.width) bx.style.width = "min(94vw," + o.width + "px)";   /* a wider dialog when a row needs room, e.g. a preview */
+  var syncs = [], api = {};
+  function close(){ doc.removeEventListener("keydown", onKey, true); if (ov.parentNode) ov.parentNode.removeChild(ov); if (optOpen === api) optOpen = null; }
+  function onKey(ev){ if (ev.key === "Escape") { ev.stopPropagation(); close(); } }
+  doc.addEventListener("keydown", onKey, true); xb.onclick = close; ov.addEventListener("click", function(ev){ if (ev.target === ov) close(); });
+  o.rows.forEach(function(r){ var row = mk("div", "tyo-r"), l = mk("div", "tyo-l"); l.appendChild(mk("b", "", r.label)); if (r.hint) l.appendChild(mk("div", "tyo-m", r.hint)); row.appendChild(l); var c = mk("div", "tyo-c"); row.appendChild(c);
+    if (r.wide) { row.style.flexDirection = "column"; row.style.alignItems = "stretch"; l.style.flex = "0 0 auto"; c.style.flexWrap = "wrap"; c.style.whiteSpace = "normal"; c.style.justifyContent = "flex-start"; c.style.width = "100%"; }   /* a full-width row, e.g. a preview */
+    if (r.sticky) { row.style.position = "sticky"; row.style.top = "-12px"; row.style.zIndex = "2"; row.style.background = "#0c1426"; } bx.appendChild(row); var s = r.build(c); if (s) syncs.push(s); });
+  var fr = mk("div", "tyo-f"), dn = mk("button", "tyo-done", "Done"); dn.type = "button"; dn.onclick = close; fr.appendChild(dn); bx.appendChild(fr);
+  api.sync = function(){ syncs.forEach(function(f){ f(); }); }; api.close = close; api.isOpen = function(){ return !!ov.parentNode; };
+  doc.body.appendChild(ov); api.sync();
+  var q = o.anchor ? o.anchor.getBoundingClientRect() : {left: 8, bottom: 8}, vw = win.innerWidth, vh = win.innerHeight, w = bx.offsetWidth, h = bx.offsetHeight;
+  bx.style.left = Math.round(Math.max(8, Math.min(q.left, vw - w - 8))) + "px"; var ty = q.bottom + 8; if (ty + h > vh - 8) ty = Math.max(8, vh - 8 - h); bx.style.top = Math.round(ty) + "px";
+  optOpen = api; return api;
 };
 
 TY.layoutPref = function(){ var v = ""; try { v = JSON.parse(localStorage.getItem(TY.LAYOUT_KEY)) || ""; } catch (e) {} return ["auto", "phone", "tablet", "pc"].indexOf(v) > -1 ? v : "auto"; };
@@ -578,10 +657,16 @@ TY.acquirePick = function(d, anchor, o){
   }
   var c = sh.firstChild, box = c.lastChild; c.firstChild.textContent = (o.mode === "better" ? "Upgraded " : "Acquired ") + d + "; select variant:"; box.innerHTML = "";
   function apply(v){ TY.addBought(path, d, o.mode, v); sh.hidden = true; if (o.done) o.done(); }
+  if (o.demo) { /* a sample in the guide: pick a variant, but nothing is saved anywhere */
+    c.firstChild.textContent = "Sample: acquired " + d + "; select variant:";
+    box.appendChild(TY.varRow(-1, function(i){ sh.hidden = true; if (o.done) o.done(i); }, {nowrap: true, sug: o.sug === undefined ? 0 : o.sug}));
+    var dn = mk("div", "ty-at", "This is a sample: nothing is saved. In the real bar the Kyber row is here too."); dn.style.marginTop = "5px"; box.appendChild(dn);
+  } else {
   box.appendChild(TY.varRow(-1, function(i){ if (i === 7) TY.kySet(d, -1); apply(i); }, {nowrap: true, sug: o.sug === undefined ? 0 : o.sug}));
   box.appendChild(TY.kyRow(d, function(){ sh.hidden = true; if (o.done) o.done(); }, function(){ apply(7); }));
+  }
   sh.hidden = false;
-  var vw = W.innerWidth, vh = W.innerHeight, cw = c.offsetWidth, ch = c.offsetHeight, q = null; try { q = anchor && anchor.getBoundingClientRect(); } catch (e) {}
+  var vw = W.innerWidth, vh = W.innerHeight, cw = c.offsetWidth, ch = c.offsetHeight, q = o.rect || null; if (!q) { try { q = anchor && anchor.getBoundingClientRect(); } catch (e) {} } if (q && !q.width && !q.height && !q.left && !q.top) q = null;   /* an icon that is not on the screen any more: no anchor */
   if (!q) { c.style.left = Math.max(6, (vw - cw) / 2) + "px"; c.style.top = Math.max(6, vh - ch - 8) + "px"; return; }
   var left = Math.max(6, Math.min(q.left, vw - cw - 6)), top = q.bottom + 4;
   if (top + ch > vh - 6) top = q.top - ch - 4 >= 6 ? q.top - ch - 4 : Math.max(6, vh - ch - 6);
@@ -598,5 +683,150 @@ TY.kyRow = function(d, onChange, ensureKyber){
     row.appendChild(b);
   });
   return row;
+};
+
+/* ---------- History: one list of what changed (every page), so any single change can be brought back ----------
+   The saved data of the game is watched where it is written: each change is compared with what was there before and kept as
+   "what happened" (for the list) plus "how to put it back" (a few small before/after values). The last 30 are kept in
+   "tycoon.history.v1". Bringing one back changes only that one thing and leaves everything after it alone. */
+TY.HIST_KEY = "tycoon.history.v1";
+(function(){
+  var KEYS = {"pathGuide.v1": 1, "baseMap.v2": 1, "sandcrawler.v1": 1, "tycoon.game.v1": 1, "tycoon.kyber.v1": 1}, EXTRA = {"cantinaTraders.v1": 1};   /* EXTRA: only kept while a labeled action (a reset) is running */
+  var LS = W.localStorage, oSet = Storage.prototype.setItem, oRem = Storage.prototype.removeItem, oGet = Storage.prototype.getItem;
+  var CAP = 30, GAP = 700, LABEL = null, LABEL_T = 0, cbs = [];
+  function J(s){ try { var v = JSON.parse(s); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } }
+  function eq(a, b){ return JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b); }
+  function load(){ try { var h = JSON.parse(oGet.call(LS, TY.HIST_KEY)); return Array.isArray(h) ? h : []; } catch (e) { return []; } }
+  function keysOf(a, b){ var m = {}; Object.keys(a).concat(Object.keys(b)).forEach(function(k){ m[k] = 1; }); return Object.keys(m); }
+  function diff(key, o, n){
+    var ev = [], ops = [];
+    function op(p, b, a){ if (!eq(b, a)) ops.push({k: key, p: p, b: b, a: a}); }
+    if (key === "pathGuide.v1" || key === "tycoon.game.v1") {
+      if (key === "pathGuide.v1") {
+        var oo = o.owned || {}, no = n.owned || {};
+        keysOf(oo, no).forEach(function(d){ var a = oo[d], b = no[d]; if (eq(a, b)) return; op(["owned", d], a, b); ev.push(b === undefined ? {e: "own-", d: d, v: a} : a === undefined ? {e: "own+", d: d, v: b} : {e: "ownv", d: d, f: a, v: b}); });
+        var oc = o.cred || {}, nc = n.cred || {};
+        keysOf(oc, nc).forEach(function(k){ if (!!oc[k] === !!nc[k]) { return; } op(["cred", k], oc[k], nc[k]); ev.push({e: "cr", r: parseInt(String(k).split(":")[1], 10), on: !!nc[k]}); });
+      }
+      if (!eq(o.rb, n.rb) && n.rb !== undefined) { op(["rb"], o.rb, n.rb); if (o.rb !== undefined) ev.push({e: "rb", f: o.rb, v: n.rb}); }
+      if (!eq(o.path, n.path) && n.path !== undefined) { op(["path"], o.path, n.path); if (o.path !== undefined) ev.push({e: "path", f: o.path, v: n.path}); }
+    } else if (key === "baseMap.v2") {
+      var so = o.slots || {}, sn = n.slots || {}, rem = [], add = [];
+      keysOf(so, sn).forEach(function(c){ var a = so[c], b = sn[c]; if (eq(a, b)) return; op(["slots", c], a, b);
+        if (a && b && a.d === b.d && a.v === b.v && a.k === b.k) return;
+        if (a && a.d) rem.push({d: a.d, v: a.v, k: a.k, c: c}); if (b && b.d) add.push({d: b.d, v: b.v, k: b.k, c: c}); });
+      rem.forEach(function(r){ for (var i = 0; i < add.length; i++) { var a = add[i]; if (!a.u && a.d === r.d && a.v === r.v && a.k === r.k) { a.u = 1; r.u = 1; ev.push({e: "mv", d: r.d, v: r.v, k: r.k, c: r.c, t: a.c}); break; } } });
+      rem.forEach(function(r){ if (!r.u) ev.push({e: "rm", d: r.d, v: r.v, k: r.k, c: r.c}); });
+      add.forEach(function(a){ if (!a.u) ev.push({e: "pl", d: a.d, v: a.v, k: a.k, c: a.c}); });
+    } else if (key === "sandcrawler.v1") {
+      var bo = o.bought || {}, bn = n.bought || {};
+      keysOf(bo, bn).forEach(function(pth){ var po = bo[pth] || {}, pn = bn[pth] || {};
+        keysOf(po, pn).forEach(function(d){ var a = po[d], b = pn[d], aa = a === undefined ? [] : [].concat(a), bb = b === undefined ? [] : [].concat(b);
+          if (eq(aa.slice().sort(), bb.slice().sort())) return; op(["bought", pth, d], a, b);
+          var left = aa.slice(); bb.forEach(function(v){ var i = left.indexOf(v); if (i >= 0) left.splice(i, 1); else ev.push({e: "buy+", d: d, v: v}); }); left.forEach(function(v){ ev.push({e: "buy-", d: d, v: v}); }); }); });
+    } else if (key === TY.KY_KEY) {
+      keysOf(o, n).forEach(function(d){ var a = o[d], b = n[d]; if (eq(a, b)) return; op([d], a, b); ev.push({e: "ky", d: d, f: a, v: b}); });
+    }
+    return {ev: ev, ops: ops};
+  }
+  function record(key, oldS, newS){
+    var labelled = !!(LABEL && Date.now() - LABEL_T < 1500);
+    if (EXTRA[key]) {
+      if (!labelled) return;
+      var a0 = oldS == null ? undefined : J(oldS), b0 = newS == null ? undefined : J(newS); if (eq(a0, b0)) return;
+      return put({ev: [], ops: [{k: key, p: [], b: a0, a: b0}]}, labelled);
+    }
+    var r = diff(key, oldS == null ? {} : J(oldS), newS == null ? {} : J(newS));
+    if (!r.ops.length || (!r.ev.length && !labelled)) return;
+    put(r, labelled);
+  }
+  function put(r, labelled){
+    var h = load(), now = Date.now(), cur = h[0], lab = labelled ? LABEL : null;
+    if (!(cur && now - cur.t < GAP && (cur.l || null) === lab)) { cur = {id: now.toString(36) + Math.floor(Math.random() * 1296).toString(36), t: now, ev: [], ops: []}; if (lab) cur.l = lab; h.unshift(cur); }
+    cur.t = now;
+    r.ev.forEach(function(e){ var s = JSON.stringify(e); if (!cur.ev.some(function(x){ return JSON.stringify(x) === s; }) && !(e.e === "rb" || e.e === "path" ? cur.ev.some(function(x){ return x.e === e.e && x.f === e.f && x.v === e.v; }) : false)) cur.ev.push(e); });
+    r.ops.forEach(function(op){ var s = JSON.stringify([op.k, op.p]), f = null; cur.ops.forEach(function(x){ if (JSON.stringify([x.k, x.p]) === s) f = x; }); if (f) f.a = op.a; else cur.ops.push(op); });
+    cur.ops = cur.ops.filter(function(op){ return !eq(op.b, op.a); });
+    if (!cur.ops.length) h.shift();
+    h.splice(CAP); try { oSet.call(LS, TY.HIST_KEY, JSON.stringify(h)); } catch (e) {}
+    cbs.forEach(function(fn){ try { fn(); } catch (e) {} });
+  }
+  Storage.prototype.setItem = function(k, v){
+    if (this === LS && (KEYS[k] || EXTRA[k])) { var o = oGet.call(this, k); oSet.call(this, k, v); try { record(k, o, String(v)); } catch (e) {} return; }
+    return oSet.apply(this, arguments);
+  };
+  Storage.prototype.removeItem = function(k){
+    if (this === LS && (KEYS[k] || EXTRA[k])) { var o = oGet.call(this, k); oRem.call(this, k); try { record(k, o, null); } catch (e) {} return; }
+    return oRem.apply(this, arguments);
+  };
+  function getAt(key, p){ var raw = oGet.call(LS, key); if (!p.length) return raw == null ? undefined : J(raw); var v = J(raw); for (var i = 0; i < p.length; i++) { if (v === undefined || v === null || typeof v !== "object") return undefined; v = v[p[i]]; } return v; }
+  function setAt(op, val){
+    if (!op.p.length) { if (val === undefined) LS.removeItem(op.k); else LS.setItem(op.k, JSON.stringify(val)); return; }
+    var root = J(oGet.call(LS, op.k)), o = root;
+    for (var i = 0; i < op.p.length - 1; i++) { if (!o[op.p[i]] || typeof o[op.p[i]] !== "object") o[op.p[i]] = {}; o = o[op.p[i]]; }
+    var last = op.p[op.p.length - 1]; if (val === undefined) delete o[last]; else o[last] = val;
+    LS.setItem(op.k, JSON.stringify(root));
+  }
+  TY.hist = {
+    list: load,
+    label: function(t){ LABEL = t; LABEL_T = Date.now(); },
+    on: function(fn){ cbs.push(fn); },
+    /* "done": it is already back as it was; "pend": it can be brought back; "conf": something there has changed since */
+    status: function(e){ var d = 0, c = 0; (e.ops || []).forEach(function(op){ var cur = getAt(op.k, op.p); if (eq(cur, op.b)) d++; else if (!eq(cur, op.a)) c++; }); return c ? "conf" : (d === (e.ops || []).length ? "done" : "pend"); },
+    /* what is there now where this change happened (so the list can say "WS4 now holds X") */
+    conflicts: function(e){ var out = []; (e.ops || []).forEach(function(op){ var cur = getAt(op.k, op.p); if (!eq(cur, op.b) && !eq(cur, op.a)) out.push({op: op, now: cur}); }); return out; },
+    apply: function(e, force){
+      if (!force && TY.hist.status(e) === "conf") return {conf: TY.hist.conflicts(e)};
+      /* a droid put back on a station must not look like a new craft to the Sandcrawler (it would use up a purchase): tell it the droid was already counted */
+      try {
+        var VL = W.VARIANTS || [], gm = J(oGet.call(LS, "tycoon.game.v1")), P = String(gm.path || "1"), S = J(oGet.call(LS, "sandcrawler.v1")), bump = false;
+        (e.ops || []).forEach(function(op){ if (op.k === "baseMap.v2" && op.p[0] === "slots" && op.b && op.b.d && !eq(getAt(op.k, op.p), op.b)) { S.seen = S.seen || {}; S.seenV = S.seenV || {}; S.seen[P] = S.seen[P] || {}; S.seenV[P] = S.seenV[P] || {}; S.seen[P][op.b.d] = (S.seen[P][op.b.d] || 0) + 1; (S.seenV[P][op.b.d] = S.seenV[P][op.b.d] || []).push(VL.indexOf(op.b.v)); bump = true; } });
+        if (bump) LS.setItem("sandcrawler.v1", JSON.stringify(S));
+      } catch (x) {}
+      (e.ops || []).forEach(function(op){ var cur = getAt(op.k, op.p); if (eq(cur, op.b)) return; setAt(op, op.b); });
+      return {ok: true};
+    },
+    clear: function(){ try { oRem.call(LS, TY.HIST_KEY); } catch (e) {} cbs.forEach(function(fn){ try { fn(); } catch (e2) {} }); }
+  };
+  W.addEventListener("storage", function(e){ if (e.key === TY.HIST_KEY) cbs.forEach(function(fn){ try { fn(); } catch (e2) {} }); });
+})();
+
+/* ---------- the "Missing Requirements" hover card (one card for the Path Guide's Next line and the hub's Path Guide bar) ----------
+   o = {r, items:[{d, rar, v, kc, c, k, iconic, h, ke, locs:[{code,bp}], tip(el)}], cr: credits needed or 0, crOn}
+   h = the highest variant you hold (-1 none), ke = Kyber color you hold (-1 inactive). */
+TY.missCard = function(o){
+  var n = mk("div"), P = TY.VPAL, VN = TY.vnames();
+  function fN(x){ if (x < 1000) return String(x); if (x < 10000) return (Math.round(x / 100) / 10) + "k"; if (x < 1000000) return Math.round(x / 1000) + "k"; return (Math.round(x / 100000) / 10) + "M"; }
+  function nameOf(vi, kc){ return VN[vi] + (vi === 7 && kc >= 0 ? " " + TY.kyPlus(kc) : ""); }
+  function chip(vi, kc, ic){ var kcs = (vi === 7 && kc >= 0) ? TY.kyStyle(kc) : null, c = kcs || P[vi] || P[0], t = mk("span", "ty-v", (vi === 0 && ic) ? "Iconic" : nameOf(vi, kc)); t.style.cssText = "background:" + c[0] + ";color:" + c[1] + ";display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:6px;font-weight:700"; return t; }
+  function row(){ var x = mk("div", "ing"); x.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0"; for (var i = 0; i < arguments.length; i++) if (arguments[i]) x.appendChild(typeof arguments[i] === "string" ? document.createTextNode(arguments[i]) : arguments[i]); return x; }
+  function head(t){ var h = mk("div", "sub", t); h.style.cssText = "text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;margin-top:6px"; return h; }
+  n.appendChild(mk("h4", "", "Missing Requirements"));
+  if (o.items.length) n.appendChild(head("Droids"));
+  o.items.forEach(function(q){
+    var rec = mk("div", "rec"), nm = mk("b", "", q.d); nm.style.color = TY.rarColor(q.rar || ""); var need = chip(q.v, q.kc, q.iconic);
+    if (q.c) need.appendChild(TY.iconNum("chip", fN(q.c))); if (q.k) need.appendChild(TY.iconNum("cry", q.k));
+    if (q.tip) q.tip(need);
+    rec.appendChild(row(nm, need));
+    if ((q.locs && q.locs.length) || q.h >= 0) {
+      var held;
+      if (q.h >= 7) { if (q.ke < 0) { held = mk("span", "ty-v", "Kyber"); held.style.cssText = "background:#2a2f3a;color:#e8ecf4;display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:6px;font-weight:700"; held.insertBefore(TY.kyOff(), held.firstChild); } else held = chip(7, q.ke, q.iconic); }
+      else held = chip(Math.max(0, q.h), -1, q.iconic);
+      var items = [mk("span", "", "You have"), held];
+      (q.locs || []).slice().sort(function(a, b){ return (b.v || 0) - (a.v || 0); }).forEach(function(c){ items.push(TY.loc(c.code, c.bp ? "Blueprint at " : "Working at ")); });
+      if (!(q.locs || []).length) items.push(mk("span", "", "(bought, not placed yet)"));
+      rec.appendChild(row.apply(null, items));
+    } else {
+      var no = TY.notOwned(); no.style.height = "18px"; no.style.width = "auto"; rec.appendChild(row(no, "Not owned yet; acquire the blueprint."));
+    }
+    n.appendChild(rec);
+  });
+  if (o.cr) {
+    n.appendChild(head("Credits"));
+    var cr = mk("div", "rec"), st2 = mk("span", "", o.crOn ? "\u2713 marked as ready" : "not marked yet"); st2.style.color = o.crOn ? "#58e096" : "#ffdf82";
+    cr.appendChild(row(TY.iconNum("cr", String(o.cr)), st2)); n.appendChild(cr);
+    n.appendChild(mk("div", "rule", o.crOn ? "The credits pill is green. Tap it again to undo." : "When you have the credits, tap the credits pill next to Next so it turns green. Once the droids are ready too, this button changes to Ready for Rebirth."));
+  }
+  return n;
 };
 })();

@@ -38,7 +38,8 @@ Change something in one page and the others update.
 **Top bar**
 - **Path:** pick the Path you are on (1 to 6).
 - **Rebirth − / +:** set the rebirth you are on.
-- **Reset game:** use this when you do a **Super Rebirth**. It clears every tab and starts the next Path. The Path after 6 goes back to 1. It cannot be undone, so only tap it when you really have rebirthed.
+- **Reset game:** use this when you do a **Super Rebirth**. It clears every tab and starts the next Path. The Path after 6 goes back to 1. Tap it only when you really have rebirthed (the **Undo** list below can bring things back).
+- **↶ Undo:** hover or tap it to see your last 30 changes (removed, placed or moved droids, variants, rebirth and path changes, resets). Tap a line to bring back **only that one change**. If the station holds something else now, it asks before replacing it.
 - **Layout (Auto / Phone / Tablet / PC):** one setting for **every** page. Leave it on Auto unless a page looks too big or too small.
 - **Pop-ups:** the color of the floating windows (six colors or your own color code) and the map window size. Only the window frame changes, so the variant, rarity, class and Kyber colors always stay the same.
 - **☀ Awake:** keeps the screen from turning off while you play.
@@ -50,7 +51,7 @@ Change something in one page and the others update.
 **Find a Droid:** type or use the mic, and it shows where that droid is in the Path Guide and on the Base Map. Tap a result to open that tab.
 
 **Notices** (tap the small arrow on one to collapse it)
-- **Safe to sell:** crafted droids in your base that your plan no longer needs. Sell one in the game, then **tap it here** to take it out of your base. An **Undo** button stays for a short time in case you tapped by mistake.
+- **Safe to sell:** crafted droids in your base that your plan no longer needs. Sell one in the game, then **tap it here** to take it out of your base. If you tapped by mistake, the **↶ Undo** list at the top brings it back.
 - **Waiting to place:** droids you have bought but not put in your base yet. Tap one, choose the variant, the area and the station.
 - **Fusion / Chips / Kyber:** how many fusions, chips and Kyber crystals your plan needs.
 - **Find results:** the results of your last search.
@@ -65,7 +66,7 @@ Your plan. It shows **what you need for the next rebirth**, then a **window of l
 - **Tap a droid** to open a small picker where you mark what you own and choose its variant.
 - **The green pill** replaces the old check mark. It shows the variant you hold, then every rebirth that variant already covers. Hover a number for what that rebirth needs. Anything not covered stays as a badge.
 - **Location icons** (AS9, CS1 and so on) open the map pop-up window. See the section below.
-- **My Droids:** sort `#, A–Z`, Class, Rarity or Variant, and a **View** filter to show only some classes, rarities or variants.
+- **My Droids:** sort `#, A–Z`, Class, Rarity or Variant, and a **View** filter to show only some classes, rarities or variants. Each card is **one line** (name, variant you hold, location, lock or upgrade, fusion icon, sell, then class and rarity) with the **rarity color on its left edge**.
 - **Needed-variant badges:** tap one to record that blueprint as bought.
 - **Window from rebirth − / +, Prev, Next:** move through the rebirths.
 - **🎯 Follow my rebirth:** starts the window at your next rebirth. It turns off when you move the window yourself, and tapping it turns it back on.
@@ -164,9 +165,16 @@ A Kyber droid is bought **inactive** and counts only up to **Stellar**. It becom
 - Hover or tap one to see the recipe and what you already have.
 - **Jawa blueprint icon:** you do not own that droid yet. Tap it when you acquire it and pick the variant (same on the Path Guide, Sandcrawler and Fusion Plan).
 
+## The Path Guide notification (hub)
+
+- **Next / Future cards** work like the Path Guide cards: the droid and the variant it needs on line 1, what you hold (one capsule per copy), fusion, **Upgrade needed** and later steps on line 2.
+- **Missing Requirements:** hover it to see what is still missing (droids, what you have, credits).
+- **Chips and Kyber** are at the end of the line: what you hold, what the next rebirth asks for, and the total ahead.
+- The **⚙** opens *Notification Options*: drag the parts into your order, switch each on or off, **Reset layout**. The samples there are demo data only.
+
 ## The Fusion notification (hub)
 
-When a recipe your path needs is ready, the hub shows one line with a green **Fusion Ready** button. A recipe that is one droid away shows **One droid away**, and the ones you track show **Tracking** with what you still have to get. A separate **Upgrades** box lists droids you hold that should be raised first.
+The name **Fusion Plan** opens the Fusion Plan tab; the count (*1 ready · 1 close*) opens the recipes, and **Fusion Recipes for Path** lists what to get. When a recipe your path needs is ready, the hub shows one line with a green **Fusion Ready** button. A recipe that is one droid away shows **One droid away**, and the ones you track show **Tracking** with what you still have to get. A separate **Upgrades** box lists droids you hold that should be raised first.
 
 ---
 
