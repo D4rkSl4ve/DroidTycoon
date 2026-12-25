@@ -96,6 +96,7 @@ body.emb .sellbar,body.emb .fusbar{display:none!important}
 .ic{position:absolute;top:-13px;right:-9px;font-size:22px;line-height:1;width:22px;height:22px;z-index:4;pointer-events:none}
 .ic svg,.ic img{width:22px;height:22px;display:block}
 .tile .ic.lft{right:auto;left:-9px}
+.tile .ic.kyc{width:auto;height:22px;font-size:.72rem;pointer-events:none}
 .tile.pl{border:2px dashed var(--accent)}.tile.nope{opacity:.3}
 .hc{position:relative;background:#0a1020;border:1px solid var(--accent);border-radius:8px;padding:6px 40px 6px 10px;line-height:1.6;font-size:.78rem;min-width:170px;color:var(--ink)}
 .hc.s{background:#6a1a24;border-color:#ff2d55;box-shadow:0 0 10px #ff2d55}
@@ -111,6 +112,8 @@ body.place header,body.place .sellbar,body.place .fusbar,body.place .found,body.
 #canvas{position:relative;margin-bottom:8px}
 .grip{display:none;cursor:grab;touch-action:none;color:var(--mute);font-size:1rem;line-height:1;padding:0 3px;user-select:none;-webkit-user-select:none}
 body.free .grip{display:inline-block}
+body.locked .grip{display:none!important}#lay button[disabled]{opacity:.45;cursor:not-allowed}
+#canvas.pushing .area:not(.drag){transition:left .18s ease,top .18s ease}
 body.free .ah{align-items:center}
 body.free .area:has(.pk){z-index:60}body.free .area:has(.pk) .pk{box-shadow:0 10px 26px #000c,0 0 0 1px #2bb3f066}
 .area.drag{z-index:6;box-shadow:0 8px 24px #000a;border-color:var(--accent)}
@@ -154,6 +157,7 @@ body.place .nova{display:none}
 <script>
 ["../data/droids.js", "../data/paths_data.js", "../data/chips_data.js", "../data/perks_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
+<script src="../data/colors.js"></script>
 <script src="../js/ty_shared.js"></script>
 <script>
 var VARIANTS = ["Default","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"];
@@ -182,7 +186,7 @@ function normalize(){ Object.keys(data.slots).forEach(function(c){ var s = data.
 normalize();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
 function $(id){ return document.getElementById(id); }
-function kyIc(kyT, d){ if (kyT < 0 && d) return TY.kyNeedTag(d); var e = document.createElement("span"); e.className = "ic"; e.innerHTML = TY.kySvg(kyT < 0 ? "inactive" : "low", kyT); e.title = kyT < 0 ? "Inactive · Activate it (counts only up to Stellar until then)" : "Active: " + TY.kyName(kyT) + " · Re-roll for a higher color"; return e; }
+function kyIc(kyT, d){ if (kyT < 0 && d) { var tg = TY.kyNeedTag(d, undefined, undefined, true); tg.classList.add("ic", "kyc"); return tg; } var e = document.createElement("span"); e.className = "ic"; e.innerHTML = TY.kySvg(kyT < 0 ? "inactive" : "low", kyT); e.title = kyT < 0 ? "Inactive · Activate it (counts only up to Stellar until then)" : "Active: " + TY.kyName(kyT) + " · Re-roll for a higher color"; return e; }
 function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
 NAMES.forEach(function(n){ var o = el("option"); o.value = n; $("dl-all").appendChild(o); });
 PROT.forEach(function(n){ var o = el("option"); o.value = n; $("dl-prot").appendChild(o); });
@@ -527,7 +531,7 @@ $("reset").addEventListener("click", function(){
 narrow.addEventListener("change", render);
 /* ---- free layout: place every area anywhere on the screen (own key; the Rows layout stays the default) ---- */
 var LKEY = "baseMap.layout.v1", LAY = {mode:"rows", pos:{}};
-try { var lv = JSON.parse(localStorage.getItem(LKEY)); if (lv) { LAY.mode = lv.mode === "free" ? "free" : "rows"; LAY.pos = lv.pos || {}; } } catch (e) {}
+try { var lv = JSON.parse(localStorage.getItem(LKEY)); if (lv) { LAY.mode = lv.mode === "free" ? "free" : "rows"; LAY.pos = lv.pos || {}; LAY.locked = !!lv.locked; } } catch (e) {}
 function saveLay(){ try { localStorage.setItem(LKEY, JSON.stringify(LAY)); } catch (e) {} }
 var AIDS = AREAS.map(function(a){ return a.id; });
 function freeOn(){ return LAY.mode === "free" && !PLACE && !narrow.matches; }
@@ -570,7 +574,10 @@ function canvasH(){ var b = 0; AIDS.forEach(function(id){ if (vis(id)) { var h =
 function layoutApply(){
   var on = freeOn(), cv = $("canvas");
   document.body.classList.toggle("free", on);
-  Array.prototype.forEach.call($("lay").querySelectorAll("button"), function(b){ b.className = b.getAttribute("data-l") === LAY.mode ? "on" : ""; });
+  document.body.classList.toggle("locked", !!LAY.locked && LAY.mode === "free");
+  Array.prototype.forEach.call($("lay").querySelectorAll("button"), function(b){ var k = b.getAttribute("data-l");
+    if (k === "lock") { b.hidden = LAY.mode !== "free"; b.className = LAY.locked ? "on" : ""; b.textContent = LAY.locked ? "\uD83D\uDD12 Locked" : "\uD83D\uDD13 Lock"; b.title = LAY.locked ? "Locked: the Base Map areas cannot be moved. Tap to unlock." : "Lock: keeps the Base Map areas where they are so you cannot move them by accident. Tap again to unlock."; }
+    else { b.className = k === LAY.mode ? "on" : ""; b.disabled = !!LAY.locked; if (LAY.locked) b.title = "Unlock the Base Map first (the Lock button)."; } });
   if (!on) {
     toFlow(); AIDS.forEach(function(id){ var h = $("a-" + id); h.style.position = ""; h.style.left = ""; h.style.top = ""; h.style.width = ""; h.classList.remove("drag", "bad"); });
     cv.hidden = true; $("flow").hidden = false; return;
@@ -591,21 +598,59 @@ function nearFree(id, x, y){
   }
   return best;
 }
+/* push-aside: the area you drag keeps the spot you give it; whatever it lands on takes the spot you left if it fits, else the nearest free place beside it, else the areas below shift down to make room */
+function pushSolve(id, nx, ny){
+  var G = 8, FAR = 420, W = $("canvas").clientWidth || 1200, S = [], out = {}, far = [];
+  function rc(o, x, y){ var e = $("a-" + o); return [x, y, e.offsetWidth, e.offsetHeight]; }
+  function ov(a, b){ return a[0] < b[0] + b[2] + G && a[0] + a[2] + G > b[0] && a[1] < b[1] + b[3] + G && a[1] + a[3] + G > b[1]; }
+  var vx = LAY.pos[id][0], vy = LAY.pos[id][1], VR = rc(id, vx, vy);
+  S.push(rc(id, nx, ny)); out[id] = [nx, ny];
+  var others = AIDS.filter(function(o){ return o !== id && vis(o) && LAY.pos[o]; }).sort(function(a, b){ return LAY.pos[a][1] - LAY.pos[b][1] || LAY.pos[a][0] - LAY.pos[b][0]; });
+  var moved = [];
+  others.forEach(function(o){ var r = rc(o, LAY.pos[o][0], LAY.pos[o][1]); if (ov(r, S[0])) moved.push(o); else { S.push(r); out[o] = LAY.pos[o].slice(); } });
+  moved.forEach(function(o){
+    var ox = LAY.pos[o][0], oy = LAY.pos[o][1], r0 = rc(o, ox, oy), w = r0[2], hh = r0[3], cand = [[vx, vy], [vx + VR[2] - w, vy], [vx, vy + VR[3] - hh], [vx + VR[2] - w, vy + VR[3] - hh]], bottom = 0;
+    S.forEach(function(r){ bottom = Math.max(bottom, r[1] + r[3] + G); cand.push([r[0] + r[2] + G, oy], [r[0] + r[2] + G, r[1]], [ox, r[1] + r[3] + G], [r[0], r[1] + r[3] + G], [r[0] - w - G, oy], [r[0] - w - G, r[1]]); });
+    var best = null, bd = 1e18;
+    cand.forEach(function(c, k){
+      var x = Math.round(c[0] / 8) * 8, y = Math.round(c[1] / 8) * 8; if (x < 0 || y < 0 || x + w > Math.max(W, w)) return;
+      var rr = [x, y, w, hh]; if (S.some(function(s){ return ov(rr, s); })) return;
+      var d = Math.sqrt((x - ox) * (x - ox) + (y - oy) * (y - oy)) - (k < 4 ? 120 : 0); if (d < bd) { bd = d; best = [x, y]; }
+    });
+    if (best && bd <= FAR) { S.push([best[0], best[1], w, hh]); out[o] = best; }
+    else { far.push(o); }
+  });
+  /* nothing free close by: tuck it just under the dragged area and shift whatever is below it down, step by step */
+  far.forEach(function(o){
+    var r0 = rc(o, LAY.pos[o][0], LAY.pos[o][1]), x = Math.max(0, Math.min(LAY.pos[o][0], Math.max(W, r0[2]) - r0[2]));
+    out[o] = [x, ny + S[0][3] + G];
+  });
+  function pushDown(m, depth){
+    if (depth > 12) return; var mr = rc(m, out[m][0], out[m][1]);
+    AIDS.filter(function(o){ return o !== m && out[o] && ov(rc(o, out[o][0], out[o][1]), mr) && o !== id; }).sort(function(a, b){ return out[a][1] - out[b][1]; }).forEach(function(o){
+      out[o] = [out[o][0], mr[1] + mr[3] + G]; pushDown(o, depth + 1); });
+  }
+  far.forEach(function(o){ pushDown(o, 0); });
+  return out;
+}
 function startDrag(e, id){
-  if (!freeOn() || !LAY.pos[id]) return; e.preventDefault();
-  var g = e.currentTarget, h = $("a-" + id), cv = $("canvas"), W = cv.clientWidth, sx = e.clientX, sy = e.clientY, ox = LAY.pos[id][0], oy = LAY.pos[id][1], nx = ox, ny = oy;
-  try { g.setPointerCapture(e.pointerId); } catch (x) {} h.classList.add("drag");
+  if (!freeOn() || LAY.locked || !LAY.pos[id]) return; e.preventDefault();
+  var g = e.currentTarget, h = $("a-" + id), cv = $("canvas"), W = cv.clientWidth, sx = e.clientX, sy = e.clientY, ox = LAY.pos[id][0], oy = LAY.pos[id][1], nx = ox, ny = oy, plan = null, before = JSON.parse(JSON.stringify(LAY.pos));
+  try { g.setPointerCapture(e.pointerId); } catch (x) {} h.classList.add("drag"); cv.classList.add("pushing");
+  function show(p){ AIDS.forEach(function(o){ if (o !== id && p[o]) { var el = $("a-" + o); el.style.left = p[o][0] + "px"; el.style.top = p[o][1] + "px"; } }); }
   g.onpointermove = function(m){
     nx = Math.max(0, Math.min(W - h.offsetWidth, Math.round((ox + m.clientX - sx) / 8) * 8)); ny = Math.max(0, Math.round((oy + m.clientY - sy) / 8) * 8);
-    h.style.left = nx + "px"; h.style.top = ny + "px"; h.classList.toggle("bad", hit(id, nx, ny)); canvasH();
+    h.style.left = nx + "px"; h.style.top = ny + "px"; plan = pushSolve(id, nx, ny); show(plan); canvasH(); clearTimeout(cv.__ch); cv.__ch = setTimeout(canvasH, 260);
   };
-  g.onpointerup = g.onpointercancel = function(){
-    g.onpointermove = g.onpointerup = g.onpointercancel = null; h.classList.remove("drag");
-    if (hit(id, nx, ny)) { var q = nearFree(id, nx, ny); if (q) { nx = q[0]; ny = q[1]; } else { nx = ox; ny = oy; } } h.classList.remove("bad");
-    h.style.left = nx + "px"; h.style.top = ny + "px"; LAY.pos[id] = [nx, ny]; saveLay(); canvasH();
+  g.onpointerup = g.onpointercancel = function(ev){
+    var cancel = ev && ev.type === "pointercancel";
+    g.onpointermove = g.onpointerup = g.onpointercancel = null; h.classList.remove("drag", "bad");
+    if (cancel || !plan) { LAY.pos = before; AIDS.forEach(function(o){ if (LAY.pos[o] && vis(o)) setPos(o); }); canvasH(); cv.classList.remove("pushing"); return; }
+    AIDS.forEach(function(o){ if (plan[o]) LAY.pos[o] = plan[o]; });
+    h.style.left = nx + "px"; h.style.top = ny + "px"; saveLay(); canvasH(); setTimeout(function(){ canvasH(); cv.classList.remove("pushing"); }, 260);
   };
 }
-[["reset", "Reset", "Reset: neatly re-arranges the Base area map sections to use as much of your screen as possible, filling across first, then below."], ["free", "DnD", "DnD (Drag-and-Drop): Move the Base Map areas freely."]].forEach(function(c){ var b = el("button", "", c[1]); b.setAttribute("data-l", c[0]); b.title = c[2]; b.onclick = function(){ if (c[0] === "reset") { LAY.pos = {}; } LAY.mode = "free"; saveLay(); render(); }; $("lay").appendChild(b); });
+[["free", "\u283F Move", "Move: drag the Base Map areas freely by their \u283F handle; areas underneath slide aside."], ["lock", "Lock", ""], ["reset", "Reset", "Reset: neatly re-arranges the Base area map sections to use as much of your screen as possible, filling across first, then below."]].forEach(function(c){ var b = el("button", "", c[1]); b.setAttribute("data-l", c[0]); b.title = c[2]; b.onclick = function(){ if (c[0] === "lock") { LAY.locked = !LAY.locked; saveLay(); layoutApply(); return; } if (LAY.locked) return; if (c[0] === "reset") { LAY.pos = {}; } LAY.mode = "free"; saveLay(); render(); }; $("lay").appendChild(b); });
 window.addEventListener("resize", function(){ if (freeOn()) layoutApply(); });
 
 /* ---- Nova Shop strip: Iconic droids can be bought at any moment ---- */

@@ -41,10 +41,10 @@ Change something in one page and the others update.
 - **Reset game:** use this when you do a **Super Rebirth**. It clears every tab and starts the next Path. The Path after 6 goes back to 1. Tap it only when you really have rebirthed (the **Undo** list below can bring things back).
 - **↶ Undo:** hover or tap it to see your last 30 changes (removed, placed or moved droids, variants, rebirth and path changes, resets). Tap a line to bring back **only that one change**. If the station holds something else now, it asks before replacing it.
 - **Layout (Auto / Phone / Tablet / PC):** one setting for **every** page. Leave it on Auto unless a page looks too big or too small.
-- **Pop-ups:** the color of the floating windows (six colors or your own color code) and the map window size. Only the window frame changes, so the variant, rarity, class and Kyber colors always stay the same.
+- **Pop-ups:** the color of the floating windows (pick from the lightsaber color list, search it, or use your own color code) and the map window size. The same color glows the logo. Only the window frame changes, so the variant, rarity, class and Kyber colors always stay the same.
 - **☀ Awake:** keeps the screen from turning off while you play.
 
-**Tabs:** Cantina Traders, Droidex, Mission Alert, Path Guide, Base Map, Sandcrawler. Open the ones you want. Each tab has buttons to expand it, open it on its own, close it and **⛶ Focus**.
+**Tabs:** Cantina Traders, Droidex, Mission Alert, Path Guide, Base Map, Sandcrawler, Fusion Plan, Tools. Open the ones you want. Each tab has buttons to expand it, open it on its own, close it and **⛶ Focus**.
 
 **⛶ Focus:** one tab takes the whole screen. The bar shows your tabs in the middle so you can switch, and Path, Rebirth and Awake stay on the right. **Exit focus** (or the Esc key) goes back.
 
@@ -80,7 +80,7 @@ Your plan. It shows **what you need for the next rebirth**, then a **window of l
 A picture of your base with every area: **Worker, Fusion, Companion, Astromech, Battle and the three Lounges**.
 
 - **Tap a tile** to put a droid in that spot or change what is there.
-- **Layout: Rows / Free.** In **Free**, drag an area by its **⠿** grip anywhere on the screen. Areas never overlap. Turn an area off and its space stays free so you can put another area there. **Reset layout** puts everything back.
+- **Layout: Rows / Free.** In **Free**, drag an area by its **⠿** grip anywhere on the screen. Areas never overlap: drop one on another and that one takes the spot you left, or the nearest free place. **Lock** keeps the areas where they are. Turn an area off and its space stays free so you can put another area there. **Reset layout** puts everything back.
 - Droids you have **bought but not placed** appear in the hub under *Waiting to place*. Placing one removes it from that list.
 - **Iconic strip (bottom):** see the Nova Shop section below.
 
@@ -88,7 +88,7 @@ A picture of your base with every area: **Worker, Fusion, Companion, Astromech, 
 Your **shopping list** for the Sandcrawler. It shows the droids you will want to buy, in the window of rebirths you choose, as a list that fits the screen.
 
 - **Window from / to and the ruler:** pick the stretch of rebirths to look at.
-- **Rarity buttons:** tap one to turn that rarity on or off. **All** selects everything, and tapping it again clears everything so you can pick just the ones you want.
+- **Rarity buttons:** tap one to turn that rarity on or off. When some are off, a **View Filtered** pill appears; tap it to turn them all back on. **All** selects everything, and tapping it again clears everything so you can pick just the ones you want.
 - **Columns, Rows, Hide bought:** control the layout and hide what you have already bought.
 - **Tap a droid's blueprint icon** to choose the variant you bought. Tap the needed variant again for another copy (1/3, 2/3). The location icons open the map pop-up window. The Nova Shop strip can be sorted A–Z or in **My order** (drag to rearrange).
 - **Tap a droid's cart** to mark it as bought. It then counts as owned for costs and goes to *Waiting to place*.
@@ -129,6 +129,18 @@ A **timer and alarm for world missions.**
 - **5. Alarm Ring Duration:** Until Stopped, 15 seconds or 30 seconds.
 - Tap **Activate Alerts**. The **Mission Schedule** shows the upcoming missions. You can **Skip** one or **Restore All Skips**. Tap **STOP ALARM** to silence it.
 - If the page says **Audio Locked**, tap anywhere on the page once. Browsers only allow sound after a tap.
+
+### Tools
+Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, or collapse it. Your numbers are saved on this device.
+
+- **Upgrade Variant Calculator:** pick a rarity and the variant a droid is at. It shows the chips needed to reach each variant above it, added up. Add up to 8 droids for a total.
+- **Chip Station Calculator:**
+  - Slide **Chip Stations** to None, 1 or 2 (hover for the Nova Shop costs). With None, only a sample-droid picker and the **Ideal Setup** list show, so you can see the order of things to work on.
+  - Pick the **rarity and variant** of the droid on each station. The chips per minute fill in from the chart.
+  - Set **BB-8** (not equipped, equipped as a companion, or with the Iconic trait working), the **Upgrade Chips droids** in your companion slots (20% to 100%), the **Event** slider (Off, 1.5x, 2x, 2.5x, 3x), your **Perks** and **Collect every**.
+  - The result is chips per minute, per collection, per hour and per day. The math is: station chips x (1 + the droid percentages added) x 2 with BB-8 x the event.
+  - **Ideal Setup** lists what to do next, in play order, with the Nova Crystals each step costs.
+  - **Collect check:** type the chips you have and what each station shows (like 29.70K) to see what you should collect and your running total, then compare with your screen.
 
 The layout size is the hub's **Layout** setting (see the top bar). There are no separate layout buttons on the pages.
 

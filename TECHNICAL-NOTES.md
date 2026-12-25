@@ -31,6 +31,7 @@ One page that holds every tool as a tab.
 | `droidex.html` | Droidex. Show All / By Rarity / By Class / Fusion Recipe, Columns, Rows, Per column and Fit (key `droidex.v2`). Informational only: no Follow, no ruler. Red flask with recipe hover. |
 | `trader.html` | Cantina Traders. Follows the hub Layout setting. |
 | `mission_alert.html` | Mission Alert (Tailwind pinned to 3.4.17). Buttons are bound by class (`cycle-btn`, `lead-btn`, `duration-btn`). *Now + Xm* follows the cycle (Normal 30, Event 15, Custom = typed minutes). Layout follows the hub setting. |
+| `tools.html` | **Tools.** Upgrade Variant Calculator (reads `CHIPS_DATA`) and Chip Station Calculator (reads `CHIP_RATES`, `DROIDS`). Free layout with Move, Lock and Reset (see *Set 15 additions*). |
 | `../js/ty_shared.js` | `window.TY`, shared by the pages: flasks and recipe tips (drawn in the hub page), Kyber color helpers and the shared layout. |
 
 ## Game rules the site follows
@@ -62,6 +63,8 @@ One page that holds every tool as a tab.
 | `tycoon.derived.v1` | Totals shared between pages (sell, fusion, needs, costs) |
 | `droidHub.v1` | Open tabs, tab order, collapsed notices and the Path Guide notification view (`nws`, `nr`, `rbv`, `rbl`, `fx`, `ns`, `nw`) |
 | `tycoon.history.v1` | The last 30 changes behind the Undo button |
+| `tycoon.tools.v1` / `tycoon.tools.layout.v1` / `tycoon.tools.chips.v1` | Upgrade Variant Calculator rows, Tools layout (positions, Lock), Chip Station Calculator state |
+| `tycoon.tabguide.v1` | The hub tab guide collapsed (1) or open |
 
 Layout and view settings are per device and per browser, so the tablet and the PC can differ.
 
@@ -94,6 +97,17 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Path Guide My Droids:** `oneLine(r, r1, r2, rmx)` moves line 2 into line 1 (`.or.one`); the card carries the rarity class for the `--rc` left edge.
 - **Notification look:** the first icon of each `.nb .tx` is boxed to 26 px (`.i22`, `.i22img`, `.fl22`, `.ty-loc`), labels share one size; `#ty-tip` z-index 9100.
 
+## Set 15 additions
+
+- **Tools (`pages/tools.html`):** two calculators in a free layout (`LK = tycoon.tools.layout.v1`). Chip Station Calculator state `Q` (`tycoon.tools.chips.v1`): `st` stations, `base`/`sel` per station, `two` Companion Slot, `slots` (`none`, `uc` with `p` percent, or `bb8`), `iconic`, `event` (0, 1.5, 2, 2.5 or 3; a saved `true` means 2), `off`, `capOn`/`cap`, `every`, `seeS`/`hv` (Collect check).
+- **Chip formula (`mult()`):** per station `base x (1 + sum of uc percentages) x (2 if BB-8) x event`. BB-8 counts when `Q.iconic` or a slot holds him. Verified against in-game payouts: BB-8 pays a second popup equal to the first; percentages add.
+- **`idealBlock(c)`:** the play-order list and Nova Crystal totals (Chip Station 120 / 1,200 NC, Capacity level n costs 200 x n, Offline 5,000, Companion Slot 250, BB-8 100, Iconic trait scan 200 per roll, guaranteed by roll 60). **Collect check** uses `parseSee` (accepts 29.70K, 1.97M, commas).
+- **`data/chip_rates.js`** (`window.CHIP_RATES`): chips per minute by rarity and level, from `csv-imports/chip_rates-20261224.csv`. Chips per minute = 2 x rarity (1 to 5) x finish level. Mythic Kyber Yellow 90 is confirmed in game; the Kyber Green to Purple level is not.
+- **`data/colors.js`** (`window.TY_COLORS_CSV`): the pop-up color list (Name, Code, Group, Default, Tags). Every page loads it before `ty_shared.js`; `TY.popLoad` builds `TY.POPS`, with a small built-in backup list. `TY.POP_OLD` maps old saved ids. `TY.hexParse` and the CSV reader are in `ty_shared.js`.
+- **`TY.optSlider`** (named-stop slider for option windows). **`TY.tipShow`** skips the `on` class for anchors with `data-noon`.
+- **Hub:** `TABINFO` / `TABFLOW` / `tabGuideDraw()` (the tab guide; add a line to `TABINFO` when a tab changes). New Tools tab entry in `TOOLS`.
+- **Base Map:** `pushSolve(id, nx, ny)` (push-aside) and `LAY.locked`. **Sandcrawler:** `vfiltDraw()` (View Filtered) and `nbvDraw()`.
+
 ## Data pipeline
 
 The game data starts as CSV files in `csv-imports/`. GitHub Actions run the matching script in `scripts/` and write the generated files in `data/`. **Do not edit the generated files by hand.**
@@ -103,6 +117,7 @@ The game data starts as CSV files in `csv-imports/`. GitHub Actions run the matc
 | `droid_data-*.csv` | `scripts/build_data.py` | `build-droid-data.yml` | `data/droids.js`, `data/paths_data.js` |
 | `credits-*.csv` | `scripts/build_credits.py` | `build-credits.yml` | `data/credits_data.js` |
 | `fusion_recipe-*.csv` | `scripts/build_fusion.py` | `build-fusion.yml` | `data/fusion_data.js` |
+| `chip_rates-*.csv` | (loaded by hand into `data/chip_rates.js`) | none | `data/chip_rates.js` |
 | `chip_upgrades-*.csv`, `kyber_activation-*.csv` | `scripts/build_chips.py` | `build-chips.yml` | `data/chips_data.js` |
 | (all of the above) | `scripts/build_versions.py` | `build-versions.yml` | `data/versions.js` (the update stamps in the hub) |
 
@@ -112,7 +127,7 @@ To update the data, upload a new dated CSV to `csv-imports/` and let the workflo
 
 ```
 index.html            hub
-pages/                the six tool pages
+pages/                the tool pages
 js/                   ty_shared.js (shared by the pages)
 data/                 generated data (do not edit by hand)
 csv-imports/          source CSVs, one dated file per update

@@ -13,7 +13,7 @@ color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.3}
-.wrap{padding:6px}
+.wrap{padding:6px;max-width:68rem}   /* tight boxes on a big screen (about 1090 px), like the Mission Alert; the variants wrap into two lines */
 header{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;margin-bottom:6px}
 h1{font-family:'Orbitron','Inter',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0;white-space:nowrap}
 #status{flex:1 1 140px;min-width:0;font-size:.75rem;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -61,6 +61,7 @@ select:disabled{opacity:.5}
 <script>
 ["../data/droids.js","../data/paths_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
+<script src="../data/colors.js"></script>
 <script src="../js/ty_shared.js"></script>
 <script>
 /*PURE*/

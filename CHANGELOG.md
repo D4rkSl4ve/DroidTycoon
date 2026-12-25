@@ -2,6 +2,42 @@
 
 Every set of updates, newest first. A "set" is one batch of files uploaded to GitHub.
 
+## Set 15 · Dec 25, 2026
+**New tab: Tools** (two calculators, more to come)
+- **Upgrade Variant Calculator:** pick a rarity and the variant a droid is at, and it shows the chips needed to reach each variant above it, added up. Add up to 8 droids to see the total for all of them, including the cost to Kyber.
+- **Chip Station Calculator:** a **Chip Stations** slider (None / 1 / 2) with the Nova Shop costs on hover. Pick the rarity and variant of the droid on each station and it fills in the chips per minute from the chart (Mythic Kyber Yellow = 90 per minute, confirmed in game). Then set **BB-8**, the **Upgrade Chips droids** in your companion slots (20% to 100%), the **Event**, your **Perks** (Upgrade Chip Capacity level, Upgrade Chip Offline, Companion Slot) and **Collect every**. It shows chips per minute, per collection, per hour and per day for each station.
+- **The formula was checked against your videos:** collected = station chips x (1 + the Upgrade Chips droid percentages, added together) x 2 if BB-8 is equipped or working x the event. BB-8 pays a **second, separate payout** equal to the first. A trait scan does not change with the droid's variant.
+- **Event slider:** Off, 1.5x, 2x, 2.5x (an event item bought with real money) and 3x. An old saved "Event on" loads as 2x.
+- **Ideal Setup for Maximizing Chip Stations Collection:** a play-order list (Chip Station 1, your best droid, BB-8, Companion Slot, a second 100% droid, Capacity Level 2, Chip Station 2, Offline, higher Capacity, BB-8 with the Iconic trait) with the Nova Crystals each step costs and a running total. With no station yet, a **sample droid picker** (rarity and variant) shows real numbers.
+- **Chips left behind** tips per station, plus tips on earning Nova Crystals, rolling the Upgrade Chips trait (sell and take a fresh cheap droid, mark keepers) and the Trait Calibrator warning.
+- **Collect check:** type the chips you have now (1.97M) and what each station shows (29.70K) and it tells you what you should collect and your running total, so you can compare with your own screen.
+- Settings that do not apply are hidden until they are needed. The calculators can be moved (**Move**), **Locked**, **Reset** and collapsed. Your numbers are saved in this browser.
+
+**Pop-up colors**
+- The pop-up color picker is now a **lightsaber list** of colors in groups, with a **search box** (color, character, location...). The list lives in `data/colors.js` (Name, Code, Group, Default, Tags), so adding a color is adding one line. The same color glows the logo. Old saved colors still work.
+
+**Hub**
+- **This is the way... to use every tab:** a guide on the empty hub page with what each tab is for and how the tabs work together. It follows your tab order and can be collapsed.
+- The Path Guide notification shows a rebirth icon in the chips line; a new **Sandcrawler** sample and **Suggestions** sample in the notification guide.
+- Titles: **Cantina Traders**, "These are the tricks you're looking for..." and "I've got a good feeling about this bar...".
+
+**Sandcrawler**
+- **View Filtered** pill appears when some rarities are turned off. Hover explains the filters; tap to turn every rarity back on.
+- A line shows which list the hub's Sandcrawler notification follows (**Needed** or **Sandcrawler View**).
+
+**Base Map**
+- **Push-aside:** drag an area onto another one and that one takes the spot you left, or the nearest free place, or the areas below shift down.
+- **Lock** button in Free layout (areas cannot be moved while locked).
+- The Kyber tag on a tile is compact (the crystal count only).
+
+**Layout and small fixes**
+- **Cantina Traders** and **Mission Alert** keep tight boxes on a big screen (about 1090 px) instead of stretching across it.
+- The Iconic bar button is **⠿ Move**.
+- Hover cards no longer stay stuck on after you move away (`data-noon`).
+- Files changed: `index.html`, `js/ty_shared.js`, `pages/path.html`, `pages/sandcrawler.html`, `pages/base_map.html`, `pages/fusion_plan.html`, `pages/trader.html`, `pages/mission_alert.html`, `pages/droidex.html`. New: `pages/tools.html`, `data/colors.js`, `data/chip_rates.js`. Updated: `data/chip_rates.js` note, the four docs.
+- Source data for the chart: `csv-imports/chip_rates-20261224.csv` (already in your folder).
+- Delete from the repo: `images/jawa_blueprint_shop-128.png`, `images/jawa_blueprint_shop-original.png`, `images/sandcrawler_blueprint-128.png`, `images/sandcrawler_blueprint-original.png` and `data/colors.csv` (the color list is now `data/colors.js`).
+
 ## Set 14 · Dec 24, 2026
 **One Undo for the whole site**
 - New **↶ Undo** button in the hub header. Hover (or tap) it to see the **last 30 changes you made**: removed or placed droids, moves, owned/bought droids, variant changes, rebirth and path changes, Kyber changes and resets. Each line shows the droid, its variant and its location with the standard pills.

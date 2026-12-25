@@ -66,12 +66,12 @@ button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font
 .vs .vrow button{flex:1 1 auto;min-width:0;height:28px;padding:0 8px;font-size:12px;font-weight:700;background:var(--vb);color:var(--vt);border:1px solid transparent;border-radius:5px;cursor:pointer}.vs .ty-kr{margin:6px 0 0}
 .vs .sug{box-shadow:0 0 0 3px var(--accent)}
 .acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1;min-height:38px;font-size:14px}
-.rbi{width:16px;height:16px;vertical-align:-3px;flex:none}</style>
+.rbi{width:16px;height:16px;vertical-align:-3px;flex:none}.vfilt{height:22px;min-height:0;padding:0 10px;border-radius:999px;background:#3a1519;border:1px solid #7a2f36;color:#fff;font-size:11px;font-weight:700;cursor:pointer;flex:none}.vfilt:hover{background:#4a1c21}.vfilt[hidden]{display:none}.nbv{margin-left:auto;font-size:11px;color:#8896b3;white-space:nowrap;cursor:help}.nbv b{font-weight:700}</style>
 </head>
 <body>
 <div id="app">
 <div id="bar">
-  <div class="r"><button id="bThis">This Path</button><button id="bNext">Next Path</button><span class="mu" style="margin-left:6px">Rarity:</span><span class="r" id="rar"></span></div>
+  <div class="r"><button id="bThis">This Path</button><button id="bNext">Next Path</button><span class="mu" style="margin-left:6px">Rarity:</span><span class="r" id="rar"></span><button id="vfilt" class="vfilt" type="button" hidden>View Filtered</button><span id="nbv" class="nbv" role="note"></span></div>
   <div class="r" style="margin-top:4px">
     <button id="bFollow" title="Start the window at your next rebirth. Press it again to turn it off and choose what you see.">&#127919; Follow Active Rebirth</button>
     <span class="mu">Columns</span><span class="seg" id="cols"></span><span class="mu">Rows</span><span class="seg" id="dens"></span><button id="hide" title="Hide the droids you have acquired and are holding on the floor, to make the list shorter.\nDroids you have not acquired stay.">Hide Acquired</button><span id="cnt" class="mu"></span><span id="floorG" class="floorg"></span>
@@ -86,6 +86,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font
 <script>
 ["../data/paths_data.js", "../data/chips_data.js", "../data/fusion_data.js", "../data/droids.js", "../data/perks_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
+<script src="../data/colors.js"></script>
 <script src="../js/ty_shared.js"></script>
 
 <script>
@@ -263,6 +264,7 @@ function render(){
   $("hide").className = S.f.hide ? "on" : ""; $("bFollow").className = followOn() ? "on" : "";
   rulerDraw(a, z, g.rb, S.f.next);
   if (OPT && OPT.isOpen()) OPT.sync();
+  vfiltDraw();
   Array.prototype.forEach.call($("rar").children, function(b){ var r = b.getAttribute("data-r"); b.className = "rc" + (r === "All" ? (S.f.rar.length === RARS.length ? " sel" : "") : (S.f.rar.indexOf(r) >= 0 ? " sel" : "")); });
   Array.prototype.forEach.call($("cols").children, function(b){ b.className = String(b.getAttribute("data-c")) === String(S.f.cols) ? "on" : ""; });
   Array.prototype.forEach.call($("dens").children, function(b){ b.className = b.getAttribute("data-d") === S.f.dens ? "on" : ""; });
@@ -503,6 +505,28 @@ function winNext(){ loadS(); var v = lastView, nx = v.rows[v.idx + v.shown]; if 
 function winPrev(){ loadS(); var v = lastView, i = Math.max(0, v.idx - v.cap * v.cols), p = v.rows[i]; S.f.from = p ? firstRb(p) : 1; S.f.follow = false; saveS(); render(); }
 function followOn(){ return !!S.f.follow && !S.f.next; }
 function followSet(on){ loadS(); if (!on && followOn()) S.f.from = Math.max(1, game().rb + 1); S.f.follow = on; S.f.next = false; saveS(); render(); }
+/* "View Filtered": shows when some rarities are turned off; hover explains, a tap turns every rarity back on */
+function vfiltDraw(){
+  var e = $("vfilt"); if (!e) return; var off = RARS.filter(function(r){ return S.f.rar.indexOf(r) < 0; }); e.hidden = !off.length;
+  if (!e._tip) { e._tip = 1;
+    e.onclick = function(){ loadS(); S.f.rar = RARS.slice(); saveS(); render(); };
+    TY.attachTip(e, function(){
+      var on = RARS.filter(function(r){ return S.f.rar.indexOf(r) >= 0; }), w = document.createElement("div");
+      function names(list){ var s = document.createElement("span"); list.forEach(function(r, i){ if (i) s.appendChild(document.createTextNode(i === list.length - 1 ? " and " : ", ")); var b = document.createElement("b"); b.textContent = r; b.style.color = RC[r]; s.appendChild(b); }); return s; }
+      var p1 = document.createElement("div"); p1.appendChild(document.createTextNode(on.length ? "You are seeing only " : "You are seeing no droids: every rarity is turned off. ")); if (on.length) { p1.appendChild(names(on)); p1.appendChild(document.createTextNode(" droids, because ")); p1.appendChild(names(RARS.filter(function(r){ return on.indexOf(r) < 0; }))); p1.appendChild(document.createTextNode(on.length === RARS.length - 1 ? " is turned off." : " are turned off.")); } w.appendChild(p1);
+      var p2 = document.createElement("div"); p2.style.marginTop = "6px"; p2.textContent = "How it works: the Rarity buttons are filters. Tap a rarity to show or hide it; All turns every rarity on, or off if they are all on. The list, the counts and the Sandcrawler notification (when it is set to Sandcrawler View) follow them."; w.appendChild(p2);
+      var p3 = document.createElement("div"); p3.style.marginTop = "6px"; var b3 = document.createElement("b"); b3.textContent = "Tap this pill to reset the filter to All."; p3.appendChild(b3); w.appendChild(p3); return w;
+    }, "#7a2f36", true); }
+}
+/* which list the hub's Sandcrawler notification shows (its Show slider), so this tab and the bar explain each other */
+function nbvDraw(){
+  var h = {}; try { h = JSON.parse(localStorage.getItem("droidHub.v1")) || {}; } catch (e) {}
+  var v = !!h.sdf, e = $("nbv"); if (!e) return; e.innerHTML = ""; e.appendChild(document.createTextNode("Notification bar: "));
+  var b = document.createElement("b"); b.textContent = v ? "Sandcrawler View" : "Needed"; b.style.color = v ? TY.sdColors.view : TY.sdColors.need; e.appendChild(b);
+  if (v) e.appendChild(document.createTextNode(" (follows these filters)"));
+  if (!e._tip) { e._tip = 1; TY.attachTip(e, function(){ var h2 = {}; try { h2 = JSON.parse(localStorage.getItem("droidHub.v1")) || {}; } catch (x) {} var w = document.createElement("div"); w.textContent = h2.sdf ? "The Sandcrawler notification at the top of the hub shows exactly what this tab shows: its path, rarities, last rebirth, start and Hide Acquired." : "The Sandcrawler notification at the top of the hub lists every droid your path still needs, in Sandcrawler order, whatever filters you set here."; var n = document.createElement("div"); n.className = "mu"; n.style.marginTop = "6px"; n.textContent = "Change it in the hub: Sandcrawler Notification Options, Show."; w.appendChild(n); return w; }, "#2f6fb5", true); }
+}
+nbvDraw(); window.addEventListener("storage", function(ev){ if (!ev.key || ev.key === "droidHub.v1") nbvDraw(); });
 $("bFollow").onclick = function(){ loadS(); if (followOn()) { followSet(false); openOpts($("bFollow")); } else { followSet(true); if (OPT && OPT.isOpen()) OPT.close(); } };   /* turning it off opens the options, to choose what to see */
 $("bThis").onclick = function(){ loadS(); S.f.next = false; saveS(); render(); };
 $("bNext").onclick = function(){ loadS(); S.f.next = true; if (S.f.from == null) S.f.from = 1; saveS(); render(); };

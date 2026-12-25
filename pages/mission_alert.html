@@ -10,6 +10,7 @@
   <title>Mission Alert</title>
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="../data/colors.js"></script>
   <script src="../js/ty_shared.js"></script>
 <script>TY.hold(".stepper-btn, .adjust-time-btn");</script>
 
@@ -523,7 +524,8 @@
 
     /* Forced Tablet Mode */
     body.force-tablet #mainContainer {
-      max-width: 72rem !important;
+      max-width: 68rem !important;
+      margin-left: 0 !important;
       padding: 1.25rem 1.25rem 0 !important;
     }
     body.force-tablet #dashboardGrid {
@@ -566,7 +568,7 @@
     /* ---- Same look as the other pages: flat dark panels, small headings, no logo block ---- */
     body, .bg-holo-grid { background: #070b14 !important; background-image: none !important; color: #e8eef8; padding-bottom: 0.5rem; }
     #mainContainer { max-width: 34rem; padding: 0.4rem 0.5rem 0; }
-    @media (min-width: 768px) { body:not(.force-phone) #mainContainer { max-width: none; padding: 0.4rem 0.5rem 0; } }
+    @media (min-width: 768px) { body:not(.force-phone) #mainContainer { max-width: 68rem; margin-left: 0; padding: 0.4rem 0.5rem 0; } }   /* tight boxes: about 1080 px wide on a big screen, instead of stretching across it */
     header { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-bottom: 0.4rem; gap: 0.3rem 0.6rem; }
     .page-title { font-family: 'Orbitron', 'Inter', sans-serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; white-space: nowrap; color: #e8eef8; }
     #dashboardGrid { margin-top: 0.25rem; gap: 0.5rem; }

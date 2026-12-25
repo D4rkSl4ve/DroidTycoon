@@ -7,8 +7,27 @@ var W = window, TY = W.TY = {};
 TY.KY_KEY = "tycoon.kyber.v1";
 /* Pop-up window color. Frame only (border + glow): never used for variant, rarity, class or Kyber badges, and the swatches sit in hue gaps those colors leave open. */
 TY.THEME_KEY = "tycoon.theme.v1";
-TY.POPS = [["sky", "Sky blue (default)", "#2bb3f0"], ["silver", "Silver", "#cfd8e8"], ["teal", "Teal", "#1fd1b2"], ["lime", "Lime", "#a8d93a"], ["magenta", "Magenta", "#e24fd0"], ["sand", "Sand", "#e8dcc0"]];
+/* The pop-up frame colors. The list lives in data/colors.js (window.TY_COLORS_CSV: Name, Code, Group, Default, Tags); every page loads that file before this one.
+   If it is missing, the small backup below keeps everything working. Each entry: [id, name, code, group, tags]. */
+var POPS_BACKUP = [["Star Wars Yellow", "#ffe81f", "Classics", "yes", "Classic"], ["Luke Skywalker Green", "#22c55e", "Classics", "", "Jedi;Light Side"], ["Obi-Wan Blue", "#2563eb", "Classics", "", "Jedi;Light Side"], ["Darth Vader Red", "#ef2b2d", "Classics", "", "Sith;Dark Side"]];
+TY.POPS = []; TY.POP_DEFAULT = "star-wars-yellow";
+function popSlug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+function popBuild(rows){
+  var out = [], seen = {}, def = null;
+  rows.forEach(function(r){ var nm = String(r[0] || "").trim(), cd = TY.hexParse(r[1]), gp = String(r[2] || "").trim() || "Colors", id = popSlug(nm); if (!nm || !cd || !id || seen[id]) return; seen[id] = 1; out.push([id, nm, cd, gp, String(r[4] || "").trim()]); if (!def && /^(yes|y|true|1|default)$/i.test(String(r[3] || "").trim())) def = id; });
+  return out.length ? {list: out, def: def || out[0][0]} : null;
+}
+function csvRows(text){ var rows = [], row = [], f = "", q = false; text = String(text).replace(/^\uFEFF/, "");
+  for (var i = 0; i < text.length; i++){ var c = text[i];
+    if (q){ if (c === '"' && text[i + 1] === '"'){ f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true; else if (c === ","){ row.push(f); f = ""; } else if (c === "\n" || c === "\r"){ if (c === "\r" && text[i + 1] === "\n") i++; row.push(f); f = ""; if (row.join("").trim()) rows.push(row); row = []; } else f += c; }
+  row.push(f); if (row.join("").trim()) rows.push(row); return rows; }
+TY.popLoad = function(rows){ var b = popBuild(rows); if (!b) return false; TY.POPS = b.list; TY.POP_DEFAULT = b.def; return true; };
+TY.hexParse = function(t){ t = String(t || "").trim().replace(/^#/, ""); if (/^[0-9a-f]{3}$/i.test(t)) t = t.replace(/(.)/g, "$1$1"); return /^[0-9a-f]{6}$/i.test(t) ? "#" + t.toLowerCase() : null; };
+if (!(window.TY_COLORS_CSV && (function(){ var rr = csvRows(window.TY_COLORS_CSV); rr.shift(); return TY.popLoad(rr); })())) TY.popLoad(POPS_BACKUP);
 TY.RESERVED = [["Gold", "#f0b429"], ["Diamond", "#4dd8f0"], ["Beskar", "#aab4c0"], ["Galactic", "#6d7cff"], ["Stellar", "#c77dff"], ["Rare", "#2bb3f0"], ["Epic", "#b88cff"], ["Legendary", "#f0a02b"], ["Mythic", "#ff6b8a"], ["Iconic", "#ffd84a"], ["Worker", "#4cd07d"], ["Battle", "#ff5a5a"], ["Astromech", "#a46bff"], ["Protocol", "#c9a227"]];
+/* colors saved before the lightsaber list keep working */
+TY.POP_OLD = {"kyber-variant": "kyber-inactive", sky: "jedi-blue", jedi: "jedi-blue", silver: "ahsoka-white", teal: "ilum-cyan", lime: "yoda-green", magenta: "kyber-magenta", sand: "ahsoka-white", yoda: "yoda-green", mace: "mace-purple", temple: "temple-yellow", ahsoka: "ahsoka-white", ilum: "ilum-cyan", hrepublic: "high-republic-indigo", kyber: "kyber-magenta", sith: "sith-red", vader: "vader-crimson", inquisitor: "inquisitor-scarlet", kylo: "kylo-flame-red", baylan: "baylan-orange"};
 /* "a8a83a", "#a8a83a" or "#ab3" -> "#a8a83a" (or null) */
 TY.hexParse = function(t){ t = String(t || "").trim().replace(/^#/, ""); if (/^[0-9a-f]{3}$/i.test(t)) t = t.replace(/(.)/g, "$1$1"); return /^[0-9a-f]{6}$/i.test(t) ? "#" + t.toLowerCase() : null; };
 function rgbOf(h){ var n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
@@ -18,7 +37,7 @@ TY.popFix = function(h){ var c = rgbOf(h), lum = function(c){ return (0.299 * c[
 TY.popNear = function(h){ var c = rgbOf(h), best = null, bd = 1e9; TY.RESERVED.forEach(function(r){ var q = rgbOf(r[1]), d = Math.sqrt(Math.pow(c[0] - q[0], 2) + Math.pow(c[1] - q[1], 2) + Math.pow(c[2] - q[2], 2)); if (d < bd) { bd = d; best = r[0]; } }); return bd < 70 ? best : null; };
 TY.themeAll = function(){ try { return JSON.parse(localStorage.getItem(TY.THEME_KEY)) || {}; } catch (e) { return {}; } };
 TY.popCustom = function(){ return TY.hexParse(TY.themeAll().custom); };
-TY.popGet = function(){ var o = TY.themeAll(), id = o.pop || "sky"; if (id === "custom" && TY.popCustom()) return "custom"; return TY.POPS.some(function(p){ return p[0] === id; }) ? id : "sky"; };
+TY.popGet = function(){ var o = TY.themeAll(), id = TY.POP_OLD[o.pop] || o.pop || TY.POP_DEFAULT; if (id === "custom" && TY.popCustom()) return "custom"; return TY.POPS.some(function(p){ return p[0] === id; }) ? id : TY.POP_DEFAULT; };
 TY.popSet = function(id, custom){ var o = TY.themeAll(); o.pop = id; if (custom) o.custom = custom; try { localStorage.setItem(TY.THEME_KEY, JSON.stringify(o)); } catch (e) {} TY.popApply(); };
 TY.popColor = function(){ var id = TY.popGet(); return id === "custom" ? TY.popFix(TY.popCustom()) : TY.POPS.filter(function(p){ return p[0] === id; })[0][2]; };
 /* how large the floating map window is drawn: 1, 1.25 (default) or 1.5 */
@@ -37,7 +56,7 @@ TY.mk = mk;
 /* ---- styles (injected once) ---- */
 var css = ".ty-fl{display:inline-flex;align-items:center;justify-content:center;width:22px;height:20px;border-radius:6px;border:1.5px solid var(--b);background:var(--g);cursor:pointer;flex:none;vertical-align:middle;margin-left:3px;padding:0;position:relative;touch-action:manipulation}" +
 ".ty-fl svg{width:14px;height:14px;display:block}.ty-fl img{width:16px;height:16px;aspect-ratio:1;display:block}.ty-fl.on{outline:2px solid var(--b)}" +
-".ty-fl.ty-g{--b:#1f7a63;--g:#0b2822}.ty-fl.ty-r{--b:#a8333f;--g:#2a1015}.ty-loc{display:inline-flex;align-items:center;gap:2px;cursor:help}.ty-loc svg{width:11px;height:11px;flex:none}.ty-fl.ty-k{--b:#6d4fc2;--g:#1d1236;font-size:12px;line-height:1;cursor:help}.ty-fl.ty-k svg{width:18px;height:18px}.ty-fl.ty-koff{--b:#a8333f;--g:#1a0709}.ty-off{display:inline-flex;align-items:center;gap:3px;padding:0 6px;border:1.5px solid #a8333f;border-radius:5px;background:#1a0709;color:#ff6b6b;font-weight:800;letter-spacing:.04em;font-size:.62rem;line-height:1.5;white-space:nowrap}.ty-off{padding:2px 4px}.ty-off svg{width:15px;height:15px}.ty-kn{display:inline-flex;align-items:center;gap:6px;height:26px;box-sizing:border-box;padding:0 7px 0 3px;border-radius:6px;border:1.5px solid;font-weight:800;font-size:.8rem;line-height:1;white-space:nowrap;cursor:help;vertical-align:middle}.ty-kn .d{display:inline-flex;align-items:center;gap:4px;height:19px;padding:0 4px;font-size:.9rem;border-radius:4px;background:#1a0709;border:1px solid #a8333f;color:#fff;font-weight:700}.ty-kn svg{width:16px;height:16px}.ty-kn img{width:auto;height:14px}.ty-kn .ty-in{margin:0}.ty-kn.big{height:28px;font-size:.9rem}" +
+".ty-fl.ty-g{--b:#1f7a63;--g:#0b2822}.ty-fl.ty-r{--b:#a8333f;--g:#2a1015}.ty-loc{display:inline-flex;align-items:center;gap:2px;cursor:help}.ty-loc svg{width:11px;height:11px;flex:none}.ty-fl.ty-k{--b:#6d4fc2;--g:#1d1236;font-size:12px;line-height:1;cursor:help}.ty-fl.ty-k svg{width:18px;height:18px}.ty-fl.ty-koff{--b:#a8333f;--g:#1a0709}.ty-off{display:inline-flex;align-items:center;gap:3px;padding:0 6px;border:1.5px solid #a8333f;border-radius:5px;background:#1a0709;color:#ff6b6b;font-weight:800;letter-spacing:.04em;font-size:.62rem;line-height:1.5;white-space:nowrap}.ty-off{padding:2px 4px}.ty-off svg{width:15px;height:15px}.ty-kn{display:inline-flex;align-items:center;gap:6px;height:26px;box-sizing:border-box;padding:0 7px 0 3px;border-radius:6px;border:1.5px solid;font-weight:800;font-size:.8rem;line-height:1;white-space:nowrap;cursor:help;vertical-align:middle}.ty-kn .d{display:inline-flex;align-items:center;gap:4px;height:19px;padding:0 4px;font-size:.9rem;border-radius:4px;background:#1a0709;border:1px solid #a8333f;color:#fff;font-weight:700}.ty-kn svg{width:16px;height:16px}.ty-kn img{width:auto;height:14px}.ty-kn .ty-in{margin:0}.ty-kn.big{height:28px;font-size:.9rem}.ty-kn.cp{height:22px;gap:2px;padding:0 3px 0 2px;font-size:.72rem;border-width:1.5px}.ty-kn.cp .d{height:15px;padding:0 2px}.ty-kn.cp svg{width:12px;height:12px}.ty-kn.cp img{height:11px}" +
 ".ty-fl .ty-n{position:absolute;top:-6px;right:-5px;font-size:9px;font-weight:700;background:#0b0f18;border:1px solid #3ddc97;color:#3ddc97;border-radius:6px;padding:0 3px;line-height:1.3}" +
 "#ty-tip{position:fixed;z-index:9100;background:#0a1020;border:1px solid var(--tb,#1f7a63);border-radius:8px;padding:8px 11px;line-height:1.6;max-width:380px;font-size:12px;color:#e8eef8;box-shadow:0 10px 28px #000b}" +
 "#ty-tip:has(.tip-wide){max-width:min(580px,calc(100vw - 12px))}" +
@@ -86,14 +105,14 @@ var POWER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 6.6a7.6 7
 TY.kyOff = function(title){ var b = mk("span", "ty-off"); b.innerHTML = POWER; b.title = title || "Inactive: counts only up to Stellar until you activate it"; b.style.cursor = "help"; b.setAttribute("aria-label", "Inactive"); return b; };
 /* an inactive Kyber droid that a path still needs: the box takes the color it must reach; red power icon, crystals to activate, then the word Kyber.
    A rolled color covers every lower one (roll Blue and a Green need is met; a Yellow need after a Green roll means re-roll). kc overrides the need color. */
-TY.kyNeedTag = function(d, kc, extra){
+TY.kyNeedTag = function(d, kc, extra, compact){
   var P = W.PATHS_DATA, C = W.CHIPS_DATA, g = ls("tycoon.game.v1") || {}, rb = +g.rb || 0, pp = (P && P.paths && P.paths[TY.path()]) || {}, best = -1, bestR = 0, rar = "", cols = (P && P.kyberColors) || [];
   for (var r = rb + 1; r <= 50; r++) { var L = pp[r] || []; for (var i = 0; i < L.length; i++) if (L[i].droid === d && L[i].variant === "Kyber") { rar = L[i].rarity || rar; var c = L[i].kcolor ? cols.indexOf(L[i].kcolor) : -1; if (c > best) { best = c; bestR = r; } } }
   var need = (kc !== undefined && kc !== null && kc >= 0) ? kc : best, n = (C && C.kyberCrystals && rar) ? (C.kyberCrystals[rar] || 0) : 0;
   var cs = need >= 0 ? TY.kyStyle(need) : ["#f1efe8", "#2c2c2a"], b = mk("span", "ty-kn"), dd = mk("span", "d");
   b.style.background = cs[0]; b.style.color = cs[1]; b.style.borderColor = cs[0];
   dd.innerHTML = POWER; dd.title = "Inactive";
-  b.appendChild(dd); if (n) b.appendChild(TY.iconNum("cry", n, "Cost to activate: " + n + " Kyber crystals")); b.appendChild(document.createTextNode("Kyber"));
+  b.appendChild(dd); if (n) b.appendChild(TY.iconNum("cry", n, "Cost to activate: " + n + " Kyber crystals")); if (compact) b.classList.add("cp"); else b.appendChild(document.createTextNode("Kyber"));
   b.title = "Inactive: counts only up to Stellar until activated" + (need >= 0 ? "\nNeeds " + TY.kyPlus(need) + (bestR && kc === undefined ? " for Rebirth " + bestR : "") + "\nA higher color you roll covers a lower need" : "") + (n ? "\nCost to activate: " + n + " Kyber crystals" : "") + (extra ? "\n" + extra : "");
   b.setAttribute("aria-label", "Inactive Kyber"); return b;
 };
@@ -264,7 +283,7 @@ TY.novaBar = function(box, o){
   var hd = mk("div", "ty-nv-h"), tt = mk("div", "ty-nv-t"); tt.appendChild(document.createTextNode("Acquire Iconic droids for "));
   tt.appendChild(TY.iconNum("cr", "1M", "Credits: 1M")); tt.appendChild(document.createTextNode(" at Nova Shop; see Loadlifter!")); hd.appendChild(tt); box.appendChild(hd);
   var sg = mk("span", "ty-nv-seg");
-  var dd = mk("button", "on", "DnD"); dd.type = "button"; dd.title = "Drag an Iconic droid to rearrange its location on the bar."; sg.appendChild(dd);
+  var dd = mk("button", "on", "\u283F Move"); dd.type = "button"; dd.title = "Move: drag an Iconic droid to rearrange its location on the bar."; sg.appendChild(dd);
   var rs = mk("button", "", "Reset"); rs.type = "button"; rs.title = "Reset Iconic Droid list and order; must re-check for those acquired."; rs.onclick = function(){ TY.novaSave("az", []); o.resetAll(); }; sg.appendChild(rs);
   hd.appendChild(sg);
   if (!items.length) { box.appendChild(mk("div", "ty-nv-t", "All the Iconic droids are acquired.")); return; }
@@ -440,7 +459,7 @@ TY.tipShow = function(anchor, node, color){
   var tries = [[ax, ay + ah + 6], [ax, ay - h - 6], [ax + aw + 6, ay], [ax - w - 6, ay]], got = null;
   for (var i = 0; i < tries.length && !got; i++) { var px = Math.min(Math.max(4, tries[i][0]), Math.max(4, vw - w - 4)), py = Math.min(Math.max(4, tries[i][1]), Math.max(4, vh - h - 4)); if (i < 2 ? (py + h <= ay - 2 || py >= ay + ah + 2) : (px + w <= ax - 2 || px >= ax + aw + 2)) got = [px, py]; }
   if (!got) got = [Math.min(Math.max(4, ax), Math.max(4, vw - w - 4)), Math.max(4, ay - h - 6)];
-  tp.style.left = got[0] + "px"; tp.style.top = got[1] + "px"; tipFor = anchor; if (!anchor.classList.contains("ty-nv-i")) anchor.classList.add("on");
+  tp.style.left = got[0] + "px"; tp.style.top = got[1] + "px"; tipFor = anchor; if (!anchor.classList.contains("ty-nv-i") && !anchor.hasAttribute("data-noon")) anchor.classList.add("on");
 };
 /* sticky (5th argument): the card has things to tap in it (a Jawa icon, a link), so with a mouse it stays open while the pointer travels from the icon into the card, and closes when the pointer leaves the card */
 var stickyT = 0;   /* one timer for all sticky icons, because they all share the one card */
@@ -511,10 +530,21 @@ TY.optSwitch = function(c, get, set, label){
   b.onclick = function(ev){ ev.stopPropagation(); set(!get()); }; c.appendChild(b);
   return function(){ var on = !!get(); b.setAttribute("aria-checked", on ? "true" : "false"); b.title = on ? "On: tap to turn off" : "Off: tap to turn on"; };
 };
+/* a slider with a few named stops: labels = ["1 line", "2 lines", "All"], get() -> index, set(index) */
+TY.optSlider = function(c, labels, get, set, label, opt){
+  opt = opt || {};
+  var doc = c.ownerDocument, w = doc.createElement("div"), r = doc.createElement("input"), ls = doc.createElement("div"), sp = [];
+  w.className = "tyo-sl"; r.type = "range"; r.min = "0"; r.max = String(labels.length - 1); r.step = "1"; if (label) r.setAttribute("aria-label", label);
+  r.addEventListener("input", function(ev){ ev.stopPropagation(); set(parseInt(r.value, 10)); }); r.addEventListener("keydown", function(ev){ ev.stopPropagation(); });
+  ls.className = "tyo-sll"; labels.forEach(function(t, i){ var s = doc.createElement("span"); s.textContent = t; if (opt.colors && opt.colors[i]) s.style.color = opt.colors[i]; if (opt.titles && opt.titles[i]) s.title = opt.titles[i]; s.onclick = function(ev){ ev.stopPropagation(); set(i); }; sp.push(s); ls.appendChild(s); });
+  w.appendChild(r); w.appendChild(ls); c.appendChild(w);
+  return function(){ var v = get(); r.value = String(v); sp.forEach(function(s, i){ s.classList.toggle("sel", i === v); }); };
+};
 TY.optionsDialog = function(o){
   var doc = document, win = window;
   if (!doc.getElementById("ty-opt-css")) { var st = doc.createElement("style"); st.id = "ty-opt-css";
     st.textContent = "#tyo{position:fixed;inset:0;z-index:9000;background:rgba(3,8,16,.4)}#tyo .tyo-box{position:absolute;width:min(94vw,520px);max-height:calc(100vh - 16px);overflow:auto;background:#0c1426;border:2px solid #2f6fb5;border-radius:12px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6);color:var(--ink,#e8eefc);font:16px/1.3 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#tyo .tyo-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:15.2px}#tyo .tyo-x{border:0;background:none;color:var(--mute,#8fa3c7);font-size:16px;cursor:pointer;padding:2px 6px}#tyo .tyo-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #1d2c4a}#tyo .tyo-l{font-size:13.6px;flex:1 1 0;min-width:0}#tyo .tyo-l .tyo-m{line-height:1.3;font-size:11.5px;margin-top:1px;color:var(--mute,#8fa3c7)}#tyo .tyo-c{display:flex;align-items:center;gap:6px;flex:0 0 auto;flex-wrap:nowrap;white-space:nowrap;justify-content:flex-end;font-size:13.1px}#tyo button{border:1px solid #2f4a78;background:#14233f;color:#9fd8ff;border-radius:999px;min-width:26px;min-height:26px;font-size:12.8px;cursor:pointer;padding:0 10px;font-family:inherit}#tyo button.sel{background:#2f6fb5;color:#fff;border-color:#7ec8ff}#tyo input{width:3.6em;text-align:center;border:1px solid #2f4a78;background:#0b1424;color:var(--ink,#e8eefc);border-radius:8px;font-size:13.6px;font-weight:700;padding:3px 2px;-moz-appearance:textfield}#tyo input::-webkit-outer-spin-button,#tyo input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}#tyo .tyo-f{display:flex;justify-content:flex-end;padding-top:8px;border-top:1px solid #1d2c4a}#tyo .tyo-done{background:#1f7a4a;color:#fff;border-color:#4cd07d;padding:0 18px}";
+    st.textContent += "#tyo .tyo-sl{display:inline-block;width:220px;max-width:100%;vertical-align:middle}#tyo .tyo-sl input{width:100%;margin:0;accent-color:#2f6fb5;cursor:pointer}#tyo .tyo-sll{display:flex;justify-content:space-between;font-size:.75rem;color:#9fb0cc;margin-top:2px}#tyo .tyo-sll span{cursor:pointer;padding:0 2px}#tyo .tyo-sll span{opacity:.6}#tyo .tyo-sll span.sel{font-weight:800;opacity:1;text-decoration:underline;text-underline-offset:3px}";
     st.textContent += "#tyo .tyo-sw{position:relative;width:46px;height:26px;border-radius:999px;border:1.5px solid #4a5a7a;background:#1a2438;padding:0;cursor:pointer;flex:none;transition:background .12s,border-color .12s}#tyo .tyo-sw::after{content:\"\";position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#9fb0cc;transition:transform .12s,background .12s}#tyo .tyo-sw[aria-checked=true]{background:#1f7a4a;border-color:#4cd07d}#tyo .tyo-sw[aria-checked=true]::after{transform:translateX(20px);background:#fff}#tyo .tyo-sw:focus-visible{outline:2px solid #6fb3ff;outline-offset:2px}";
     (doc.head || doc.documentElement).appendChild(st); }
   if (TY.hold && !doc.__tyoHold) { doc.__tyoHold = 1; TY.hold(".tyo-step"); }
@@ -527,7 +557,7 @@ TY.optionsDialog = function(o){
   function close(){ doc.removeEventListener("keydown", onKey, true); if (ov.parentNode) ov.parentNode.removeChild(ov); if (optOpen === api) optOpen = null; }
   function onKey(ev){ if (ev.key === "Escape") { ev.stopPropagation(); close(); } }
   doc.addEventListener("keydown", onKey, true); xb.onclick = close; ov.addEventListener("click", function(ev){ if (ev.target === ov) close(); });
-  o.rows.forEach(function(r){ var row = mk("div", "tyo-r"), l = mk("div", "tyo-l"); l.appendChild(mk("b", "", r.label)); if (r.hint) l.appendChild(mk("div", "tyo-m", r.hint)); row.appendChild(l); var c = mk("div", "tyo-c"); row.appendChild(c);
+  o.rows.forEach(function(r){ var row = mk("div", "tyo-r"), l = mk("div", "tyo-l"); l.appendChild(mk("b", "", r.label)); if (r.hint) { var hm = mk("div", "tyo-m"); if (typeof r.hint === "function") r.hint(hm); else hm.textContent = r.hint; l.appendChild(hm); } row.appendChild(l); var c = mk("div", "tyo-c"); row.appendChild(c);
     if (r.wide) { row.style.flexDirection = "column"; row.style.alignItems = "stretch"; l.style.flex = "0 0 auto"; c.style.flexWrap = "wrap"; c.style.whiteSpace = "normal"; c.style.justifyContent = "flex-start"; c.style.width = "100%"; }   /* a full-width row, e.g. a preview */
     if (r.sticky) { row.style.position = "sticky"; row.style.top = "-12px"; row.style.zIndex = "2"; row.style.background = "#0c1426"; } bx.appendChild(row); var s = r.build(c); if (s) syncs.push(s); });
   var fr = mk("div", "tyo-f"), dn = mk("button", "tyo-done", "Done"); dn.type = "button"; dn.onclick = close; fr.appendChild(dn); bx.appendChild(fr);
@@ -589,6 +619,8 @@ TY.stepPill = function(o){
    o = {d, rar, r, v, kc, c (chips), k (crystals), from (variant held, -1 none), cov (already covered), note}
    It says what the pill is, from which rebirth, and what every number on it means. */
 var RARCOL = {Common:"#8b9ab5", Rare:"#2bb3f0", Epic:"#b88cff", Legendary:"#f0a02b", Mythic:"#ff6b8a", Iconic:"#ffd84a"};
+/* the two sides of the Sandcrawler notification's Show slider: what the path needs, or the Sandcrawler tab's own view */
+TY.sdColors = {need: "#ff9a6b", view: "#5aa8ff"};
 TY.rarColor = function(r){ return RARCOL[r] || "#8b9ab5"; };
 TY.vpill = function(v, kc, iconic){
   var VN = ["Default","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"], e = mk("span", "ty-vp"), c = (v === 7 && kc >= 0) ? TY.kyStyle(kc) : (TY.VPAL[v] || TY.VPAL[0]);

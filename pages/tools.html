@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--panel:#0f1626;--line:#1f2c47;--ink:#e8eef8;--mute:#8b9ab5;--accent:#2bb3f0;--warm:#f0a02b;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25}
+.wrap{padding:6px;max-width:68rem}
+h1{font-family:'Orbitron','Inter',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+body.emb h1{display:none}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:2px 8px;min-height:26px;font-size:.75rem}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--warm);outline-offset:1px}
+.tool{width:fit-content;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.th{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-bottom:6px}
+.th .ds{flex:1 1 100%;width:0;min-width:100%;font-size:.72rem;color:var(--mute);order:3}
+.th b{flex:1 1 auto}
+.tgl{background:none;border:0;color:var(--mute);font-size:.9rem;min-height:22px;padding:0 4px;cursor:pointer}
+.tgl:hover{color:var(--ink)}
+.tool.col .tb{display:none}.tool.col .th{margin-bottom:0}.tool.col .th .ds{display:none}
+.grip{display:none;cursor:grab;touch-action:none;color:var(--mute);font-size:1rem;line-height:1;padding:0 3px;user-select:none;-webkit-user-select:none}
+body.free .grip{display:inline-block}body.locked .grip{display:none!important}
+.tool.dragging{opacity:.55;outline:2px dashed var(--accent)}
+.bar{display:flex;justify-content:flex-end;gap:4px;margin:0 0 6px}
+#stack{width:100%;max-width:68rem}
+#cards{position:relative}
+#cards .tool{position:absolute;margin:0;width:fit-content;max-width:100%}
+#cards.pushing .tool{transition:left .26s ease,top .26s ease}
+.bar button{min-height:26px;padding:0 9px;font-size:.72rem}
+.bar button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:700}
+.bar button[disabled]{opacity:.45;cursor:not-allowed}
+.th b{font-family:'Orbitron','Inter',sans-serif;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.rows{display:flex;flex-direction:column;gap:6px}
+.dr{display:grid;grid-template-columns:1fr;gap:6px;align-items:center;background:#0a1020;border:1px solid var(--line);border-left:4px solid var(--rc,var(--line));border-radius:8px;padding:5px 8px}
+.rp{display:flex;flex-wrap:wrap;gap:4px}
+.rp button{border-color:color-mix(in srgb,var(--c) 55%,var(--line));color:var(--c);font-weight:700;min-height:24px}
+.rp button.on{background:var(--c);border-color:var(--c);color:#04121c}
+.dn{background:#0a1020;border:1px solid var(--line);border-radius:6px;padding:2px 8px;min-height:26px;font-size:.78rem;width:150px;color:var(--ink);font:inherit;font-size:.78rem}
+.dn.ok{border-color:var(--rc)}
+.dw{position:relative;display:inline-block}
+.sg{position:absolute;left:0;top:100%;margin-top:2px;z-index:30;min-width:210px;max-height:260px;overflow:auto;background:#0a1020;border:1px solid var(--accent);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6);padding:3px}
+.sg div{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:3px 8px;border-radius:5px;cursor:pointer;font-size:.78rem;font-weight:700;white-space:nowrap}
+.sg div small{font-weight:500;color:var(--mute);font-size:.66rem}
+.sg div.on,.sg div:hover{background:#17233d}
+.ic{font-size:.76rem;color:var(--mute);padding:2px 2px}
+.rt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.x{margin-left:auto;min-height:22px;padding:0 7px;color:var(--mute)}
+.vcs{display:flex;flex-wrap:wrap;gap:4px 4px}
+.vc{display:flex;flex-direction:column;align-items:stretch;gap:3px;flex:none}
+.vk{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:center;gap:4px;white-space:nowrap;min-height:20px;font-size:.78rem;border-radius:6px;padding:1px 2px}
+.vk.has{background:#0f1626;border:1px solid var(--line);cursor:help}
+.vc:last-child .vk.has{border-color:var(--rc)}
+.top{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.top .sum{margin-left:auto;font-size:.78rem;color:var(--mute);display:flex;gap:6px;align-items:center}
+.ty-ico{vertical-align:middle}
+
+
+.cc{display:flex;flex-direction:column;gap:6px;max-width:640px}
+.cr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;background:#0a1020;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.cr{font-size:.78rem}
+.cc .dis{opacity:.38;filter:grayscale(.7);pointer-events:none;user-select:none}
+.cr .mu{font-size:.72rem}
+.cr>b{font-size:.72rem;color:var(--mute);font-weight:600;min-width:86px}
+.pl{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.pl button{min-height:24px;padding:0 8px;font-size:.72rem}
+.pl button.rr{border-color:color-mix(in srgb,var(--c) 55%,var(--line));color:var(--c);font-weight:700}
+.pl button.rr.on{background:var(--c);border-color:var(--c);color:#04121c}
+.pl button.on{background:var(--accent);border-color:var(--accent);color:#04121c;font-weight:700}
+.pl.vp{gap:2px}
+.cc .pl.lv{gap:2px}
+.cc .pl.lv button{padding:0 6px;min-width:0}
+.pl.vp button.vb{border:1px solid rgba(255,255,255,.18);font-weight:700;opacity:.9;display:inline-flex;align-items:center;gap:3px;padding:0 4px;font-size:.66rem}
+.pl.vp button.vb i{font-style:normal;font-size:.62rem;opacity:.75;background:rgba(0,0,0,.18);border-radius:999px;min-width:14px;text-align:center;line-height:14px}
+.pl.vp button.vb.on{opacity:1;box-shadow:0 0 0 2px #e8eefc;transform:translateY(-1px)}
+.pl button.gold{border-color:#ffdf82;color:#ffdf82}
+.pl button.gold.on{background:#ffdf82;border-color:#ffdf82;color:#04121c}
+.cc .lk{display:inline-block;padding:2px 10px;border-radius:999px;background:#17233d;border:1px solid #2f4a78;color:#9fb0cc;font-size:.72rem;font-weight:700}
+.pl button[disabled]{opacity:.4;cursor:not-allowed}
+.ck{display:inline-flex;align-items:center;gap:5px}
+.ck button.on::before{content:"\2713  "}
+.nin{background:#0a1020;border:1px solid var(--line);border-radius:6px;color:var(--ink);font:inherit;font-size:.78rem;width:64px;min-height:24px;padding:1px 6px}
+.nin:disabled{opacity:.4}
+.res{background:#0a1020;border:1px solid var(--accent);border-radius:8px;padding:6px 10px;display:flex;flex-direction:column;gap:4px}
+.res .big{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.9rem;font-weight:800}
+.res .big small{font-weight:500;color:var(--mute);font-size:.72rem}
+.res .ln{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.76rem;color:#cfd8e8}
+.res .ln span{display:inline-flex;align-items:center;gap:5px}
+.cc .wn2{flex:1 0 100%;font-size:.74rem;color:var(--warm);font-weight:700}
+.cc .mpl{flex:1 0 100%}
+.res .wn{font-size:.72rem;color:var(--warm)}
+.res .tp{font-size:.74rem;margin-top:5px;color:var(--accent)}
+.res .tp.lose{color:var(--warm);font-weight:700}
+.res .tp.ideal{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink)}
+.res .tp.ideal>b:first-child{display:block;font-size:15px;text-decoration:underline;text-underline-offset:3px;margin-bottom:4px}
+.res .tp.ideal .yes{color:#5fd38d}
+.res .tp.ideal .no{color:var(--mute)}
+.res .tp.ok{color:#5fd38d}
+.res .nt{font-size:.68rem;color:var(--mute)}
+.ckb{display:flex;flex-direction:column;gap:5px}
+.ckb .see{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.see{display:inline-flex;align-items:center;gap:5px;font-size:.76rem}
+.mu{color:var(--mute)}
+
+.cc .tyo-sw{position:relative;width:46px;height:26px;border-radius:999px;border:1.5px solid #4a5a7a;background:#1a2438;padding:0;cursor:pointer;flex:none;transition:background .12s,border-color .12s;min-height:0}
+.cc .tyo-sw::after{content:"";position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#9fb0cc;transition:transform .12s,background .12s}
+.cc .tyo-sw[aria-checked=true]{background:#1f7a4a;border-color:#4cd07d}
+.cc .tyo-sw[aria-checked=true]::after{transform:translateX(20px);background:#fff}
+.cc .cs{touch-action:none;user-select:none;position:relative;width:132px;height:38px;cursor:pointer;outline:none}
+.cc .cs:focus-visible{outline:2px solid #6fb3ff;outline-offset:2px;border-radius:8px}
+.cc .ctr{position:absolute;left:16.67%;right:16.67%;top:9px;height:4px;border-radius:2px;background:#2f4a78;display:block}
+.cc .cth{position:absolute;top:2px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#2f9fe6;border:2px solid #7ec8ff;box-sizing:border-box;transition:left .14s ease}
+.cc .cl{position:absolute;top:22px;transform:translateX(-50%);font-size:.75rem;color:#9fb0cc;opacity:.6;padding:0 2px}
+.cc .cl.sel{font-weight:800;opacity:1;text-decoration:underline;text-underline-offset:3px}
+.cc .tyo-sl{display:inline-block;width:84px;max-width:100%;vertical-align:middle}
+.cc .tyo-sl input{width:100%;margin:0;accent-color:#2f6fb5;cursor:pointer}
+.cc .tyo-sll{display:flex;justify-content:space-between;font-size:.75rem;color:#9fb0cc;margin-top:2px}
+.cc .tyo-sll span{cursor:pointer;padding:0 2px;opacity:.6}
+.cc .tyo-sll span.sel{font-weight:800;opacity:1;text-decoration:underline;text-underline-offset:3px}
+.cr.ph{background:none;border:0;padding:2px 2px 0}
+.cr.ph::before{content:"Perks";font-size:.72rem;font-weight:700;color:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.cr.ph>b{display:none}
+.pl.lv button{min-width:26px;padding:0 6px}
+.rt2{margin-left:auto;cursor:help}
+.tm{color:var(--accent);font-size:.82rem;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Tools</h1>
+<div id="stack">
+<div class="bar" id="lay"></div>
+<div id="cards">
+<div class="tool" id="up">
+  <div class="th"><span class="grip" aria-hidden="true">⠿</span><b>Upgrade Variant Calculator</b><button type="button" class="tgl" aria-label="Collapse"></button><span class="ds">Enter droid name or pick Rarity and Variant for calculation.</span></div>
+  <div class="tb">
+  <div class="rows" id="rows"></div>
+  <div class="top"><button type="button" id="add">+ Add droid</button><button type="button" id="clr">Clear</button><span class="sum" id="sum"></span></div>
+  </div>
+</div>
+<div class="tool" id="chip">
+  <div class="th"><span class="grip" aria-hidden="true">⠿</span><b>Chip Station Calculator</b><button type="button" class="tgl" aria-label="Collapse"></button><span class="ds">Tick what you have. Pick the rarity and variant of the droid on each station.</span></div>
+  <div class="tb"><div id="cc"></div></div>
+</div>
+</div>
+</div>
+</div>
+<script src="../data/droids.js"></script>
+<script src="../data/chips_data.js"></script>
+<script src="../data/chip_rates.js"></script>
+<script src="../data/colors.js"></script>
+<script src="../js/ty_shared.js"></script>
+<script>
+if (window.parent !== window) document.body.classList.add("emb");
+var KEY = "tycoon.tools.v1", RARS = ["Common", "Rare", "Epic", "Legendary", "Mythic"], MAXR = 8, C = window.CHIPS_DATA;
+var S = {rows: [{r: "Common", v: 0}]};
+try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.rows && sv.rows.length) S = sv; } catch (e) {}
+S.rows = S.rows.filter(function(x){ return RARS.indexOf(x.r) > -1 || x.r === "Iconic"; }).slice(0, MAXR).map(function(x){ return {r: x.r, v: Math.max(0, Math.min(7, +x.v || 0)), n: typeof x.n === "string" ? x.n : ""}; });
+if (!S.rows.length) S.rows = [{r: "Common", v: 0}];
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+/* hover cards must not add the "on" (selected) look to this page's pills and buttons */
+if (window.TY && TY.attachTip) { var _tyAt = TY.attachTip; TY.attachTip = function(el){ if (el && el.setAttribute) el.setAttribute("data-noon", "1"); return _tyAt.apply(this, arguments); }; }
+function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+function fmt(n){ if (n < 1000) return String(n); if (n < 10000) return (Math.round(n / 100) / 10) + "k"; if (n < 1000000) return Math.round(n / 1000) + "k"; return (Math.round(n / 100000) / 10) + "M"; }
+function chipN(n){ return window.TY && TY.iconNum ? TY.iconNum("chip", fmt(n)) : document.createTextNode(fmt(n)); }
+function stepCost(r, from, to){ var s = C.steps[r]; return s ? s[to - 1] : 0; }
+function totalTo(r, from, to){ var t = C.totals[r]; return t && t[from] ? t[from][to] : 0; }
+var DR = window.BASE_DROIDS || [];
+function nk(x){ return String(x).toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+function matches(v){
+  var k = nk(v); if (!k) return [];
+  var a = DR.filter(function(d){ return nk(d["Droid Name"]).indexOf(k) === 0; }), b = DR.filter(function(d){ var n = nk(d["Droid Name"]); return n.indexOf(k) > 0; });
+  return a.concat(b).slice(0, 10);
+}
+function findDroid(v){
+  var k = nk(v); if (!k) return null;
+  var ex = DR.filter(function(d){ return nk(d["Droid Name"]) === k; }); if (ex.length) return ex[0];
+  var st = DR.filter(function(d){ return nk(d["Droid Name"]).indexOf(k) === 0; }); return st.length === 1 ? st[0] : null;
+}
+var VN = (window.TY && TY.vnames()) || C.variants;
+function rowEl(row, i){
+  var col = TY.rarColor(row.r), d = mk("div", "dr"); d.style.setProperty("--rc", col);
+  var top = mk("div", "rt"), rp = mk("div", "rp"), ic = row.r === "Iconic";
+  var wrap = mk("div", "dw"), inp = mk("input", "dn" + (row.n ? " ok" : "")), sg = mk("div", "sg"), hi = -1, cur = [];
+  inp.type = "text"; inp.placeholder = "Droid name"; inp.setAttribute("aria-label", "Droid name"); inp.autocomplete = "off"; inp.value = row.n || ""; sg.hidden = true;
+  function pick(d){ row.n = d["Droid Name"]; row.r = d.Rarity; save(); draw(); }
+  function show(){
+    cur = matches(inp.value); sg.innerHTML = ""; hi = -1; sg.hidden = !cur.length;
+    cur.forEach(function(d, k){ var it = mk("div"), nm = mk("span", "", d["Droid Name"]); nm.style.color = TY.rarColor(d.Rarity); it.appendChild(nm); it.appendChild(mk("small", "", d.Rarity + " \u00B7 " + d.Class));
+      it.addEventListener("pointerdown", function(e){ e.preventDefault(); pick(d); }); sg.appendChild(it); });
+  }
+  function mark(){ Array.prototype.forEach.call(sg.children, function(c, k){ c.classList.toggle("on", k === hi); }); }
+  inp.addEventListener("input", function(){ show(); if (!inp.value.trim() && row.n) { row.n = ""; save(); } });
+  inp.addEventListener("focus", function(){ if (inp.value && inp.value !== row.n) show(); });
+  inp.addEventListener("blur", function(){ setTimeout(function(){ sg.hidden = true; }, 120); });
+  inp.addEventListener("keydown", function(e){
+    if (e.key === "ArrowDown" && cur.length) { e.preventDefault(); hi = (hi + 1) % cur.length; mark(); }
+    else if (e.key === "ArrowUp" && cur.length) { e.preventDefault(); hi = (hi - 1 + cur.length) % cur.length; mark(); }
+    else if (e.key === "Escape") { sg.hidden = true; }
+    else if (e.key === "Enter") { var d = hi >= 0 ? cur[hi] : (findDroid(inp.value) || cur[0]); if (d) { e.preventDefault(); pick(d); } }
+  });
+  inp.addEventListener("change", function(){ var d = findDroid(inp.value); if (d && d["Droid Name"] !== row.n) pick(d); });
+  wrap.appendChild(inp); wrap.appendChild(sg); top.appendChild(wrap);
+  RARS.forEach(function(r){ var b = mk("button", r === row.r ? "on" : "", r); b.type = "button"; b.style.setProperty("--c", TY.rarColor(r)); b.onclick = function(){ row.r = r; row.n = ""; save(); draw(); }; rp.appendChild(b); });
+  top.appendChild(rp);
+  if (S.rows.length > 1) { var x = mk("button", "x", "\u2715"); x.type = "button"; x.setAttribute("aria-label", "Remove this droid"); x.onclick = function(){ S.rows.splice(i, 1); save(); draw(); }; TY.attachTip(x, function(){ return mk("div", "", "Remove this droid from the calculator."); }, "#8b9ab5"); top.appendChild(x); }
+  d.appendChild(top);
+  if (ic) { d.appendChild(mk("div", "ic", row.n + " is an Iconic droid. There is no chip upgrade table for Iconic droids yet.")); return d; }
+  /* the variant buttons come from the shared picker; each one goes in a column with its cost directly under it */
+  var vr = TY.varRow(row.v, function(v){ row.v = v; save(); draw(); }), btns = Array.prototype.slice.call(vr.querySelectorAll(".ty-vb")), cols = mk("div", "vcs");
+  btns.forEach(function(b, t){
+    var c = mk("div", "vc"), cost = mk("div", "vk"); c.appendChild(b); c.appendChild(cost);
+    if (t > row.v) {
+      var tot = totalTo(row.r, row.v, t), stp = stepCost(row.r, row.v, t), cry = t === 7 ? (C.kyberCrystals || {})[row.r] : 0;
+      cost.appendChild(chipN(tot));
+      if (t === 7 && cry) { var cl = mk("div", "ka"); cl.appendChild(TY.iconNum("cry", cry)); cost.appendChild(cl); }
+      cost.classList.add("has"); cost.tabIndex = 0;
+      TY.attachTip(cost, function(){ var w = mk("div"); w.appendChild(mk("b", "", row.r + " \u00B7 " + VN[row.v] + " \u2192 " + VN[t])); w.appendChild(mk("div", "", "All the way there: " + tot.toLocaleString("en-US") + " chips")); w.appendChild(mk("div", "", "This last step (" + VN[t - 1] + " \u2192 " + VN[t] + "): " + stp.toLocaleString("en-US") + " chips")); if (t === 7 && cry) w.appendChild(mk("div", "", "To activate the Kyber: " + cry + " Kyber crystals (" + row.r + ")")); return w; }, col);
+    }
+    cols.appendChild(c);
+  });
+  d.appendChild(cols); return d;
+}
+function draw(){
+  var host = document.getElementById("rows"); host.innerHTML = ""; var sum = 0;
+  S.rows.forEach(function(r, i){ host.appendChild(rowEl(r, i)); if (r.v < 7) sum += totalTo(r.r, r.v, 7); });
+  sameW(); if (window.L) relayout(null); setTimeout(function(){ sameW(); relayout(null); }, 150);
+  document.getElementById("add").disabled = S.rows.length >= MAXR;
+  var s = document.getElementById("sum"); s.innerHTML = "";
+  if (S.rows.length > 1) { s.appendChild(document.createTextNode("All " + S.rows.length + " droids to Kyber:")); var n = mk("b"); n.appendChild(chipN(sum)); s.appendChild(n); }
+}
+function sameW(){
+  var bs = Array.prototype.slice.call(document.querySelectorAll(".vcs .ty-vb")); if (!bs.length) return;
+  bs.forEach(function(b){ b.style.width = ""; b.style.alignSelf = "center"; });
+  var mx = 0; bs.forEach(function(b){ mx = Math.max(mx, b.getBoundingClientRect().width); });
+  if (mx < 10) return; /* tab hidden: measured again when it is shown */
+  mx = Math.ceil(mx); bs.forEach(function(b){ b.style.width = mx + "px"; b.style.alignSelf = "center"; });
+}
+document.getElementById("add").onclick = function(){ var l = S.rows[S.rows.length - 1]; if (S.rows.length < MAXR) { S.rows.push({r: l.r, v: 0}); save(); draw(); } };
+document.getElementById("clr").onclick = function(){ S.rows = [{r: "Common", v: 0}]; save(); draw(); };
+
+/* ---- the arrangement of the calculators: free placement like the Base Map. Collapse, Move (drag by the handle, the others slide aside), Lock, Reset ---- */
+var LK = "tycoon.tools.layout.v1", DEF = ["up", "chip"], GAP = 10, L = {pos: {}, user: {}, col: {}, move: false, locked: false};
+try { var lv = JSON.parse(localStorage.getItem(LK)); if (lv) { Object.keys(lv.pos || {}).forEach(function(k){ var q = lv.pos[k]; if (DEF.indexOf(k) > -1 && q && isFinite(q.x) && isFinite(q.y)) L.pos[k] = {x: Math.max(0, +q.x), y: Math.max(0, +q.y)}; }); L.col = lv.col || {}; L.user = lv.user || {}; L.move = !!lv.move; L.locked = !!lv.locked; } } catch (e) {}
+function saveL(){ try { localStorage.setItem(LK, JSON.stringify(L)); } catch (e) {} }
+var cardsEl = document.getElementById("cards"), bar = document.getElementById("lay");
+function cel(id){ return document.getElementById(id); }
+function box(id){ var c = cel(id), q = L.pos[id]; return {x: q.x, y: q.y, w: c.offsetWidth, h: c.offsetHeight}; }
+function clampX(id, x){ var c = cel(id); return Math.max(0, Math.min(x, Math.max(0, cardsEl.clientWidth - c.offsetWidth))); }
+function setPos(){
+  var bot = 0; DEF.forEach(function(id){ var c = cel(id), q = L.pos[id]; c.style.left = q.x + "px"; c.style.top = q.y + "px"; bot = Math.max(bot, q.y + c.offsetHeight); });
+  cardsEl.style.height = (bot + 24) + "px";
+}
+/* cards that have no spot yet go below the others; nothing may overlap: the moved card keeps its place, the others slide below it */
+function relayout(movedId){
+  /* cards you never moved sit one under the other, in order; a card you moved keeps its own spot */
+  DEF.forEach(function(id, k){ if (!L.pos[id] || !L.user[id]) { var y = 0; DEF.slice(0, k).forEach(function(o){ if (L.pos[o]) y = Math.max(y, L.pos[o].y + cel(o).offsetHeight + GAP); }); L.pos[id] = {x: 0, y: y}; } L.pos[id].x = clampX(id, L.pos[id].x); });
+  var rest = DEF.filter(function(id){ return id !== movedId; }).sort(function(a, b){ return L.pos[a].y - L.pos[b].y; }), done = movedId ? [movedId] : [];
+  rest.forEach(function(id){
+    var moved = true, n = 0; while (moved && n++ < 50) { moved = false; var a = box(id);
+      done.forEach(function(o){ var b = box(o); if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) { L.pos[id].y = b.y + b.h + GAP; a = box(id); moved = true; } }); }
+    done.push(id);
+  });
+  setPos();
+}
+function layApply(){
+  document.body.classList.toggle("free", L.move);
+  document.body.classList.toggle("locked", L.move && L.locked);
+  DEF.forEach(function(id){
+    var c = cel(id), t = c.querySelector(".tgl"), on = !!L.col[id];
+    if (!L.move || L.locked) c.classList.remove("dragging");
+    c.classList.toggle("col", on); t.textContent = on ? "\u25B4" : "\u25BE"; t.setAttribute("aria-label", on ? "Expand" : "Collapse");
+  });
+  Array.prototype.forEach.call(bar.querySelectorAll("button"), function(b){ var k = b.getAttribute("data-l");
+    if (k === "lock") { b.hidden = !L.move; b.className = L.locked ? "on" : ""; b.textContent = L.locked ? "\uD83D\uDD12 Locked" : "\uD83D\uDD13 Lock"; b.title = L.locked ? "Locked: the calculators cannot be moved. Tap to unlock." : "Lock: keeps the calculators where they are so you cannot move them by accident. Tap again to unlock."; }
+    else { b.className = (k === "free" && L.move) ? "on" : ""; b.disabled = !!L.locked && L.move; if (L.locked && L.move) b.title = "Unlock the Tools first (the Lock button)."; else b.title = k === "free" ? "Move: drag the calculators freely by their \u283F handle; calculators underneath slide aside." : "Reset: puts the calculators back in their first places and opens them all."; } });
+}
+function settle(movedId){ cardsEl.classList.add("pushing"); relayout(movedId); saveL(); setTimeout(function(){ cardsEl.classList.remove("pushing"); setPos(); }, 280); }
+[["free", "\u283F Move"], ["lock", "Lock"], ["reset", "Reset"]].forEach(function(c){
+  var b = mk("button", "", c[1]); b.type = "button"; b.setAttribute("data-l", c[0]);
+  b.onclick = function(){
+    if (c[0] === "free") { if (L.locked && L.move) return; L.move = !L.move; }
+    else if (c[0] === "lock") L.locked = !L.locked;
+    else { if (L.locked && L.move) return; L.pos = {}; L.user = {}; L.col = {}; layApply(); setTimeout(sameW, 0); settle(null); return; }
+    saveL(); layApply();
+  };
+  bar.appendChild(b);
+});
+DEF.forEach(function(id){
+  var c = cel(id), t = c.querySelector(".tgl");
+  t.onclick = function(){ L.col[id] = !L.col[id]; if (!L.col[id]) delete L.col[id]; layApply(); setTimeout(function(){ sameW(); settle(null); }, 0); };
+  TY.attachTip(t, function(){ return mk("div", "", L.col[id] ? "Open this calculator." : "Collapse: show only the title."); }, "#8b9ab5");
+  var g = c.querySelector(".grip");
+  g.addEventListener("pointerdown", function(e){
+    if (L.locked || !L.move) return; e.preventDefault(); c.classList.add("dragging");
+    try { g.setPointerCapture(e.pointerId); } catch (er) {}
+    var sx = e.clientX, sy = e.clientY, p0 = {x: L.pos[id].x, y: L.pos[id].y}, done = false;
+    function mv(ev){ if (ev.buttons === 0) { up(); return; } L.pos[id] = {x: clampX(id, p0.x + ev.clientX - sx), y: Math.max(0, p0.y + ev.clientY - sy)}; setPos(); }
+    function up(){ if (done) return; done = true;
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(function(t){ g.removeEventListener(t, up); }); g.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); window.removeEventListener("blur", up);
+      c.classList.remove("dragging"); L.user[id] = true; settle(id); }
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function(t){ g.addEventListener(t, up); }); g.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); window.addEventListener("blur", up);
+  });
+});
+window.addEventListener("resize", function(){ relayout(null); });
+layApply(); relayout(null);
+
+/* ---- Chip Station Calculator ---- */
+(function(){
+  var K = "tycoon.tools.chips.v1", D = {st: 2, base: [90, 90], sel: [{r: "Mythic", l: 9}, {r: "Mythic", l: 9}], two: false, slots: [{t: "none", p: 100}, {t: "none", p: 100}], iconic: false, event: false, off: false, capOn: false, cap: 1, every: 60, see: 90, seeS: ["", ""], hv: ""}, S2;
+  try { S2 = JSON.parse(localStorage.getItem(K)); } catch (e) {}
+  var Q = JSON.parse(JSON.stringify(D)); if (S2 && typeof S2 === "object") Object.keys(D).forEach(function(k){ if (S2[k] !== undefined) Q[k] = S2[k]; });
+  if (Q.capOn === undefined) Q.capOn = (+Q.cap || 0) > 0; Q.capOn = !!Q.capOn; Q.st = Math.max(0, Math.min(2, +Q.st || 0)); Q.cap = Math.max(1, Math.min(10, +Q.cap || 1)); Q.every = Math.max(1, +Q.every || 60); Q.see = Math.max(0, +Q.see || 0); if (!Array.isArray(Q.seeS)) Q.seeS = ["", ""]; if (typeof Q.hv !== "string") Q.hv = "";
+  Q.base = [Math.max(0, +Q.base[0] || 0), Math.max(0, +Q.base[1] || 0)];
+  var CR = window.CHIP_RATES || {rates: {}, levels: [], notes: {}}, RR = ["Common", "Rare", "Epic", "Legendary", "Mythic"];
+  function kyIdx(nm){ for (var q = 0; q < 12; q++) { var x = TY.kyName ? TY.kyName(q) : ""; if (x && x.toLowerCase() === nm) return q; } return -1; }
+  function vst(v){ return function(){ return (TY.VPAL && (TY.VPAL[v] || TY.VPAL[0])) || ["#8b9ab5", "#10161e"]; }; }
+  var VL = [{n: "Default", s: vst(0)}, {n: "Gold", s: vst(1)}, {n: "Diamond", s: vst(2)}, {n: "Rainbow", s: vst(3)}, {n: "Beskar", s: vst(4)}, {n: "Galactic", s: vst(5)}, {n: "Stellar", s: vst(6)},
+    {n: "Kyber", t: "inactive up to Purple", s: function(){ var w = vst(7)()[0], c = ["green", "blue", "purple"].map(function(x){ var q = kyIdx(x); return q >= 0 && TY.kyStyle ? TY.kyStyle(q)[0] : ({green: "#3ddc97", blue: "#4aa3ff", purple: "#b072ff"})[x]; });
+      return c[0] && c[1] && c[2] ? ["linear-gradient(90deg," + w + " 0%," + c[0] + " 38%," + c[1] + " 68%," + c[2] + " 100%)", "#10161e"] : vst(7)(); }},
+    {n: "Kyber", t: "Yellow", s: function(){ var q = kyIdx("yellow"); return q >= 0 && TY.kyStyle ? TY.kyStyle(q) : ["#ffd23f", "#2a2000"]; }}];
+  Q.sel = [0, 1].map(function(i){ var s = (Q.sel || [])[i]; return s && CR.rates[s.r] && s.l >= 1 && s.l <= 9 ? {r: s.r, l: +s.l} : null; });
+  Q.slots = [0, 1].map(function(i){ var s = (Q.slots || [])[i] || {}; return {t: ["none", "bb8", "uc"].indexOf(s.t) > -1 ? s.t : "none", p: Math.max(0, Math.min(1000, +s.p || 0))}; });
+  function sv(){ try { localStorage.setItem(K, JSON.stringify(Q)); } catch (e) {} }
+  var host = document.getElementById("cc");
+  function N(n){ return Math.round(n * 100) / 100; }
+  function ff(n){ return N(n).toLocaleString("en-US"); }
+  function chip(n){ return window.TY && TY.iconNum ? TY.iconNum("chip", ff(n)) : document.createTextNode(ff(n)); }
+  function tip(el, txt){ el.setAttribute("data-noon", "1"); if (window.TY && TY.attachTip) TY.attachTip(el, function(){ var d = mk("div"); d.textContent = txt; return d; }, "#2bb3f0"); else el.title = txt; }
+  function row(label){ var r = mk("div", "cr"); if (label) r.appendChild(mk("b", "", label)); return r; }
+  function rtext(r, txt, tp, cls){ var t = mk("span", "mu rt2" + (cls ? " " + cls : ""), txt); r.appendChild(t); tip(r.firstChild, tp); tip(t, tp); return t; }
+  function pills(opts, cur, fn, tips){ var w = mk("div", "pl"); opts.forEach(function(o, i){ var b = mk("button", String(o[0]) === String(cur) ? "on" : "", o[1]); b.type = "button"; b.onclick = function(){ fn(o[0]); sv(); draw(); }; if (tips && tips[i]) tip(b, tips[i]); w.appendChild(b); }); return w; }
+  function toggle(label, on, fn, tp){ var w = mk("span", "ck"), b = mk("button", on ? "on" : "", label); b.type = "button"; b.onclick = function(){ fn(!on); sv(); draw(); }; if (tp) tip(b, tp); w.appendChild(b); return w; }
+  function numIn(v, fn, w){ var i = mk("input", "nin"); i.type = "number"; i.min = 0; i.step = "any"; i.inputMode = "decimal"; i.value = v; if (w) i.style.width = w; i.addEventListener("input", function(){ var x = parseFloat(i.value); fn(isFinite(x) && x >= 0 ? x : 0); sv(); calc(); }); i.addEventListener("keydown", function(e){ if (e.key === "Enter") i.blur(); }); return i; }
+  var out, seeFn = function(){};
+  var UCV = [["Default", 0, 20], ["Gold", 1, 40], ["Diamond", 2, 60], ["Rainbow", 3, 100]];
+  function matchesOf(v){ var out = []; RR.forEach(function(r){ (CR.rates[r] || []).forEach(function(x, k){ if (x === v) out.push({r: r, l: k + 1}); }); }); return out; }
+  function vlabel(l){ return l === 8 ? "Kyber (inactive up to Purple)" : l === 9 ? "Kyber Yellow" : VL[l - 1].n; }
+  function bestWho(rates){ var k = 0; rates.forEach(function(x, q){ if (x > rates[k]) k = q; }); var s = Q.sel[k]; if (!s) return "at your best station";
+    return "with the highest droid; " + s.r + " " + (s.l === 9 ? "Kyber Yellow" : s.l === 8 ? "Kyber" : VL[s.l - 1].n); }
+  function examplePick(parent){
+    var sel = Q.sel[0], i = 0;
+    var rp = mk("div", "pl"); RR.forEach(function(r){ var b = mk("button", sel && sel.r === r ? "on" : "", r); b.type = "button"; b.style.setProperty("--c", window.TY ? TY.rarColor(r) : "#8b9ab5"); b.classList.add("rr");
+      b.onclick = function(){ var l = sel ? sel.l : 9; Q.sel[i] = {r: r, l: l}; Q.base[i] = CR.rates[r][l - 1]; sv(); draw(); }; tip(b, "The rarity of the droid you would put on a station."); rp.appendChild(b); });
+    parent.appendChild(rp);
+    var lp = mk("div", "pl vp");
+    VL.forEach(function(V, k){ var l = k + 1, b = mk("button", "vb" + (sel && sel.l === l ? " on" : ""), ""); b.type = "button"; b.appendChild(mk("i", "", String(l))); b.appendChild(document.createTextNode(V.n));
+      var c = V.s(); b.style.background = c[0]; b.style.color = c[1];
+      b.onclick = function(){ var r = sel ? sel.r : "Mythic"; Q.sel[i] = {r: r, l: l}; Q.base[i] = CR.rates[r][l - 1]; sv(); draw(); };
+      var r0 = sel ? sel.r : "Mythic";
+      tip(b, V.n + " \u00B7 Level " + l + (V.t ? " (" + V.t + ")" : "") + ". " + r0 + ": " + CR.rates[r0][l - 1] + " chips per minute (2 \u00D7 rarity " + (RR.indexOf(r0) + 1) + " \u00D7 level " + l + ")." + (V.note ? " " + V.note : "")); lp.appendChild(b); });
+    parent.appendChild(lp);
+  }
+  function idealBlock(c){
+    var B = c.B, avg = c.avg, ev = c.ev, M = c.M, tot = c.tot, cap = c.cap, bbNow = c.bbNow, base1 = c.base1, slots = Q.two ? 2 : 1;
+    function n(x){ return ff(Math.round(x * 100) / 100); }
+      /* the ideal setup, in play order: cheap and early first; what you already own collapses into "You have" */
+      var T9 = Math.max(1, Math.min(9, Math.ceil((Q.every - 60) / 30))), cL = Q.capOn ? Q.cap : 0, NC = function(x){ return ff(x) + " NC"; }, U = B * ev, all = [], have = [], buy = 0, bestRate = 0;
+      RR.forEach(function(r){ (CR.rates[r] || []).forEach(function(x){ if (x > bestRate) bestRate = x; }); });
+      function add(o){ if (o.done) have.push(o.label); else all.push(o); }
+      function hs(m){ return hrs(m).replace(" hrs", "Hrs").replace(" hr", "Hr"); }
+      var bbDone = bbNow !== "none", ucv = [], cnt100 = 0, ucSum = 0;
+      [0, 1].forEach(function(i){ var o = Q.slots[i]; if ((i === 0 || Q.two) && o.t === "uc") { ucv.push(o.p / 100); ucSum += o.p / 100; if (o.p >= 100) cnt100++; } });
+      var cheap = "a cheap droid off the belt with an Upgrade Chips trait", bbm = bbDone ? 2 : 1;
+      add({done: Q.st >= 1, label: "Chip Station 1", gt: "nothing makes chips without it", cost: "120 NC at the Nova Shop", nc: 120,
+        tip: "Nothing makes chips without a Chip Station. The first one costs 120 NC at the Nova Shop."});
+      add({done: Q.st >= 1 && base1 >= bestRate, label: "Your best droid on Station 1", gt: "put the highest chips-per-minute droid you can afford on it", cost: "Credits; the best makes " + bestRate + " chips/min",
+        tip: "Every bonus below multiplies what your station droid makes, so a better droid on the station lifts everything."});
+      add({done: bbDone || cnt100 >= 1, label: (bbDone || cnt100 >= 1) ? "A first companion bonus" : "BB-8 as a companion", gt: "+" + n(U * (1 + ucSum)) + " chips/min; he doubles your chips (2x)", cost: "BB-8 unlocks for 100 NC at the Nova Shop (keep a companion space empty when you claim him); if he is out of reach, " + cheap, nc: 100,
+        tip: "BB-8 working or equipped doubles your chips (2x Upgrade Chips). He unlocks for 100 NC at the Nova Shop, and the game wants a companion space left empty when you claim an Iconic. If you do not have him yet, " + cheap + " adds +100% (Rainbow); Gold and Diamond still help."});
+      add({done: Q.two, label: "Companion Slot perk", gt: "a second companion", cost: "250 NC at the Nova Shop", nc: 250,
+        tip: "The Companion Slot perk gives you a second companion. 250 NC at the Nova Shop."});
+      var second = bbNow === "iconic" ? cnt100 >= 2 : (bbDone ? 1 : 0) + cnt100 >= 2;
+      add({done: Q.two && second, label: bbNow === "iconic" ? "A 100% Upgrade Chips droid in each companion slot" : "A second companion bonus", gt: "+" + n(U * bbm * Math.max(0, 1 - (ucv.length > 1 ? ucv[1] : 0))) + " chips/min", cost: bbNow === "iconic" ? cheap : "BB-8 if you have him, otherwise " + cheap,
+        tip: "Each 100% Upgrade Chips droid adds +100% of the base chips, and BB-8 doubles the total. Aim for Rainbow (+100%); Gold or Diamond still help."});
+      if (Q.capOn && cL >= 2) have.push("Upgrade Chip Capacity (Level " + cL + ")"); else if (Q.every > 60) add({done: false, label: "Upgrade Chip Capacity to Level 2 (" + hs(120) + ")", gt: "your stations hold 2 hours instead of 1", cost: (cL ? "Level " + cL + " \u2192 2: " : "Levels 1 \u2192 2: ") + NC(600 - 100 * cL * (cL + 1)) + " at the Nova Shop", nc: 600 - 100 * cL * (cL + 1),
+        tip: "Capacity raises how long a station keeps making chips, even while you are playing. Level 1 costs 200 NC and level 2 costs 400 NC at the Nova Shop."});
+      add({done: Q.st === 2, label: "Chip Station 2", gt: "+" + n(base1 * M.m * ev) + " chips/min; it doubles your total", cost: "1,200 NC at the Nova Shop; put the best droid you can afford on it", nc: 1200,
+        tip: "The 2nd Chip Station makes as much as your first one: " + n(base1 * M.m * ev) + " chips/min with your current setup. It costs 1,200 NC at the Nova Shop."});
+      add({done: !!Q.off, label: "Upgrade Chip Offline", gt: "stations keep making chips while you are away: up to " + n(tot * cap) + " chips per collection", cost: "5,000 NC at the Nova Shop", nc: 5000,
+        tip: "Without it your stations only make chips while you play. With it they fill up to your capacity even when you are away."});
+      if (T9 > 2 && !(Q.capOn && cL >= T9)) { var rest = 100 * T9 * (T9 + 1) - 100 * Math.max(cL, 2) * (Math.max(cL, 2) + 1); add({done: false, label: "Upgrade Chip Capacity to Level " + T9 + " (" + hs(60 + 30 * T9) + ")", gt: "+" + n(tot * 30) + " chips stored per level", cost: "Level " + Math.max(cL, 2) + " \u2192 " + T9 + ": " + NC(rest) + " at the Nova Shop", nc: rest,
+        tip: "Each level lets a station hold 30 more minutes of chips. The target level follows your 'Collect every' time (9 is the most worth buying)."}); }
+      add({done: bbNow === "iconic", label: "BB-8 with the Iconic trait, working at a station", gt: bbNow === "none" ? "+" + n(U * (1 + ucSum)) + " chips/min, and he stops using a companion slot" : "he stops using a companion slot, so a 100% droid fits in every slot and you reach 6x", cost: ((bbNow === "none" && cnt100 >= 1) ? "BB-8 unlocks for 100 NC at the Nova Shop; " : "") + "200 NC per roll at the Trait Scanner; guaranteed by roll 60 (up to 12,000 NC)", nc: (bbNow === "none" && cnt100 >= 1) ? 100 : 0,
+        tip: "BB-8 with the Iconic trait keeps his 2x on while he works at a station, and he does not use a companion slot, so two 100% Upgrade Chips droids fit as well. Each roll costs 200 NC and the trait is guaranteed by roll 60."});
+      var id = mk("div", "tp ideal"); id.appendChild(mk("b", "", "Ideal Setup for Maximizing Chip Stations Collection"));
+      if (!all.length) id.appendChild(mk("div", "yes", "Congratulations on your setup! Don't forget to collect often."));
+      else {
+        all.forEach(function(x, k){ buy += x.nc || 0; var li = mk("div", "no", (k + 1) + ". " + x.label + " \u2014 " + x.gt + " \u00B7 " + x.cost); tip(li, x.tip); id.appendChild(li); });
+        if (have.length) id.appendChild(mk("div", "yes", "\u2713 You have: " + have.join(", ")));
+        id.appendChild(mk("div", "mu", "Nova Crystals still to spend (known costs): " + NC(buy) + ", plus the Trait Scanner rolls. Best case is 6x on each station (" + n(avg * 6 * ev) + " chips/min at your numbers). Keep collecting often."));
+        var nv = mk("div", "mu", "Earning Nova Crystals: Super Rebirths pay Nova starting at Rebirth 12 (11 crystals), rising to 1,129 at Rebirth 55, and your Nova Crystals stay through a Super Rebirth. The Daily Quest Crystals perk (30 NC) turns daily quest chip rewards into 5 Nova per quest."); nv.style.marginTop = "6px"; id.appendChild(nv);
+        var rt = mk("div", "mu", "Rolling tip: each re-roll on the same droid costs 25% more than the last. When it gets expensive, sell the droid, take a fresh cheap one off the belt (Gonk and Mouse are the cheapest) and roll again. Rolling two droids at once speeds it up. Mark your keepers (a hat works) so you do not sell or upgrade them."); rt.style.marginTop = "6px"; id.appendChild(rt);
+        var cw = mk("div", "mu", "Careful with the Trait Calibrator: it keeps rolling until it finds your trait or empties your Credits or Nova Crystals, so it can drain your account."); cw.style.marginTop = "4px"; id.appendChild(cw);
+      }
+      out.appendChild(id);
+  }
+  function evTxt(m){ return m === 1440 ? "day" : m >= 120 && m % 60 === 0 ? (m / 60) + " h" : m + " min"; }
+  function mult(){
+    var bb = Q.iconic || (Q.two ? [0, 1] : [0]).some(function(i){ return Q.slots[i].t === "bb8"; }) ? 1 : 0, uc = 0;
+    (Q.two ? [0, 1] : [0]).forEach(function(i){ if (Q.slots[i].t === "uc") uc += Q.slots[i].p / 100; });
+    return {bb: bb, uc: uc, m: (1 + uc) * (bb ? 2 : 1), ev: Q.event === true ? 2 : (+Q.event || 1)};
+  }
+  function calc(){
+    out.innerHTML = ""; var M = mult(), f = M.m * M.ev, lvl = Q.capOn ? Q.cap : 0, cap = 60 + 30 * lvl, rates = [];
+    for (var i = 0; i < Q.st; i++) rates.push(Q.base[i] * f);
+    var tot = rates.reduce(function(a, b){ return a + b; }, 0);
+    if (!Q.st) { var hd = mk("div", "mu"); hd.style.cssText = "color:#fff;font-weight:700"; hd.appendChild(document.createTextNode("Chip Station Setup; visit the Nova Shop with 120 Nova Crystals!")); hd.appendChild(document.createElement("br")); hd.appendChild(document.createTextNode("Mando says:  This is the way...  Grogu agrees!")); out.appendChild(hd);
+      var b0 = Q.base[0] || 90, ex = mk("div", "res-ex"); ex.style.cssText = "margin:8px 0;padding:8px 10px;border:1px dashed var(--bd,#2c3a55);border-radius:10px";
+      var ex1 = mk("div", "mu", "Select a sample droid to see real numbers:"); ex1.style.color = "#fff"; ex.appendChild(ex1); examplePick(ex);
+      var sm = mk("div", "mu"); sm.style.marginTop = "4px"; sm.style.color = "#fff"; sm.appendChild(document.createTextNode("Showing " + b0 + " chips/min per station.")); ex.appendChild(sm); out.appendChild(ex);
+      idealBlock({B: b0, avg: b0, ev: M.ev, M: M, tot: b0 * M.m * M.ev, cap: cap, bbNow: M.bb ? (Q.iconic ? "iconic" : "comp") : "none", base1: b0}); return; }
+    var big = mk("div", "big"); rates.forEach(function(r, i){ if (i) big.appendChild(document.createTextNode("+")); big.appendChild(chip(r)); });
+    if (rates.length > 1) { big.appendChild(document.createTextNode("=")); big.appendChild(chip(tot)); }
+    big.appendChild(mk("small", "", "chips per minute  \u00B7  " + (f === 1 ? "no additional event bonus" : "bonus \u00D7" + N(f)))); tip(big, "Each station: base \u00D7 (1 + Upgrade Chips droids " + N(M.uc) + ") \u00D7 BB-8 " + (M.bb ? 2 : 1) + " \u00D7 event " + M.ev + " = base \u00D7 " + N(f));
+    out.appendChild(big);
+    var eff = Math.min(Q.every, cap), per = tot * eff, hr = per * 60 / Q.every, ln = mk("div", "ln");
+    function item(l, n, t){ var s = mk("span"); s.appendChild(mk("span", "mu", l)); s.appendChild(chip(n)); if (t) tip(s, t); ln.appendChild(s); }
+    item("Per collection (every " + evTxt(Q.every) + "):", per, "Chips waiting when you collect: all stations, up to " + cap + " minutes of production.");
+    item("Per hour:", hr, "Collecting every " + evTxt(Q.every) + ", over one hour.");
+    if (Q.off) item("Per day:", hr * 24, "24 hours, collecting every " + evTxt(Q.every) + ". Upgrade Chip Offline makes chips while you are away.");
+    out.appendChild(ln);
+    out.appendChild(mk("div", "nt", "A station holds up to " + cap + " min of chips (" + ff(Math.max.apply(null, rates) * cap) + " " + bestWho(rates) + ") and then stops until you collect." + (Q.off ? "" : " Without Upgrade Chip Offline it only makes chips while you are playing, so a per-day number is not shown.")));
+    if (Q.every > cap) out.appendChild(mk("div", "wn", "The station is full after " + cap + " min, so collecting every " + evTxt(Q.every) + " wastes " + (Q.every - cap) + " min of chips each time. Collect by " + cap + " min" + (lvl < 10 ? ", or raise Upgrade Chip Capacity." : ".")));
+    (function(){ /* chips left behind, per station, and tips */
+      var B = 0; for (var q = 0; q < Q.st; q++) B += Q.base[q]; if (!Q.st) return;
+      var avg = B / Q.st, ev = M.ev, pu = avg * ev, cur = avg * M.m * ev, slots = Q.two ? 2 : 1, bbNow = M.bb ? (Q.iconic ? "iconic" : "comp") : "none";
+      var missBB = M.bb ? 0 : pu * (1 + M.uc), missUc = Math.max(0, slots - M.uc), b = pu * 2 * missUc, c2 = Q.two ? 0 : pu * 2, left = missBB + b + c2;
+      function n(x){ return ff(Math.round(x * 100) / 100); }
+      if (!(left > 0.0001)) out.appendChild(mk("div", "tp ok", "Nothing left on the table: BB-8 and the best Upgrade Chips Trait droids are in place."));
+      else {
+        var parts = []; if (missBB > 0) parts.push("no BB-8 (he doubles everything): +" + n(missBB)); if (b > 0) parts.push("no 100% Upgrade Chips Trait droid" + (missUc > 1.0001 ? "s" : "") + ": +" + n(b)); if (c2 > 0) parts.push("no second companion slot: +" + n(c2));
+        out.appendChild(mk("div", "tp lose", "Chips left behind, per station: " + n(left) + " chips/min (" + n(left * 60) + " per hour) \u2014 " + parts.join("; ") + "."));
+        var tip2;
+        if (bbNow === "none") tip2 = "Tip: BB-8 doubles your chips (2x Upgrade Chips). Equip him as a companion and each station goes from " + n(cur) + " to " + n(cur * 2) + " chips/min (+" + n(cur) + "), or have BB-8 with the Iconic trait and 100% Upgrade Chips droids and each station goes much higher.";
+        else if (bbNow === "comp") tip2 = missUc > 0 ? "Tip: BB-8 with the Iconic trait does not use a companion slot, which frees it for a 100% Upgrade Chips droid: each station goes from " + n(cur) + " to " + n(cur + pu * 2 * Math.min(1, missUc)) + " chips/min (+" + n(pu * 2 * Math.min(1, missUc)) + ")." : "";
+        else tip2 = "Tip: a 100% Upgrade Chips droid in a companion slot takes each station from " + n(cur) + " to " + n(cur + pu * 2 * Math.min(1, missUc)) + " chips/min (+" + n(pu * 2 * Math.min(1, missUc)) + ").";
+        if (tip2 && (missBB > 0 || b > 0)) out.appendChild(mk("div", "tp", tip2));
+        if (c2 > 0) out.appendChild(mk("div", "tp", "The Companion Slot perk (250 NC at the Nova Shop) gives you a second companion. A second 100% Upgrade Chips droid there adds +" + n(pu * (M.bb ? 2 : 1)) + " chips/min to each station (" + n(pu * (M.bb ? 2 : 1) * 60) + " per hour), and every companion also brings its own perk: more chips, more Nova Crystals and plenty of other rewards, depending on the droid. Earn Nova Crystals and save them to get this perk.")); }
+      if (Q.st === 1) out.appendChild(mk("div", "tp", "With the 2nd Chip Station (1,200 NC at the Nova Shop) you would make another " + n(Q.base[0] * M.m * ev) + " chips/min (" + n(Q.base[0] * M.m * ev * 60) + " per hour) with your current setup. Earn Nova Crystals and save them to get this perk."));
+      idealBlock({B: B, avg: avg, ev: ev, M: M, tot: tot, cap: cap, bbNow: bbNow, base1: Q.base[0]}); })();
+    var nc = (Q.st >= 1 ? 120 : 0) + (Q.st >= 2 ? 1200 : 0) + (Q.off ? 5000 : 0) + (Q.two ? 250 : 0) + (Q.capOn ? 100 * Q.cap * (Q.cap + 1) : 0); if (nc) { var n = mk("div", "nt", "Nova Crystals spent on these stations and perks: " + nc.toLocaleString("en-US")); out.appendChild(n); }
+    seeFn();
+  }
+  function hrs(m){ var h = Math.round(m / 60 * 10) / 10; return h + " hr" + (h === 1 ? "" : "s"); }
+  function sw(label, get, set, tp){ var s = mk("span", "swb"); var sync = TY.optSwitch(s, get, set, label); sync(); if (tp) tip(s, tp); return s; }
+  function draw(){
+    host.innerHTML = ""; var w = mk("div", "cc");
+    var r = row("Chip Stations");
+    var TST = ["No Chip Station.", "Upgrade Chip Station 1 costs 120 NC. Acquire it at the Nova Shop.", "Upgrade Chip Station 2 costs 1,200 NC (1,320 NC for both). Acquire it at the Nova Shop."];
+    var TSTALL = "Upgrade Chip Station 1 costs 120 Nova Crystals; Station 2 costs 1,200 NC. Acquire both at Nova Shop.";
+    var sl = mk("span", "slw"), cs = mk("div", "cs"), th = mk("i", "cth"); cs.setAttribute("role", "slider"); cs.setAttribute("aria-label", "Chip Stations"); cs.setAttribute("aria-valuemin", "0"); cs.setAttribute("aria-valuemax", "2"); cs.setAttribute("aria-valuenow", String(Q.st)); cs.tabIndex = 0;
+    cs.appendChild(mk("u", "ctr")); th.style.left = ((Q.st + 0.5) / 3 * 100) + "%"; cs.appendChild(th);
+    ["None", "1", "2"].forEach(function(t, k){ var s = mk("span", "cl" + (Q.st === k ? " sel" : ""), t); s.style.left = ((k + 0.5) / 3 * 100) + "%"; tip(s, TST[k]); cs.appendChild(s); });
+    cs.onkeydown = function(e){ var d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0; if (d) { e.preventDefault(); Q.st = Math.max(0, Math.min(2, Q.st + d)); sv(); draw(); var n = host.querySelector(".cs"); if (n) n.focus(); } };
+    (function(){ var down = false;
+      function at(e){ var rc = cs.getBoundingClientRect(), x = Math.max(rc.width / 6, Math.min(rc.width * 5 / 6, e.clientX - rc.left)); return {x: x, k: Math.max(0, Math.min(2, Math.floor((e.clientX - rc.left) / rc.width * 3))), w: rc.width}; }
+      cs.addEventListener("pointerdown", function(e){ down = true; try { cs.setPointerCapture(e.pointerId); } catch (x) {} th.style.transition = "none"; th.style.left = at(e).x + "px"; e.preventDefault(); });
+      cs.addEventListener("pointermove", function(e){ if (down) th.style.left = at(e).x + "px"; });
+      function end(e){ if (!down) return; down = false; var g = at(e), k = Math.max(0, Math.min(2, Math.round(g.x / g.w * 3 - 0.5))); if (k === Q.st) { th.style.transition = ""; th.style.left = ((k + 0.5) / 3 * 100) + "%"; return; } Q.st = k; sv(); draw(); }
+      cs.addEventListener("pointerup", end); cs.addEventListener("pointercancel", end);
+    })();
+    sl.appendChild(cs); r.appendChild(sl); if (Q.st === 2) tip(r.firstChild, TSTALL); else rtext(r, Q.st === 0 ? "Station 1 - 120 NC; Station 2 - 1,200 NC" : "Station 2 - 1,200 NC", TSTALL); w.appendChild(r);
+    for (var i = 0; i < Q.st; i++) (function(i){
+      var s = row("Station " + (i + 1)), sel = Q.sel[i];
+      var rp = mk("div", "pl"); RR.forEach(function(r){ var b = mk("button", sel && sel.r === r ? "on" : "", r); b.type = "button"; b.style.setProperty("--c", window.TY ? TY.rarColor(r) : "#8b9ab5"); b.classList.add("rr");
+        b.onclick = function(){ var l = sel ? sel.l : 9; Q.sel[i] = {r: r, l: l}; Q.base[i] = CR.rates[r][l - 1]; sv(); draw(); }; tip(b, "The rarity of the droid on this station."); rp.appendChild(b); });
+      s.appendChild(rp);
+      var lp = mk("div", "pl vp"); 
+      VL.forEach(function(V, k){ var l = k + 1, b = mk("button", "vb" + (sel && sel.l === l ? " on" : ""), ""); b.type = "button"; var nm = mk("i", "", String(l)); b.appendChild(nm); b.appendChild(document.createTextNode(V.n));
+        var c = V.s(); b.style.background = c[0]; b.style.color = c[1];
+        b.onclick = function(){ var r = sel ? sel.r : "Mythic"; Q.sel[i] = {r: r, l: l}; Q.base[i] = CR.rates[r][l - 1]; sv(); draw(); };
+        var r0 = sel ? sel.r : "Mythic";
+        tip(b, V.n + " \u00B7 Level " + l + (V.t ? " (" + V.t + ")" : "") + ". " + r0 + ": " + CR.rates[r0][l - 1] + " chips per minute (2 \u00D7 rarity " + (RR.indexOf(r0) + 1) + " \u00D7 level " + l + ")." + (V.note ? " " + V.note : "")); lp.appendChild(b); });
+      s.appendChild(lp);
+      s.appendChild(mk("span", "mu", "showing"));
+      var ni = numIn(Q.base[i], function(v){ Q.base[i] = v; Q.sel[i] = null; var m = matchesOf(v); if (m.length === 1) Q.sel[i] = {r: m[0].r, l: m[0].l}; }, "60px"); ni.addEventListener("change", draw); s.appendChild(ni);
+      s.appendChild(mk("span", "mu", "chips/min"));
+      if (!sel && Q.base[i] > 0) { var mm = matchesOf(Q.base[i]);
+        if (!mm.length) { var wn = mk("div", "wn2", "No droid makes " + Q.base[i] + " chips per minute. Check the number on your screen."); s.appendChild(wn); }
+        else { var mp = mk("div", "pl mpl"); mp.appendChild(mk("span", "mu", Q.base[i] + " chips/min fits more than one droid. Pick yours:"));
+          mm.forEach(function(x){ var b = mk("button", "rr", x.r + " \u00B7 " + vlabel(x.l)); b.type = "button"; b.style.setProperty("--c", TY.rarColor(x.r)); b.onclick = function(){ Q.sel[i] = {r: x.r, l: x.l}; Q.base[i] = CR.rates[x.r][x.l - 1]; sv(); draw(); }; tip(b, x.r + ", " + VL[x.l - 1].n + " (Level " + x.l + "): " + CR.rates[x.r][x.l - 1] + " chips per minute."); mp.appendChild(b); }); s.appendChild(mp); } }
+      w.appendChild(s); })(i);
+    /* BB-8: one question, three answers (he counts once) */
+    if (Q.iconic || Q.slots[0].t === "bb8") { if (Q.iconic) Q.slots[0].t = Q.slots[0].t === "bb8" ? "none" : Q.slots[0].t; if (Q.iconic || Q.slots[0].t === "bb8") if (Q.slots[1].t === "bb8") Q.slots[1].t = "none"; }
+    var vis = Q.two ? [0, 1] : [0], inSlot = vis.filter(function(i){ return Q.slots[i].t === "bb8"; }).length > 0;
+    var bbNow = Q.iconic ? "iconic" : inSlot ? "comp" : "none";
+    function setBB(v){ [0, 1].forEach(function(i){ if (Q.slots[i].t === "bb8") Q.slots[i].t = "none"; }); Q.iconic = v === "iconic";
+      if (v === "comp") { var k = Q.slots[0].t !== "uc" ? 0 : (Q.two && Q.slots[1].t !== "uc" ? 1 : 0); Q.slots[k].t = "bb8"; } }
+    var bw = row("BB-8");
+    var bp = pills([["none", "Not Equipped"], ["comp", "BB-8 Equipped as Companion"], ["iconic", "BB-8 + Iconic Trait Working"]], bbNow, setBB,
+      ["No BB-8 bonus.", "BB-8 equipped as Companion; 2x Upgrade Chips, doubles the chips collected.", "BB-8 with Upgrade Chip Master Trait (Iconic); companion bonus active while working at any station, and it does not occupy a companion slot."]);
+    bp.children[2].classList.add("gold"); bw.appendChild(bp); w.appendChild(bw);
+    vis.forEach(function(i){ var s = row("Companion " + (i + 1)), o = Q.slots[i];
+      if (o.t === "bb8") { var lk = mk("span", "lk", "BB-8 (equipped)"); tip(lk, "BB-8 is your equipped companion. Change it in the BB-8 line above."); s.appendChild(lk); }
+      else { s.appendChild(pills([["none", "None"], ["uc", "Droid w/Upgrade Chips Trait"]], o.t, function(v){ o.t = v; if (v === "uc" && UCV.every(function(x){ return x[2] !== o.p; }) && [20, 40, 60, 80, 100].indexOf(o.p) < 0) o.p = 20; }, ["Nothing equipped in this slot.", "A droid with the Upgrade Chips Trait: adds its percentage of the base chips (20% to 100%)."]));
+        if (o.t === "uc") { var up = mk("div", "pl vp ucv"); UCV.forEach(function(x){ var b = mk("button", "vb" + (o.p === x[2] ? " on" : ""), x[0]); b.type = "button"; var c = vst(x[1])(); b.style.background = c[0]; b.style.color = c[1];
+            b.onclick = function(){ o.p = x[2]; sv(); draw(); }; tip(b, x[0] + ": +" + x[2] + "% Upgrade Chips of the base chips."); up.appendChild(b); }); s.appendChild(up);
+          var ni2 = numIn(o.p, function(v){ o.p = v; }, "56px"); ni2.min = 20; ni2.max = 100; ni2.step = 20; ni2.setAttribute("data-uc", String(i)); ni2.addEventListener("change", function(){ var keep = document.activeElement === ni2; draw(); if (keep) { var nn = host.querySelector('input[data-uc="' + i + '"]'); if (nn) nn.focus(); } }); tip(ni2, "Type the percentage: 20, 40, 60, 80 or 100."); s.appendChild(ni2); s.appendChild(mk("span", "mu", "%"));
+          if ([20, 40, 60, 80, 100].indexOf(o.p) < 0) s.appendChild(mk("div", "wn2", "The Upgrade Chips Trait comes in 20%, 40%, 60%, 80% or 100%. " + o.p + "% does not exist. Check the number on your screen.")); } }
+      w.appendChild(s);
+    });
+    var e = row("Event");
+    (function(){
+      var EV = [0, 1.5, 2, 2.5, 3], EL = ["Off", "1.5x", "2x", "2.5x", "3x"], ET = ["No event.", "Event boost of 1.5x. It multiplies the whole total by 1.5.", "An active event gives double chips (2x). It doubles the whole total.", "Event boost of 2.5x, for players who bought an item from the event with real money. It multiplies the whole total by 2.5.", "Event boost of 3x. It multiplies the whole total by 3."];
+      var cur = Q.event === true ? 2 : (+Q.event || 0), k0 = Math.max(0, EV.indexOf(cur));
+      var sl2 = mk("span", "slw"), cs2 = mk("div", "cs"), th2 = mk("i", "cth"); cs2.style.width = "210px"; cs2.setAttribute("role", "slider"); cs2.setAttribute("aria-label", "Event"); cs2.setAttribute("aria-valuemin", "0"); cs2.setAttribute("aria-valuemax", "4"); cs2.setAttribute("aria-valuenow", String(k0)); cs2.tabIndex = 0;
+      cs2.appendChild(mk("u", "ctr")); th2.style.left = ((k0 + 0.5) / 5 * 100) + "%"; cs2.appendChild(th2);
+      EL.forEach(function(t, k){ var sp = mk("span", "cl" + (k0 === k ? " sel" : ""), t); sp.style.left = ((k + 0.5) / 5 * 100) + "%"; tip(sp, ET[k]); cs2.appendChild(sp); });
+      function setK(k){ Q.event = EV[k]; sv(); draw(); var n = host.querySelector('.cs[aria-label="Event"]'); if (n) n.focus(); }
+      cs2.onkeydown = function(ev2){ var d = ev2.key === "ArrowRight" || ev2.key === "ArrowUp" ? 1 : ev2.key === "ArrowLeft" || ev2.key === "ArrowDown" ? -1 : 0; if (d) { ev2.preventDefault(); setK(Math.max(0, Math.min(4, k0 + d))); } };
+      var down = false;
+      function at(ev2){ var rc = cs2.getBoundingClientRect(), x = Math.max(rc.width / 10, Math.min(rc.width * 9 / 10, ev2.clientX - rc.left)); return {x: x, w: rc.width}; }
+      cs2.addEventListener("pointerdown", function(ev2){ down = true; try { cs2.setPointerCapture(ev2.pointerId); } catch (x) {} th2.style.transition = "none"; th2.style.left = at(ev2).x + "px"; ev2.preventDefault(); });
+      cs2.addEventListener("pointermove", function(ev2){ if (down) th2.style.left = at(ev2).x + "px"; });
+      function end2(ev2){ if (!down) return; down = false; var g = at(ev2), k = Math.max(0, Math.min(4, Math.round(g.x / g.w * 5 - 0.5))); if (k === k0) { th2.style.transition = ""; th2.style.left = ((k + 0.5) / 5 * 100) + "%"; return; } setK(k); }
+      cs2.addEventListener("pointerup", end2); cs2.addEventListener("pointercancel", end2);
+      sl2.appendChild(cs2); e.appendChild(sl2);
+      var tx = mk("span", "mu", cur ? EL[k0] + " chips" : "No event"); e.appendChild(tx);
+    })(); w.appendChild(e);
+    var p1 = row("Perks"); p1.classList.add("ph"); w.appendChild(p1);
+    var TOFF = "Chip Station(s) capped at 60-minutes while actively playing. Chip Station(s) allows to work offline, capped at your Upgrade Chip Capacity level. Acquire at Nova Shop for 5,000 Nova Crystals.";
+    var TCAP = "Chip Station(s) capped at 60-minutes while actively playing. Upgrade Chip Capacity raises the cap in 30-minute increments. Acquire at Nova Shop: Level 0>1 costs 200 Nova Crystals; +200 NC increments per level, max at Level 10 represents 6 hours. Cost for all levels is 11k NC total.";
+    var o1 = row("Upgrade Chip Offline"); o1.appendChild(sw("Upgrade Chip Offline", function(){ return Q.off; }, function(v){ Q.off = v; sv(); draw(); }, TOFF)); if (Q.off) tip(o1.firstChild, TOFF); else rtext(o1, "(5,000 NC)", TOFF);
+    var o2 = row("Upgrade Chip Capacity"); o2.appendChild(sw("Upgrade Chip Capacity", function(){ return Q.capOn; }, function(v){ Q.capOn = v; sv(); draw(); }, TCAP));
+    if (Q.capOn) { var lv = mk("div", "pl lv"); for (var l = 1; l <= 10; l++) (function(l){ var b = mk("button", l <= Q.cap ? "on" : "", String(l)); b.type = "button"; b.onclick = function(){ Q.cap = l; sv(); draw(); };
+        tip(b, "Level " + l + ": a station holds " + hrs(60 + 30 * l) + " of chips (" + (60 + 30 * l) + " minutes). This level costs " + (200 * l).toLocaleString("en-US") + " NC (" + (100 * l * (l + 1)).toLocaleString("en-US") + " NC in total)."); lv.appendChild(b); })(l);
+      o2.appendChild(lv); function hh(m){ return hrs(m).replace(" hrs", "Hrs").replace(" hr", "Hr"); }
+      rtext(o2, hh(60 + 30 * Q.cap) + (Q.cap < 10 ? "; " + (200 * (Q.cap + 1)).toLocaleString("en-US") + " NC for " + hh(60 + 30 * (Q.cap + 1)) : " (max)"), TCAP, "tm"); }
+    else rtext(o2, "(capped at 60-minutes)", TCAP);
+    w.appendChild(o2);
+    w.appendChild(o1);
+    var o3 = row("Companion Slot"); o3.appendChild(sw("Companion Slot", function(){ return Q.two; }, function(v){ Q.two = v; sv(); draw(); }, "Lets you equip a second companion droid at the same time.")); o3.appendChild(mk("span", "mu", "250 NC")); w.appendChild(o3);
+    var ev = row("Collect every"); ev.appendChild(pills([[15, "15"], [30, "30"], [60, "60"], [90, "90"], [120, "2 h"], [240, "4 h"], [480, "8 h"], [1440, "Daily"]], Q.every, function(v){ Q.every = v; }));
+    var PRE = [15, 30, 60, 90, 120, 240, 480, 1440], custom = PRE.indexOf(Q.every) < 0;
+    function tbox(ph, max, val, tp){ var i = mk("input", "nin"); i.type = "number"; i.min = 0; i.max = max; i.step = 1; i.inputMode = "numeric"; i.placeholder = ph; i.style.width = "54px"; if (custom) i.value = val; tip(i, tp); return i; }
+    var hb = tbox("0", 168, Math.floor(Q.every / 60), "Hours between collections (for example 12)."), mb = tbox("0", 59, Q.every % 60, "Minutes between collections (for example 30).");
+    function tot(){ var h = Math.max(0, Math.round(parseFloat(hb.value) || 0)), m = Math.max(0, Math.round(parseFloat(mb.value) || 0)); return Math.min(10080, h * 60 + m); }
+    [hb, mb].forEach(function(i){ i.addEventListener("keydown", function(e){ if (e.key === "Enter") i.blur(); });
+      i.addEventListener("input", function(){ var x = tot(); if (x >= 1) { Q.every = x; sv(); calc(); } });
+      i.addEventListener("focusout", function(e){ if (e.relatedTarget === hb || e.relatedTarget === mb) return; draw(); }); });
+    ev.appendChild(mk("span", "mu", "or")); ev.appendChild(hb); ev.appendChild(mk("span", "mu", "hrs")); ev.appendChild(mb); ev.appendChild(mk("span", "mu", "min")); w.appendChild(ev);
+    out = mk("div", "res"); w.appendChild(out);
+    var sk = row("Collect check"), sbox = mk("div", "ckb"); sk.appendChild(sbox);
+    function parseSee(s){ var m = /^\s*([\d][\d,]*\.?\d*|\.\d+)\s*([kmbtKMBT]?)\s*$/.exec(String(s || "")); if (!m) return null; var v = parseFloat(m[1].replace(/,/g, "")), u = {"": 1, k: 1e3, m: 1e6, b: 1e9, t: 1e12}[m[2].toLowerCase()]; return isFinite(v) ? Math.round(v * u) : null; }
+    var outs = [];
+    function seeOut(){ var M2 = mult(), tot2 = 0, cnt = 0, hv = Q.hv.trim() ? parseSee(Q.hv) : null, run = hv, prev = false;
+      if (hw) { hw.innerHTML = ""; if (Q.hv.trim() && hv === null) hw.appendChild(mk("span", "wn2", "Type it like 1.97M, 29.70K or 1970000.")); }
+      outs.forEach(function(o, i){ o.innerHTML = ""; var s = Q.seeS[i] || ""; if (!s.trim()) return; var v = parseSee(s);
+        if (v === null) { o.appendChild(mk("span", "wn2", "Type it like 29.70K, 1.97M or 29700.")); return; }
+        var g = v * M2.m * M2.ev; tot2 += g; cnt++; o.appendChild(document.createTextNode("\u2192 you get ")); var b = mk("b"); b.appendChild(chip(g)); o.appendChild(b);
+        if (run !== null) { run += g; o.appendChild(document.createTextNode(i === 1 && prev ? " \u00B7 your chips after collecting both: " : " \u00B7 your chips after collecting Station " + (i + 1) + ": ")); var c2 = mk("b"); c2.appendChild(chip(run)); o.appendChild(c2); }
+        prev = true; });
+      if (tl) { tl.innerHTML = ""; if (Q.st === 2 && cnt === 2) { tl.appendChild(document.createTextNode("Both stations together: ")); var bb = mk("b"); bb.appendChild(chip(tot2)); tl.appendChild(bb); } } }
+    var tl = null;
+    sbox.appendChild(mk("div", "mu", "Type what each station shows (for example 29.70K) and what you have now, to check what you should collect with your setup:"));
+    var hl = mk("div", "see"); hl.appendChild(mk("span", "mu", "I have now")); var hin = mk("input", "nin"); hin.type = "text"; hin.inputMode = "decimal"; hin.placeholder = "1.97M"; hin.value = Q.hv; hin.style.width = "90px";
+    hin.addEventListener("input", function(){ Q.hv = hin.value; sv(); seeOut(); }); hin.addEventListener("keydown", function(e){ if (e.key === "Enter") hin.blur(); }); hl.appendChild(hin); hl.appendChild(mk("span", "mu", "chips")); var hw = mk("span"); hl.appendChild(hw); sbox.appendChild(hl);
+    for (var si = 0; si < Q.st; si++) (function(si){ var line = mk("div", "see"); line.appendChild(mk("span", "mu", "Station " + (si + 1) + " shows"));
+      var inp = mk("input", "nin"); inp.type = "text"; inp.inputMode = "decimal"; inp.placeholder = "29.70K"; inp.value = Q.seeS[si] || ""; inp.style.width = "90px";
+      inp.addEventListener("input", function(){ Q.seeS[si] = inp.value; sv(); seeOut(); }); inp.addEventListener("keydown", function(e){ if (e.key === "Enter") inp.blur(); });
+      line.appendChild(inp); var o = mk("span"); outs.push(o); line.appendChild(o); sbox.appendChild(line); })(si);
+    if (Q.st === 2) { tl = mk("div", "see"); sbox.appendChild(tl); }
+    tip(sbox, "Type the chips a station shows, like 29.70K or 1.97M. This shows what you collect with your companions, BB-8 and the event."); seeFn = seeOut; w.appendChild(sk);
+    if (!Q.st) Array.prototype.forEach.call(w.children, function(c, k){ if (k === 0 || c === out) return; c.style.display = "none"; c.inert = true; });
+    host.appendChild(w); calc(); if (window.L && window.relayout) setTimeout(function(){ relayout(null); }, 0);
+  }
+  draw();
+})();
+function lay(){ document.body.classList.toggle("ph", TY.layout() === "phone"); }
+TY.onLayout(function(){ lay(); draw(); }); window.addEventListener("resize", sameW); lay(); draw();
+</script>
+</body>
+</html>
