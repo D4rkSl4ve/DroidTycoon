@@ -20,7 +20,7 @@ window.PERKS_DATA = {
       "how": "Working at any station",
       "type": "Working"
     },
-    "C-3P0": {
+    "C-3PO": {
       "perk": "2x Droid Sell Value",
       "trait": "Droid Sell Master: Companion Bonus Active wihle working",
       "how": "Working at protocol station",
@@ -80,14 +80,12 @@ window.PERKS_DATA = {
       "how": "Working at Astromech station",
       "type": "Astromech"
     },
-    "B9": {
-      "perk": "2x Syndicate Tokens",
-      "trait": "TBD",
-      "how": "TBD",
-      "type": ""
+    "Boss B9": {
+      "perk": "Family Business",
+      "trait": "2x Syndicate Tokens: Companion Bonus Active wihle working",
+      "how": "Working at Astromech station",
+      "type": "Astromech"
     }
   },
-  "notOnSite": [
-    "B9"
-  ]
+  "notOnSite": []
 };

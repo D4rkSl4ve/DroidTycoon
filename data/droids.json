@@ -256,7 +256,7 @@
   },
   {
     "Droid Name": "BI-Bit",
-    "Class": "Battle",
+    "Class": "Astromech",
     "Rarity": "Epic"
   },
   {
@@ -540,6 +540,11 @@
     "Rarity": "Iconic"
   },
   {
+    "Droid Name": "Boss B9",
+    "Class": "Astromech",
+    "Rarity": "Iconic"
+  },
+  {
     "Droid Name": "Mister Bones",
     "Class": "Battle",
     "Rarity": "Iconic"
@@ -560,7 +565,7 @@
     "Rarity": "Iconic"
   },
   {
-    "Droid Name": "C-3P0",
+    "Droid Name": "C-3PO",
     "Class": "Protocol",
     "Rarity": "Iconic"
   },
