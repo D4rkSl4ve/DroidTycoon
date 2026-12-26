@@ -38,5 +38,10 @@ jobs:
             echo "No changes to data/versions.js"
           else
             git commit -m "chore: update data/versions.js [skip ci]"
-            git push
+            # if someone pushed while this ran, put our commit on top of theirs and try again
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break
+              echo "Push attempt $i did not go through, trying again"
+              sleep 4
+            done
           fi

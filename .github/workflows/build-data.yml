@@ -1,0 +1,108 @@
+name: Build Site Data from CSV
+
+# Runs when any CSV in csv-imports/ is uploaded or edited (a new dated file, or a change to an existing one),
+# or when a build script changes, or by hand (Actions > Build Site Data from CSV > Run workflow).
+# Every builder reads the NEWEST dated file of its kind (for example droid_data-20261225.csv beats droid_data-20261219.csv)
+# and writes the matching file in data/. The order matters: the droid list comes first, because the perks builder uses it.
+on:
+  push:
+    paths:
+      - 'csv-imports/*.csv'
+      - 'scripts/build_data.py'
+      - 'scripts/build_perks.py'
+      - 'scripts/build_chips.py'
+      - 'scripts/build_chip_rates.py'
+      - 'scripts/build_credits.py'
+      - 'scripts/build_fusion.py'
+      - '.github/workflows/build-data.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# one run at a time, so two quick uploads never write over each other
+concurrency:
+  group: build-site-data
+  cancel-in-progress: false
+
+jobs:
+  build-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Install pandas
+        run: pip install pandas
+
+      # Each step below keeps going if it fails, so one bad CSV never blocks the others.
+      # The last step turns the run red and names what failed.
+      - name: Droids and paths (droid_data-*.csv) -> droids.js, droids.json, paths_data.js
+        id: droids
+        continue-on-error: true
+        run: python scripts/build_data.py
+
+      - name: Perks (droid_perks-*.csv) -> perks_data.js
+        id: perks
+        continue-on-error: true
+        run: python scripts/build_perks.py
+
+      - name: Chip upgrades and Kyber (chip_upgrades-*.csv, kyber_activation-*.csv) -> chips_data.js
+        id: chips
+        continue-on-error: true
+        run: python scripts/build_chips.py
+
+      - name: Chip Station rates (chip_rates-*.csv) -> chip_rates.js
+        id: rates
+        continue-on-error: true
+        run: python scripts/build_chip_rates.py
+
+      - name: Credits (credits-*.csv) -> credits_data.js
+        id: credits
+        continue-on-error: true
+        run: python scripts/build_credits.py
+
+      - name: Fusion recipes (fusion_recipe-*.csv) -> fusion_data.js
+        id: fusion
+        continue-on-error: true
+        run: python scripts/build_fusion.py
+
+      - name: Commit and push the updated data files
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/droids.js data/droids.json data/paths_data.js data/perks_data.js data/chips_data.js data/chip_rates.js data/credits_data.js data/fusion_data.js
+          if git diff --staged --quiet; then
+            echo "No changes to the data files"
+          else
+            git commit -m "chore: update data files from csv-imports [skip ci]"
+            # if someone pushed while this ran, put our commit on top of theirs and try again
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break
+              echo "Push attempt $i did not go through, trying again"
+              sleep 4
+            done
+            git status -sb | head -1
+          fi
+
+      - name: Report anything that failed
+        if: always()
+        run: |
+          failed=""
+          [ "${{ steps.droids.outcome }}" = "failure" ] && failed="$failed droid_data"
+          [ "${{ steps.perks.outcome }}" = "failure" ] && failed="$failed droid_perks"
+          [ "${{ steps.chips.outcome }}" = "failure" ] && failed="$failed chip_upgrades/kyber_activation"
+          [ "${{ steps.rates.outcome }}" = "failure" ] && failed="$failed chip_rates"
+          [ "${{ steps.credits.outcome }}" = "failure" ] && failed="$failed credits"
+          [ "${{ steps.fusion.outcome }}" = "failure" ] && failed="$failed fusion_recipe"
+          if [ -n "$failed" ]; then
+            echo "These CSVs could not be built:$failed. Open that step above to see why; the other data files were still updated."
+            exit 1
+          fi
+          echo "All data files are up to date."
