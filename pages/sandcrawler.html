@@ -94,11 +94,9 @@ var SKEY = "sandcrawler.v1", GKEY = "tycoon.game.v1", BKEY = "baseMap.v2", PKEY 
 var RARS = ["Common", "Rare", "Epic", "Legendary", "Mythic", "Iconic"];
 var RC = {Common:"#8b9ab5", Rare:"#2bb3f0", Epic:"#b88cff", Legendary:"#f0a02b", Mythic:"#ff6b8a", Iconic:"#ffd84a"};
 var VN = (window.PATHS_DATA && PATHS_DATA.variants) || ["Default", "Gold", "Diamond", "Rainbow", "Beskar", "Galactic", "Stellar", "Kyber"];
-var ICON_FIRST = ["R2-D2", "BB-8", "CB-23", "Chopper", "Scourge Prime", "C-3P0"];
 var S = {}, q = "", FR = {}, ICONIC = [], pick = null, lastView = {};
 (window.FUSION_DATA ? FUSION_DATA.recipes : []).forEach(function(r){ FR[r.name] = r; });
 var ICLS = {}; (window.BASE_DROIDS || []).forEach(function(d){ if (d.Rarity === "Iconic") { ICONIC.push(d["Droid Name"]); ICLS[d["Droid Name"]] = d.Class; } });
-ICONIC.sort(function(a, b){ var x = ICON_FIRST.indexOf(a), y = ICON_FIRST.indexOf(b); x = x < 0 ? 99 : x; y = y < 0 ? 99 : y; return x - y || a.localeCompare(b); });
 function $(id){ return document.getElementById(id); }
 function lsj(k){ try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
 function loadS(){

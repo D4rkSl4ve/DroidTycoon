@@ -2,6 +2,40 @@
 
 Every set of updates, newest first. A "set" is one batch of files uploaded to GitHub.
 
+## Set 16 · Dec 25, 2026
+**Droidex**
+- **Droid card, "In your base":** the location pins now work. Tap a station pin to move that droid (the Base Map pop-up opens), the crafting icon marks it bought, the slashed pin places it by hand, and **💰** sells it (removes it from the Base Map or the Path Guide; the **Undo** button lists it). A Jawa droid you do not own sends you to the acquire choice. The area name ("Workers - Station 1") is gone from the card because the pin already says WS1; it stays in the pin's hover.
+- **Icons on the main list:** the same icons sit on each droid tile, in front of the Fusion flask and the Class/Rarity pills, on one line. They are operational (tap to go to the location). Class and Rarity stay side by side at every density, and a tile name takes one line.
+- **View Options (⚙ next to the droid count):** a toggle for **Station pins**, **Blueprint holder pins**, **Sandcrawler crafting icon**, **Not placed pin** and **Safe to sell 💰**, with a sample preview of four tiles. The count now reads "114 Droids" ("X of N" when filtered).
+- **Order and Reset:** when a filter (By Rarity, By Class, Fusion Recipe) is on, a row appears with **#/A-Z** (numbers first, then letters, so "2BB" comes before "A-LT") and **Reset**.
+- **Per column** is now a **- [number] +** stepper (type a number, 3 to 60). A new **In-Game** button sets 5 columns by 4 rows, as the game shows them.
+- **Boss B9** is in the list (between CB-23 and Mister Bones), and **C-3PO** is spelled with the letter O. All 115 droids load their pictures.
+
+**Iconic droids in game order**
+- The Iconic bar and the Iconic lists in the Path Guide, Base Map and Sandcrawler now follow the **Droidex order** (the in-game order). The old fixed "buy these first" order that was written into the code was removed, because that was a play plan, not game data.
+
+**Tools**
+- **Rebirth Credit Timer:** type your credits now and again a little later; the time between the two gives your credits per second and tells you when you will have enough for the next rebirth. Your account numbers (Active Bonus, Offline, Companion Slot and so on) give a first estimate before any reading. The **Rebirth** button sets the goal to the next rebirth's credits. Once the estimate says the time has passed, or your credits reach the goal, a green button appears: **I have the credits: check them in the Path Guide**. One tap ticks the credits in the Path Guide, the same as tapping its credits pill (tap again to undo).
+- **Play-Time Tracker:** tap Start when you begin playing and Stop when you quit; it adds up the hours for this loop.
+- Rebirth Credit Timer and Play-Time Tracker can be moved, locked, reset and collapsed like the other calculators.
+
+**Missing Requirements (hub bar and Path Guide)**
+- The card now stays open while you move the pointer into it. The **credits pill** is at the top of the card and is a button: tap it to open the Rebirth Credit Timer in Tools with the goal already set.
+
+**Guides (new tab)**
+- **Guides > Droids > Droid Traits:** every trait you can roll at the Trait Scanner, with its badge, what it does, the slot it works in, its four levels (Default, Gold, Diamond, Rainbow) and the Iconic droid that owns each Iconic trait. Source: `data/traits_data.js`. The trait badge is a shared piece (`TY.traitBadge`) so the Tools tab uses the same one.
+
+**Fixes**
+- **Missing credits icon on the live site:** hover cards made inside a tab were drawn by the hub with `../images/...` paths, which pointed outside `/DroidTycoon/` on GitHub Pages (a 404). `TY.imgBase` now builds an absolute path from the script's own address.
+
+**Data and workflows (already installed, listed here for the record)**
+- **One workflow, "Build Site Data from CSV"** (`.github/workflows/build-data.yml`) replaces the four old ones. It runs for any CSV in `csv-imports/`, for the build scripts, and by hand. It runs the builders in order (droid data, perks, chips, chip rates, credits, fusion), commits what changed, and tells you which CSV is broken if one is.
+- `build-versions.yml` and the data workflow retry the push (pull, then push, up to 5 times), so two quick commits no longer cause "non-fast-forward".
+- `scripts/build_data.py` also writes `data/droids.json`; `scripts/build_chip_rates.py` builds `data/chip_rates.js`.
+- CSV names: `name_with_underscores-YYYYMMDD.csv` (for example `droid_data-20261225.csv`).
+- Files changed: `index.html`, `js/ty_shared.js`, `pages/droidex.html`, `pages/tools.html`, `pages/path.html`, `pages/base_map.html`, `pages/sandcrawler.html`, `pages/guides.html` (new), `data/traits_data.js` (new), `images/BB-8-128.png` (new), and the four docs.
+- Delete from the repo: `images/TOR-Q.png`.
+
 ## Set 15 · Dec 25, 2026
 **New tab: Tools** (two calculators, more to come)
 - **Upgrade Variant Calculator:** pick a rarity and the variant a droid is at, and it shows the chips needed to reach each variant above it, added up. Add up to 8 droids to see the total for all of them, including the cost to Kyber.

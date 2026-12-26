@@ -774,7 +774,9 @@ function missTip(r, list, hasCr, crOn){
       locs: (INV[d] || []).map(function(c){ return {code: c.code, v: c.v, bp: 0}; }).concat((BP[d] || []).map(function(c){ return {code: c.code, v: c.v, bp: 1}; })),
       tip: function(el){ needTip(el, d, r, vi, kc, stp && stp.c, stp && stp.k); }};
   });
-  return TY.missCard({r: r, items: items, cr: hasCr ? D.credits[r] : 0, crOn: crOn});   /* the same card as the hub's Path Guide bar */
+  return TY.missCard({r: r, items: items, cr: hasCr ? D.credits[r] : 0, crOn: crOn, openTimer: function(){
+    var K = "tycoon.tools.timer.v1", tm = {}; try { tm = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {} tm.g = String(D.credits[r]); tm.gr = "1"; try { localStorage.setItem(K, JSON.stringify(tm)); } catch (e) {}
+    if (window.parent !== window) window.parent.postMessage({type: "open-timer", cr: D.credits[r]}, "*"); else window.open("tools.html", "_blank"); }});   /* the same card as the hub's Path Guide bar */
 }
 /* My Droids cards are one line (so more of them fit): name, flask, what you have, then location, lock / upgrade, fusion flask, sell, and last the class and rarity */
 function oneLine(r, r1, r2, rmx){
@@ -1007,7 +1009,7 @@ function render(){
     if (pick && pick.key === "next") nx.appendChild(picker(pick.d));
     var ready = drOk && crOn;
     var go = el("button", "rbtn " + (ready ? "ready" : "miss"), ready ? "Ready for Rebirth" : "Missing Requirements");
-    if (ready) go.title = "Move to rebirth " + r; else { go.setAttribute("aria-disabled", "true"); TY.attachTip(go, function(){ return missTip(r, list, hasCr, !!st.cred[ckey]); }, "#7a2f36"); }
+    if (ready) go.title = "Move to rebirth " + r; else { go.setAttribute("aria-disabled", "true"); TY.attachTip(go, function(){ return missTip(r, list, hasCr, !!st.cred[ckey]); }, "#7a2f36", false, true); }
     go.addEventListener("click", function(){ if (!ready) return; delete st.cred[ckey]; st.rb = r; pick = null; save(); render(); }); h.appendChild(go);
   }
 
@@ -1208,9 +1210,8 @@ $("vfol").addEventListener("click", function(){ VIEW.follow = true; saveView(); 
 window.addEventListener("resize", applyView);
 
 /* ---- Nova Shop strip: Iconic droids can be bought at any moment ---- */
-var ICON_FIRST = ["R2-D2", "BB-8", "CB-23", "Chopper", "Scourge Prime", "C-3P0"], ICONIC = [];
+var ICONIC = [];
 (window.BASE_DROIDS || []).forEach(function(d){ if (d.Rarity === "Iconic" && ICONIC.indexOf(d["Droid Name"]) < 0) ICONIC.push(d["Droid Name"]); });
-ICONIC.sort(function(a, b){ var x = ICON_FIRST.indexOf(a), y = ICON_FIRST.indexOf(b); x = x < 0 ? 99 : x; y = y < 0 ? 99 : y; return x - y || a.localeCompare(b); });
 function setSandBought(d, arr){
   try {
     var s = JSON.parse(localStorage.getItem("sandcrawler.v1")) || {}; s.bought = s.bought || {}; s.bought[st.path] = s.bought[st.path] || {};

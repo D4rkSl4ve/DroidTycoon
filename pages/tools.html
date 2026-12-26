@@ -81,6 +81,10 @@ body.free .grip{display:inline-block}body.locked .grip{display:none!important}
 .pl.vp button.vb.on{opacity:1;box-shadow:0 0 0 2px #e8eefc;transform:translateY(-1px)}
 .pl button.gold{border-color:#ffdf82;color:#ffdf82}
 .pl button.gold.on{background:#ffdf82;border-color:#ffdf82;color:#04121c}
+.cc .gh{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:0 4px;outline:none}.cc .gh b{color:#fff;font-size:.78rem;font-weight:700}.cc .gh .far{color:var(--mute)}.cc .gh:focus-visible{outline:2px solid #6fb3ff;border-radius:6px}.cc .gs{display:flex;flex-direction:column;gap:2px;font-size:.78rem;padding:2px 4px 4px;color:var(--ink)}
+.cc .grp{display:flex;flex-direction:column;gap:6px;border:1px solid var(--accent);border-radius:8px;padding:6px}
+.cc .fb{display:flex;flex-direction:column;gap:6px}.res .fb{gap:4px}
+.cc .fold{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:#0a1020;border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink);font-size:.78rem;cursor:pointer}.cc .fold b{font-weight:700}.cc .fold .far{color:var(--mute)}.cc .stp{flex:1 0 100%;font-size:.7rem}.cc .see{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.cc .see .so{flex:1 1 220px;min-width:0}
 .cc .lk{display:inline-block;padding:2px 10px;border-radius:999px;background:#17233d;border:1px solid #2f4a78;color:#9fb0cc;font-size:.72rem;font-weight:700}
 .pl button[disabled]{opacity:.4;cursor:not-allowed}
 .ck{display:inline-flex;align-items:center;gap:5px}
@@ -100,7 +104,7 @@ body.free .grip{display:inline-block}body.locked .grip{display:none!important}
 .res .tp.ideal{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink)}
 .res .tp.ideal>b:first-child{display:block;font-size:15px;text-decoration:underline;text-underline-offset:3px;margin-bottom:4px}
 .res .tp.ideal .yes{color:#5fd38d}
-.res .tp.ideal .no{color:var(--mute)}
+.res .tp.ideal .no{color:var(--warm)}
 .res .tp.ok{color:#5fd38d}
 .res .nt{font-size:.68rem;color:var(--mute)}
 .ckb{display:flex;flex-direction:column;gap:5px}
@@ -129,6 +133,12 @@ body.free .grip{display:inline-block}body.locked .grip{display:none!important}
 .pl.lv button{min-width:26px;padding:0 6px}
 .rt2{margin-left:auto;cursor:help}
 .tm{color:var(--accent);font-size:.82rem;font-weight:700}
+.rtm .ty-in>b{min-width:0!important;font-size:.74rem!important;color:inherit!important;font-weight:800!important}.rtm .r{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:5px 0;font-size:.8rem}.rtm .r>b{font-size:.78rem}.rtm .mu{color:var(--mute)}
+.rtm input{width:120px;min-height:28px;border-radius:6px;border:1px solid var(--line);background:#0b1220;color:var(--ink);font:inherit;font-size:.85rem;padding:2px 8px}
+.rtm .lg{margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#0b1220;font-size:.76rem}.rtm .lg .e{display:flex;align-items:center;gap:8px;padding:1px 0}.rtm .lg .e button{min-height:20px;padding:0 6px;font-size:.7rem}
+.rtm .res{margin-top:6px;padding:7px 9px;border:1px solid var(--accent);border-radius:8px;background:#0b1626}.rtm .tg{background:none;border:0;color:var(--ink);font:inherit;font-weight:800;font-size:.78rem;cursor:pointer;padding:4px 0;min-height:0}.rtm .nb{margin:2px 0 4px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#0b1220}.rtm .nb .r{margin:3px 0}.rtm .inf{font-size:.74rem;margin-top:4px}
+.rtm .dn{background:#22c55e;border-color:#22c55e;color:#04210f;font-weight:800}.rtm .dn:hover{filter:brightness(1.1)}
+.rtm .res .big{font-size:.95rem;font-weight:800}.rtm .res .sm{font-size:.74rem;color:var(--mute);margin-top:3px}
 </style>
 </head>
 <body>
@@ -144,9 +154,17 @@ body.free .grip{display:inline-block}body.locked .grip{display:none!important}
   <div class="top"><button type="button" id="add">+ Add droid</button><button type="button" id="clr">Clear</button><span class="sum" id="sum"></span></div>
   </div>
 </div>
+<div class="tool" id="rbt">
+  <div class="th"><span class="grip" aria-hidden="true">⠿</span><b>Rebirth Credit Timer</b><button type="button" class="tgl" aria-label="Collapse"></button><span class="ds">Type your credits now and again a little later; it works out when you will have enough for the next rebirth.</span></div>
+  <div class="tb"><div id="rt" class="rtm"></div></div>
+</div>
 <div class="tool" id="chip">
   <div class="th"><span class="grip" aria-hidden="true">⠿</span><b>Chip Station Calculator</b><button type="button" class="tgl" aria-label="Collapse"></button><span class="ds">Tick what you have. Pick the rarity and variant of the droid on each station.</span></div>
   <div class="tb"><div id="cc"></div></div>
+</div>
+<div class="tool" id="ptt">
+  <div class="th"><span class="grip" aria-hidden="true">⠿</span><b>Play-Time Tracker</b><button type="button" class="tgl" aria-label="Collapse"></button><span class="ds">Tap Start when you begin playing and Stop when you quit. It adds up the hours for this loop.</span></div>
+  <div class="tb"><div id="pt" class="rtm"></div></div>
 </div>
 </div>
 </div>
@@ -154,6 +172,7 @@ body.free .grip{display:inline-block}body.locked .grip{display:none!important}
 <script src="../data/droids.js"></script>
 <script src="../data/chips_data.js"></script>
 <script src="../data/chip_rates.js"></script>
+<script src="../data/credits_data.js"></script>
 <script src="../data/colors.js"></script>
 <script src="../js/ty_shared.js"></script>
 <script>
@@ -246,7 +265,7 @@ document.getElementById("add").onclick = function(){ var l = S.rows[S.rows.lengt
 document.getElementById("clr").onclick = function(){ S.rows = [{r: "Common", v: 0}]; save(); draw(); };
 
 /* ---- the arrangement of the calculators: free placement like the Base Map. Collapse, Move (drag by the handle, the others slide aside), Lock, Reset ---- */
-var LK = "tycoon.tools.layout.v1", DEF = ["up", "chip"], GAP = 10, L = {pos: {}, user: {}, col: {}, move: false, locked: false};
+var LK = "tycoon.tools.layout.v1", DEF = ["up", "chip", "rbt", "ptt"], GAP = 10, L = {pos: {}, user: {}, col: {}, move: false, locked: false};
 try { var lv = JSON.parse(localStorage.getItem(LK)); if (lv) { Object.keys(lv.pos || {}).forEach(function(k){ var q = lv.pos[k]; if (DEF.indexOf(k) > -1 && q && isFinite(q.x) && isFinite(q.y)) L.pos[k] = {x: Math.max(0, +q.x), y: Math.max(0, +q.y)}; }); L.col = lv.col || {}; L.user = lv.user || {}; L.move = !!lv.move; L.locked = !!lv.locked; } } catch (e) {}
 function saveL(){ try { localStorage.setItem(LK, JSON.stringify(L)); } catch (e) {} }
 var cardsEl = document.getElementById("cards"), bar = document.getElementById("lay");
@@ -313,11 +332,12 @@ layApply(); relayout(null);
 
 /* ---- Chip Station Calculator ---- */
 (function(){
-  var K = "tycoon.tools.chips.v1", D = {st: 2, base: [90, 90], sel: [{r: "Mythic", l: 9}, {r: "Mythic", l: 9}], two: false, slots: [{t: "none", p: 100}, {t: "none", p: 100}], iconic: false, event: false, off: false, capOn: false, cap: 1, every: 60, see: 90, seeS: ["", ""], hv: ""}, S2;
+  var K = "tycoon.tools.chips.v1", D = {st: 2, base: [90, 90], sel: [{r: "Mythic", l: 9}, {r: "Mythic", l: 9}], two: false, bm: ["", ""], bmn: ["", ""], fold: {setup: false, more: false, stn: true}, slots: [{t: "none", p: 100}, {t: "none", p: 100}], iconic: false, event: false, off: false, capOn: false, cap: 1, every: 60, see: 90, seeS: ["", ""], hv: ""}, S2;
   try { S2 = JSON.parse(localStorage.getItem(K)); } catch (e) {}
   var Q = JSON.parse(JSON.stringify(D)); if (S2 && typeof S2 === "object") Object.keys(D).forEach(function(k){ if (S2[k] !== undefined) Q[k] = S2[k]; });
   if (Q.capOn === undefined) Q.capOn = (+Q.cap || 0) > 0; Q.capOn = !!Q.capOn; Q.st = Math.max(0, Math.min(2, +Q.st || 0)); Q.cap = Math.max(1, Math.min(10, +Q.cap || 1)); Q.every = Math.max(1, +Q.every || 60); Q.see = Math.max(0, +Q.see || 0); if (!Array.isArray(Q.seeS)) Q.seeS = ["", ""]; if (typeof Q.hv !== "string") Q.hv = "";
   Q.base = [Math.max(0, +Q.base[0] || 0), Math.max(0, +Q.base[1] || 0)];
+  Q.fold = {setup: !!(Q.fold && Q.fold.setup), more: !!(Q.fold && Q.fold.more), stn: !(Q.fold && Q.fold.stn === false)}; var lastSt = Q.st;
   var CR = window.CHIP_RATES || {rates: {}, levels: [], notes: {}}, RR = ["Common", "Rare", "Epic", "Legendary", "Mythic"];
   function kyIdx(nm){ for (var q = 0; q < 12; q++) { var x = TY.kyName ? TY.kyName(q) : ""; if (x && x.toLowerCase() === nm) return q; } return -1; }
   function vst(v){ return function(){ return (TY.VPAL && (TY.VPAL[v] || TY.VPAL[0])) || ["#8b9ab5", "#10161e"]; }; }
@@ -327,12 +347,35 @@ layApply(); relayout(null);
     {n: "Kyber", t: "Yellow", s: function(){ var q = kyIdx("yellow"); return q >= 0 && TY.kyStyle ? TY.kyStyle(q) : ["#ffd23f", "#2a2000"]; }}];
   Q.sel = [0, 1].map(function(i){ var s = (Q.sel || [])[i]; return s && CR.rates[s.r] && s.l >= 1 && s.l <= 9 ? {r: s.r, l: +s.l} : null; });
   Q.slots = [0, 1].map(function(i){ var s = (Q.slots || [])[i] || {}; return {t: ["none", "bb8", "uc"].indexOf(s.t) > -1 ? s.t : "none", p: Math.max(0, Math.min(1000, +s.p || 0))}; });
+  Q.bm = [0, 1].map(function(i){ return typeof (Q.bm || [])[i] === "string" ? Q.bm[i] : ""; }); Q.bmn = [0, 1].map(function(i){ return typeof (Q.bmn || [])[i] === "string" ? Q.bmn[i] : ""; });
   function sv(){ try { localStorage.setItem(K, JSON.stringify(Q)); } catch (e) {} }
+  /* Station 1 and 2 are CS1 and CS2 on the Base Map: fill the rarity and variant from the droid placed there, until you pick something else by hand */
+  function bmHas(i){ var bm = null; try { bm = JSON.parse(localStorage.getItem("baseMap.v2")); } catch (e) {} var sl = bm && bm.slots && bm.slots[i ? "CS2" : "CS1"]; if (!sl || !sl.d) return "";
+    var dd = DR.filter(function(x){ return x["Droid Name"] === sl.d; })[0]; return dd && CR.rates[dd.Rarity] ? sl.d : ""; }
+  function bmPrefill(){
+    var bm = null, ky = {}, ch = false; try { bm = JSON.parse(localStorage.getItem("baseMap.v2")); } catch (e) {} try { ky = JSON.parse(localStorage.getItem("tycoon.kyber.v1")) || {}; } catch (e) {}
+    var kc = (window.TY && TY.colors && TY.colors()) || []; if (!kc.length) kc = ["Green", "Blue", "Purple", "Yellow"];
+    var sl = (bm && bm.slots) || {}, yi = kc.map(function(x){ return String(x).toLowerCase(); }).indexOf("yellow"), VNN = (window.TY && TY.vnames && TY.vnames()) || [];
+    [0, 1].forEach(function(i){ var s = sl[i ? "CS2" : "CS1"]; if (!s || !s.d) return;
+      var dd = DR.filter(function(x){ return x["Droid Name"] === s.d; })[0]; if (!dd || !CR.rates[dd.Rarity]) return;
+      var vi = VNN.indexOf(s.v || "Default"); if (vi < 0) return;
+      var lv = vi < 7 ? vi + 1 : (yi >= 0 && ky[s.d] === yi ? 9 : 8), sig = dd.Rarity + "|" + lv, cur = Q.sel[i] ? Q.sel[i].r + "|" + Q.sel[i].l : "";
+      if (Q.bm[i] && Q.bm[i] !== cur) return;
+      if (cur !== sig) { Q.sel[i] = {r: dd.Rarity, l: lv}; Q.base[i] = CR.rates[dd.Rarity][lv - 1]; ch = true; }
+      if (Q.bm[i] !== sig || Q.bmn[i] !== s.d) { Q.bm[i] = sig; Q.bmn[i] = s.d; ch = true; } });
+    return ch;
+  }
+  if (bmPrefill()) { try { localStorage.setItem(K, JSON.stringify(Q)); } catch (e) {} }
+  window.addEventListener("storage", function(ev){ if (ev.key && ev.key !== "baseMap.v2" && ev.key !== "tycoon.kyber.v1") return; if (bmPrefill()) { sv(); draw(); } });
   var host = document.getElementById("cc");
   function N(n){ return Math.round(n * 100) / 100; }
   function ff(n){ return N(n).toLocaleString("en-US"); }
+  function gm(n){ n = Math.round(n); var a = Math.abs(n); if (a < 1000) return String(n); var u = [["k", 1e3], ["M", 1e6], ["B", 1e9], ["T", 1e12]];
+    for (var i = 0; i < u.length; i++) { var v = a / u[i][1]; if (v < 1000 || i === u.length - 1) { var t = v.toFixed(2); if (parseFloat(t) >= 1000 && i < u.length - 1) continue; return (n < 0 ? "-" : "") + t + u[i][0]; } } }   /* the way the game writes chips on screen: 29.70k, 1.97M */
+  function chipG(n){ return window.TY && TY.iconNum ? TY.iconNum("chip", gm(n), ff(n) + " chips") : document.createTextNode(gm(n)); }
   function chip(n){ return window.TY && TY.iconNum ? TY.iconNum("chip", ff(n)) : document.createTextNode(ff(n)); }
   function tip(el, txt){ el.setAttribute("data-noon", "1"); if (window.TY && TY.attachTip) TY.attachTip(el, function(){ var d = mk("div"); d.textContent = txt; return d; }, "#2bb3f0"); else el.title = txt; }
+  function bbIco(h){ var i = mk("img"); i.src = "../images/BB-8-128.png"; i.alt = ""; i.style.cssText = "height:" + h + "px;width:auto;flex:none;vertical-align:middle;pointer-events:none"; return i; }
   function row(label){ var r = mk("div", "cr"); if (label) r.appendChild(mk("b", "", label)); return r; }
   function rtext(r, txt, tp, cls){ var t = mk("span", "mu rt2" + (cls ? " " + cls : ""), txt); r.appendChild(t); tip(r.firstChild, tp); tip(t, tp); return t; }
   function pills(opts, cur, fn, tips){ var w = mk("div", "pl"); opts.forEach(function(o, i){ var b = mk("button", String(o[0]) === String(cur) ? "on" : "", o[1]); b.type = "button"; b.onclick = function(){ fn(o[0]); sv(); draw(); }; if (tips && tips[i]) tip(b, tips[i]); w.appendChild(b); }); return w; }
@@ -418,7 +461,8 @@ layApply(); relayout(null);
       idealBlock({B: b0, avg: b0, ev: M.ev, M: M, tot: b0 * M.m * M.ev, cap: cap, bbNow: M.bb ? (Q.iconic ? "iconic" : "comp") : "none", base1: b0}); return; }
     var big = mk("div", "big"); rates.forEach(function(r, i){ if (i) big.appendChild(document.createTextNode("+")); big.appendChild(chip(r)); });
     if (rates.length > 1) { big.appendChild(document.createTextNode("=")); big.appendChild(chip(tot)); }
-    big.appendChild(mk("small", "", "chips per minute  \u00B7  " + (f === 1 ? "no additional event bonus" : "bonus \u00D7" + N(f)))); tip(big, "Each station: base \u00D7 (1 + Upgrade Chips droids " + N(M.uc) + ") \u00D7 BB-8 " + (M.bb ? 2 : 1) + " \u00D7 event " + M.ev + " = base \u00D7 " + N(f));
+    function pc(x){ return Math.round(x * 100).toLocaleString("en-US") + "%"; }
+    big.appendChild(mk("small", "", "chips per minute  \u00B7  " + (M.ev === 1 ? pc(M.m) + " (" + pc(M.m * 2) + " during a 2x event)" : pc(M.m * M.ev) + " with the " + N(M.ev) + "x event (" + pc(M.m) + " without)"))); tip(big, "Each station: base \u00D7 (1 + Upgrade Chips droids " + N(M.uc) + ") \u00D7 BB-8 " + (M.bb ? 2 : 1) + " \u00D7 event " + M.ev + " = base \u00D7 " + N(f));
     out.appendChild(big);
     var eff = Math.min(Q.every, cap), per = tot * eff, hr = per * 60 / Q.every, ln = mk("div", "ln");
     function item(l, n, t){ var s = mk("span"); s.appendChild(mk("span", "mu", l)); s.appendChild(chip(n)); if (t) tip(s, t); ln.appendChild(s); }
@@ -446,11 +490,17 @@ layApply(); relayout(null);
       if (Q.st === 1) out.appendChild(mk("div", "tp", "With the 2nd Chip Station (1,200 NC at the Nova Shop) you would make another " + n(Q.base[0] * M.m * ev) + " chips/min (" + n(Q.base[0] * M.m * ev * 60) + " per hour) with your current setup. Earn Nova Crystals and save them to get this perk."));
       idealBlock({B: B, avg: avg, ev: ev, M: M, tot: tot, cap: cap, bbNow: bbNow, base1: Q.base[0]}); })();
     var nc = (Q.st >= 1 ? 120 : 0) + (Q.st >= 2 ? 1200 : 0) + (Q.off ? 5000 : 0) + (Q.two ? 250 : 0) + (Q.capOn ? 100 * Q.cap * (Q.cap + 1) : 0); if (nc) { var n = mk("div", "nt", "Nova Crystals spent on these stations and perks: " + nc.toLocaleString("en-US")); out.appendChild(n); }
+    (function(){ var kids = Array.prototype.slice.call(out.children), rest = kids.slice(1).filter(function(x){ return !x.classList.contains("wn"); }); if (!rest.length) return;
+      var rc = mk("div", "tp", "This is the way... to Maximize Chip Station Collection to 600% (+ event boost); follow my recommendations!"); rc.style.cssText = "color:#fff;font-weight:700;font-size:15px;margin:0 0 2px"; out.insertBefore(rc, out.firstChild);
+      out.appendChild(foldBtn("How to maximize your Chip Station(s) collection:", "more", "chips per collection, per hour and per day, chips left behind, tips and the Ideal Setup."));
+      var mo = mk("div", "fb"); mo.style.display = Q.fold.more ? "" : "none"; rest.forEach(function(x){ mo.appendChild(x); }); out.appendChild(mo); })();
     seeFn();
   }
   function hrs(m){ var h = Math.round(m / 60 * 10) / 10; return h + " hr" + (h === 1 ? "" : "s"); }
   function sw(label, get, set, tp){ var s = mk("span", "swb"); var sync = TY.optSwitch(s, get, set, label); sync(); if (tp) tip(s, tp); return s; }
+  function foldBtn(label, key, tp){ var b = mk("button", "fold"); b.type = "button"; b.appendChild(mk("b", "", label)); b.appendChild(mk("span", "far", Q.fold[key] ? "\u25B4" : "\u25BE")); b.setAttribute("aria-expanded", Q.fold[key] ? "true" : "false"); b.onclick = function(){ Q.fold[key] = !Q.fold[key]; sv(); draw(); }; tip(b, (Q.fold[key] ? "Hide: " : "Show: ") + tp); return b; }
   function draw(){
+    if (lastSt !== Q.st) { if (!lastSt && Q.st) Q.fold.setup = true; lastSt = Q.st; sv(); }
     host.innerHTML = ""; var w = mk("div", "cc");
     var r = row("Chip Stations");
     var TST = ["No Chip Station.", "Upgrade Chip Station 1 costs 120 NC. Acquire it at the Nova Shop.", "Upgrade Chip Station 2 costs 1,200 NC (1,320 NC for both). Acquire it at the Nova Shop."];
@@ -468,7 +518,7 @@ layApply(); relayout(null);
     })();
     sl.appendChild(cs); r.appendChild(sl); if (Q.st === 2) tip(r.firstChild, TSTALL); else rtext(r, Q.st === 0 ? "Station 1 - 120 NC; Station 2 - 1,200 NC" : "Station 2 - 1,200 NC", TSTALL); w.appendChild(r);
     for (var i = 0; i < Q.st; i++) (function(i){
-      var s = row("Station " + (i + 1)), sel = Q.sel[i];
+      var s = row("Chip Station " + (i + 1)), sel = Q.sel[i];
       var rp = mk("div", "pl"); RR.forEach(function(r){ var b = mk("button", sel && sel.r === r ? "on" : "", r); b.type = "button"; b.style.setProperty("--c", window.TY ? TY.rarColor(r) : "#8b9ab5"); b.classList.add("rr");
         b.onclick = function(){ var l = sel ? sel.l : 9; Q.sel[i] = {r: r, l: l}; Q.base[i] = CR.rates[r][l - 1]; sv(); draw(); }; tip(b, "The rarity of the droid on this station."); rp.appendChild(b); });
       s.appendChild(rp);
@@ -482,6 +532,24 @@ layApply(); relayout(null);
       s.appendChild(mk("span", "mu", "showing"));
       var ni = numIn(Q.base[i], function(v){ Q.base[i] = v; Q.sel[i] = null; var m = matchesOf(v); if (m.length === 1) Q.sel[i] = {r: m[0].r, l: m[0].l}; }, "60px"); ni.addEventListener("change", draw); s.appendChild(ni);
       s.appendChild(mk("span", "mu", "chips/min"));
+      if (Q.bmn[i] && sel && Q.bm[i] === sel.r + "|" + sel.l) {   /* the droid on this station in the Base Map: name, then a pill in its variant color with the CS pin; the pin opens the map */
+        var bw2 = mk("span", "bmp"), bnm = mk("b", "", Q.bmn[i]); bnm.style.cssText = "margin:0 6px 0 2px;font-size:.82rem;color:" + (window.TY && TY.rarColor ? TY.rarColor(sel.r) : "#fff"); bw2.appendChild(bnm);
+        var vc2 = VL[sel.l - 1].s(), cp2 = mk("span", "bmc"); cp2.style.cssText = "display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 3px 1px 9px;border:1px solid rgba(0,0,0,.35);font-weight:700;font-size:.74rem;background:" + vc2[0] + ";color:" + vc2[1];
+        cp2.appendChild(document.createTextNode(VL[sel.l - 1].n));
+        var code2 = "CS" + (i + 1), pin = window.TY && TY.loc ? TY.loc(code2) : mk("span", "", code2); pin.style.margin = "0"; pin.style.cursor = "pointer"; pin.tabIndex = 0; pin.setAttribute("role", "button"); pin.removeAttribute("title"); cp2.appendChild(pin);
+        var vi2 = sel.l >= 8 ? 7 : sel.l - 1;
+        function openBM(ev){ ev.stopPropagation(); var ar = null; try { var q2 = pin.getBoundingClientRect(); ar = {l: q2.left, t: q2.top, r: q2.right, b: q2.bottom}; } catch (x) {}
+          if (window.parent !== window) window.parent.postMessage({type: "place-open", d: Q.bmn[i], v: vi2, group: "worker", rect: ar, from: code2}, "*"); else window.open("base_map.html?place=1&group=worker&d=" + encodeURIComponent(Q.bmn[i]) + "&v=" + vi2 + "&from=" + code2, "_blank"); }
+        pin.onclick = openBM; pin.onkeydown = function(ev){ if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openBM(ev); } };
+        tip(cp2, "From your Base Map: " + Q.bmn[i] + " is on Chip Station " + (i + 1) + " (" + code2 + "). Tap " + code2 + " to open the Base Map pop-up right here and check it matches what you see in the game. Pick another rarity or variant here to try something else; this station then stops following the Base Map.");
+        bw2.appendChild(cp2); s.appendChild(bw2); }
+      else if (bmHas(i)) {   /* picked by hand, so this station no longer follows the Base Map: a button brings the CS droid back in */
+        var cs3 = "CS" + (i + 1), ib = mk("button", "bmi"); ib.type = "button";
+        ib.style.cssText = "display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:1px 9px 1px 4px;border-radius:999px;border:1.5px solid #2bb3f0;background:#0e2233;color:#d3dae8;font-weight:700;font-size:.74rem;cursor:pointer";
+        var pn3 = window.TY && TY.loc ? TY.loc(cs3) : mk("span", "", cs3); pn3.style.margin = "0"; pn3.removeAttribute("title"); pn3.style.cursor = "pointer"; ib.appendChild(pn3); ib.appendChild(document.createTextNode("\u21BB Import"));
+        ib.onclick = function(){ Q.bm[i] = ""; Q.bmn[i] = ""; bmPrefill(); sv(); draw(); };
+        tip(ib, "Import from the Base Map: bring the droid on " + cs3 + " (" + bmHas(i) + ") back in here. It follows the Base Map again after that.");
+        s.appendChild(ib); }
       if (!sel && Q.base[i] > 0) { var mm = matchesOf(Q.base[i]);
         if (!mm.length) { var wn = mk("div", "wn2", "No droid makes " + Q.base[i] + " chips per minute. Check the number on your screen."); s.appendChild(wn); }
         else { var mp = mk("div", "pl mpl"); mp.appendChild(mk("span", "mu", Q.base[i] + " chips/min fits more than one droid. Pick yours:"));
@@ -493,7 +561,7 @@ layApply(); relayout(null);
     var bbNow = Q.iconic ? "iconic" : inSlot ? "comp" : "none";
     function setBB(v){ [0, 1].forEach(function(i){ if (Q.slots[i].t === "bb8") Q.slots[i].t = "none"; }); Q.iconic = v === "iconic";
       if (v === "comp") { var k = Q.slots[0].t !== "uc" ? 0 : (Q.two && Q.slots[1].t !== "uc" ? 1 : 0); Q.slots[k].t = "bb8"; } }
-    var bw = row("BB-8");
+    var bw = row("BB-8"); bw.firstChild.insertBefore(bbIco(20), bw.firstChild.firstChild); bw.firstChild.style.display = "inline-flex"; bw.firstChild.style.alignItems = "center"; bw.firstChild.style.gap = "5px";
     var bp = pills([["none", "Not Equipped"], ["comp", "BB-8 Equipped as Companion"], ["iconic", "BB-8 + Iconic Trait Working"]], bbNow, setBB,
       ["No BB-8 bonus.", "BB-8 equipped as Companion; 2x Upgrade Chips, doubles the chips collected.", "BB-8 with Upgrade Chip Master Trait (Iconic); companion bonus active while working at any station, and it does not occupy a companion slot."]);
     bp.children[2].classList.add("gold"); bw.appendChild(bp); w.appendChild(bw);
@@ -506,14 +574,14 @@ layApply(); relayout(null);
           if ([20, 40, 60, 80, 100].indexOf(o.p) < 0) s.appendChild(mk("div", "wn2", "The Upgrade Chips Trait comes in 20%, 40%, 60%, 80% or 100%. " + o.p + "% does not exist. Check the number on your screen.")); } }
       w.appendChild(s);
     });
-    var e = row("Event");
+    var e = row("Active Bonus"); e.firstChild.style.marginRight = "-14px";
     (function(){
-      var EV = [0, 1.5, 2, 2.5, 3], EL = ["Off", "1.5x", "2x", "2.5x", "3x"], ET = ["No event.", "Event boost of 1.5x. It multiplies the whole total by 1.5.", "An active event gives double chips (2x). It doubles the whole total.", "Event boost of 2.5x, for players who bought an item from the event with real money. It multiplies the whole total by 2.5.", "Event boost of 3x. It multiplies the whole total by 3."];
+      var EV = [0, 1.5, 2, 2.5, 3], EL = ["None", "1.5x", "2x", "2.5x", "3x"], ET = ["No Active Bonus.", "Active Bonus: 1.5x Upgrade Chips. It multiplies the whole total by 1.5.", "Active Bonus: 2x Upgrade Chips (the usual event bonus). It doubles the whole total.", "Active Bonus: 2.5x Upgrade Chips, for players who bought an item from the event with real money. It multiplies the whole total by 2.5.", "Active Bonus: 3x Upgrade Chips. It multiplies the whole total by 3."];
       var cur = Q.event === true ? 2 : (+Q.event || 0), k0 = Math.max(0, EV.indexOf(cur));
-      var sl2 = mk("span", "slw"), cs2 = mk("div", "cs"), th2 = mk("i", "cth"); cs2.style.width = "210px"; cs2.setAttribute("role", "slider"); cs2.setAttribute("aria-label", "Event"); cs2.setAttribute("aria-valuemin", "0"); cs2.setAttribute("aria-valuemax", "4"); cs2.setAttribute("aria-valuenow", String(k0)); cs2.tabIndex = 0;
+      var sl2 = mk("span", "slw"), cs2 = mk("div", "cs"), th2 = mk("i", "cth"); cs2.style.width = "160px"; cs2.setAttribute("role", "slider"); cs2.setAttribute("aria-label", "Active Bonus"); cs2.setAttribute("aria-valuemin", "0"); cs2.setAttribute("aria-valuemax", "4"); cs2.setAttribute("aria-valuenow", String(k0)); cs2.tabIndex = 0;
       cs2.appendChild(mk("u", "ctr")); th2.style.left = ((k0 + 0.5) / 5 * 100) + "%"; cs2.appendChild(th2);
       EL.forEach(function(t, k){ var sp = mk("span", "cl" + (k0 === k ? " sel" : ""), t); sp.style.left = ((k + 0.5) / 5 * 100) + "%"; tip(sp, ET[k]); cs2.appendChild(sp); });
-      function setK(k){ Q.event = EV[k]; sv(); draw(); var n = host.querySelector('.cs[aria-label="Event"]'); if (n) n.focus(); }
+      function setK(k){ Q.event = EV[k]; sv(); draw(); var n = host.querySelector('.cs[aria-label="Active Bonus"]'); if (n) n.focus(); }
       cs2.onkeydown = function(ev2){ var d = ev2.key === "ArrowRight" || ev2.key === "ArrowUp" ? 1 : ev2.key === "ArrowLeft" || ev2.key === "ArrowDown" ? -1 : 0; if (d) { ev2.preventDefault(); setK(Math.max(0, Math.min(4, k0 + d))); } };
       var down = false;
       function at(ev2){ var rc = cs2.getBoundingClientRect(), x = Math.max(rc.width / 10, Math.min(rc.width * 9 / 10, ev2.clientX - rc.left)); return {x: x, w: rc.width}; }
@@ -522,7 +590,9 @@ layApply(); relayout(null);
       function end2(ev2){ if (!down) return; down = false; var g = at(ev2), k = Math.max(0, Math.min(4, Math.round(g.x / g.w * 5 - 0.5))); if (k === k0) { th2.style.transition = ""; th2.style.left = ((k + 0.5) / 5 * 100) + "%"; return; } setK(k); }
       cs2.addEventListener("pointerup", end2); cs2.addEventListener("pointercancel", end2);
       sl2.appendChild(cs2); e.appendChild(sl2);
-      var tx = mk("span", "mu", cur ? EL[k0] + " chips" : "No event"); e.appendChild(tx);
+      var tx = mk("span", "mu", "No Active Bonus");
+      if (cur) { tx = mk("span", "abn"); var bz = mk("span", "", "\u26A1"); bz.style.color = "#ffd23f"; tx.appendChild(bz); var im = mk("img"); im.src = "../images/chips-128.png"; im.alt = ""; im.style.cssText = "height:16px;width:16px;vertical-align:-3px;margin:0 3px"; tx.appendChild(im); tx.appendChild(document.createTextNode(EL[k0] + " Upgrade Chips")); tx.style.cssText = "color:#fff;font-weight:700;font-size:.78rem"; }
+      if (cur) { tip(tx, "Shown like the game's Active Bonuses panel. It multiplies the whole total."); e.appendChild(tx); }
     })(); w.appendChild(e);
     var p1 = row("Perks"); p1.classList.add("ph"); w.appendChild(p1);
     var TOFF = "Chip Station(s) capped at 60-minutes while actively playing. Chip Station(s) allows to work offline, capped at your Upgrade Chip Capacity level. Acquire at Nova Shop for 5,000 Nova Crystals.";
@@ -547,27 +617,71 @@ layApply(); relayout(null);
       i.addEventListener("focusout", function(e){ if (e.relatedTarget === hb || e.relatedTarget === mb) return; draw(); }); });
     ev.appendChild(mk("span", "mu", "or")); ev.appendChild(hb); ev.appendChild(mk("span", "mu", "hrs")); ev.appendChild(mb); ev.appendChild(mk("span", "mu", "min")); w.appendChild(ev);
     out = mk("div", "res"); w.appendChild(out);
-    var sk = row("Collect check"), sbox = mk("div", "ckb"); sk.appendChild(sbox);
+    var sk = row("Collect Check"), sbox = mk("div", "ckb"); sk.firstChild.style.cssText = "color:#fff;font-size:.78rem;font-weight:700"; sk.appendChild(sbox);
     function parseSee(s){ var m = /^\s*([\d][\d,]*\.?\d*|\.\d+)\s*([kmbtKMBT]?)\s*$/.exec(String(s || "")); if (!m) return null; var v = parseFloat(m[1].replace(/,/g, "")), u = {"": 1, k: 1e3, m: 1e6, b: 1e9, t: 1e12}[m[2].toLowerCase()]; return isFinite(v) ? Math.round(v * u) : null; }
     var outs = [];
     function seeOut(){ var M2 = mult(), tot2 = 0, cnt = 0, hv = Q.hv.trim() ? parseSee(Q.hv) : null, run = hv, prev = false;
-      if (hw) { hw.innerHTML = ""; if (Q.hv.trim() && hv === null) hw.appendChild(mk("span", "wn2", "Type it like 1.97M, 29.70K or 1970000.")); }
+      if (hw) { hw.innerHTML = ""; if (Q.hv.trim() && hv === null) hw.appendChild(mk("span", "wn2", "Type it like 1.97M, 29.70k or 1970000.")); }
       outs.forEach(function(o, i){ o.innerHTML = ""; var s = Q.seeS[i] || ""; if (!s.trim()) return; var v = parseSee(s);
-        if (v === null) { o.appendChild(mk("span", "wn2", "Type it like 29.70K, 1.97M or 29700.")); return; }
-        var g = v * M2.m * M2.ev; tot2 += g; cnt++; o.appendChild(document.createTextNode("\u2192 you get ")); var b = mk("b"); b.appendChild(chip(g)); o.appendChild(b);
-        if (run !== null) { run += g; o.appendChild(document.createTextNode(i === 1 && prev ? " \u00B7 your chips after collecting both: " : " \u00B7 your chips after collecting Station " + (i + 1) + ": ")); var c2 = mk("b"); c2.appendChild(chip(run)); o.appendChild(c2); }
+        if (v === null) { o.appendChild(mk("span", "wn2", "Type it like 29.70k, 1.97M or 29700.")); return; }
+        var g = v * M2.m * M2.ev; tot2 += g; cnt++; o.appendChild(document.createTextNode("\u2192 ")); var b = mk("b"); b.appendChild(chipG(g)); o.appendChild(b);
+        if (run !== null) { run += g; o.appendChild(document.createTextNode(" \u2192 ")); var c2 = mk("b"); c2.appendChild(chipG(run)); o.appendChild(c2); o.appendChild(document.createTextNode(" Collected")); }
+        var stp = [], a2 = v;
+        if (M2.uc > 0) { var pc = ["1"]; (Q.two ? [0, 1] : [0]).forEach(function(k){ if (Q.slots[k].t === "uc") pc.push(Q.slots[k].p + "%"); }); a2 = v * (1 + M2.uc); stp.push("\u00D7" + N(1 + M2.uc) + " (" + pc.join(" + ") + ") = " + gm(a2)); }
+        if (M2.bb) { a2 = a2 * 2; stp.push("BB-8 pays it again \u00D72 = " + gm(a2)); }
+        if (M2.ev !== 1) { a2 = a2 * M2.ev; stp.push("event \u00D7" + N(M2.ev) + " = " + gm(a2)); }
+        if (stp.length) o.appendChild(mk("div", "mu stp", gm(v) + " \u2192 " + stp.join(" \u2192 ")));
         prev = true; });
-      if (tl) { tl.innerHTML = ""; if (Q.st === 2 && cnt === 2) { tl.appendChild(document.createTextNode("Both stations together: ")); var bb = mk("b"); bb.appendChild(chip(tot2)); tl.appendChild(bb); } } }
+      if (tl) { tl.innerHTML = ""; if (Q.st === 2 && cnt === 2) { tl.appendChild(document.createTextNode("Both Stations Collected: ")); var bb = mk("b"); bb.appendChild(chipG(tot2)); tl.appendChild(bb);
+        if (run !== null) { tl.appendChild(document.createTextNode("  \u00B7  Total Chips: ")); var af = mk("b"); af.appendChild(chipG(run)); tl.appendChild(af); } } } }
     var tl = null;
-    sbox.appendChild(mk("div", "mu", "Type what each station shows (for example 29.70K) and what you have now, to check what you should collect with your setup:"));
+    sbox.appendChild(mk("div", "mu", "Type what each station shows (for example 29.70k) to see what you collect with your setup:"));
     var hl = mk("div", "see"); hl.appendChild(mk("span", "mu", "I have now")); var hin = mk("input", "nin"); hin.type = "text"; hin.inputMode = "decimal"; hin.placeholder = "1.97M"; hin.value = Q.hv; hin.style.width = "90px";
-    hin.addEventListener("input", function(){ Q.hv = hin.value; sv(); seeOut(); }); hin.addEventListener("keydown", function(e){ if (e.key === "Enter") hin.blur(); }); hl.appendChild(hin); hl.appendChild(mk("span", "mu", "chips")); var hw = mk("span"); hl.appendChild(hw); sbox.appendChild(hl);
+    hin.addEventListener("input", function(){ Q.hv = hin.value; sv(); seeOut(); }); hin.addEventListener("keydown", function(e){ if (e.key === "Enter") hin.blur(); }); hin.addEventListener("blur", function(){ var x = parseSee(hin.value); if (x !== null) { hin.value = gm(x); Q.hv = hin.value; sv(); seeOut(); } }); hl.appendChild(hin); hl.appendChild(mk("span", "mu", "chips")); var hw = mk("span"); hl.appendChild(hw); sbox.appendChild(hl);
     for (var si = 0; si < Q.st; si++) (function(si){ var line = mk("div", "see"); line.appendChild(mk("span", "mu", "Station " + (si + 1) + " shows"));
-      var inp = mk("input", "nin"); inp.type = "text"; inp.inputMode = "decimal"; inp.placeholder = "29.70K"; inp.value = Q.seeS[si] || ""; inp.style.width = "90px";
-      inp.addEventListener("input", function(){ Q.seeS[si] = inp.value; sv(); seeOut(); }); inp.addEventListener("keydown", function(e){ if (e.key === "Enter") inp.blur(); });
-      line.appendChild(inp); var o = mk("span"); outs.push(o); line.appendChild(o); sbox.appendChild(line); })(si);
+      var inp = mk("input", "nin"); inp.type = "text"; inp.inputMode = "decimal"; inp.placeholder = "29.70k"; inp.value = Q.seeS[si] || ""; inp.style.width = "90px";
+      inp.addEventListener("input", function(){ Q.seeS[si] = inp.value; sv(); seeOut(); }); inp.addEventListener("keydown", function(e){ if (e.key === "Enter") inp.blur(); }); inp.addEventListener("blur", function(){ var x = parseSee(inp.value); if (x !== null) { inp.value = gm(x); Q.seeS[si] = inp.value; sv(); seeOut(); } });
+      line.appendChild(inp); var o = mk("span", "so"); outs.push(o); line.appendChild(o); sbox.appendChild(line); })(si);
     if (Q.st === 2) { tl = mk("div", "see"); sbox.appendChild(tl); }
-    tip(sbox, "Type the chips a station shows, like 29.70K or 1.97M. This shows what you collect with your companions, BB-8 and the event."); seeFn = seeOut; w.appendChild(sk);
+    tip(sbox, "Type the chips a station shows, like 29.70k or 1.97M. This shows what you collect with your companions, BB-8 and the event."); seeFn = seeOut; w.appendChild(sk);
+    if (Q.st) { var kids = Array.prototype.slice.call(w.children), qi = kids.slice(1, kids.indexOf(p1)), setup = [r].concat(kids.slice(kids.indexOf(p1) + 1, kids.indexOf(out))).filter(function(x){ return x !== ev; });
+      while (w.firstChild) w.removeChild(w.firstChild);
+      var G1 = mk("div", "grp"), gh = mk("div", "gh"), stnOpen = Q.fold.stn;
+      gh.appendChild(mk("b", "", "Stations and Companions")); gh.appendChild(mk("span", "far", stnOpen ? "\u25B4" : "\u25BE")); gh.setAttribute("role", "button"); gh.tabIndex = 0; gh.setAttribute("aria-expanded", stnOpen ? "true" : "false");
+      function togStn(){ Q.fold.stn = !Q.fold.stn; sv(); draw(); }
+      gh.onclick = togStn; gh.onkeydown = function(ev){ if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); togStn(); } };
+      tip(gh, (stnOpen ? "Hide: " : "Show: ") + "the droid on each Chip Station, BB-8 and your companions. Once it is set up you can hide it; the summary stays visible."); G1.appendChild(gh);
+      if (stnOpen) qi.filter(function(x){ return x !== e; }).forEach(function(x){ G1.appendChild(x); });
+      else {
+        var gs = mk("div", "gs"); gs.onclick = togStn; gs.style.cursor = "pointer";
+        function sv8(l){ return l === 8 ? "Kyber (up to Purple)" : vlabel(l); }
+        function srow(){ var r = mk("div", "sr"); r.style.cssText = "display:flex;align-items:center;gap:6px;margin:1px 0"; return r; }
+        function dia(img, vi, tp){ return TY.traitBadge(img, vi, tp); }   /* the shared trait badge (ty_shared.js) */
+        var srS = srow(); srS.style.flexWrap = "wrap"; srS.style.gap = "4px 18px";
+        for (var si2 = 0; si2 < Q.st; si2++) { var sl3 = Q.sel[si2], okS = sl3 && CR.rates[sl3.r] && CR.rates[sl3.r][sl3.l - 1] === Q.base[si2], sr = mk("span", "sr"); sr.style.cssText = "display:inline-flex;align-items:center;gap:6px";
+          var sb = mk("b", "", "Chip Station " + (si2 + 1) + ":"); sr.appendChild(sb);
+          var spl = mk("span"), sc = okS ? VL[sl3.l - 1].s() : ["#2a3550", "#e8eef8"]; spl.style.cssText = "display:inline-flex;align-items:center;border-radius:999px;padding:1px 10px;border:1px solid rgba(0,0,0,.35);font-weight:700;font-size:.78rem;background:" + sc[0] + ";color:" + sc[1];
+          spl.textContent = "";
+          if (okS) { var vw = mk("span", "", VL[sl3.l - 1].n); vw.style.cssText = "color:" + (window.TY && TY.rarColor ? TY.rarColor(sl3.r) : "#fff") + ";-webkit-text-stroke:2.2px #14100a;paint-order:stroke fill;margin-right:5px"; spl.appendChild(vw); }   /* the pill is the variant color; the variant word in it is the rarity color */
+          spl.appendChild(document.createTextNode(N(Q.base[si2]) + "/m")); (function(){ var tx = (okS ? sl3.r + " " + vlabel(sl3.l) : "Chip Station") + ": ", rt = N(Q.base[si2]) + "/m"; spl.setAttribute("data-noon", "1");
+            if (window.TY && TY.attachTip) TY.attachTip(spl, function(){ var d = mk("div"); d.appendChild(document.createTextNode(tx)); var im = mk("img"); im.src = "../images/chips-128.png"; im.alt = ""; im.style.cssText = "height:16px;width:16px;vertical-align:-3px;margin-right:3px"; d.appendChild(im); d.appendChild(document.createTextNode(rt)); return d; }, "#2bb3f0"); else spl.title = tx + rt; })();
+          sr.appendChild(spl); srS.appendChild(sr); }
+        gs.appendChild(srS);
+        var br = srow(), bi2 = bbIco(22); br.appendChild(bi2); var bt2 = mk("b", "", "BB-8"); br.appendChild(bt2);
+        var bst = mk("span", "", Q.iconic ? "Working with Iconic Trait" : inSlot ? "Equipped as Companion" : "Not Equipped"); br.appendChild(bst); if (Q.iconic) br.appendChild(dia("../images/upgrade-chip-master-iconic_trait.png", "iconic", "Upgrade Chip Master (Iconic Trait): BB-8 doubles your chips while working at a station."));
+        gs.appendChild(br);
+        var srC = srow(); srC.style.flexWrap = "wrap"; srC.style.gap = "4px 18px";
+        vis.forEach(function(i){ var o = Q.slots[i], r = mk("span", "sr"), cb = mk("b", "", "Companion " + (i + 1) + ":"); r.style.cssText = "display:inline-flex;align-items:center;gap:6px"; r.appendChild(cb);
+          if (o.t === "uc") { var vi3 = o.p >= 100 ? 3 : o.p >= 60 ? 2 : o.p >= 40 ? 1 : 0; r.appendChild(dia("../images/upgrade-chip-bonus_trait.png", vi3, o.p + "% Upgrade Chips Trait (" + VL[vi3].n + ").")); r.appendChild(mk("span", "", o.p + "% Upgrade Chips")); }
+          else if (o.t === "bb8") { r.appendChild(bbIco(22)); r.appendChild(mk("span", "", "BB-8 (equipped)")); }
+          else r.appendChild(mk("span", "mu", "None"));
+          srC.appendChild(r); });
+        gs.appendChild(srC);
+        G1.appendChild(gs); }
+      w.appendChild(G1); e.style.cssText = "border:0;background:none;padding:0;margin-left:10px;flex-wrap:nowrap"; hl.appendChild(e);
+      sk.style.borderColor = "var(--accent)"; w.appendChild(sk); w.appendChild(ev); w.appendChild(out);
+      var G2 = mk("div", "grp"); G2.appendChild(foldBtn("Perks from Nova Shop", "setup", "the Chip Stations slider and your perks (Capacity, Offline, Companion Slot)."));
+      var fb = mk("div", "fb"); fb.style.display = Q.fold.setup ? "" : "none"; setup.forEach(function(x){ fb.appendChild(x); }); G2.appendChild(fb); w.appendChild(G2); }
     if (!Q.st) Array.prototype.forEach.call(w.children, function(c, k){ if (k === 0 || c === out) return; c.style.display = "none"; c.inert = true; });
     host.appendChild(w); calc(); if (window.L && window.relayout) setTimeout(function(){ relayout(null); }, 0);
   }
@@ -575,6 +689,174 @@ layApply(); relayout(null);
 })();
 function lay(){ document.body.classList.toggle("ph", TY.layout() === "phone"); }
 TY.onLayout(function(){ lay(); draw(); }); window.addEventListener("resize", sameW); lay(); draw();
+
+/* ---- Rebirth Credit Timer: type the credits you have now and again a little later; the time between the two tells how fast you earn, and from that when you will have enough. Your account numbers give a first estimate before any reading. ---- */
+(function(){
+  var host = document.getElementById("rt"); if (!host) return;
+  var K = "tycoon.tools.timer.v1", Z = {rd: [], rb: "", g: "", mu: "", of: "", lv: "", ht: "", np: "", hs: "", cps: "", sl: "", gr: "", fold: false}, Q = JSON.parse(JSON.stringify(Z));
+  try { var o = JSON.parse(localStorage.getItem(K)); if (o && typeof o === "object") { if (Array.isArray(o.rd)) Q.rd = o.rd.filter(function(x){ return x && isFinite(x.t) && isFinite(x.c); }); ["rb", "g", "mu", "of", "lv", "ht", "np", "hs", "cps", "sl", "gr"].forEach(function(k){ Q[k] = String(o[k] || ""); }); Q.fold = !!o.fold; } } catch (e) {}
+  function sv(){ try { localStorage.setItem(K, JSON.stringify(Q)); } catch (e) {} }
+  var CRD = (window.CREDITS_DATA && window.CREDITS_DATA.credits) || {}, U = {"": 1, k: 1e3, m: 1e6, b: 1e9, t: 1e12, qa: 1e15, qi: 1e18, qt: 1e18};
+  function parseC(str){ var m = /^\s*([\d][\d,]*\.?\d*|\.\d+)\s*(k|m|b|t|qa|qi|qt)?\s*$/i.exec(String(str || "")); if (!m) return null; var v = parseFloat(m[1].replace(/,/g, "")) * U[(m[2] || "").toLowerCase()]; return isFinite(v) ? v : null; }
+  function cval(s){ return parseC(String(s || "").replace(/\s*\/\s*(hr|h|hour|s|sec)\s*$/i, "")); }
+  function num(s){ var m = /(\d*\.?\d+)/.exec(String(s || "").replace(/,/g, "")); return m ? parseFloat(m[1]) : null; }
+  function gmC(n){ var a = Math.abs(n); if (a < 1000) return String(Math.round(n)); var u = [["k", 1e3], ["M", 1e6], ["B", 1e9], ["T", 1e12], ["Qa", 1e15], ["Qt", 1e18]], i = 0; while (i < u.length - 1 && a >= u[i + 1][1] * 0.9995) i++; return (n / u[i][1]).toFixed(2) + u[i][0]; }
+  function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  function cr(n, ttl){ if (!(window.TY && TY.iconNum)) return document.createTextNode(gmC(n)); var w = mk("span"); w.style.cssText = "display:inline-flex;flex:none"; var pp = TY.iconNum("cr", gmC(n), ttl || ("Credits: " + Math.round(n).toLocaleString("en-US"))); pp.style.width = "fit-content"; pp.style.minWidth = "0"; w.appendChild(pp); return w; }
+  function clk(t){ return new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}); }
+  function hitVal(){ var t = cval(Q.ht); if (t) return t; var c = cval(Q.cps), l = num(Q.sl); if (c && l && l >= 1) return 0.5 * l * c; return null; }
+  function estRate(){ var h = hitVal(), n = num(Q.np); if (!h) return null; if (!n || n < 1) return 60 * 7 * h; return 60 * (n + 20) * h / (1.4 + 0.4 * n); }
+  function clock(t){ return new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit", second: "2-digit"}); }
+  function mins(m){ if (m < 1) return "under a minute"; if (m < 90) return Math.round(m) + " min"; var h = Math.floor(m / 60), r = Math.round(m - h * 60); if (r === 60) { h++; r = 0; } return h + " h " + r + " min"; }
+  function tip(el, txt){ el.setAttribute("data-noon", "1"); if (window.TY && TY.attachTip) TY.attachTip(el, function(){ var d = mk("div"); d.textContent = txt; return d; }, "#2bb3f0"); else el.title = txt; }
+  /* the goal is the rebirth amount (set with the Rebirth button): one tap ticks the credits in the Path Guide, the same as tapping its credits pill.
+     Shown when the typed credits reached the goal, or (guess = true) when the estimate says the time has already passed. */
+  function pgBtn(out, D, rb, guess){
+    var pgs = null; try { pgs = JSON.parse(localStorage.getItem("pathGuide.v1")); } catch (e) {}
+    if (!(Q.gr && D && CRD[rb + 1] && String(CRD[rb + 1]) === String(Q.g) && pgs && pgs.path && (pgs.rb | 0) === rb)) return;
+    var ck = pgs.path + ":" + (rb + 1), on = !!(pgs.cred && pgs.cred[ck]);
+    var cb = mk("button", on ? "" : "dn", on ? "\u2713 Credits checked in the Path Guide. Tap to undo" : (guess ? "I have the credits: check them in the Path Guide" : "Check my credits in the Path Guide")); cb.type = "button"; cb.style.marginTop = "6px";
+    cb.title = (guess ? "The timer thinks you have them by now. " : "") + "Ticks the " + CRD[rb + 1] + " credits for rebirth " + (rb + 1) + " in the Path Guide, the same as tapping its credits pill, so Missing Requirements can turn into Ready for Rebirth.";
+    cb.onclick = function(){ var g2 = null; try { g2 = JSON.parse(localStorage.getItem("pathGuide.v1")); } catch (e) {} if (!g2) return; g2.cred = g2.cred || {}; if (g2.cred[ck]) delete g2.cred[ck]; else g2.cred[ck] = 1; try { localStorage.setItem("pathGuide.v1", JSON.stringify(g2)); } catch (e) {} draw(); };
+    out.appendChild(cb);
+  }
+  function derived(){ var d = null; try { d = JSON.parse(localStorage.getItem("tycoon.derived.v1")); } catch (e) {} return d && isFinite(d.rb) ? d : null; }
+  var out, inf, tipEl, htRow, tick = 0;
+  function fld(parent, label, key, ph, tx, w){
+    var r = mk("div", "r"), b = mk("b", "", label), i = mk("input"); i.type = "text"; i.inputMode = "decimal"; i.placeholder = ph; i.value = Q[key]; i.style.width = (w || 110) + "px"; i.setAttribute("aria-label", label);
+    i.oninput = function(){ Q[key] = i.value; sv(); upd(); }; r.appendChild(b); r.appendChild(i); tip(r, tx); parent.appendChild(r); return i;
+  }
+  function draw(){
+    var kp = host.querySelector('input[aria-label="Credits now"]'), keep = kp ? kp.value : "";
+    host.innerHTML = "";
+    var D = derived(), rb = D ? +D.rb : (Q.rb !== "" ? +Q.rb : NaN), nxt = rb + 1, need = CRD[nxt] ? parseC(CRD[nxt]) : null;
+    var r2 = mk("div", "r"); r2.appendChild(mk("b", "", "Credits I have now")); var ci = mk("input"); ci.type = "text"; ci.inputMode = "decimal"; ci.placeholder = "e.g. 1.36B"; ci.setAttribute("aria-label", "Credits now"); ci.value = keep;
+    function add(){ var v = parseC(ci.value); if (v === null) return; var mm = /^\s*[\d,]*\.?(\d*)\s*([a-z]*)/i.exec(ci.value), rs = Math.pow(10, -(mm ? mm[1].length : 0)) * (U[((mm && mm[2]) || "").toLowerCase()] || 1); ci.value = ""; Q.rd.push({t: Date.now(), c: v, r: rs}); if (Q.rd.length > 30) Q.rd.shift(); sv(); draw(); }
+    ci.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); add(); } });
+    var ab = mk("button", "", "Add"); ab.type = "button"; ab.onclick = add; r2.appendChild(ci); r2.appendChild(ab); tip(ci, "Type what the screen shows (like 1.36B), then press Enter or tap Add. The time is noted when you add it. Add it again a few minutes later; the longer between readings, the closer the estimate."); tip(ab, "Save this reading with the time right now."); host.appendChild(r2);
+    var tg = mk("button", "tg", (Q.fold ? "\u25B8 " : "\u25BE ") + "My account numbers"); tg.type = "button"; tg.onclick = function(){ Q.fold = !Q.fold; sv(); draw(); }; tip(tg, Q.fold ? "Show my account numbers" : "Hide my account numbers"); host.appendChild(tg);
+    if (!Q.fold) {
+      var bx = mk("div", "nb");
+      fld(bx, "Credits per second", "cps", "e.g. 13.22B/s", "On View Stats (Player Stats, page 1): Credits per second, like 13.22B/s.", 110);
+      fld(bx, "Scrap Value level", "sl", "e.g. 3", "On the Nova Shop, Workshop page: the Scrap Value level, like 3 or 40. Type 0 if it is still Level 0.", 70);
+      tipEl = mk("div", "mu inf"); bx.appendChild(tipEl);
+      htRow = fld(bx, "One hit pays (optional)", "ht", "e.g. 20.48T", "The number that pops up on most hits. Fill it in if a companion changes it (like 20.48T), or while Scrap Value is Level 0 (like 49). The card then uses your number. Leave it empty and the card works it out from Credits per second and Scrap Value level.", 100);
+      fld(bx, "Hits until the scrap disappears (optional)", "np", "e.g. 4", "Hit the Scrap Station one at a time until the scrap disappears, and count. Do it two or three times. Recount after your damage changes (rebirth perks, pickaxe level, a companion). Leave it empty for a rougher guess; fill it in for a closer one.", 70);
+      inf = mk("div", "mu inf"); bx.appendChild(inf);
+      htRow = htRow.parentNode; host.appendChild(bx);
+    } else { inf = null; tipEl = null; htRow = null; }
+    var rg = mk("div", "r"); rg.appendChild(mk("b", "", "Goal")); var gi = mk("input"); gi.type = "text"; gi.inputMode = "decimal"; gi.placeholder = "e.g. 51Qa"; gi.value = Q.g; gi.style.width = "110px"; gi.setAttribute("aria-label", "Goal");
+    gi.oninput = function(){ Q.g = gi.value; Q.gr = ""; sv(); upd(); }; rg.appendChild(gi);
+    if (!D) { var ri = mk("input"); ri.type = "number"; ri.min = 0; ri.max = 49; ri.placeholder = "now on"; ri.style.width = "70px"; ri.value = Q.rb; ri.setAttribute("aria-label", "Rebirth now on"); ri.onchange = function(){ Q.rb = ri.value; sv(); draw(); }; tip(ri, "Which rebirth you are on now. The Path Guide fills this in once you open it."); rg.appendChild(ri); }
+    var rbn = mk("button", "", "Rebirth"); rbn.type = "button"; rbn.disabled = !need; rbn.onclick = function(){ Q.g = String(CRD[nxt]); Q.gr = "1"; sv(); draw(); };
+    var dn = mk("button", "dn", "Done"); dn.type = "button"; dn.onclick = function(){ if (ci.value.trim()) add(); if (out && out.scrollIntoView) out.scrollIntoView({block: "nearest"}); }; tip(dn, "Saves the credits you typed at the top, with the time right now, and shows when you will be done.");
+    rg.appendChild(rbn); rg.appendChild(dn); tip(rbn, need ? "Fills the goal with what rebirth " + nxt + " costs. Or type your own goal." : "Tell me which rebirth you are on first, then this fills the goal with its cost. Or type your own goal."); tip(gi, "Where do you want to get to, like 51Qa? Press Rebirth to use the next rebirth cost, or type your own goal."); host.appendChild(rg);
+    if (Q.rd.length) {
+      var lg = mk("div", "lg"); Q.rd.forEach(function(x, i){ var e = mk("div", "e"); e.appendChild(mk("span", "mu", clock(x.t))); e.appendChild(cr(x.c)); var b = mk("button", "", "\u2715"); b.type = "button"; b.title = "Remove this reading"; b.onclick = function(){ Q.rd.splice(i, 1); sv(); draw(); }; e.appendChild(b); lg.appendChild(e); });
+      var cl = mk("button", "", "Clear readings"); cl.type = "button"; cl.style.marginTop = "4px"; cl.onclick = function(){ Q.rd = []; sv(); draw(); }; lg.appendChild(cl); host.appendChild(lg);
+    }
+    out = mk("div", "res"); host.appendChild(out); upd();
+  }
+  function upd(){
+    if (inf) { inf.innerHTML = ""; tipEl.innerHTML = ""; var c = cval(Q.cps), l = num(Q.sl); if (c && l && l >= 1) { var sec = 0.5 * l; inf.appendChild(document.createTextNode(gmC(c) + "/s \u00D7 (" + +l.toFixed(2) + " \u00D7 0.5) = ")); inf.appendChild(cr(sec * c)); inf.appendChild(document.createTextNode(". Does that match what pops up when you hit? If not, check your numbers.")); }
+      var th = cval(Q.ht); if (th) { inf.appendChild(document.createTextNode(" The card is using the ")); inf.appendChild(cr(th)); inf.appendChild(document.createTextNode(" you typed in One hit pays.")); }
+      if (l === 0) { var b1 = mk("b", "", "Tip: "); tipEl.appendChild(b1); tipEl.appendChild(document.createTextNode("Scrap Value Level 1 costs 25 NC at the Nova Shop (Workshop). ")); if (c) { tipEl.appendChild(document.createTextNode("Each hit would pay about ")); tipEl.appendChild(cr(0.5 * c)); tipEl.appendChild(document.createTextNode(" instead of the flat hit.")); } else tipEl.appendChild(document.createTextNode("Each hit would pay far more than the flat hit.")); } }
+    show();
+  }
+  function show(){
+    if (!out) return; out.innerHTML = "";
+    var D = derived(), rb = D ? +D.rb : (Q.rb !== "" ? +Q.rb : NaN), goal = cval(Q.g), need = goal, big = mk("div", "big"), sm = mk("div", "sm");
+    if (!need) { big.textContent = "Press Rebirth, or type your own goal."; out.appendChild(big); return; }
+    var R = Q.rd.slice(), k = R.length - 1; while (k > 0 && R[k].c >= R[k - 1].c) k--; R = R.slice(k);
+    if (!R.length) { big.textContent = "Type your credits now."; sm.textContent = "Press Enter or tap Add after typing. The time is noted automatically."; out.appendChild(big); out.appendChild(sm); return; }
+    var last = R[R.length - 1], left = need - last.c, since = (Date.now() - last.t) / 60000, g = goal ? "your goal" : "a rebirth";
+    if (left <= 0) {
+      big.textContent = Q.gr ? "You have enough. Rebirth!" : "You reached your goal."; out.appendChild(big);
+      pgBtn(out, D, rb, false);
+      return;
+    }
+    var base = null; for (var i = 0; i < R.length - 1; i++) { if (last.t - R[i].t <= 15 * 60000) { base = R[i]; break; } } if (!base && R.length > 1) base = R[R.length - 2];
+    var meas = null; if (base && last.t - base.t >= 120000 && last.c > base.c) { var sp = (last.t - base.t) / 60000; meas = {rate: (last.c - base.c) / sp, span: sp}; }
+    var est = estRate(), rate = meas ? meas.rate : est, tol = meas ? Math.min(0.2, Math.max(0.04, 0.25 / Math.sqrt(meas.span))) : (num(Q.np) ? 0.2 : 0.4), shown = false;
+    if (meas) { var rsl = ((last.r || 0) + (base.r || 0)) / 2, re = rsl / (last.c - base.c) + (last.r || 0) / 2 / left; if (re > tol) { tol = Math.min(0.6, re); shown = re > 0.08; } }
+    if (!rate) { big.textContent = "Type your credits again in a few minutes."; sm.appendChild(document.createTextNode("Still need ")); sm.appendChild(cr(left)); sm.appendChild(document.createTextNode(". Fill in My account numbers for a first guess, or type your credits again in a few minutes.")); out.appendChild(big); out.appendChild(sm); return; }
+    var m = left / rate - since;
+    if (m <= 0) { big.textContent = "Any moment now."; out.appendChild(big); pgBtn(out, D, rb, true); return; }
+    big.textContent = "Done in about " + mins(m) + " \u00B7 around " + clk(Date.now() + m * 60000); out.appendChild(big);
+    sm.appendChild(document.createTextNode("Between " + mins(m * (1 - tol)) + " (" + clk(Date.now() + m * (1 - tol) * 60000) + ") and " + mins(m * (1 + tol)) + " (" + clk(Date.now() + m * (1 + tol) * 60000) + ") \u00B7 earning ")); sm.appendChild(cr(rate)); sm.appendChild(document.createTextNode(" a minute \u00B7 still need ")); sm.appendChild(cr(left)); sm.appendChild(document.createTextNode(" at the last reading")); out.appendChild(sm);
+    var s3 = mk("div", "sm"); s3.textContent = meas ? "From your readings, " + Math.round(meas.span) + " min apart" + (shown ? ". The game shows your credits to only a few digits, so a longer wait between readings makes it closer." : (meas.span < 5 ? ". A few more minutes between readings makes it closer." : ".")) : "A first guess from your account numbers, good to about " + (num(Q.np) ? "20" : "40") + "%. " + (num(Q.np) ? "" : "Fill in Hits until the scrap disappears to tighten it. ") + "Type your credits again in a few minutes to make it closer."; out.appendChild(s3);
+    if (meas && est) { var s4 = mk("div", "sm"), dm = left / est - since; s4.textContent = "Your account numbers said about " + (dm > 0 ? mins(dm) : "now") + "."; out.appendChild(s4); }
+  }
+  draw(); setInterval(show, 1000);
+  window.addEventListener("storage", function(ev){ if (ev.key === "tycoon.derived.v1" || ev.key === "pathGuide.v1") draw(); });
+  /* the hub (Missing Requirements card, credits pill): take the goal it saved, open this card and wait for the credits */
+  window.addEventListener("message", function(ev){
+    if (!ev.data || ev.data.type !== "timer-goal") return;
+    var S3 = null; try { S3 = JSON.parse(localStorage.getItem(K)); } catch (e) {} if (S3) { Q.g = S3.g || ""; Q.gr = S3.gr || ""; }
+    var card = document.getElementById("rbt"); if (card && card.classList.contains("col")) { var tg = card.querySelector(".tgl"); if (tg) tg.click(); }
+    draw();
+    setTimeout(function(){ try { card.scrollIntoView({block: "start", behavior: "smooth"}); var ci = document.querySelector('#rt input[aria-label="Credits now"]'); if (ci) ci.focus({preventScroll: true}); } catch (e) {} }, 60);
+  });
+})();
+
+(function(){
+  var host = document.getElementById("pt"); if (!host) return;
+  var K = "tycoon.tools.playtime.v1", Q = {ss: [], lp: []};
+  try { var o = JSON.parse(localStorage.getItem(K)); if (o && typeof o === "object") { if (Array.isArray(o.ss)) Q.ss = o.ss.filter(function(x){ return x && isFinite(x.a) && (x.b === null || isFinite(x.b)); }); if (Array.isArray(o.lp)) Q.lp = o.lp.filter(function(x){ return x && isFinite(x.ms); }); } } catch (e) {}
+  function sv(){ try { localStorage.setItem(K, JSON.stringify(Q)); } catch (e) {} }
+  function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  function tip(el, txt){ el.setAttribute("data-noon", "1"); if (window.TY && TY.attachTip) TY.attachTip(el, function(){ var d = mk("div"); d.textContent = txt; return d; }, "#2bb3f0"); else el.title = txt; }
+  function dur(ms){ var m = Math.floor(ms / 60000); if (m < 1) return ms >= 1000 ? "under a minute" : "0 min"; if (m < 60) return m + " min"; var h = Math.floor(m / 60), r = m - h * 60; return h + " h " + (r < 10 ? "0" : "") + r + " min"; }
+  function tm(t){ return new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}); }
+  function dt(t){ return new Date(t).toLocaleDateString([], {month: "short", day: "numeric"}) + " " + tm(t); }
+  function same(a, b){ return new Date(a).toDateString() === new Date(b).toDateString(); }
+  function parseAt(str){ var m = /^\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm|a|p)?\s*$/i.exec(String(str || "")); if (!m) return null; var h = +m[1], mi = +(m[2] || 0), ap = (m[3] || "").toLowerCase().charAt(0); if (ap) { if (h < 1 || h > 12) return null; if (ap === "p" && h < 12) h += 12; if (ap === "a" && h === 12) h = 0; } else if (h > 23) return null; if (mi > 59) return null; var d = new Date(); d.setHours(h, mi, 0, 0); if (d.getTime() > Date.now() + 60000) d.setDate(d.getDate() - 1); return d.getTime(); }
+  function running(){ var l = Q.ss[Q.ss.length - 1]; return l && l.b === null ? l : null; }
+  function total(){ var n = Date.now(); return Q.ss.reduce(function(s, x){ return s + Math.max(0, (x.b === null ? n : x.b) - x.a); }, 0); }
+  var big, runRow, note, atIn, armed = 0;
+  function draw(){
+    var kp = host.querySelector('input[aria-label="Time (optional)"]'), keep = kp ? kp.value : "";
+    host.innerHTML = ""; var run = running();
+    big = mk("div", "big"); host.appendChild(big); runRow = mk("div", "mu"); runRow.style.cssText = "font-size:.76rem;margin:2px 0 4px"; host.appendChild(runRow);
+    var r = mk("div", "r"); atIn = mk("input"); atIn.type = "text"; atIn.placeholder = "now, or e.g. 7:30 PM"; atIn.value = keep; atIn.style.width = "150px"; atIn.setAttribute("aria-label", "Time (optional)");
+    var b = mk("button", run ? "" : "dn", run ? "Stop" : "Start"); b.type = "button"; b.onclick = function(){ run ? stop() : start(); };
+    r.appendChild(b); r.appendChild(mk("span", "mu", "at")); r.appendChild(atIn);
+    tip(b, run ? "Saves the time you stopped playing." : "Saves the time you started playing.");
+    tip(atIn, "Leave it empty to use the time right now. If you forgot to tap, type the time you really started or stopped, like 7:30 PM or 19:30 (today, or yesterday if that time is still ahead).");
+    atIn.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); b.click(); } });
+    host.appendChild(r); note = mk("div", "mu"); note.style.cssText = "font-size:.74rem;min-height:0"; host.appendChild(note);
+    if (Q.ss.length) {
+      var lg = mk("div", "lg"); lg.style.cssText = "max-height:9.6em;overflow:auto";
+      Q.ss.forEach(function(x, i){ var e = mk("div", "e"); var tx = mk("span", "mu", (x.b === null ? dt(x.a) + " \u2192 now" : (same(x.a, x.b) ? dt(x.a) + " \u2192 " + tm(x.b) : dt(x.a) + " \u2192 " + dt(x.b))) + " \u00B7 " + (x.b === null ? "playing" : dur(x.b - x.a))); tx.style.flex = "1"; e.appendChild(tx);
+        var d = mk("button", "", "\u2715"); d.type = "button"; d.onclick = function(){ Q.ss.splice(i, 1); sv(); draw(); }; tip(d, x.b === null ? "Cancel this session." : "Remove this session."); e.appendChild(d); lg.appendChild(e); });
+      host.appendChild(lg);
+    }
+    var sr = mk("button", "", "Super Rebirth"); sr.type = "button"; sr.style.marginTop = "4px";
+    sr.onclick = function(){ if (!Q.ss.length) { note.textContent = "Nothing to close yet. Tap Start first."; return; } if (Date.now() - armed > 4000) { armed = Date.now(); sr.textContent = "Tap again to close this loop"; setTimeout(function(){ if (sr.isConnected && Date.now() - armed >= 3900) sr.textContent = "Super Rebirth"; }, 4100); return; }
+      armed = 0; var n = Date.now(), l = running(); if (l) l.b = n; Q.lp.push({n: Q.lp.length + 1, ms: total(), c: Q.ss.length, t: n}); Q.ss = []; sv(); draw(); };
+    tip(sr, "Closes this loop: saves its hours in the history below and starts the next loop at zero.");
+    host.appendChild(sr);
+    if (Q.lp.length) {
+      var hl = mk("div", "lg"); hl.appendChild(mk("div", "mu", "Finished loops")); hl.lastChild.style.fontWeight = "700";
+      Q.lp.forEach(function(x, i){ var e = mk("div", "e"); var tx = mk("span", "", "Loop " + x.n + " \u00B7 " + dur(x.ms) + " \u00B7 " + x.c + (x.c === 1 ? " session" : " sessions")); tx.style.flex = "1"; e.appendChild(tx);
+        var d = mk("button", "", "\u2715"); d.type = "button"; d.onclick = function(){ Q.lp.splice(i, 1); sv(); draw(); }; tip(d, "Remove this loop from the history."); e.appendChild(d); hl.appendChild(e); });
+      host.appendChild(hl);
+    }
+    upd();
+  }
+  function start(){ var v = atIn.value.trim(), t = v ? parseAt(v) : Date.now(); if (t === null) { note.textContent = "Type a time like 7:30 PM, or leave it empty for now."; return; }
+    var last = Q.ss[Q.ss.length - 1]; if (last && last.b !== null && t < last.b) { note.textContent = "That is before your last Stop (" + tm(last.b) + ")."; return; }
+    Q.ss.push({a: t, b: null}); sv(); atIn.value = ""; draw(); }
+  function stop(){ var l = running(); if (!l) return; var v = atIn.value.trim(), t = v ? parseAt(v) : Date.now(); if (t === null) { note.textContent = "Type a time like 7:30 PM, or leave it empty for now."; return; }
+    if (t < l.a) { note.textContent = "That is before you started (" + tm(l.a) + ")."; return; }
+    l.b = t; sv(); atIn.value = ""; draw(); }
+  function upd(){
+    if (!big) return; var run = running(), n = Q.ss.length;
+    big.textContent = n ? "This loop: " + dur(total()) : "Tap Start to begin.";
+    runRow.textContent = run ? "Playing since " + tm(run.a) + " \u00B7 this session " + dur(Date.now() - run.a) : (n ? n + (n === 1 ? " session" : " sessions") + " so far" : "");
+  }
+  draw(); setInterval(upd, 1000);
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b14;--panel:#0f1626;--line:#1f2c47;--ink:#e8eef8;--mute:#8b9ab5;--accent:#2bb3f0;--warm:#f0a02b;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25}
+.wrap{padding:6px;max-width:68rem}
+h1{font-family:'Orbitron','Inter',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+body.emb h1{display:none}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:2px 10px;min-height:26px;font-size:.78rem}
+button:hover{border-color:var(--accent)}button.on{background:#12324a;border-color:var(--accent);font-weight:700}
+:focus-visible{outline:2px solid var(--warm);outline-offset:1px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px;font-size:.78rem;color:var(--mute)}
+.crumb b{color:var(--ink)}[hidden]{display:none!important}.row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.grp{background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.grp h2{margin:0 0 6px;font-size:.78rem;color:var(--ink)}.grp p.n{margin:0 0 6px;font-size:.72rem;color:var(--mute)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:6px}
+.tr{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#0b1220}
+.tr .t{min-width:0}.tr b{display:block;font-size:.8rem}.tr .d{font-size:.74rem;color:#cfd7e6;margin-top:1px}
+.tr .b{font-size:.72rem;margin-top:3px;color:var(--mute)}.tr .b i{font-style:normal;color:var(--warm);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px}.legend .lg{display:inline-flex;align-items:center;gap:4px;font-size:.8rem}.tr.ic{border-color:#7a5a1c}.tr b .sl{font-weight:600;font-size:.66rem;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px}.tr .lv{display:flex;flex-wrap:nowrap;gap:2px 8px;margin-top:3px}.tr .q{display:inline-flex;align-items:center;font-size:.74rem;font-weight:700}.tr .mu{color:var(--mute)}.tr b.dn{display:inline;color:#ffd84a}.tr .todo{color:var(--mute);font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Guides</h1>
+<div class="crumb" id="crumb"></div>
+<div class="row" id="sec"></div>
+<div class="row" id="sub"></div>
+<div id="main"></div>
+</div>
+<script src="../data/colors.js"></script>
+<script src="../js/ty_shared.js"></script>
+<script src="../data/traits_data.js"></script>
+<script>
+(function(){
+  if (window.parent !== window) document.body.classList.add("emb");
+  var K = "tycoon.guides.v1", S = {sec: "droids", sub: "traits", cs: false, cb: false};   /* cs: the top button was pressed again (everything below folds); cb: the second-level button was pressed again (its content folds) */
+  try { var o = JSON.parse(localStorage.getItem(K)); if (o && o.sec && o.sub) S = o; } catch (e) {}
+  function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  function save(){ try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} }
+  var SEC = [["droids", "Droids", [["traits", "Droid Traits"]]]];
+  var LV = ["Default", "Gold", "Diamond", "Rainbow"];
+  function traitCard(t){
+    var c = mk("div", "tr" + (t.iconic ? " ic" : "")), top = t.iconic ? "iconic" : 3;
+    c.appendChild(TY.traitBadge(t.f, top, t.n + (t.iconic ? " (Iconic trait)" : " trait"), 36));
+    var x = mk("div", "t"), h = mk("b", "", t.n); if (t.slot) { var sp = mk("span", "sl", t.slot); h.appendChild(sp); } x.appendChild(h);
+    if (t.droid) { var dl = mk("div", "d"); dl.appendChild(mk("span", "mu", "Iconic droid ")); dl.appendChild(mk("b", "dn", t.droid)); x.appendChild(dl); }
+    if (t.lv) {
+      x.appendChild(mk("div", "d", t.d));
+      var lr = mk("div", "lv"); t.lv.forEach(function(v, k){ var q = mk("span", "q"); q.appendChild(TY.traitBadge(t.f, k, LV[k] + ": " + v + " " + t.d, 22)); q.appendChild(mk("span", "", v)); lr.appendChild(q); }); x.appendChild(lr);
+    } else x.appendChild(mk("div", "d", t.d));
+    if (t.note) x.appendChild(mk("div", "b", t.note));
+    if (t.best) { var b = mk("div", "b"); b.appendChild(mk("i", "", "Best on: ")); b.appendChild(document.createTextNode(t.best)); x.appendChild(b); }
+    c.appendChild(x); return c;
+  }
+  function grp(title, note, list){
+    var g = mk("div", "grp"); g.appendChild(mk("h2", "", title)); if (note) g.appendChild(mk("p", "n", note));
+    var w = mk("div", "g"); list.forEach(function(t){ w.appendChild(traitCard(t)); }); g.appendChild(w); return g;
+  }
+  function draw(){
+    var cr = document.getElementById("crumb"); cr.innerHTML = "";
+    var sec = SEC.filter(function(s){ return s[0] === S.sec; })[0] || SEC[0], sub = sec[2].filter(function(s){ return s[0] === S.sub; })[0] || sec[2][0];
+    cr.appendChild(mk("span", "", "Guides")); cr.appendChild(mk("span", "", "\u203A")); cr.appendChild(mk("span", "", sec[1])); cr.appendChild(mk("span", "", "\u203A")); cr.appendChild(mk("b", "", sub[1]));
+    var r = document.getElementById("sec"); r.innerHTML = ""; SEC.forEach(function(s){ var b = mk("button", s[0] === sec[0] ? "on" : "", s[1]); b.type = "button"; b.onclick = function(){ if (s[0] === sec[0]) S.cs = !S.cs; else { S.sec = s[0]; S.sub = s[2][0][0]; S.cs = false; S.cb = false; } save(); draw(); }; b.title = s[0] === sec[0] ? (S.cs ? "Show what is below" : "Hide everything below") : ""; r.appendChild(b); });
+    var u = document.getElementById("sub"); u.innerHTML = ""; u.hidden = !!S.cs; sec[2].forEach(function(s){ var b = mk("button", s[0] === sub[0] ? "on" : "", s[1]); b.type = "button"; b.onclick = function(){ if (s[0] === sub[0]) S.cb = !S.cb; else { S.sub = s[0]; S.cb = false; } save(); draw(); }; b.title = s[0] === sub[0] ? (S.cb ? "Show it" : "Hide it") : ""; u.appendChild(b); });
+    var ar = S.cs ? " \u25B8" : " \u25BE"; r.querySelector("button.on").textContent += ar; if (!S.cs) u.querySelector("button.on").textContent += S.cb ? " \u25B8" : " \u25BE";
+    var m = document.getElementById("main"); m.innerHTML = ""; m.hidden = !!(S.cs || S.cb);
+    var T = window.TRAITS || {reg: [], rb: [], ic: []};
+    var lg = mk("div", "grp"); lg.appendChild(mk("h2", "", "Trait levels")); lg.appendChild(mk("p", "n", "The badge color tells you the level of a trait. Iconic droids have their own orange badge."));
+    var lr = mk("div", "legend"); [["Default", 0, "The weakest level."], ["Gold", 1, "Second level."], ["Diamond", 2, "Third level."], ["Rainbow", 3, "The strongest level, and the one most players keep."], ["Iconic", "iconic", "Only on Iconic droids, one trait for each."]].forEach(function(x){
+      var q = mk("span", "lg"); q.appendChild(TY.traitBadge("../images/upgrade-chip-bonus_trait.png", x[1], x[0] + ": " + x[2], 32)); q.appendChild(mk("b", "", x[0])); lr.appendChild(q); }); lg.appendChild(lr); m.appendChild(lg);
+    m.appendChild(grp("Traits for regular droids", "Rolled at the Trait Scanner. Every trait has four levels, shown by the badge color: Default, Gold, Diamond and Rainbow. Rainbow is the strongest, and the one most players re-roll for.", T.reg));
+    m.appendChild(grp("Rainbow-only traits", "No levels here: these only come as Rainbow.", T.rb.map(function(t){ t.rbOnly = 1; return t; })));
+    m.appendChild(grp("Iconic traits", "One per Iconic droid, in orange. Iconic droids can't roll six of the regular traits (Credit Per Second Multiplier, Upgrade Chip Bonus, Mission Efficiency, Passive Credits, Overclocked, Fusion Preservation), and their traits stay through a Super Rebirth.", T.ic.map(function(t){ t.iconic = 1; return t; })));
+    if (window.parent !== window) try { window.parent.postMessage({type: "guides-h"}, "*"); } catch (e) {}
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

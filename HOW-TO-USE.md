@@ -44,7 +44,7 @@ Change something in one page and the others update.
 - **Pop-ups:** the color of the floating windows (pick from the lightsaber color list, search it, or use your own color code) and the map window size. The same color glows the logo. Only the window frame changes, so the variant, rarity, class and Kyber colors always stay the same.
 - **☀ Awake:** keeps the screen from turning off while you play.
 
-**Tabs:** Cantina Traders, Droidex, Mission Alert, Path Guide, Base Map, Sandcrawler, Fusion Plan, Tools. Open the ones you want. Each tab has buttons to expand it, open it on its own, close it and **⛶ Focus**.
+**Tabs:** Cantina Traders, Droidex, Mission Alert, Path Guide, Base Map, Sandcrawler, Fusion Plan, Tools, Guides. Open the ones you want. Each tab has buttons to expand it, open it on its own, close it and **⛶ Focus**.
 
 **⛶ Focus:** one tab takes the whole screen. The bar shows your tabs in the middle so you can switch, and Path, Rebirth and Awake stay on the right. **Exit focus** (or the Esc key) goes back.
 
@@ -130,10 +130,15 @@ A **timer and alarm for world missions.**
 - Tap **Activate Alerts**. The **Mission Schedule** shows the upcoming missions. You can **Skip** one or **Restore All Skips**. Tap **STOP ALARM** to silence it.
 - If the page says **Audio Locked**, tap anywhere on the page once. Browsers only allow sound after a tap.
 
+### Droidex tile icons and View Options
+Each droid tile shows small icons for where that droid is in your base: a **station pin** (tap it to move the droid), a **blueprint holder pin**, the **crafting icon** (mark it bought), a **not placed pin** and **💰** (safe to sell; tap to sell). Tap the **⚙** next to the droid count to turn any of them off; a preview shows the result. **In-Game** next to Per column sets 5 columns by 4 rows like the game. When a filter is on, **#/A-Z** puts numbers first and then letters, and **Reset** clears the filter.
+
 ### Tools
 Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, or collapse it. Your numbers are saved on this device.
 
 - **Upgrade Variant Calculator:** pick a rarity and the variant a droid is at. It shows the chips needed to reach each variant above it, added up. Add up to 8 droids for a total.
+- **Rebirth Credit Timer:** type the credits you have now, then again a little later (the time between tells how fast you earn). It shows when you will have enough for the next rebirth. Before any reading it uses your account numbers for a first estimate. Tap **Rebirth** to set the goal to the next rebirth's credits. When the estimate says the time has passed, or you reach the goal, a green **I have the credits: check them in the Path Guide** button appears. Tap it and the credits are ticked in the Path Guide (tap again to undo). You can also get here from the Path Guide: hover **Missing Requirements** and tap the **credits pill** at the top of the card.
+- **Play-Time Tracker:** tap **Start** when you begin playing and **Stop** when you quit. It adds up the hours for this loop.
 - **Chip Station Calculator:**
   - Slide **Chip Stations** to None, 1 or 2 (hover for the Nova Shop costs). With None, only a sample-droid picker and the **Ideal Setup** list show, so you can see the order of things to work on.
   - Pick the **rarity and variant** of the droid on each station. The chips per minute fill in from the chart.
@@ -141,6 +146,10 @@ Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, o
   - The result is chips per minute, per collection, per hour and per day. The math is: station chips x (1 + the droid percentages added) x 2 with BB-8 x the event.
   - **Ideal Setup** lists what to do next, in play order, with the Nova Crystals each step costs.
   - **Collect check:** type the chips you have and what each station shows (like 29.70K) to see what you should collect and your running total, then compare with your screen.
+
+### Guides
+Reference pages for the game.
+- **Droids > Droid Traits:** every trait you can roll at the Trait Scanner. Each has its badge (the color shows the level: Default, Gold, Diamond, Rainbow), what it does, where it works, and the values at each level. Iconic traits show the Iconic droid that owns them.
 
 The layout size is the hub's **Layout** setting (see the top bar). There are no separate layout buttons on the pages.
 
@@ -232,4 +241,4 @@ A good habit is to update the site right after you do something in the game. It 
 
 ## 8. Keeping the site itself up to date
 
-The game data (droids, costs, fusions, chips, credits) lives in the CSV files in `csv-imports/`. When the game changes, upload a new dated CSV there and GitHub rebuilds the matching data file automatically. See `README.md` for the details.
+The game data (droids, costs, fusions, chips, credits) lives in the CSV files in `csv-imports/`. When the game changes, upload a new dated CSV there (or edit one in GitHub) and the **Build Site Data from CSV** workflow rebuilds the matching data files and commits them. Name the file `name_with_underscores-YYYYMMDD.csv`, for example `droid_data-20261225.csv`. If one CSV has a problem, the run turns red and names the file. See `README.md` for the details.

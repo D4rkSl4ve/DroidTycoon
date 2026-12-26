@@ -4,6 +4,8 @@
    Kyber state  = saved in localStorage "tycoon.kyber.v1" as {droidName: colorIndex}; no entry means inactive. */
 (function(){
 var W = window, TY = W.TY = {};
+/* Where the images are, as a full address worked out from where THIS file is (js/ty_shared.js -> ../images/). A hover card made inside a tab is shown by the hub, so a short "../images/" would be read from the hub's folder and miss. The hub still sets its own below. */
+TY.imgBase = (function(){ try { var cs = document.currentScript; if (cs && cs.src) return new URL("../images/", cs.src).href; } catch (e) {} return ""; })();
 TY.KY_KEY = "tycoon.kyber.v1";
 /* Pop-up window color. Frame only (border + glow): never used for variant, rarity, class or Kyber badges, and the swatches sit in hue gaps those colors leave open. */
 TY.THEME_KEY = "tycoon.theme.v1";
@@ -622,6 +624,21 @@ var RARCOL = {Common:"#8b9ab5", Rare:"#2bb3f0", Epic:"#b88cff", Legendary:"#f0a0
 /* the two sides of the Sandcrawler notification's Show slider: what the path needs, or the Sandcrawler tab's own view */
 TY.sdColors = {need: "#ff9a6b", view: "#5aa8ff"};
 TY.rarColor = function(r){ return RARCOL[r] || "#8b9ab5"; };
+/* the trait badge, the one look for every trait icon (images/*_trait.png): a beveled badge with a flat tip and a silver edge. The icon inside is always black so it can be read.
+   level: 0 Default (silver gray), 1 Gold, 2 Diamond, 3 Rainbow, or "iconic" (orange, for the Iconic traits); src = the icon file; size = badge width in px (default 32) */
+TY.traitBadge = function(src, level, tip, size){
+  var ic = level === "iconic", W = size || 32, H = Math.round(W * 27 / 32), P = "polygon(9% 0,91% 0,100% 13%,60% 100%,40% 100%,0 13%)";
+  var fill = ic ? "#f6a21e" : level === 0 ? "#9aa0ad" : (VPAL[level] || VPAL[3])[0], edge = ic ? "#ffd84a" : "#c4c9d4";
+  var d = mk("span", "ty-tb"); d.style.cssText = "position:relative;display:inline-block;width:" + W + "px;height:" + H + "px;flex:none;margin:0 2px;vertical-align:middle";
+  var o = mk("span"), ed = "drop-shadow(1.5px 0 0 " + edge + ") drop-shadow(-1.5px 0 0 " + edge + ") drop-shadow(0 1.5px 0 " + edge + ") drop-shadow(0 -1.5px 0 " + edge + ")";
+  o.style.cssText = "position:absolute;left:1px;top:1px;width:" + (W - 2) + "px;height:" + (H - 2) + "px;filter:" + ed;
+  var n = mk("span"); n.style.cssText = "display:block;width:100%;height:100%;clip-path:" + P + ";background:" + fill; o.appendChild(n); d.appendChild(o);
+  var im = mk("img"); im.src = src; im.alt = "";
+  var wh = "drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)", iz = Math.round(W * 22 / 32);
+  im.style.cssText = "position:absolute;left:" + Math.round((W - iz) / 2) + "px;top:1px;width:" + iz + "px;height:" + iz + "px;pointer-events:none;filter:brightness(0)" + (ic ? "" : " " + wh); d.appendChild(im);
+  if (tip && TY.attachTip) { d.setAttribute("data-noon", "1"); TY.attachTip(d, function(){ var t = mk("div"); t.textContent = tip; return t; }, "#2bb3f0"); }
+  return d;
+};
 TY.vpill = function(v, kc, iconic){
   var VN = ["Default","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"], e = mk("span", "ty-vp"), c = (v === 7 && kc >= 0) ? TY.kyStyle(kc) : (TY.VPAL[v] || TY.VPAL[0]);
   e.style.background = c[0]; e.style.color = c[1]; e.textContent = iconic && v === 0 ? "Iconic" : VN[v]; return e;
@@ -833,7 +850,18 @@ TY.missCard = function(o){
   function chip(vi, kc, ic){ var kcs = (vi === 7 && kc >= 0) ? TY.kyStyle(kc) : null, c = kcs || P[vi] || P[0], t = mk("span", "ty-v", (vi === 0 && ic) ? "Iconic" : nameOf(vi, kc)); t.style.cssText = "background:" + c[0] + ";color:" + c[1] + ";display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:6px;font-weight:700"; return t; }
   function row(){ var x = mk("div", "ing"); x.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0"; for (var i = 0; i < arguments.length; i++) if (arguments[i]) x.appendChild(typeof arguments[i] === "string" ? document.createTextNode(arguments[i]) : arguments[i]); return x; }
   function head(t){ var h = mk("div", "sub", t); h.style.cssText = "text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;margin-top:6px"; return h; }
+  function credits(){
+    n.appendChild(head("Credits"));
+    var cr = mk("div", "rec"), st2 = mk("span", "", o.crOn ? "\u2713 marked as ready" : "not marked yet"); st2.style.color = o.crOn ? "#58e096" : "#ffdf82";
+    var crp = TY.iconNum("cr", String(o.cr));
+    if (o.openTimer) { crp.style.cursor = "pointer"; crp.setAttribute("role", "button"); crp.tabIndex = 0; crp.title = "Credits: " + o.cr + "\nTap to open the Rebirth Credit Timer (Tools tab) with this goal"; crp.style.outline = "1px dashed #8a6d1c"; crp.style.outlineOffset = "2px";
+      crp.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); if (TY.tipHide) TY.tipHide(); o.openTimer(); });
+      crp.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); crp.click(); } }); }
+    cr.appendChild(row(crp, st2)); n.appendChild(cr);
+    n.appendChild(mk("div", "rule", o.crOn ? "The credits pill is green. Tap it again to undo." : "When you have the credits, tap the credits pill next to Next so it turns green. Once the droids are ready too, this button changes to Ready for Rebirth." + (o.openTimer ? " Tap the credits pill here to work out how long until you have them." : "")));
+    }
   n.appendChild(mk("h4", "", "Missing Requirements"));
+  if (o.cr && o.openTimer) credits();
   if (o.items.length) n.appendChild(head("Droids"));
   o.items.forEach(function(q){
     var rec = mk("div", "rec"), nm = mk("b", "", q.d); nm.style.color = TY.rarColor(q.rar || ""); var need = chip(q.v, q.kc, q.iconic);
@@ -853,12 +881,7 @@ TY.missCard = function(o){
     }
     n.appendChild(rec);
   });
-  if (o.cr) {
-    n.appendChild(head("Credits"));
-    var cr = mk("div", "rec"), st2 = mk("span", "", o.crOn ? "\u2713 marked as ready" : "not marked yet"); st2.style.color = o.crOn ? "#58e096" : "#ffdf82";
-    cr.appendChild(row(TY.iconNum("cr", String(o.cr)), st2)); n.appendChild(cr);
-    n.appendChild(mk("div", "rule", o.crOn ? "The credits pill is green. Tap it again to undo." : "When you have the credits, tap the credits pill next to Next so it turns green. Once the droids are ready too, this button changes to Ready for Rebirth."));
-  }
+  if (o.cr && !o.openTimer) credits();   /* with a tappable credits pill it goes first (above), so the pointer reaches it before the droid rows, which have hover cards of their own */
   return n;
 };
 })();

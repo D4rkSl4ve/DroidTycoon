@@ -194,7 +194,8 @@ var TOOLS = [
   {id:"base", name:"Base Map", ver:"1.000", file:"pages/base_map.html", link:"", h:520},
   {id:"sand", name:"Sandcrawler", ver:"1.000", file:"pages/sandcrawler.html", link:"", vh:true},
   {id:"fusion", name:"Fusion Plan", ver:"1.000", file:"pages/fusion_plan.html", link:"", h:460},
-  {id:"tools", name:"Tools", ver:"1.000", file:"pages/tools.html", link:"", h:300}
+  {id:"tools", name:"Tools", ver:"1.000", file:"pages/tools.html", link:"", h:300},
+  {id:"guides", name:"Guides", ver:"1.000", file:"pages/guides.html", link:""}
 ];
 var KEY = "droidHub.v1", st = {open:{trader:true}, big:{}};
 try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.open) { st = s; if (!st.big) st.big = {}; } } catch (e) {}
@@ -206,6 +207,15 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e
   ids.forEach(function(id){ if (o.indexOf(id) < 0) o.push(id); }); st.order = o;
 })();
 function byId(id){ return TOOLS.filter(function(t){ return t.id === id; })[0]; }
+/* the credits pill in a Missing Requirements card: open the Tools tab at the Rebirth Credit Timer with this rebirth's credits as the goal */
+function openTimer(cr){
+  var K = "tycoon.tools.timer.v1", tm = {}; try { tm = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
+  tm.g = String(cr); tm.gr = "1"; try { localStorage.setItem(K, JSON.stringify(tm)); } catch (e) {}
+  var t = byId("tools"); if (!t) return;
+  if (!st.open.tools) { st.open.tools = true; save(); show(t); }
+  function go(){ try { t.frame.contentWindow.postMessage({type: "timer-goal"}, "*"); } catch (e) {} try { t.sec.scrollIntoView({block: "start", behavior: "smooth"}); } catch (e) {} }
+  if (t.done) go(); else t.frame.addEventListener("load", function(){ setTimeout(go, 300); }, {once: true});
+}
 function applyOrder(){ st.order.forEach(function(id, i){ var t = byId(id); t.btn.style.order = i; if (t.sec) t.sec.style.order = i; var fb = document.querySelector("#ftabs [data-id=\"" + id + "\"]"); if (fb) fb.style.order = i; }); }
 function moveTool(t, to){
   var from = st.order.indexOf(t.id); if (from === to || to < 0 || to >= st.order.length) return;
@@ -257,7 +267,8 @@ var TABINFO = [
   ["base", "Base Map", "A picture of your base. Place each crafted droid on its station (and move, upgrade or remove it) so the helper knows what you really hold and where it sits."],
   ["sand", "Sandcrawler", "Your shopping list for the Sandcrawler: the droids your path needs, in the order to buy them, with the variant and the rebirth that needs each. Tap a need when you buy the blueprint."],
   ["fusion", "Fusion Plan", "Works out how to make each Fusion Recipe droid your path needs the cheapest way, from the droids you already hold: what to raise first, what to get, and when it is ready to fuse. Track recipes your path does not need if you want to follow them."],
-  ["tools", "Tools", "Small calculators for the game. The Upgrade Variant Calculator: pick a rarity and the variant a droid is at, and it shows the chips needed to reach each variant above it, added up. Add up to 8 droids to see the total for all of them. The Chip Station Calculator: tick the Chip Stations, companions, BB-8, event and perks you have, and it shows the chips you make per minute, per collection, per hour and per day. Drag the calculators by their handle (Move), Lock them, or Reset. More calculators will be added here."]
+  ["tools", "Tools", "Small calculators for the game. The Upgrade Variant Calculator: pick a rarity and the variant a droid is at, and it shows the chips needed to reach each variant above it, added up. Add up to 8 droids to see the total for all of them. The Chip Station Calculator: tick the Chip Stations, companions, BB-8, event and perks you have, and it shows the chips you make per minute, per collection, per hour and per day. Drag the calculators by their handle (Move), Lock them, or Reset. More calculators will be added here."],
+  ["guides", "Guides", "Reference guides for the game. Droids > Droid Traits: every trait you can roll at the Trait Scanner, with its badge, what it does and which droids it suits."],
 ];
 var TABFLOW = [
   ["One game, one set of numbers", "The Path and rebirth at the top of the page are shared by every tab, so they all talk about the same moment of your game. Change them there (or with Reset game and the Ready for Rebirth button) and every tab follows."],
@@ -912,7 +923,7 @@ function rbBuild(b, NR, A){   /* A: {cr(), go(), place(q, v, el), demo}: the gui
   if (NR.ready) { var go = ce("button", "rbgo", "Ready for Rebirth"); go.type = "button"; go.title = "Move to rebirth " + NR.r; go.onclick = function(ev){ ev.stopPropagation(); A.go(); }; b.appendChild(go); }
   else {
     var ms = ce("span", "rbmiss", "Missing Requirements"); ms.setAttribute("aria-disabled", "true");
-    TY.attachTip(ms, function(){ return TY.missCard({r: NR.r, cr: NR.cr, crOn: NR.crOn, items: NR.items.filter(function(x){ return !x.ok; }).map(function(x){ return {d: x.d, rar: RARM[x.d] || "", v: x.v, kc: x.kc, c: x.c || 0, k: x.k || 0, iconic: RARM[x.d] === "Iconic", h: x.hp >= 0 || x.h >= 0 ? Math.max(x.hp, x.h) : -1, ke: x.ke, locs: x.locs || [], tip: function(el){ TY.needTip(el, {d: x.d, rar: RARM[x.d] || "", r: NR.r, v: x.v, kc: x.kc, c: x.c || 0, k: x.k || 0, from: x.h, cov: false}); }}; })}); }, "#7a2f36");
+    TY.attachTip(ms, function(){ return TY.missCard({r: NR.r, cr: NR.cr, crOn: NR.crOn, openTimer: function(){ openTimer(NR.cr); }, items: NR.items.filter(function(x){ return !x.ok; }).map(function(x){ return {d: x.d, rar: RARM[x.d] || "", v: x.v, kc: x.kc, c: x.c || 0, k: x.k || 0, iconic: RARM[x.d] === "Iconic", h: x.hp >= 0 || x.h >= 0 ? Math.max(x.hp, x.h) : -1, ke: x.ke, locs: x.locs || [], tip: function(el){ TY.needTip(el, {d: x.d, rar: RARM[x.d] || "", r: NR.r, v: x.v, kc: x.kc, c: x.c || 0, k: x.k || 0, from: x.h, cov: false}); }}; })}); }, "#7a2f36", false, true);
     b.appendChild(ms);
   }
   NR.items.forEach(function(q){ if (q.ok && !rbOn("done")) return; b.appendChild(rbDroid(q, NR, A)); });
@@ -1509,6 +1520,11 @@ window.addEventListener("message", function(ev){
   if (m.type === "place-open" && bcw && ev.source === bcw) { pg = bgf; pc = bcw; }
   var fgf = byId("fusion"), fcw = null; try { fcw = fgf && fgf.frame && fgf.frame.contentWindow; } catch (e) {}
   if (m.type === "place-open" && fcw && ev.source === fcw) { pg = fgf; pc = fcw; }
+  var tgf = byId("tools"), tcw = null; try { tcw = tgf && tgf.frame && tgf.frame.contentWindow; } catch (e) {}
+  if (m.type === "place-open" && tcw && ev.source === tcw) { pg = tgf; pc = tcw; }
+  var dgf = byId("droidex"), dcw = null; try { dcw = dgf && dgf.frame && dgf.frame.contentWindow; } catch (e) {}
+  if (m.type === "place-open" && dcw && ev.source === dcw) { pg = dgf; pc = dcw; }   /* the Droidex card: its location, purchase and "not placed" icons open the same pop-up */   /* the Tools tab: its Chip Station pins open the same pop-up */
+  if (m.type === "open-timer" && pc && ev.source === pc) { openTimer(m.cr); return; }
   if (m.type === "place-group-set" && ev.source === PL.f.contentWindow) { PL.g = m.group; placeChips(); return; }
   if (m.type === "place-esc" && !PL.el.hidden && ((pc && ev.source === pc) || (sc && ev.source === sc) || ev.source === PL.f.contentWindow)) placeClose();
   else if (m.type === "place-open" && pc && ev.source === pc) { PL.srcWin = pc; PL.a = null; try { if (m.rect) { var fo = pg.frame.getBoundingClientRect(); PL.a = {l: fo.left + m.rect.l, t: fo.top + m.rect.t, r: fo.left + m.rect.r, b: fo.top + m.rect.b}; } } catch (e) {} placeOpen(m.d, m.v | 0, m.group, false, m.from); }

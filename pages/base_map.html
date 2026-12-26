@@ -654,8 +654,7 @@ function startDrag(e, id){
 window.addEventListener("resize", function(){ if (freeOn()) layoutApply(); });
 
 /* ---- Nova Shop strip: Iconic droids can be bought at any moment ---- */
-var ICON_FIRST = ["R2-D2", "BB-8", "CB-23", "Chopper", "Scourge Prime", "C-3P0"], ICONIC = DROIDS.filter(function(d){ return d[2] === "Iconic"; }).map(function(d){ return d[0]; });
-ICONIC.sort(function(a, b){ var x = ICON_FIRST.indexOf(a), y = ICON_FIRST.indexOf(b); x = x < 0 ? 99 : x; y = y < 0 ? 99 : y; return x - y || a.localeCompare(b); });
+var ICONIC = DROIDS.filter(function(d){ return d[2] === "Iconic"; }).map(function(d){ return d[0]; });
 function lsj(k){ try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
 function novaDraw(){
   var box = $("nova"); if (!ICONIC.length) { box.hidden = true; return; }

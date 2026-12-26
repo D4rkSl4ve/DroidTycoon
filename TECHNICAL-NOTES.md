@@ -108,20 +108,32 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Hub:** `TABINFO` / `TABFLOW` / `tabGuideDraw()` (the tab guide; add a line to `TABINFO` when a tab changes). New Tools tab entry in `TOOLS`.
 - **Base Map:** `pushSolve(id, nx, ny)` (push-aside) and `LAY.locked`. **Sandcrawler:** `vfiltDraw()` (View Filtered) and `nbvDraw()`.
 
+## Set 16 additions
+
+- **Droidex (`pages/droidex.html`):** `tileIcons(name, cls, demo)` draws the station pins (`TY.loc`), blueprint-holder pins, `TY.craftIco`, the not-placed pin and 💰 on the tile; `holdNow()` refreshes `HL = TY.holdings()` on every `draw()`. `placeFor(name, cls, v, mode, loc, code)` posts `{type:"place-open", ...}` to the hub (opens the Base Map pop-up) or opens `base_map.html?place=1` standalone. `doSold(name, code)` removes the slot from `baseMap.v2` or the owned flag from `pathGuide.v1`. A `storage` listener redraws on `baseMap.v2`, `sandcrawler.v1`, `pathGuide.v1`, `tycoon.derived.v1`. View Options (`openOpts`) use `TY.optionsDialog` and `TY.optSwitch`; hidden icons are saved in `droidex.v2` as `hide:{loc,bp,craft,nl,sell}`. Sort `V.sort` is `"n"` (game order) or `"az"` (digits first, then `localeCompare` numeric). Per column uses `TY.optStepper` (3 to 60); **In-Game** sets `cols 5, p 4, fit false`.
+- **Iconic order:** `ICON_FIRST` was removed from `droidex`, `path`, `base_map`, `sandcrawler`. The order is `data/droids.js` row order (= the CSV, = the in-game order).
+- **`TY.imgBase`:** now `new URL("../images/", document.currentScript.src).href` (absolute), so hover cards that the hub draws from a tab resolve images on GitHub Pages under `/DroidTycoon/`. The hub still sets its own `"images/"`.
+- **`TY.missCard({r, items, cr, crOn, openTimer})`:** with `openTimer` the Credits block goes first and the credits pill is a button. The Missing Requirements `TY.attachTip(..., "#7a2f36", false, true)` is sticky (5th argument keeps the card open while the pointer moves into it). Hub `openTimer(cr)` writes `g` and `gr = "1"` into `tycoon.tools.timer.v1`, opens the Tools tab and posts `{type:"timer-goal"}` to the tools frame. The Path Guide posts `{type:"open-timer", cr}` to the hub (or opens `tools.html`).
+- **Tools (`pages/tools.html`):** Rebirth Credit Timer (`tycoon.tools.timer.v1` = `{rd:[{t,c,r}], rb, g, mu, of, lv, ht, np, hs, cps, sl, gr, fold}`; `gr` = the goal was set with the Rebirth button). `pgBtn(out, D, rb, guess)` shows the check button when `gr` is set, the goal equals `CRD[rb+1]` and `pathGuide.v1.rb` equals the derived rebirth; it toggles `pathGuide.v1.cred["path:rb+1"]`. Shown when the typed credits reach the goal or when the estimate is already past (`m <= 0`). A `message` listener handles `timer-goal` (reload state, expand, scroll, focus Credits now). Play-Time Tracker uses `tycoon.tools.playtime.v1` (`{ss:[{a,b}], lp:[{ms}]}`).
+- **Guides (`pages/guides.html`, hub id `guides`):** reads `window.TRAITS` from `data/traits_data.js` (written by hand from the in-game Trait Scanner; not built from a CSV). `TY.traitBadge(src, level, tip, size)` is the shared badge.
+- **Workflows:** see the Data pipeline section.
+
 ## Data pipeline
 
 The game data starts as CSV files in `csv-imports/`. GitHub Actions run the matching script in `scripts/` and write the generated files in `data/`. **Do not edit the generated files by hand.**
 
-| Source CSV | Script | Workflow | Output |
-| --- | --- | --- | --- |
-| `droid_data-*.csv` | `scripts/build_data.py` | `build-droid-data.yml` | `data/droids.js`, `data/paths_data.js` |
-| `credits-*.csv` | `scripts/build_credits.py` | `build-credits.yml` | `data/credits_data.js` |
-| `fusion_recipe-*.csv` | `scripts/build_fusion.py` | `build-fusion.yml` | `data/fusion_data.js` |
-| `chip_rates-*.csv` | (loaded by hand into `data/chip_rates.js`) | none | `data/chip_rates.js` |
-| `chip_upgrades-*.csv`, `kyber_activation-*.csv` | `scripts/build_chips.py` | `build-chips.yml` | `data/chips_data.js` |
-| (all of the above) | `scripts/build_versions.py` | `build-versions.yml` | `data/versions.js` (the update stamps in the hub) |
+| Source CSV | Script | Output |
+| --- | --- | --- |
+| `droid_data-*.csv` | `scripts/build_data.py` | `data/droids.js`, `data/droids.json`, `data/paths_data.js` |
+| `droid_perks-*.csv` | `scripts/build_perks.py` | `data/perks_data.js` |
+| `chip_upgrades-*.csv`, `kyber_activation-*.csv` | `scripts/build_chips.py` | `data/chips_data.js` |
+| `chip_rates-*.csv` | `scripts/build_chip_rates.py` | `data/chip_rates.js` |
+| `credits-*.csv` | `scripts/build_credits.py` | `data/credits_data.js` |
+| `fusion_recipe-*.csv` | `scripts/build_fusion.py` | `data/fusion_data.js` |
 
-To update the data, upload a new dated CSV to `csv-imports/` and let the workflow rebuild the matching file.
+One workflow, `.github/workflows/build-data.yml` ("Build Site Data from CSV"), runs when a `csv-imports/*.csv`, a `scripts/build_*.py` or the workflow itself changes (or by hand). The steps run in the order above with `continue-on-error`, the commit step runs `if: always()` and retries `git pull --rebase` then `git push` up to 5 times, and a last step fails and names any CSV that did not build. `.github/workflows/build-versions.yml` (`scripts/build_versions.py` writes `data/versions.js`, the update stamps in the hub) has the same retry loop. CSV names are `name_with_underscores-YYYYMMDD.csv`. `/data` holds generated information; `/js` holds shared program code.
+
+To update the data, upload a new dated CSV to `csv-imports/` (or edit one there) and let the workflow rebuild the matching files.
 
 ## Folder layout
 
@@ -132,7 +144,7 @@ js/                   ty_shared.js (shared by the pages)
 data/                 generated data (do not edit by hand)
 csv-imports/          source CSVs, one dated file per update
 scripts/              build_*.py
-.github/workflows/    build-*.yml
+.github/workflows/    build-data.yml, build-versions.yml
 images/               icons and logo (-128 files are the ones the site uses)
 notes/                your own working notes and handoffs (nothing on the site reads them)
 ```
