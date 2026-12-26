@@ -1,7 +1,7 @@
-// Auto-generated from csv-imports/droid_data-20261219.csv
+// Auto-generated from csv-imports/droid_data-20261225.csv
 window.PATHS_DATA = {
-  "sourceFile": "droid_data-20261219.csv",
-  "totalDroids": 114,
+  "sourceFile": "droid_data-20261225.csv",
+  "totalDroids": 115,
   "totalEntries": 900,
   "variants": [
     "Default",
