@@ -133,10 +133,12 @@ def main():
     with open(os.path.join("data", "droids.js"), "w", encoding="utf-8") as f:
         f.write("// Auto-generated from " + csv_path + "\n")
         f.write("window.BASE_DROIDS = " + json.dumps(droids, indent=2) + ";\n")
+    with open(os.path.join("data", "droids.json"), "w", encoding="utf-8") as f:   # same list as droids.js; build_perks.py reads it for the exact droid names
+        f.write(json.dumps(droids, indent=2) + "\n")
     with open(os.path.join("data", "paths_data.js"), "w", encoding="utf-8") as f:
         f.write("// Auto-generated from " + csv_path + "\n")
         f.write("window.PATHS_DATA = " + json.dumps(paths, indent=2) + ";\n")
-    print("Wrote data/droids.js (%d droids) and data/paths_data.js (%d path entries) from %s"
+    print("Wrote data/droids.js, data/droids.json (%d droids) and data/paths_data.js (%d path entries) from %s"
           % (len(droids), paths["totalEntries"], csv_path))
     if warnings:
         print("%d warning(s) above. The data was still built." % len(warnings))
