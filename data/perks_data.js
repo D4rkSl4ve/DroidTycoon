@@ -81,8 +81,8 @@ window.PERKS_DATA = {
       "type": "Astromech"
     },
     "Boss B9": {
-      "perk": "Family Business",
-      "trait": "2x Syndicate Tokens: Companion Bonus Active wihle working",
+      "perk": "2x Syndicate Tokens",
+      "trait": "Family Business: Companion Bonus Active wihle working",
       "how": "Working at Astromech station",
       "type": "Astromech"
     }
