@@ -561,7 +561,7 @@ window.BASE_DROIDS = [
     "Rarity": "Iconic"
   },
   {
-    "Droid Name": "C-3P0",
+    "Droid Name": "C-3PO",
     "Class": "Protocol",
     "Rarity": "Iconic"
   },
