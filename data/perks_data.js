@@ -20,7 +20,7 @@ window.PERKS_DATA = {
       "how": "Working at any station",
       "type": "Working"
     },
-    "C-3PO": {
+    "C-3P0": {
       "perk": "2x Droid Sell Value",
       "trait": "Droid Sell Master: Companion Bonus Active wihle working",
       "how": "Working at protocol station",
@@ -87,5 +87,7 @@ window.PERKS_DATA = {
       "type": "Astromech"
     }
   },
-  "notOnSite": []
+  "notOnSite": [
+    "Boss B9"
+  ]
 };
