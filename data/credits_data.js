@@ -1,7 +1,7 @@
-// Auto-generated from csv-imports/credits-20261205.csv
+// Auto-generated from csv-imports/credits-20261227.csv
 window.CREDITS_DATA = {
-  "sourceFile": "credits-20261205.csv",
-  "totalRebirths": 50,
+  "sourceFile": "credits-20261227.csv",
+  "totalRebirths": 55,
   "credits": {
     "1": "10K",
     "2": "150K",
@@ -51,7 +51,12 @@ window.CREDITS_DATA = {
     "46": "310Qa",
     "47": "500Qa",
     "48": "800Qa",
-    "49": "1.3Qi",
-    "50": "2.1Qi"
+    "49": "1.30Qt",
+    "50": "2.10Qt",
+    "51": "3.50Qt",
+    "52": "5.79Qt",
+    "53": "9.50Qt",
+    "54": "15.5Qt",
+    "55": "26Qt"
   }
 };

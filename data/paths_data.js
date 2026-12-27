@@ -1,6 +1,6 @@
-// Auto-generated from csv-imports/droid_data-20261225.csv
+// Auto-generated from csv-imports/droid_data-20261227.csv
 window.PATHS_DATA = {
-  "sourceFile": "droid_data-20261225.csv",
+  "sourceFile": "droid_data-20261227.csv",
   "totalDroids": 115,
   "totalEntries": 900,
   "variants": [
@@ -17,7 +17,8 @@ window.PATHS_DATA = {
     "Green",
     "Blue",
     "Purple",
-    "Yellow"
+    "Yellow",
+    "Red"
   ],
   "paths": {
     "1": {
