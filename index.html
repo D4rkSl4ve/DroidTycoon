@@ -90,7 +90,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #notice{display:flex;gap:8px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin-top:5px;font-size:.76rem;line-height:1.55}
 #notice .tx{flex:1;min-width:0}#notice .cv{border:0;background:none;font-size:1rem;padding:0 2px;line-height:1}
 #notice .ln{margin-top:1px}#notice .mu{color:var(--mute)}#notice .dim{opacity:.5}
-#alerts{max-height:42vh;overflow:auto}
+#alerts{max-height:42vh;overflow:auto;display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:6px}#alerts .nb{flex:1 1 300px;min-width:0;box-sizing:border-box}#alerts .nbbr{flex:0 0 100%;height:0}#alerts .nb.nbx{display:none}.tools button.nbvo{font-family:inherit;border:0;background:none;color:var(--mute);font-size:1rem;letter-spacing:0;padding:0 4px;min-height:28px;text-transform:none;align-self:center}
 #fbar{display:none;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px 10px;padding:2px 4px}
 #fbar .fl{display:flex;justify-content:flex-start}#fbar #fexit{min-height:28px;padding:0 12px;font-size:.78rem}
 #ftabs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;justify-content:center}
@@ -118,9 +118,15 @@ button.fuseready{position:relative;overflow:visible;font:inherit;font-size:.74re
 .nb :is(.i22img,.i22,.fl22):first-child,.nb .tx>.ty-loc:first-child{box-sizing:border-box;width:26px;height:22px;margin:0 6px 0 0!important;padding:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none}
 .nb img.i22img:first-child{object-fit:contain;display:inline-block}.nb .tx>.ty-loc:first-child{border-radius:6px}
 .nb :is(.i22img,.i22,.fl22):first-child+b,.nb .tx>.ty-loc:first-child+b,.nb .sdname,.nb b.sdn{font-size:.8rem}
-.nb .sdp[hidden]{display:none!important}.nb .sg.sf{padding-left:3px;margin-left:-4px;gap:0}.nb .sg.sf>:first-child{margin-right:6px}.nb .sdsug>.i22:first-child{margin-right:0!important}.nb .sg.sf>b{margin-right:5px}
+.nb .sdp[hidden]{display:none!important}.nb .sg.sf{padding-left:3px;margin-left:-4px;gap:0}.nb .sg.sf>:first-child{margin-right:6px}.nb .sdsug>.i22:first-child{margin-right:0!important}#nsug .tx>.i22{margin-right:0}.nb .sg.sf>b{margin-right:5px}
 .fl22{width:22px;height:22px;vertical-align:middle;margin-right:4px}
-.nb.wt{background:#0a2422;border:1px solid #1f7a63}.nb.up{background:#0b1c33;border:1px solid #2f6fb5}.nb.up .ugl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.nb.wt{background:#0a2422;border:1px solid #1f7a63}.nb.up{background:#0b1c33;border:1px solid #2f6fb5}.nb.up .ugl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.nb.up .ugw{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:3px}.nb.up .ugb{padding:3px 9px 3px 8px;border-radius:8px;border:1px solid #2a3a5c;border-left:4px solid #8b9ab5;background:#0f1626;margin:2px 0;width:fit-content;max-width:100%;box-sizing:border-box}.nb.up .ugh{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.nb .bub{padding:3px 9px 3px 8px;border-radius:8px;border:1px solid #2a3a5c;border-left:4px solid #8b9ab5;background:#0f1626;box-sizing:border-box}
+.nb .bub.sbt{min-height:0;margin:2px 3px 2px 0;font-size:.74rem;color:inherit;display:inline-flex;align-items:center;gap:4px}
+.nb .sgp.bub{border:1px solid #c9a227;border-left:4px solid #8b9ab5;background:#1d1a0b;border-radius:8px;padding:3px 9px 3px 8px}.nb .sgp.sgf.bub{border-color:#4cd07d;background:#0e1f17}
+.nb .sg.sf.bub{padding:3px 9px 3px 8px;margin-left:0;gap:6px;border-radius:8px;border:1px solid #1f7a63;border-left:4px solid #8b9ab5;background:#0b2822}
+.nb .sg.sf.bub.sgat{border-left-color:#a8333f}
+.nb .mxd>.bub{width:fit-content;max-width:100%;margin:2px 0}.nb .mxd.gat>.bub{margin:2px 6px 2px 0}
+.nb.up .ugi{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.nb.up .ugi[hidden]{display:none}
 .nb.wt .sbt{background:#14342f;border-color:#3ddc97}
 button.vb.pvb{background:var(--vb);color:var(--vt);border:1px solid transparent;font-size:.74rem;min-height:26px;padding:0 9px;border-radius:5px}
 button.vb.pvb.sel{box-shadow:0 0 0 2px var(--accent)}
@@ -166,6 +172,7 @@ button.vb.pvb.sel{box-shadow:0 0 0 2px var(--accent)}
 <div class="nb sl" id="nsell" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Safe to Sell">▴</button></div>
 <div class="nb wt" id="nwait" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Unassigned Location">▴</button></div>
 <div class="nb sd" id="nsand" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand the Sandcrawler list">▴</button></div>
+<div class="nb sd" id="nsug" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Suggestions">▴</button></div>
 <div class="nb mix" id="nmix" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Fusion, Chips and Kyber">▴</button></div>
 <div class="nb up" id="nupg" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand Upgrades">▴</button></div>
 <div class="nb nf" id="nfind" hidden><div class="tx"></div><button class="cv" aria-label="Collapse or expand the Find a Droid results">▴</button></div>
@@ -644,7 +651,7 @@ var FLASK22 = '<img class="fl22" src="images/fusion_recipe-128.png" alt="" style
 function fl22(){ var s = ce("span"); s.innerHTML = FLASK22; return s.firstChild; }
 function fw(id){ var t = byId(id); try { return t && t.loaded && t.frame.contentWindow; } catch (e) { return null; } }
 
-var BX = {rb:document.getElementById("nrb"), sell:document.getElementById("nsell"), wait:document.getElementById("nwait"), sand:document.getElementById("nsand"), mix:document.getElementById("nmix"), upg:document.getElementById("nupg"), find:document.getElementById("nfind")}, COLL = {rb:"nr", sell:"ns", wait:"nw", sand:"nz", mix:"nx", upg:"nu", find:"nc"};
+var BX = {rb:document.getElementById("nrb"), sell:document.getElementById("nsell"), wait:document.getElementById("nwait"), sand:document.getElementById("nsand"), sug:document.getElementById("nsug"), mix:document.getElementById("nmix"), upg:document.getElementById("nupg"), find:document.getElementById("nfind")}, COLL = {rb:"nr", sell:"ns", wait:"nw", sand:"nz", sug:"ng", mix:"nx", upg:"nu", find:"nc"};
 function boxBody(k){ var b = BX[k].querySelector(".tx"); b.innerHTML = ""; return b; }
 function tick(k){ BX[k].querySelector(".cv").textContent = st[COLL[k]] ? "▾" : "▴"; }
 Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener("click", function(){ st[COLL[k]] = !st[COLL[k]]; save(); renderAll(); }); });
@@ -666,19 +673,25 @@ Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener
     ["Rebirth", function(){ return [img("images/rebirth.svg")]; }, "A rebirth number: the rebirth that needs the droid or variant beside it.", "images\/rebirth.svg"],
     ["Chips", function(){ return [img("images/chips-128.png")]; }, "Upgrade Chips: what an upgrade costs, or how many you have.", "images\/chips-128.png"],
     ["Credits", function(){ return [img("images/credits-128.png")]; }, "Credits: what a rebirth needs, or what you have.", "images\/credits-128.png"],
+    ["This is the way", function(){ return [img("images/this_is_the_way-128.png")]; }, "Mando says: This is the way... It sits in front of the \"This is the way...\" tip in the Scrap Value Level hover (Rebirth Credit Timer, Tools): the thing he recommends you do.", "images\/this_is_the_way-128.png"],
+    ["Nova Shop", function(){ return [img("images/nova_shop-128.png")]; }, "The Nova Shop sign (the compass) in your base, where Nova Crystals are spent. It is in the hover of Scrap Value Level in the Rebirth Credit Timer (Tools), with a picture of where it stands (images\/nova_shop_location-420.png), and pictures of the Workshop and Scrap Value steps (images\/nova_shop_workshop-420.png, images\/nova_shop_scrap_value-420.png).", "images\/nova_shop-128.png"],
+    ["Scrap Value", function(){ return [img("images/scrap_value-128.png")]; }, "The Scrap Value upgrade in the Nova Shop (Workshop). It sits in front of Scrap Value Level in the Rebirth Credit Timer (Tools); hover it to see where to read your Level or buy more.", "images\/scrap_value-128.png"],
+    ["Workshop", function(){ return [img("images/workshop-128.png")]; }, "The Workshop page of the Nova Shop, where Scrap Value is. It is in the hover of Scrap Value Level in the Rebirth Credit Timer (Tools).", "images\/workshop-128.png"],
+    ["Offline Earning station", function(){ return [img("images/offline_earning-128.png")]; }, "The station in your base that shows your Credits Per Second. It sits in front of Credits Per Second in the Rebirth Credit Timer (Tools); hover it to see where to read the number and what the station looks like.", "images\/offline_earning-128.png (hover picture images\/offline_earning-420.png, original images\/offline_earning-original.png)"],
     ["Kyber crystal", function(){ return [img("images/kyber_crystal-128.png")]; }, "Kyber crystals and the Kyber color a droid needs.", "images\/kyber_crystal-128.png"],
     ["Sandcrawler", function(){ return [img("images/sandcrawler_blueprint2-128.png")]; }, "The Sandcrawler notification and tab: the droids you still have to buy from the Jawa.", "images\/sandcrawler_blueprint2-128.png"],
     ["Search", function(){ return [ctl("\uD83D\uDD0E", 20, 21, 16)]; }, "The Find a Droid box in the header: type or say a droid name and the page jumps to it.", "emoji \uD83D\uDD0E (no file)"],
     ["Microphone", function(){ return [ctl("\uD83C\uDFA4", 32, 24, 16)]; }, "Voice entry: tap it and say a droid name (and variant). Used in Find a Droid, each Cantina Trader (plus \u201C\uD83C\uDFA4 All\u201D) and the Base Map station picker.", "emoji \uD83C\uDFA4 (no file)"],
     ["Trash", function(){ return [ctl("\uD83D\uDDD1\uFE0F", 32, 24, 16)]; }, "Clear or empty: clears a search box, clears a Cantina Trader, or empties a Base Map station.", "emoji \uD83D\uDDD1\uFE0F (no file)"],
-    ["Suggestions", function(){ return [ctl("\uD83D\uDCA1", 26, 22, 22)]; }, "The lightbulb in the hub: droids worth looking out for that your path does not need yet. It can be switched on or off in the box options.", "emoji \uD83D\uDCA1 (no file)"],
-    ["Options (gear)", function(){ return [ctl("\u2699", 22, 15, 15, {col:"#8b9ab5"})]; }, "Opens View Options for that box or page: what to show, sizes, order.", "character \u2699 (no file)"],
+    ["Suggestions", function(){ return [ctl("\uD83D\uDCA1", 26, 22, 22)]; }, "The lightbulb in the hub, now on its own bar: droids worth looking out for that your path does not need yet. It can be switched on or off in the Sandcrawler options, or hidden and moved with \u2699 View Options.", "emoji \uD83D\uDCA1 (no file)"],
+    ["Options (gear)", function(){ return [ctl("\u2699", 22, 15, 15, {col:"#8b9ab5"})]; }, "Opens View Options for that box or page: what to show, sizes, order. The small \u2699 after the last tab is for the notification bars: which ones show, their order, and which share a line.", "character \u2699 (no file)"],
     ["Collapse / expand", function(){ return [ctl("\u25B4", 12, 16, 16, {col:"#8b9ab5"}), ctl("\u25BE", 12, 16, 16, {col:"#8b9ab5"}), ctl("\u25B8", 15, 17, 14, {col:"#8b9ab5"})]; }, "Folds a box or card up (\u25B4) or opens it (\u25BE, \u25B8).", "characters \u25B4 \u25BE \u25B8 (no file)"],
     ["Close / remove", function(){ return [ctl("\u2715", 28, 24, 12, {bd:"#3a4a68", bg:"#1a2438"})]; }, "Hides a panel, closes a window, or removes a droid or purchase from My Droids.", "character \u2715 (no file)"],
     ["Focus, standalone, expand", function(){ return [ctl("\u26F6", 28, 24, 12, {bd:"#3a4a68", bg:"#1a2438"}), ctl("\u2197", 28, 24, 12, {bd:"#3a4a68", bg:"#1a2438"}), ctl("\u2922", 28, 24, 12, {bd:"#3a4a68", bg:"#1a2438"})]; }, "Panel buttons in the hub: use the whole screen for this tab (\u26F6), open it as its own page (\u2197), expand or shrink it (\u2922).", "characters \u26F6 \u2197 \u2922 (no file)"],
     ["Move handle", function(){ return [ctl("\u283F", 0, 18, 16, {col:"#8b9ab5"})]; }, "Drag to rearrange: Base Map areas, Tools calculators, the Iconic bar (\u283F Move). Appears in Move mode. Also on every View Options window title: drag it anywhere so you can watch the changes behind it.", "character \u283F (no file)"],
     ["Lock / unlock", function(){ return [ctl("\uD83D\uDD12 Locked", 0, 24, 12, {pad:"0 8px", bd:"#f0b429", bg:"#1a2438"}), ctl("\uD83D\uDD13 Lock", 0, 24, 12, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"})]; }, "Base Map and Tools: Lock freezes the layout so nothing moves by accident. On Path Guide cards a \uD83D\uDD12 with a number means locked until that rebirth, and \uD83D\uDD12 Keep in the hub means a droid a later rebirth still needs.", "emoji \uD83D\uDD12 \uD83D\uDD13 (no file); lock badge drawn in js/ty_shared.js"],
     ["Upgrade", function(){ return [TY.upBubble(), TY.badgeIc("up", 5), ctl("\u2B06", 0, 18, 15)]; }, "An upgrade is needed: the blue arrow in a bubble, the arrow with the rebirth number that needs it, or the plain arrow in a note.", "drawn in js/ty_shared.js; plain arrow is a character \u2B06"],
+    ["View Options lock", function(){ return [ctl("\uD83D\uDD12", 0, 24, 14, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"}), ctl("\uD83D\uDD13", 0, 24, 14, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"})]; }, "Next to Reset layout in a View Options window (Notification Bars, Path Guide). Locked: Reset, moving the parts and the on/off switches wait until you unlock, so nothing changes by accident.", "emoji \uD83D\uDD12 \uD83D\uDD13 (no file)"],
     ["Droid lock (keep this droid)", function(){ return [TY.lockBtn(true), TY.lockBtn(false)]; }, "You chose to keep this droid. A locked droid never shows as Safe to Sell and is never used for a Fusion; it keeps the lock when you move it, and the lock goes if you sell it. It takes the spot of the \uD83D\uDCB0. Ready for Rebirth ignores the lock. Tap it to lock or unlock. Iconic droids are always shown locked and can\u2019t be unlocked.", "drawn in js/ty_shared.js (TY.lockBtn)"],
     ["Locked until rebirth", function(){ return [TY.badgeIc("lock", 5)]; }, "The droid or variant is locked until that rebirth.", "drawn in js/ty_shared.js"],
     ["Star", function(){ return [ctl("\u2605", 0, 20, 17, {col:"#ffd84a"}), ctl("\u2606", 0, 20, 17, {col:"#ffd84a"})]; }, "Iconic droid (carries over a Super Rebirth), the best Fusion route, or the hub Fusion track toggle (\u2606 off, \u2605 on).", "characters \u2605 \u2606 (no file)"],
@@ -735,6 +748,11 @@ Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener
         ["Rebirth", [["Pills and cards", function(){ return TY.iconNum("rb", 12); }]]],
         ["Chips", [["Pills and cards", function(){ return TY.iconNum("chip", "1.2M"); }], ["Hub bar", function(){ return ico22("images/chips-128.png"); }]]],
         ["Credits", [["Pills and cards", function(){ return TY.iconNum("cr", "10K"); }]]],
+        ["This is the way", [["Tools, Rebirth Credit Timer (Scrap Value Level hover)", function(){ var i = img("images/this_is_the_way-128.png"); i.style.cssText = "height:20px;width:auto;display:block"; return i; }]]],
+        ["Nova Shop", [["Tools, Rebirth Credit Timer (Scrap Value Level hover)", function(){ var i = img("images/nova_shop-128.png"); i.style.cssText = "height:18px;width:auto;display:block"; return i; }]]],
+        ["Scrap Value", [["Tools, Rebirth Credit Timer (Scrap Value Level)", function(){ var i = img("images/scrap_value-128.png"); i.style.cssText = "height:20px;width:auto;display:block"; return i; }]]],
+        ["Workshop", [["Tools, Rebirth Credit Timer (Scrap Value Level hover)", function(){ var i = img("images/workshop-128.png"); i.style.cssText = "height:18px;width:auto;display:block"; return i; }]]],
+        ["Offline Earning station", [["Tools, Rebirth Credit Timer (Credits Per Second)", function(){ var i = img("images/offline_earning-128.png"); i.style.cssText = "height:20px;width:auto;display:block"; return i; }]]],
         ["Kyber crystal", [["Pills and cards", function(){ return TY.iconNum("cry", 4); }], ["Hub bar", function(){ var i = img("images/kyber_crystal-128.png"); i.style.cssText = "height:22px;width:auto;aspect-ratio:71/128;display:block"; return i; }]]],
         ["Sandcrawler", [["Hub list title", function(){ return ico22("images/sandcrawler_blueprint2-128.png"); }]]],
         ["Search", [["Hub, Find a Droid box", function(){ return ctl("\uD83D\uDD0E", 20, 21, 16); }, "20 x 21 px"]]],
@@ -958,9 +976,17 @@ function renderWait(){
   var wg = ce("button", "sdg", "\u2699"); wg.type = "button"; wg.setAttribute("aria-label", "Notifications View Options");
   TY.attachTip(wg, function(){ var w = ce("div"); addt(w, "Notifications View Options"); return w; }, "#2f6fb5", true);
   wg.onclick = function(ev){ ev.stopPropagation(); waitDialog(wg); }; b.appendChild(wg); addt(b, " ");
-  L.forEach(function(x){ var bt = ce("button", "sbt"); bt.appendChild(nameB(x.d)); var cfw = TY.craftIco(x.d, {vars: [x.v]}); cfw.style.marginRight = "-2px"; bt.appendChild(heldPill(x.d, x.v, {rbs: x.r != null ? [x.r] : [], extra: [cfw], noPin: true, ttl: x.manual ? "Unassigned: you have it, no location yet" : "Unassigned: bought, no location yet"}));   /* variant, the rebirth that needs it, the not-placed pin and the purchase icon, all in one pill */ bt.title = "Unassigned Location" + (x.r != null ? "\nYour path needs it at rebirth " + x.r : "\nYour path does not need it yet"); bt.onclick = function(){ var r = bt.getBoundingClientRect(); PL.srcWin = null; PL.a = {l: r.left, t: r.top, r: r.right, b: r.bottom}; placeOpen(x.d, x.v, "worker", true); };   /* open next to the pill you tapped */ b.appendChild(bt); });
+  L.forEach(function(x){ var bt = ce("button", "sbt bub"); bt.style.borderLeftColor = TY.rarColor(RARM[x.d] || ""); bt.appendChild(nameB(x.d)); var cfw = TY.craftIco(x.d, {vars: [x.v]}); cfw.style.marginRight = "-2px"; bt.appendChild(heldPill(x.d, x.v, {rbs: x.r != null ? [x.r] : [], extra: [cfw], noPin: true, ttl: x.manual ? "Unassigned: you have it, no location yet" : "Unassigned: bought, no location yet"}));   /* variant, the rebirth that needs it, the not-placed pin and the purchase icon, all in one pill */ bt.title = "Unassigned Location" + (x.r != null ? "\nYour path needs it at rebirth " + x.r : "\nYour path does not need it yet"); bt.onclick = function(){ var r = bt.getBoundingClientRect(); PL.srcWin = null; PL.a = {l: r.left, t: r.top, r: r.right, b: r.bottom}; placeOpen(x.d, x.v, "worker", true); };   /* open next to the pill you tapped */ b.appendChild(bt); });
 }
 /* ---- Path Guide bar: the Path Guide's Next line in miniature (credits, ready or missing, then each droid with its pin, fusion icon and later steps) ---- */
+/* the lock in the View Options windows: with it on, nothing in the window changes (no Reset, no moving, no switches) until you unlock it */
+function lockBtnOpt(key, dlg){
+  var b = ce("button", "tyo-b"); b.type = "button"; b.style.cssText = "min-width:34px"; var on = !!st[key];
+  b.textContent = on ? "\uD83D\uDD12" : "\uD83D\uDD13"; b.setAttribute("aria-label", on ? "Locked: tap to unlock" : "Tap to lock this window");
+  TY.attachTip(b, function(){ var w = ce("div"); addt(w, on ? "Locked. Reset, moving and the on/off switches wait until you unlock." : "Tap to lock. Then Reset, moving and the on/off switches cannot be changed by accident."); return w; }, "#2f6fb5", true);
+  b.onclick = function(ev){ ev.stopPropagation(); if (st[key]) delete st[key]; else st[key] = 1; save(); dlg.sync(); }; return b;
+}
+function lockDim(c, key){ c.style.opacity = st[key] ? ".45" : ""; c.style.pointerEvents = st[key] ? "none" : ""; }
 /* what each part of a Path Guide mini card is, so the person can switch it on or off (Notifications View Options) */
 var RBV_PARTS = [
   {k: "cls", label: "Rarity", hint: "The class and rarity tags (Worker, Rare)"},
@@ -1094,7 +1120,7 @@ function pgDialog(anchor){   /* Notifications View Options for the Path Guide ba
     function readDom(){ var o = [], l = {}; [1, 2].forEach(function(n){ [].forEach.call(lanes[n].children, function(e){ if (e.__k) { o.push(e.__k); l[e.__k] = n; } }); }); return {o: o, l: l}; }
     function apply(){ var NL = readDom(), cur = rbLayout(); if (NL.o.join() === cur.o.join() && RBL_DEF.o.every(function(k){ return NL.l[k] === cur.l[k]; })) return; rbLayoutSave(NL); renderAll(); dlg.sync(); }
     function startDrag(e, el){
-      e.preventDefault(); var sx = e.clientX, sy = e.clientY, moved = false;
+      if (st.rbk) return; e.preventDefault(); var sx = e.clientX, sy = e.clientY, moved = false;
       function mv(ev){
         if (!moved && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 5) return;
         if (!moved) { moved = true; dragging = true; el.style.opacity = ".55"; el.style.cursor = "grabbing"; }
@@ -1108,7 +1134,7 @@ function pgDialog(anchor){   /* Notifications View Options for the Path Guide ba
       document.addEventListener("pointermove", mv, true); document.addEventListener("pointerup", up, true); document.addEventListener("pointercancel", up, true);
     }
     function key(e, el){
-      var NL = readDom(), k = el.__k, ln = NL.l[k], ix = NL.o.indexOf(k), moved = false;
+      if (st.rbk) return; var NL = readDom(), k = el.__k, ln = NL.l[k], ix = NL.o.indexOf(k), moved = false;
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") { var same = NL.o.filter(function(x){ return NL.l[x] === ln; }), pi = same.indexOf(k), ni = pi + (e.key === "ArrowLeft" ? -1 : 1); if (ni >= 0 && ni < same.length) { var oth = same[ni]; NL.o.splice(ix, 1); NL.o.splice(NL.o.indexOf(oth) + (e.key === "ArrowRight" ? 1 : 0), 0, k); moved = true; } }
       else if (e.key === "ArrowUp" || e.key === "ArrowDown") { var tl = e.key === "ArrowUp" ? 1 : 2; if (tl !== ln) { NL.l[k] = tl; var rest = NL.o.filter(function(x){ return x !== k; }), last = rest.filter(function(x){ return NL.l[x] === tl; }).pop(); rest.splice(last ? rest.indexOf(last) + 1 : 0, 0, k); NL.o = rest; moved = true; } }
       if (!moved) return; e.preventDefault(); rbLayoutSave(NL); renderAll(); dlg.sync(); var f = box.querySelector('[data-k="' + k + '"]'); if (f) f.focus();
@@ -1122,9 +1148,9 @@ function pgDialog(anchor){   /* Notifications View Options for the Path Guide ba
         if (n === 1) { lane.appendChild(chip("Name", true)); lane.appendChild(chip("Needed variant", true)); }
         L.o.filter(function(k){ return L.l[k] === n; }).forEach(function(k){ var e = chip(RBL_NAMES[k], false); e.__k = k; e.setAttribute("data-k", k); e.tabIndex = 0; e.setAttribute("role", "button"); e.title = "Drag to move it. Arrow keys also work"; e.addEventListener("pointerdown", function(ev){ if (ev.button > 0) return; startDrag(ev, e); }); e.addEventListener("keydown", function(ev){ key(ev, e); }); lane.appendChild(e); });
       });
-      var rs = ce("button", "tyo-b", "Reset layout"); rs.type = "button"; rs.title = "Back to the mini-card look"; rs.onclick = function(ev){ ev.stopPropagation(); delete st.rbl; save(); renderAll(); dlg.sync(); }; rs.style.alignSelf = "flex-end"; rs.disabled = rbLayoutIsDefault(); rs.style.opacity = rs.disabled ? ".4" : ""; box.appendChild(rs);
+      var rs = ce("button", "tyo-b", "Reset layout"); rs.type = "button"; rs.title = "Back to the mini-card look"; rs.onclick = function(ev){ ev.stopPropagation(); if (st.rbk) return; delete st.rbl; save(); renderAll(); dlg.sync(); }; rs.disabled = rbLayoutIsDefault() || !!st.rbk; rs.style.opacity = rs.disabled ? ".4" : ""; var rw = ce("div"); rw.style.cssText = "align-self:flex-end;display:flex;gap:6px;align-items:center"; rw.appendChild(lockBtnOpt("rbk", dlg)); rw.appendChild(rs); box.appendChild(rw);
     };
-  }}].concat(RBV_PARTS.map(function(pt){ return {label: pt.label, hint: pt.hint, build: function(c){ return TY.optSwitch(c, function(){ return rbOn(pt.k); }, function(on){ if (on) { if (st.rbv) delete st.rbv[pt.k]; } else { st.rbv = st.rbv || {}; st.rbv[pt.k] = 1; } save(); renderAll(); dlg.sync(); }, pt.label); }}; }))});
+  }}].concat(RBV_PARTS.map(function(pt){ return {label: pt.label, hint: pt.hint, build: function(c){ var f0 = TY.optSwitch(c, function(){ return rbOn(pt.k); }, function(on){ if (st.rbk) return; if (on) { if (st.rbv) delete st.rbv[pt.k]; } else { st.rbv = st.rbv || {}; st.rbv[pt.k] = 1; } save(); renderAll(); dlg.sync(); }, pt.label); return function(){ f0(); lockDim(c, "rbk"); }; }}; }))});
 }
 function rbHead(b){
   b.appendChild(icoI("images/rebirth.svg"));
@@ -1247,19 +1273,46 @@ function guideLine(dt, e){
   }
   dt.appendChild(l);
 }
+/* what each part of an Upgrades line is, so the person can switch it on or off (Notifications View Options) */
+var UPG_PARTS = [
+  {k: "name", label: "Droid name", hint: "The droid's name, in its rarity color"},
+  {k: "loc", label: "Location", hint: "The station it sits at (tap it to open the map)"},
+  {k: "cost", label: "Chip and Kyber cost", hint: "The chips and crystals each upgrade costs, on the pills"},
+  {k: "arrow", label: "Upgrade arrow", hint: "The blue arrow on each upgrade pill"}
+];
+function upOn(k){ return !(st.upv && st.upv[k]); }
+function upgDialog(anchor){   /* the shared options dialog, same as the Sandcrawler and Unassigned Location notifications; the bar shows every change at once */
+  var dlg = TY.optionsDialog({title: "Upgrades Notification Options", anchor: anchor, rows: [
+    {label: "Lines", hint: "1-Line or 2-Lines keep the droids that fit on that many lines and show \"+N more\"; Auto gives every droid its own line.", build: function(c){
+      return TY.optSlider(c, ["1-Line", "2-Lines", "Auto"], function(){ return st.upl === 1 ? 0 : st.upl === 2 ? 1 : 2; }, function(i){ if (i === 2) delete st.upl; else st.upl = i + 1; save(); renderUpg(); dlg.sync(); }, "Lines of droids shown"); }}
+  ].concat(UPG_PARTS.map(function(pt){ return {label: pt.label, hint: pt.hint, build: function(c){ return TY.optSwitch(c, function(){ return upOn(pt.k); }, function(on){ if (on) { if (st.upv) delete st.upv[pt.k]; } else { st.upv = st.upv || {}; st.upv[pt.k] = 1; } if (st.upv && !Object.keys(st.upv).length) delete st.upv; save(); renderUpg(); dlg.sync(); }, pt.label); }}; }))});
+}
 /* Upgrades: a fused droid you already made that still has to be upgraded (the fusion itself is done, so it is not in the Fusion box) */
 function renderUpg(){
   var DER = lsj("tycoon.derived.v1"), sl = lsj("baseMap.v2").slots || {}, FD = DER.fus || {};
   var UP = (FD.list || []).filter(function(x){ return x.kind === "upgrade" && sl[x.code] && sl[x.code].d === x.name; });
   var b = boxBody("upg"); BX.upg.hidden = !UP.length; if (BX.upg.hidden) return; tick("upg");
-  var h = ce("div", "ugl"); h.appendChild(TY.upBubble()); h.appendChild(ce("b", "", "Upgrades")); addt(h, " · " + UP.length + (st.nu ? "" : "  ")); b.appendChild(h);
+  var h = ce("div", "ugl"); h.appendChild(TY.upBubble()); h.appendChild(ce("b", "", "Upgrades")); addt(h, " \u00B7 " + UP.length + (st.nu ? "" : "  "));
+  if (!st.nu) { var ug = ce("button", "sdg", "\u2699"); ug.type = "button"; ug.setAttribute("aria-label", "Notifications View Options");
+    TY.attachTip(ug, function(){ var w = ce("div"); addt(w, "Notifications View Options"); return w; }, "#2f6fb5", true);
+    ug.onclick = function(ev){ ev.stopPropagation(); upgDialog(ug); }; h.appendChild(ug); }
+  var lim = st.upl > 0 && !st.nu, flow = null;   /* 1-Line / 2-Lines: the title and the droids share the rows (like the Sandcrawler bar) */
+  if (lim) { flow = ce("div", "ugw"); b.appendChild(flow); h.className = "ugh"; flow.appendChild(h); } else b.appendChild(h);
   if (st.nu) return;
   UP.forEach(function(x){
-    var l = ce("div", "ugl"); addr(l, x.name + " "); l.appendChild(vcap(x.from, x.code, x.name));
+    var l = ce("div", (lim ? "ugi" : "ugl") + " ugb"); l.style.borderLeftColor = TY.rarColor(RARM[x.name] || ""); if (upOn("name")) addr(l, x.name + " "); l.appendChild(vcap(x.from, upOn("loc") ? x.code : "", x.name));
     var lv = {}; (x.needs || []).forEach(function(n){ if (n.v > x.from && n.v <= x.to && (!lv[n.v] || n.r < lv[n.v])) lv[n.v] = n.r; }); lv[x.to] = lv[x.to] || 0;
-    var prev = x.from; Object.keys(lv).map(Number).sort(function(a, c){ return a - c; }).forEach(function(v){ var u = upCost(x.name, prev, v) || {}; var kcv = -1; if (v === 7) (x.needs || []).forEach(function(n){ if (n.v === 7 && n.kc > kcv) kcv = n.kc; }); var sp = TY.stepPill({v: v, kc: kcv, up: true, rbs: lv[v] ? [lv[v]] : [], chips: u.c ? fmtN(u.c) : "", cry: u.k || 0}); TY.needTip(sp, {d: x.name, rar: RARM[x.name], r: lv[v] || 0, v: v, kc: kcv, c: u.c || 0, k: u.k || 0, from: prev}); l.appendChild(sp); prev = v; });
-    b.appendChild(l);
+    var prev = x.from; Object.keys(lv).map(Number).sort(function(a, c){ return a - c; }).forEach(function(v){ var u = upCost(x.name, prev, v) || {}; var kcv = -1; if (v === 7) (x.needs || []).forEach(function(n){ if (n.v === 7 && n.kc > kcv) kcv = n.kc; }); var sp = TY.stepPill({v: v, kc: kcv, up: upOn("arrow"), rbs: lv[v] ? [lv[v]] : [], chips: upOn("cost") && u.c ? fmtN(u.c) : "", cry: upOn("cost") ? (u.k || 0) : 0}); TY.needTip(sp, {d: x.name, rar: RARM[x.name], r: lv[v] || 0, v: v, kc: kcv, c: u.c || 0, k: u.k || 0, from: prev}); l.appendChild(sp); prev = v; });
+    (flow || b).appendChild(l);
   });
+  if (lim) {   /* 1 or 2 lines: keep the droids that fit on that many lines, hide the rest, and say how many are left */
+    function cy(e){ return e.offsetTop + e.offsetHeight / 2; }   /* rows are told apart by their centers (the items are centered on the row) */
+    var its = [].slice.call(flow.children).filter(function(e){ return e.classList.contains("ugi"); }), tops = [cy(h)], hid = 0;
+    its.forEach(function(e){ var t = cy(e); if (t > tops[tops.length - 1] + 6) tops.push(t); e._row = tops.length - 1; });
+    its.forEach(function(e){ if (e._row >= st.upl) { e.hidden = true; hid++; } });
+    if (hid) { var mo = ce("span", "sdm", "+" + hid + " more"); mo.title = "Set Lines to Auto (the gear) to see every droid"; flow.appendChild(mo);
+      var vis = its.filter(function(e){ return !e.hidden; }); while (vis.length > 1 && cy(mo) > tops[Math.min(st.upl, tops.length) - 1] + 6) { vis.pop().hidden = true; hid++; mo.textContent = "+" + hid + " more"; } }
+  }
 }
 
 /* Sandcrawler: what this path still has to get, in the Sandcrawler's own order, one small pill per droid (the pill color is the variant it is first needed as, the number the rebirth). Starred droids go to the front. The list is published by the Sandcrawler page. */
@@ -1309,7 +1362,7 @@ function sandSuggest(L, P, gameP, D0){
   return out.concat(ea, fr);
 }
 function sugPill(u, P, ST){
-  var p = ce("span", "sgp" + (u.k === "last" ? " sgl" : "")); p.setAttribute("role", "button"); p.tabIndex = 0;
+  var p = ce("span", "sgp bub" + (u.k === "last" ? " sgl" : "")); p.style.borderLeftColor = TY.rarColor(RARM[u.d] || ""); p.setAttribute("role", "button"); p.tabIndex = 0;
   if (u.k === "free") { p.classList.add("sgf"); p.appendChild(TY.loc(u.f.code)); addt(p, u.d); var mf = ce("span", "mu", "(back at " + u.f.next + ")"); mf.style.fontWeight = "600"; p.appendChild(mf); }
   else if (u.k === "last") { var fi = ce("img"); fi.src = "images/fusion_recipe-128.png"; fi.alt = ""; fi.style.cssText = "height:14px;width:14px"; p.appendChild(fi); addt(p, u.d + " \u2192 completes " + u.g.name); }
   else { p.appendChild(TY.iconNum("rb", u.f.rb)); addt(p, u.d); }
@@ -1348,11 +1401,21 @@ function sdDialog(anchor){   /* the shared options dialog (TY.optionsDialog), th
   ]});
   sdSync = function(){ if (dlg.isOpen()) dlg.sync(); else sdSync = null; };
 }
+/* Suggestions: its own bar (it used to sit under the Sandcrawler list) */
+function sugBox(L, P, ST, D){
+  if (st.sdsg === 0) { BX.sug.hidden = true; return; }
+  var b = boxBody("sug"); BX.sug.hidden = false; tick("sug");
+  var SG = sandSuggest(L, P, String(D.path), D);
+  b.appendChild(ce("span", "i22", "\uD83D\uDCA1")); b.appendChild(ce("b", "", "Suggestions")); addt(b, " \u00B7 " + SG.length + " ");
+  if (st.ng) return;
+  if (!SG.length) addt(b, "none right now", "mu");
+  SG.slice(0, 8).forEach(function(u){ b.appendChild(sugPill(u, P, ST)); }); if (SG.length > 8) addt(b, "+" + (SG.length - 8) + " more", "mu");
+}
 function renderSand(){
   var D = lsj("tycoon.sandwant.v1"), G = lsj("tycoon.game.v1"), ok = D && D.v >= 1 && String(D.path) === String(G.path || "1") && (D.rb | 0) === (G.rb | 0), L = ok ? (D.list || []) : [];
   var follow = !!st.sdf && ok && Array.isArray(D.vlist), nNeed = L.length;   /* "Sandcrawler view": exactly what the Sandcrawler window is set to show (its path, also Next Path, its rarities, last rebirth, start and hide-bought) */
   if (follow) L = D.vlist;
-  var b = boxBody("sand"); BX.sand.hidden = !(nNeed || L.length); if (BX.sand.hidden) return; tick("sand");
+  BX.sug.hidden = true; var b = boxBody("sand"); BX.sand.hidden = !(nNeed || L.length); if (BX.sand.hidden) return; tick("sand");
   var P = String(follow ? (D.vp || D.path) : D.path), ST = starGet(P), sorted = L.filter(function(x){ return ST[x.d]; }).concat(L.filter(function(x){ return !ST[x.d]; }));
   b.appendChild(icoI("images/sandcrawler_blueprint2-128.png"));
   var nm = ce("b", "sdname", "Sandcrawler"); nm.style.cursor = "pointer"; nm.setAttribute("role", "link"); nm.tabIndex = 0; nm.title = "Open the Sandcrawler";
@@ -1369,19 +1432,13 @@ function renderSand(){
     var ex = ce("div", "mu"); ex.style.marginTop = "6px"; addt(ex, st.sdf ? "Sandcrawler View: exactly what the Sandcrawler tab shows (its path, rarities, last rebirth, start and Hide Acquired)." : "Needed: every droid your path still needs, in Sandcrawler order."); w.appendChild(ex);
     var ch = ce("div", "mu"); ch.style.marginTop = "6px"; addt(ch, "Change it in \u2699 Sandcrawler Notification Options (Show)."); w.appendChild(ch); return w;
   }, "#2f6fb5", true); b.appendChild(cn); addt(b, " "); if (nxt) { var np = ce("span", "mu", nxt); np.style.fontWeight = "700"; b.appendChild(np); addt(b, " "); }
+  sugBox(L, P, ST, D);   /* Suggestions: its own bar */
   if (st.nz) return;
   var SD_ALL = sorted.length; SDI.all = SD_ALL;
   function shown(){ return st.sdn > 0 ? Math.min(SD_ALL, st.sdn) : SD_ALL; }   /* Auto shows every droid and the pills wrap onto more rows; the gear lets the user cap it */
   var gear = ce("button", "sdg", "\u2699"); gear.type = "button"; gear.setAttribute("aria-label", "Notifications View Options");
   TY.attachTip(gear, function(){ var w = ce("div"); addt(w, "Notifications View Options"); return w; }, "#2f6fb5", true);
   gear.onclick = function(ev){ ev.stopPropagation(); sdDialog(gear); }; b.appendChild(gear);
-  var sr = null;
-  function drawSug(){   /* the Suggestions line; redrawn alone when its number changes */
-    if (!sr) return; sr.innerHTML = "";
-    var SG = sandSuggest(L, P, String(D.path), D); sr.appendChild(ce("span", "i22", "\uD83D\uDCA1")); sr.appendChild(ce("b", "", "Suggestions")); addt(sr, " \u00B7 " + SG.length + " ");
-    if (!SG.length) addt(sr, "none right now", "mu");
-    SG.slice(0, 8).forEach(function(u){ sr.appendChild(sugPill(u, P, ST)); }); if (SG.length > 8) addt(sr, "+" + (SG.length - 8) + " more", "mu");
-  }
   var pw = ce("span"); pw.style.display = "contents";   /* the pills live in here, so a limit change redraws only them (the -/+ buttons keep being held down) */
   function drawPills(){
     pw.innerHTML = ""; var n = shown();
@@ -1405,7 +1462,6 @@ function renderSand(){
     }
   }
   b.appendChild(pw); drawPills(); if (sdSync) sdSync();
-  if (st.sdsg !== 0) { sr = ce("div", "sdsug"); drawSug(); b.appendChild(sr); }
 }
 function renderMix(){
   var DER = lsj("tycoon.derived.v1"), sl = lsj("baseMap.v2").slots || {}, FD = DER.fus || {}, C = DER.costs;
@@ -1426,7 +1482,7 @@ function renderMix(){
   var hasF = FL.length || FN.length, hasG = GA.length > 0;
   var b = boxBody("mix"); BX.mix.hidden = !(hasF || hasG); if (BX.mix.hidden) return; tick("mix");
   var row = ce("div", "sgs"), slim = !!st.nx; b.appendChild(row);
-  function seg(cls){ var s = ce("span", "sg " + cls); row.appendChild(s); return s; }
+  function seg(cls){ var s = ce("span", "sg bub " + cls); row.appendChild(s); return s; }
   if (hasF) {
     var sf = seg("sf"); sf.appendChild(fl22());
     if (slim) addt(sf, String(FL.length + FN.length));
@@ -1445,7 +1501,7 @@ function renderMix(){
   if (hasG && st.gx && !slim) {
     var gd = ce("div", "mxd gat"); b.appendChild(gd);
     GA.forEach(function(g){
-      var l = ce("div"); l.appendChild(gatherIcon(g)); addt(l, " "); if (g.rb) { l.appendChild(TY.iconNum("rb", g.rb)); addt(l, " "); }   /* the recipe name is in the icon's hover: this line is just what to get */
+      var l = ce("div", "bub"); l.style.borderLeftColor = TY.rarColor(RARM[g.name] || ""); l.appendChild(gatherIcon(g)); addt(l, " "); if (g.rb) { l.appendChild(TY.iconNum("rb", g.rb)); addt(l, " "); }   /* the recipe name is in the icon's hover: this line is just what to get */
       g.items.forEach(function(it, i){ if (i) addt(l, " · "); addr(l, it.d + (it.n > 1 ? " ×" + it.n : "") + " "); });   /* names only: variants, locations and the Best Route are in the red icon's hover */
       gd.appendChild(l);
     });
@@ -1455,14 +1511,14 @@ function renderMix(){
     var FR = lsj("tycoon.fusionready.v1"), GG = lsj("tycoon.game.v1"), FRM = {};
     if (FR && FR.list && String(FR.path) === String(GG.path || "1") && (FR.rb | 0) === (GG.rb | 0)) FR.list.forEach(function(e){ if (e.picks.every(function(q){ var s0 = sl[q.code]; return !q.code || (s0 && s0.d === q.d); })) FRM[e.name] = e; });
     FL.slice(0, 3).forEach(function(x){
-      var l = ce("div");
+      var l = ce("div", "bub"); l.style.borderLeftColor = TY.rarColor(RARM[x.name] || "");
       if (x.kind === "upgrade") { addr(l, x.name + " "); l.appendChild(vcap(x.from, x.code, x.name)); addt(l, " upgrade it to "); l.appendChild(needPill(x.name, 0, x.to, x.from)); addt(l, " to cover its ingredients."); }
-      else if (FRM[x.name]) { guideLine(dt, FRM[x.name]); return; }
+      else if (FRM[x.name]) { guideLine(dt, FRM[x.name]); var gl = dt.lastChild; if (gl) { gl.classList.add("bub"); gl.style.borderLeftColor = TY.rarColor(RARM[x.name] || ""); } return; }
       else { recipePills(l, x, x.R); addt(l, " ← "); partList(l, x.parts); upl2(l, x.up); }
       dt.appendChild(l);
     });
     FN.filter(function(x){ return !x.track; }).slice(0, 3).concat(FN.filter(function(x){ return x.track; }).slice(0, 3)).forEach(function(x){
-      var l = ce("div"); addt(l, x.track ? "Tracking: " : "One droid away: "); recipePills(l, x, x.T); addt(l, " · missing ");
+      var l = ce("div", "bub"); l.style.borderLeftColor = TY.rarColor(RARM[x.name] || ""); addt(l, x.track ? "Tracking: " : "One droid away: "); recipePills(l, x, x.T); addt(l, " · missing ");
       var seenM = {}; x.miss.forEach(function(m){ if (seenM[m]) return; seenM[m] = 1; var n = missNeed(x, m), cnt = x.miss.filter(function(q){ return q === m; }).length; addr(l, m + (cnt > 1 ? " ×" + cnt : "") + " "); l.appendChild(needPill(m, n.r, n.v, 0)); addt(l, " "); });
       if (x.have.length) { addt(l, "· have "); partList(l, x.have); if (x.up && x.up.length) upl2(l, x.up); } else addt(l, "· nothing free yet");
       dt.appendChild(l);
@@ -1551,7 +1607,69 @@ function renderFind(){
   if (!st.nc && M.length > shown.length) b.appendChild(ce("div", "mu", "…and " + (M.length - shown.length) + " more. Keep typing to narrow it."));
   if (wait && ftry++ < 8) setTimeout(renderFind, 600);
 }
-function renderAll(){ sandReconcile(); renderRb(); renderSell(); renderWait(); renderSand(); renderMix(); renderUpg(); renderFind(); fixTop(); TOOLS.forEach(function(t){ if ((t.vh || t === FOCUSED) && t.loaded) fit(t); }); }
+/* ---- View Options for the notification bars: which bars show, their order, and which share a line (the button sits at the end of the tabs) ---- */
+var NB_DEF = [["rb"], ["sell"], ["wait"], ["sand"], ["sug"], ["mix"], ["upg"]];
+var NB_NAMES = {rb: "Path Guide", sell: "Safe to Sell", wait: "Unassigned Location", sand: "Sandcrawler", sug: "Suggestions", mix: "Fusion, Chips and Kyber", upg: "Upgrades"};
+var nbSig = "";
+function nbLines(){ var seen = {}, out = []; (st.nbl || []).forEach(function(ln){ var r = (ln || []).filter(function(k){ if (!NB_NAMES[k] || seen[k]) return false; seen[k] = 1; return true; }); if (r.length) out.push(r); }); NB_DEF.forEach(function(d){ if (!seen[d[0]]) out.push([d[0]]); }); return out; }
+function nbIsDefault(){ return JSON.stringify(nbLines()) === JSON.stringify(NB_DEF); }
+function nbSave(L){ if (JSON.stringify(L) === JSON.stringify(NB_DEF)) delete st.nbl; else st.nbl = L; save(); nbApply(); }
+function nbApply(){
+  var A = document.getElementById("alerts"), L = nbLines(), sig = JSON.stringify(L);
+  Object.keys(NB_NAMES).forEach(function(k){ BX[k].classList.toggle("nbx", !!(st.nbh && st.nbh[k])); });
+  if (sig === nbSig) return; nbSig = sig;
+  [].slice.call(A.querySelectorAll(".nbbr")).forEach(function(e){ e.remove(); });
+  function br(){ var e = ce("div", "nbbr"); A.appendChild(e); }
+  L.forEach(function(ln){ ln.forEach(function(k){ A.appendChild(BX[k]); }); br(); }); A.appendChild(BX.find);
+}
+function nbDialog(anchor){
+  var dlg = TY.optionsDialog({title: "Notification Bars View Options", anchor: anchor, width: 760, rows: [{label: "Layout", hint: "Drag a bar to where you want it: up or down to reorder, or next to another bar to share its line. Drop it on a dashed \"New line here\" strip (shown while you drag) to put it on a line of its own, between any two lines or at the bottom.", wide: true, build: function(c){
+    var box = ce("div"); box.style.cssText = "display:flex;flex-direction:column;gap:6px;width:100%"; c.appendChild(box);
+    var dragging = false, lanes = [], gaps = [], gapT = null;
+    function chip(k){ var e = ce("span", "rbchip", NB_NAMES[k]); e.__k = k; e.tabIndex = 0; e.setAttribute("role", "button"); e.title = "Drag to move it. Arrow keys also work; Shift + Up or Down puts it on a new line"; e.style.cssText = "display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:700;border:1.5px solid #4a8fe0;color:#e8eefc;background:#16264a;cursor:" + (st.nbk ? "default" : "grab") + ";touch-action:none;user-select:none" + (st.nbh && st.nbh[k] ? ";opacity:.45;text-decoration:line-through" : ""); return e; }
+    function readDom(){ var o = []; lanes.forEach(function(l){ var r = []; [].forEach.call(l.children, function(e){ if (e.__k) r.push(e.__k); }); if (r.length) o.push(r); }); return o; }
+    function done(){ nbSave(readDom()); dlg.sync(); }
+    function startDrag(e, el){
+      if (st.nbk) return; e.preventDefault(); var sx = e.clientX, sy = e.clientY, moved = false;
+      function mv(ev){
+        if (!moved && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) < 5) return;
+        if (!moved) { moved = true; dragging = true; el.style.opacity = ".55"; el.style.cursor = "grabbing"; gaps.forEach(function(g){ g.style.height = "22px"; g.style.margin = "0"; g.style.border = "1.5px dashed #2a4a78"; g.textContent = "New line here"; }); }
+        var best = lanes[0], bd = 1e9; lanes.concat(gaps).forEach(function(l){ var r = l.getBoundingClientRect(), dy = ev.clientY < r.top ? r.top - ev.clientY : ev.clientY > r.bottom ? ev.clientY - r.bottom : 0; if (dy < bd) { bd = dy; best = l; } });
+        gapT = best.__g !== undefined ? best : null; gaps.forEach(function(g){ var on = g === gapT; g.style.borderColor = on ? "#4a8fe0" : "#2a4a78"; g.style.background = on ? "#16264a" : "transparent"; g.style.color = on ? "#e8eefc" : "#8b9ab5"; });
+        if (gapT) return;
+        var sibs = [].filter.call(best.children, function(x){ return x.__k && x !== el; }), before = null;
+        for (var q = 0; q < sibs.length; q++) { var rr = sibs[q].getBoundingClientRect(); if (ev.clientX < rr.left + rr.width / 2) { before = sibs[q]; break; } }
+        if (before) best.insertBefore(el, before); else best.appendChild(el);
+      }
+      function up(){ document.removeEventListener("pointermove", mv, true); document.removeEventListener("pointerup", up, true); document.removeEventListener("pointercancel", up, true); dragging = false; el.style.opacity = ""; el.style.cursor = ""; if (moved && gapT) { var k = el.__k, arrs = lanes.map(function(l){ var r = []; [].forEach.call(l.children, function(e){ if (e.__k && e.__k !== k) r.push(e.__k); }); return r; }); arrs.splice(gapT.__g, 0, [k]); gapT = null; nbSave(arrs.filter(function(x){ return x.length; })); dlg.sync(); } else if (moved) done(); }
+      document.addEventListener("pointermove", mv, true); document.addEventListener("pointerup", up, true); document.addEventListener("pointercancel", up, true);
+    }
+    function key(e, el){
+      if (st.nbk) return; var L = nbLines(), k = el.__k, li = -1, pi = -1; L.forEach(function(ln, i){ var j = ln.indexOf(k); if (j >= 0) { li = i; pi = j; } });
+      if (e.shiftKey && (e.key === "ArrowUp" || e.key === "ArrowDown") && L[li].length > 1) { L[li].splice(pi, 1); L.splice(e.key === "ArrowUp" ? li : li + 1, 0, [k]); }
+      else if (e.key === "ArrowLeft" && pi > 0) { L[li].splice(pi, 1); L[li].splice(pi - 1, 0, k); }
+      else if (e.key === "ArrowRight" && pi < L[li].length - 1) { L[li].splice(pi, 1); L[li].splice(pi + 1, 0, k); }
+      else if (e.key === "ArrowUp" && li > 0) { L[li].splice(pi, 1); L[li - 1].push(k); }
+      else if (e.key === "ArrowDown") { L[li].splice(pi, 1); if (li + 1 < L.length) L[li + 1].push(k); else L.push([k]); }
+      else return;
+      e.preventDefault(); nbSave(L.filter(function(x){ return x.length; })); dlg.sync(); var f = box.querySelectorAll(".rbchip"); [].forEach.call(f, function(x){ if (x.__k === k) x.focus(); });
+    }
+    return function(){
+      if (dragging) return; box.textContent = ""; lanes = []; gaps = []; gapT = null; var L = nbLines().concat([[]]);
+      L.forEach(function(ln, n){
+        if (n < L.length - 1) { var gp = ce("div", "nbgap"); gp.__g = n; gp.style.cssText = "height:6px;margin:-3px 0;border-radius:8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#8b9ab5"; gaps.push(gp); box.appendChild(gp); }
+        var row = ce("div"); row.style.cssText = "display:flex;align-items:center;gap:8px"; var lb = ce("span", "", n === L.length - 1 ? "New" : "Line " + (n + 1)); lb.style.cssText = "flex:0 0 46px;font-size:12.5px;color:#8b9ab5;font-weight:700"; row.appendChild(lb);
+        var lane = ce("div"); lane.style.cssText = "flex:1 1 0;min-height:40px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 8px;background:#111b30;border:1px " + (ln.length ? "solid" : "dashed") + " #1d2c4a;border-radius:10px"; lanes.push(lane); row.appendChild(lane); box.appendChild(row);
+        ln.forEach(function(k){ var e = chip(k); e.addEventListener("pointerdown", function(ev){ if (ev.button > 0) return; startDrag(ev, e); }); e.addEventListener("keydown", function(ev){ key(ev, e); }); lane.appendChild(e); });
+      });
+      var rs = ce("button", "tyo-b", "Reset layout"); rs.type = "button"; rs.title = "Back to one bar per line, in the first order"; rs.onclick = function(ev){ ev.stopPropagation(); if (st.nbk) return; delete st.nbl; save(); nbApply(); dlg.sync(); }; rs.disabled = nbIsDefault() || !!st.nbk; rs.style.opacity = rs.disabled ? ".4" : ""; var rw = ce("div"); rw.style.cssText = "align-self:flex-end;display:flex;gap:6px;align-items:center"; rw.appendChild(lockBtnOpt("nbk", dlg)); rw.appendChild(rs); box.appendChild(rw);
+    };
+  }}].concat(Object.keys(NB_NAMES).map(function(k){ return {label: NB_NAMES[k], hint: "Show or hide this bar. A bar also stays out of sight when it has nothing to say.", build: function(c){ var f0 = TY.optSwitch(c, function(){ return !(st.nbh && st.nbh[k]); }, function(on){ if (st.nbk) return; if (on) { if (st.nbh) delete st.nbh[k]; if (st.nbh && !Object.keys(st.nbh).length) delete st.nbh; } else { st.nbh = st.nbh || {}; st.nbh[k] = 1; } save(); nbApply(); dlg.sync(); }, NB_NAMES[k]); return function(){ f0(); lockDim(c, "nbk"); }; }}; }))});
+}
+(function(){ var tb = document.getElementById("tools"), b = ce("button", "sdg nbvo", "\u2699"); b.type = "button"; b.setAttribute("aria-label", "Notification Bars View Options"); b.style.order = 999;   /* the tabs are placed with CSS order, so this keeps the gear after the last one */
+  TY.attachTip(b, function(){ var w = ce("div"); addt(w, "Notification Bars View Options"); var m = ce("div", "mu"); m.style.marginTop = "4px"; addt(m, "Which bars show, their order, and which share a line."); w.appendChild(m); return w; }, "#2f6fb5", true);
+  b.addEventListener("click", function(ev){ ev.stopPropagation(); nbDialog(b); }); tb.appendChild(b); })();
+function renderAll(){ sandReconcile(); renderRb(); renderSell(); renderWait(); renderSand(); renderMix(); renderUpg(); renderFind(); nbApply(); fixTop(); TOOLS.forEach(function(t){ if ((t.vh || t === FOCUSED) && t.loaded) fit(t); }); }
 function pushFind(){
   ftry = 0; var q = gFind.value.trim(), b = fw("base"), p = fw("paths");
   try { if (b && b.baseFind) b.baseFind(q); } catch (e) {}

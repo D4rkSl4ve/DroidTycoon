@@ -1,8 +1,35 @@
 # Change History
 
-Every set of updates, newest first. A "set" is one batch of files uploaded to GitHub.
+Every version of the helper, newest first. A version is one batch of files uploaded to GitHub. Versions are numbered **v1.0NN** (the game's own versions look like v1.43, so the extra 0 tells them apart). The same history shows on the site under Guides, Patch Notes, **Site Updates**.
 
-## Set 18 · Dec 27, 2026
+## v1.019 · Dec 27, 2026 · 5:38 PM ET
+**Guides: pages, All and Search; Site Updates**
+- **Pages under each button:** tap **Droids** or **Patch Notes** and its pages show as buttons just below (Droids: Droid Traits; Patch Notes: **Game Updates** and **Site Updates**). Tap a page to open it. Tap the open page or the open button again to fold it.
+- **☰ All:** a button next to the search box that lists every guide with its pages (and how many items each has). Tap one to go there.
+- **Search the guides:** type two or more letters. It looks through the traits, the Game Updates and the Site Updates and lists what it finds with a few matching lines. Tap a result to open it (an update opens with its details). **Esc** clears the search.
+- **Site Updates (new):** this helper's own history, newest first. Update numbers now look like **v1.019** (the game's own versions are v1.19, so the extra 0 tells them apart), with the date and time.
+- **Patch Notes look:** each update line is only as wide as the longest title plus a little room, and opens when you **tap the line**. A **▸ / ▾** tick replaces the words "Show details". *Game Updates* is spelled with capital letters everywhere.
+
+**Notification bars: View Options**
+- **\u2699 View Options** (new: the small gear after the last tab, like the gear on the other bars): choose **which notification bars show**, drag them **up or down** to change their order, and drop one **next to another** so they share a line (for example Unassigned Location and Upgrades on one line), or on a dashed **New line here** strip to squeeze a bar onto its own line between two lines. Saved on this device. **Reset layout** puts them back. On a phone, two bars on one line stack by themselves when there is no room.
+- **Suggestions has its own bar** now (it used to sit under the Sandcrawler list), so it can be moved or hidden like the others.
+- **Upgrades bar options:** a \u2699 on the bar picks **1-Line, 2-Lines or Auto**, and which parts show: droid name, location, chip and Kyber cost, upgrade arrow. Each droid sits in its own **bubble** (edged in its rarity color), so it is clear which pills belong to which droid.
+- **Same bubble look on more bars:** the droids in **Unassigned Location**, the **Suggestions**, the two **Fusion** buttons (Fusion Plan and Fusion Recipes for Path) and every recipe line inside them now sit in bubbles too. The left edge shows the droid's rarity color (the Fusion Recipes button has the red of its icon).
+- **Lock:** next to *Reset layout* (here and in the Path Guide notification options) there is a \uD83D\uDD12. When it is on, Reset, moving the parts and the on/off switches wait until you unlock it, so nothing changes by accident.
+
+**Tools tab**
+- **Rebirth Credit Timer: Active Bonus and B2EMO.** In the **Telemetry Update** (it used to be called *My account numbers*) there is now an **Active Bonus** slider (None, 1.5x, 2x, 2.5x, 3x, the same as the Chip Station Calculator) and a **B2EMO equipped** switch (2x Scrap Credits). Both multiply what one hit pays, so you no longer have to type a bigger Scrap Value level to make up for them. The line under the boxes shows the sum, for example *13.22B/s x (40 x 0.5) x 2 Active Bonus x 2 B2EMO*. If you type **One hit pays**, the card uses that number as it is (it already has the bonuses in it). With B2EMO equipped, the check line shows the two pops side by side, like the game does: the hit, then the same amount again with a small B2EMO icon (for example +13.87T, then B2EMO +13.87T), instead of one total.
+- **Credits Per Second, with a picture:** in the Telemetry Update, *Credits Per Second* now has the **Offline Earning station** icon in front of it. Hover it (or tap it on a phone) to see where to read the number, with a picture of the station, for players who do not know what it is. New pictures: `images/offline_earning-128.png` (icon) and `images/offline_earning-420.png` (hover picture), made from `offline_earning-original.png`. It is also in the Icons list.
+- **Scrap Value Level, with its icon:** *Scrap Value Level* has the **Scrap Value** icon in front of it. Hover it to see the way there, **Nova Shop \u203A Workshop \u203A Scrap Value**, with the Workshop and Scrap Value icons, to read your Level or buy more. New pictures: `images/scrap_value-128.png` and `images/workshop-128.png` (both in the Icons list).
+- **Where is the Nova Shop?** The *Scrap Value Level* hover is now **Offline Earning Stats**: three numbered steps, each in its own card with a picture. **1 Go to the Nova Shop** (behind the Cantina and the platform, by the Super Rebirth droid; walk up to the gold droid under the NOVA SHOP sign), **2 Open the Workshop**, **3 Read your Scrap Value Level** (a new player sees Level 0; the price is what the next Level costs in Nova Crystals). It ends with a tip to raise your Scrap Value and your Credits Per Second (both multiply what each hit pays) and Mando's *This is the way...*. New pictures: `images/this_is_the_way-128.png` (the Mando icon, also in the Icons list), `images/nova_shop-128.png` (icon, also in the Icons list), `images/nova_shop_location-420.png`, `images/nova_shop_workshop-420.png`, `images/nova_shop_scrap_value-420.png`.
+- **Tap to open, tap to collapse:** a collapsed calculator opens with a tap **anywhere on it** (not only the \u25B4 tick), and an open one collapses with a tap on its **title line**. Taps inside the calculator, and the \u283F move handle, do not open or collapse anything.
+
+**Small fixes**
+- **Iconic droids are always shown locked** on the Droidex too (the fixed lock, no unlock), the same as in the Path Guide.
+- **Fusion Plan:** a tap on blank space cancels the Fusing dialog (nothing is changed yet), like every other dialog.
+- **Hover areas (Rebirth Credit Timer):** the hover now sits on the label and the box only, not on the whole empty row beside them.
+
+## v1.018 · Dec 27, 2026 · 2:19 PM ET
 **Patch Notes, caught up**
 - **81 updates, v1.03 to v1.43.3** (May to Dec 2026), copied as written from the game's update log, newest first. Only v1.00 to v1.02 are not copied yet.
 - **Colors like the official notes:** lines that start with *Added*, *New* or *Start of* are **green** (new), other lines are **orange** (improved), and **Bug Fixes** are **white**. A small legend with hover sits above the list. *The wiki does not mark new versus improved, so this is sorted by the wording.*
@@ -16,7 +43,7 @@ Every set of updates, newest first. A "set" is one batch of files uploaded to Gi
 **Unassigned Location**
 - The hub's *Unassigned Location* bar now also lists droids you marked as **owned in the Path Guide** that have no place in your base yet (before it only showed Sandcrawler purchases). Tap one to place it; it leaves the list once placed.
 
-## Set 17 · Dec 27, 2026
+## v1.017 · Dec 27, 2026 · 1:38 PM ET
 **Kyber Red, Yellow+ and 55 rebirths**
 - The game added **rebirths 51 to 55** and a new Kyber color, **Red**, above Yellow. Kyber **Yellow** is now written **Yellow+** (Red is the top one). The data builder reads the highest rebirth in the sheet (50 to 99), so the next time the game adds rebirths you only upload the new CSV; no code change. It writes `maxRebirth` into `paths_data.js` and a small `window.TY_META` (max rebirth and the Kyber color list) into `droids.js`.
 - Every place that stopped at 50 now follows the real last rebirth through the new `TY.maxRb()`: the hub rebirth stepper, the Path Guide and Sandcrawler (loops, rulers, steppers, the rebirth window), and the derived data.
@@ -28,7 +55,7 @@ Every set of updates, newest first. A "set" is one batch of files uploaded to Gi
 - **Card:** a new baseball-card look. It opens **next to where you tapped**, inside the part of the frame you can see (no more scrolling down to find it).
 - **Droid pictures** switch in View Options. **In-Game rows** style for the icon lines.
 - **Buy (Jawa) on every card**, owned or not: tap it when you buy another copy; it saves the blueprint as **Unassigned** and opens the location picker. Fusion droids are not sold by the Jawa, so their card shows a **Fuse it** block instead: each ingredient with its own Jawa (or a check mark when you already have it), "have X of N", and an **I fused it** button that saves the droid as Unassigned and opens the picker.
-- **View Options** now has three switches: **Droid pictures**, **Station pins** (station pins, blueprint holder pins, crafting icon and the Unassigned pin together) and **Safe to sell**. *This corrects the Set 16 notes, which listed Blueprint holder pins and Not placed pin as separate switches.*
+- **View Options** now has three switches: **Droid pictures**, **Station pins** (station pins, blueprint holder pins, crafting icon and the Unassigned pin together) and **Safe to sell**. *This corrects the v1.016 notes, which listed Blueprint holder pins and Not placed pin as separate switches.*
 
 **Lock (new)**
 - A small **🔓 / 🔒** on each placed copy of a droid: the Droidex card and tile, Path Guide > My Droids, and the Base Map station editor and the Base Map move window (tap the droid to get "Which variant is it now?"; the lock is under it) (the Base Map tile and hover card show the 🔒). Tap to lock or unlock.
@@ -56,7 +83,7 @@ Every set of updates, newest first. A "set" is one batch of files uploaded to Gi
 **Data**
 - `data/` rebuilt from the Dec 27 CSVs: 115 droids, 990 path entries, rebirths 1 to 55, Kyber colors Green, Blue, Purple, Yellow, Red. No workflow change is needed (it already runs when `scripts/build_data.py` changes).
 
-## Set 16 · Dec 25, 2026
+## v1.016 · Dec 25, 2026
 **Droidex**
 - **Droid card, "In your base":** the location pins now work. Tap a station pin to move that droid (the Base Map pop-up opens), the crafting icon marks it bought, the slashed pin places it by hand, and **💰** sells it (removes it from the Base Map or the Path Guide; the **Undo** button lists it). A Jawa droid you do not own sends you to the acquire choice. The area name ("Workers - Station 1") is gone from the card because the pin already says WS1; it stays in the pin's hover.
 - **Icons on the main list:** the same icons sit on each droid tile, in front of the Fusion flask and the Class/Rarity pills, on one line. They are operational (tap to go to the location). Class and Rarity stay side by side at every density, and a tile name takes one line.
@@ -90,7 +117,8 @@ Every set of updates, newest first. A "set" is one batch of files uploaded to Gi
 - Files changed: `index.html`, `js/ty_shared.js`, `pages/droidex.html`, `pages/tools.html`, `pages/path.html`, `pages/base_map.html`, `pages/sandcrawler.html`, `pages/guides.html` (new), `data/traits_data.js` (new), `images/BB-8-128.png` (new), and the four docs.
 - Delete from the repo: `images/TOR-Q.png`.
 
-## Set 15 · Dec 25, 2026
+## v1.015 · Dec 25, 2026
+**Tools tab and lightsaber colors**
 **New tab: Tools** (two calculators, more to come)
 - **Upgrade Variant Calculator:** pick a rarity and the variant a droid is at, and it shows the chips needed to reach each variant above it, added up. Add up to 8 droids to see the total for all of them, including the cost to Kyber.
 - **Chip Station Calculator:** a **Chip Stations** slider (None / 1 / 2) with the Nova Shop costs on hover. Pick the rarity and variant of the droid on each station and it fills in the chips per minute from the chart (Mythic Kyber Yellow = 90 per minute, confirmed in game). Then set **BB-8**, the **Upgrade Chips droids** in your companion slots (20% to 100%), the **Event**, your **Perks** (Upgrade Chip Capacity level, Upgrade Chip Offline, Companion Slot) and **Collect every**. It shows chips per minute, per collection, per hour and per day for each station.
@@ -126,7 +154,7 @@ Every set of updates, newest first. A "set" is one batch of files uploaded to Gi
 - Source data for the chart: `csv-imports/chip_rates-20261224.csv` (already in your folder).
 - Delete from the repo: `images/jawa_blueprint_shop-128.png`, `images/jawa_blueprint_shop-original.png`, `images/sandcrawler_blueprint-128.png`, `images/sandcrawler_blueprint-original.png` and `data/colors.csv` (the color list is now `data/colors.js`).
 
-## Set 14 · Dec 24, 2026
+## v1.014 · Dec 24, 2026
 **One Undo for the whole site**
 - New **↶ Undo** button in the hub header. Hover (or tap) it to see the **last 30 changes you made**: removed or placed droids, moves, owned/bought droids, variant changes, rebirth and path changes, Kyber changes and resets. Each line shows the droid, its variant and its location with the standard pills.
 - **Tap a line to bring back just that one change**, not everything after it. If the station now holds something else, it asks *Put it back anyway?* before replacing it. A change that is already back shows as *Already back*.
@@ -159,9 +187,10 @@ Every set of updates, newest first. A "set" is one batch of files uploaded to Gi
 **Shared**
 - `TY.hist` (the history behind Undo), `TY.missCard` (the Missing Requirements card), `TY.optionsDialog`/`optSwitch`/`craftIco` (shared option windows and purchase icon). Hover cards sit above everything (z-index 9100).
 - Files changed: `index.html`, `js/ty_shared.js`, `pages/path.html`, `pages/sandcrawler.html`, `pages/base_map.html`, `pages/fusion_plan.html`.
-- Delete from `images/` (unused since Set 13): `jawa_blueprint_shop-128.png`, `jawa_blueprint_shop-original.png`, `sandcrawler_blueprint-128.png`, `sandcrawler_blueprint-original.png`.
+- Delete from `images/` (unused since v1.013): `jawa_blueprint_shop-128.png`, `jawa_blueprint_shop-original.png`, `sandcrawler_blueprint-128.png`, `sandcrawler_blueprint-original.png`.
 
-## Set 13 · Dec 22, 2026
+## v1.013 · Dec 22, 2026
+**Fusion Plan**
 **New page: Fusion Plan** (a new tab in the hub)
 - One **card per Fusion Recipe droid your path needs**, the closest to complete first. Each card shows the recipe's rebirths and cost, the ingredients with what you hold (variant, location pin that opens the Base Map), what is **missing**, and the **Upgrade Path for Fusion Recipe** ladder. Missing droids show the **Jawa blueprint icon** (always on the left of the ingredient). Tap it when you have acquired the blueprint: the same *Acquired X; select variant* pop-up as the Sandcrawler.
 - **Best Route** tells you the cheapest way to get the recipe (which ingredients to raise first, then fuse, then upgrade the fused droid) and what it saves. It works from what you hold and, for droids you still have to get, **"once you have them"**. A red **See Notes** pill shows up when upgrading first pays: on the green button when the recipe is ready, and in the same spot **before** the button appears. Hover it for every way to get the droid, the cost of each (the ★ is the cheapest) and why. A green box and amber glow on the upgrade pills point at the droids to raise.
@@ -185,8 +214,9 @@ Every set of updates, newest first. A "set" is one batch of files uploaded to Gi
 - Fix: the Droid Data workflow now watches `droid_data-*.csv` (the name the build script reads).
 - New files: `pages/fusion_plan.html`, `scripts/build_perks.py`, `.github/workflows/build-perks.yml`, `data/perks_data.js`.
 
-## Set 12 · Dec 21, 2026
-**Map pop-up window (opens when you tap a location icon like AS9 or CS1)**
+## v1.012 · Dec 21, 2026
+**Map pop-up window**
+- It opens when you tap a location icon, like AS9 or CS1.
 - Every location icon in the **Path Guide** (Next card, future rebirth rows, My Droids) and the **Sandcrawler** now opens the Base Map for that area, right where you tapped. It shows the droid's station with a glow in your pop-up color and dims the other droids. Empty stations stay bright so you can move the droid there.
 - **Move or swap** a droid by tapping another station. **Tap the droid's own station** to change its variant: a bar of variant buttons (it only goes up, lower ones are grayed out, Kyber has its color row). The bar closes when you pick.
 - **🗑️ Remove** (by the ✕ at the top right): asks first, then offers **↩ Undo**. This is separate from *Safe to Sell*.
@@ -216,7 +246,8 @@ Every set of updates, newest first. A "set" is one batch of files uploaded to Gi
 - Droid data and the Kyber colors were refreshed (`paths_data.js`, `droids.js`), and the build scripts were updated.
 - New files: `images/rebirth.svg`, `images/rebirth-128.png`, `images/jawa_blueprint_offer-128.png`.
 
-## Set 11 · Dec 21, 2026
+## v1.011 · Dec 21, 2026
+**Kyber colors and flasks**
 - **Kyber activation colors.** The droid data now has Kyber (Green, Blue, Purple, Yellow). A Kyber droid is inactive until activated, a higher color covers a lower one, and re-rolls are shown with their crystal cost. Path Guide, Base Map and Sandcrawler all follow it. A new color column (Kyber Red) is picked up automatically.
 - **Flasks.** A **red flask** marks any droid made by a Fusion Recipe (Default or Kyber), a **green flask** marks an ingredient. Hover or tap for the recipe. The tip is drawn in the hub so a small tab can't clip it.
 - **Droidex:** Show All / By Rarity / By Class / Fusion Recipe, plus Columns, Rows, Per column and Fit.
@@ -225,65 +256,76 @@ Every set of updates, newest first. A "set" is one batch of files uploaded to Gi
 - **Mission Alert:** the buttons work again (they weren't connected to the script), the logo and subtitle are gone, it matches the other pages and is tighter. *Now + Xm* follows the cycle. How it works is unchanged.
 - **Data:** the droid CSV is now `droid_data-YYYYMMDD.csv`. Scripts and workflow updated. New `js/ty_shared.js` holds the code shared by the pages.
 
-## Set 10 · Dec 19, 2026
+## v1.010 · Dec 19, 2026
+**Path Guide window and docs**
 - **Path Guide:** the long list of later rebirths is replaced by a **window that fits your screen**, like the Sandcrawler. Move it with − / +, **Prev** and **Next**, or the **0 to 50 ruler**. **Follow my rebirth** keeps it at your next rebirth. Phones keep the single scrolling list.
 - Added `README.md`, `HOW-TO-USE.md`, `TECHNICAL-NOTES.md` and this file.
 
-## Set 9 · Dec 19, 2026
+## v1.009 · Dec 19, 2026
+**Path Guide Fit, Base Map spacing**
 - **Path Guide:** a **Rebirths per column** slider and a **Fit** button. Columns now hold exact blocks of rebirths instead of the browser's uneven balancing.
 - **Base Map:** an area dropped onto another one moves to the nearest free spot, and areas can sit right next to each other. This fixed Lounge 2 feeling stuck.
 
-## Set 8 · Dec 18, 2026
+## v1.008 · Dec 18, 2026
+**Base Map free layout**
 - **Base Map Free layout:** drag each area by its ⠿ grip anywhere on the screen. Positions are saved per device, and there is a Reset layout button.
 - **Path Guide:** Columns (Auto, 1, 2, 3) and Rows (Comfortable, Compact).
 - **Sandcrawler:** the **All** rarity button now clears everything when everything is selected.
 - **Nova Shop Iconic strip** added to the bottom of the Path Guide and the Base Map.
 - **Focus on every tab.** The focus bar holds Exit focus, all the tabs in the middle, and Path, Rebirth and Awake on the right.
 
-## Set 7 · Dec 16, 2026
+## v1.007 · Dec 16, 2026
+**Reset game and fusion counts**
 - **Reset game** (after the confirmation) clears every tab and starts the next Path.
 - **Fusion-aware counts at the Sandcrawler:** a droid you bought that a later fusion recipe needs counts toward it, so a "1/2" only shows when two copies are truly needed. Hovering the flask icon shows the droid it will make, its rebirth and its variant.
 - **Path Guide crafting icon** for droids bought at the Sandcrawler but not yet crafted or placed, with a hover that shows the rebirths, variants and costs.
 - **Waiting to place notice** in the hub: tap a bought droid, pick its variant, area and station.
 - **Focus button** on the Sandcrawler (extended to every tab in set 8).
 
-## Set 6 · Dec 15, 2026
+## v1.006 · Dec 15, 2026
+**Sandcrawler icons**
 - **Sandcrawler icons:** 🛒 cart (hover "Acquired"), 🚨 siren (hover "Missing Droid"), 🔁 loop when a bought blueprint is below the variant a coming rebirth needs. Only needs that are already covered go gray.
 - **Multi-select rarity** buttons.
 - **Iconic strip** at the bottom with the text "Iconic droids can be purchased at Nova Shop for 1M Credits."
 - **Fusion recipe rows** with ingredient chips, grayed when acquired, and a count when several recipes need the same droid.
 - **Fit-to-screen window:** a start stepper, Prev and Next, Follow my rebirth, a 0 to 50 ruler, Columns 1 / 2 / 3 and row density.
 
-## Set 5 · Dec 15, 2026
+## v1.005 · Dec 15, 2026
+**Sandcrawler tab**
 - **New Sandcrawler tab:** dense one-line rows, This Path / Next Path, rarity buttons, a rebirth range, Hide bought and a variant picker.
 - Hub notices combined: **Fusion, Chips and Kyber** in one box, with Safe to Sell on its own.
 - Bought droids count as held in the chip and Kyber totals.
 - Reset game keeps droids pre-bought for the new Path.
 - The "Path" label in front of the Path drop-down was removed.
 
-## Set 4 · Dec 14, 2026
+## v1.004 · Dec 14, 2026
+**Icons, logo, update stamps**
 - **Chip and Kyber crystal icons** (`chips-128.png`, `kyber_crystal-128.png`) replace the emoji.
 - The Star Wars Droid Tycoon **logo** in the top left.
 - **Per-page update stamps** from each page's last change (new `build_versions` script and workflow).
 
-## Set 3 · Dec 14, 2026
+## v1.003 · Dec 14, 2026
+**Chip and Kyber costs**
 - **Chip and Kyber costs:** shown in the Base Map hover steps, the Path Guide upgrade lines and two new hub notices (Chips Upgrade and Kyber Activation). New `build_chips` script and workflow.
 - **Tap-a-variant buttons** in the Path Guide for droids already on the Base Map.
 - Path, Rebirth and Reset game **centered** in the hub header.
 
-## Set 2 · Dec 13, 2026
+## v1.002 · Dec 13, 2026
+**Iconic badge and notices**
 - The **Iconic badge** ("Iconic" in a gold color) wherever variant badges appear.
 - **Always-on hub notices** (Safe to Sell, Fusion Recipe, Find a Droid results), each with a collapse tick.
 - A **mic button** on Find a Droid.
 - Base Map tiles show the rebirth number and the up-arrow for droids that need a higher variant.
 
-## Set 1 · Dec 13, 2026
+## v1.001 · Dec 13, 2026
+**Sticky header, Base Map tiles**
 - A **sticky hub header** with a global **Find a Droid** search.
 - **Base Map tiles** show the droid name and variant, with hover cards (location, droid, variant, and corner icons for upgrade, sell and fusion). Holder tiles show the rebirth number, and a spare blueprint shows a ↔ icon.
 - Path Guide **"Where is your droid?"** now uses area buttons that show the Base Map area as an overlay.
 - The Base Map's own search box was removed (the hub handles it), and Enter jumps to the Variant box.
 
-## Before set 1 · Dec 10 to 12, 2026
+## Before v1.001 · Dec 10 to 12, 2026
+**Fresh start**
 - Fresh start with Claude after the earlier version broke.
 - The hub, **Path Guide**, **Droidex**, **Cantina Traders**, **Mission Alert**, and the first **Base Map** with its areas and stations.
 - The data pipeline: droid and Path data, credits and fusion recipes, built from CSVs by GitHub workflows.

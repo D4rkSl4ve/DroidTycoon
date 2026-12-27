@@ -28,15 +28,19 @@ button:hover{border-color:var(--accent)}button.on{background:#12324a;border-colo
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px}.legend .lg{display:inline-flex;align-items:center;gap:4px;font-size:.8rem}.tr.ic{border-color:#7a5a1c}.tr b .sl{font-weight:600;font-size:.66rem;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px}.tr .lv{display:flex;flex-wrap:nowrap;gap:2px 8px;margin-top:3px}.tr .q{display:inline-flex;align-items:center;font-size:.74rem;font-weight:700}.tr .mu{color:var(--mute)}.tr b.dn{display:inline;color:#ffd84a}.tr .todo{color:var(--mute);font-style:italic}
 .yr{display:inline-block;font-family:'Orbitron','Inter',sans-serif;font-style:italic;font-weight:800;font-size:1rem;background:#8fd3d8;color:#0c2a33;border-radius:8px;padding:2px 14px;margin:0 0 8px}
 .pn{border:1px solid var(--pop,#2c5560);border-radius:8px;background:#22434b;margin:0 0 6px;box-shadow:0 0 7px var(--popg,transparent)}.pn .ph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;width:100%;text-align:left;background:none;border:0;padding:6px 10px;min-height:34px;font-size:.82rem;cursor:pointer}
-.pn .ph b{font-weight:700}.pn .ph .dt{color:#c9d6dc}.pn .ph .sh{margin-left:auto;color:#d6f21b;font-size:.78rem}.pn .ph .sh:before{content:"["}.pn .ph .sh:after{content:"]"}
+.pn .ph b{font-weight:700}.pn .ph .dt{color:#c9d6dc}.pl{display:grid;width:max-content;max-width:100%}.pl .pn .pb{width:0;min-width:100%}.pn .ph{flex-wrap:nowrap}.pn .ph .sh{margin-left:auto;padding-left:48px;color:#d6f21b;font-size:.9rem;line-height:1}
 .pn .pb{padding:2px 14px 10px 10px;border-top:1px solid var(--pop,#2c5560);font-size:.8rem;line-height:1.35}.pn .pb ul{margin:6px 0 4px;padding-left:22px}.pn .pb li{margin:3px 0}.pn .pb ul ul{margin:2px 0}.pn .pb h4{margin:10px 0 2px;font-size:.82rem}
-.pn li.nw{color:#8cff3a}.pn li.im{color:#ff8a3d}.pn li.fx{color:#fff}.pn .pb h4.hn{color:#8cff3a}.pn .pb h4.hi{color:#ff8a3d}.pn .pdr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.pn .pdr img{height:34px;width:auto;max-width:46px;object-fit:contain;cursor:default}.pk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-size:.76rem}.pk span{display:inline-flex;align-items:center;gap:5px;font-weight:700;cursor:default}.pk i{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block}.pnote{font-size:.72rem;color:var(--mute);margin:0 0 8px}
+.pn li.nw{color:#8cff3a}.pn li.im{color:#ff8a3d}.pn li.fx{color:#fff}.pn .pb h4.hn{color:#8cff3a}.pn .pb h4.hi{color:#ff8a3d}.pn .pdr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.pn .pdr img{height:34px;width:auto;max-width:46px;object-fit:contain;cursor:default}.pk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-size:.76rem}.pk span{display:inline-flex;align-items:center;gap:5px;font-weight:700;cursor:default}.pk i{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block}.pn .pb code{background:#10303a;border-radius:4px;padding:0 4px;font-size:.92em}
+.gq{flex:1 1 220px;max-width:26rem;min-height:26px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font:inherit;font-size:.8rem}#gall.on{background:#12324a;border-color:var(--accent);font-weight:700}
+.rs{display:block;width:100%;text-align:left;margin:0 0 5px;padding:5px 9px;min-height:0;background:#0b1220}.rs b{display:block;font-size:.8rem}.rs span{display:block;font-size:.72rem;color:#cfd7e6;margin-top:2px}.rs em{font-style:normal;color:var(--mute);font-size:.7rem}.rsg{margin:8px 0 4px;font-size:.78rem;color:var(--mute);font-weight:700}
+.pnote{font-size:.72rem;color:var(--mute);margin:0 0 8px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Guides</h1>
 <div class="crumb" id="crumb"></div>
+<div class="row" id="srch"><input type="search" id="gq" class="gq" placeholder="Search the guides..." aria-label="Search the guides" autocomplete="off"><button type="button" id="gall" title="Show every guide and its pages, then pick one">☰ All</button></div>
 <div class="row" id="sec"></div>
 <div class="row" id="sub"></div>
 <div id="main"></div>
@@ -45,17 +49,18 @@ button:hover{border-color:var(--accent)}button.on{background:#12324a;border-colo
 <script src="../js/ty_shared.js"></script>
 <script src="../data/traits_data.js"></script>
 <script src="../data/patch_notes.js"></script>
+<script src="../data/site_updates.js"></script>
 <script>
 (function(){
   if (window.parent !== window) document.body.classList.add("emb");
-  var K = "tycoon.guides.v1", S = {sec: "droids", sub: "traits", cs: false, cb: false};   /* cs: the top button was pressed again (everything below folds); cb: the second-level button was pressed again (its content folds) */
+  var K = "tycoon.guides.v1", S = {sec: "droids", sub: "traits", cs: false, cb: false}, Q = "", ALL = false;   /* cs: the top button was pressed again (everything below folds); cb: the second-level button was pressed again (its content folds) */
   try { var o = JSON.parse(localStorage.getItem(K)); if (o && o.sec && o.sub) S = o; } catch (e) {}
   function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   function save(){ try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} }
-  var SEC = [["droids", "Droids", [["traits", "Droid Traits"]]], ["patch", "Patch Notes", [["notes", "Game updates"]]]];
+  var SEC = [["droids", "Droids", [["traits", "Droid Traits"]]], ["patch", "Patch Notes", [["notes", "Game Updates"], ["site", "Site Updates"]]]];
   var LV = ["Default", "Gold", "Diamond", "Rainbow"];
   function traitCard(t){
-    var c = mk("div", "tr" + (t.iconic ? " ic" : "")), top = t.iconic ? "iconic" : 3;
+    var c = mk("div", "tr" + (t.iconic ? " ic" : "")), top = t.iconic ? "iconic" : 3; c.setAttribute("data-k", "t" + t.n);
     c.appendChild(TY.traitBadge(t.f, top, t.n + (t.iconic ? " (Iconic trait)" : " trait"), 36));
     var x = mk("div", "t"), h = mk("b", "", t.n); if (t.slot) { var sp = mk("span", "sl", t.slot); h.appendChild(sp); } x.appendChild(h);
     if (t.droid) { var dl = mk("div", "d"); dl.appendChild(mk("span", "mu", "Iconic droid ")); dl.appendChild(mk("b", "dn", t.droid)); x.appendChild(dl); }
@@ -77,31 +82,94 @@ button:hover{border-color:var(--accent)}button.on{background:#12324a;border-colo
   function dImg(n){ return window.DROID_IMG ? (window.DROID_IMG[n] || "") : "../images/" + encodeURIComponent(n) + ".png"; }
   function droidRow(v){ var L = (window.PATCH_DROIDS || {})[v]; if (!L || !L.length) return null; var r = mk("div", "pdr"); L.forEach(function(n){ var im = mk("img"); im.src = dImg(n); im.alt = n; im.loading = "lazy"; if (window.TY && TY.attachTip) TY.attachTip(im, function(){ return mk("b", "", n); }, "#1f7a63", true); r.appendChild(im); }); return r; }
   function patchNote(p){
-    var c = mk("div", "pn"), h = mk("button", "ph"), o = !!OPEN[p.v], nm = mk("b", "", p.n); if (p.c) nm.style.color = p.c;
-    h.type = "button"; h.appendChild(mk("b", "", p.v)); h.appendChild(nm); h.appendChild(mk("span", "dt", p.d)); var sh = mk("span", "sh", o ? "Hide details" : "Show details"); h.appendChild(sh);
-    h.setAttribute("aria-expanded", o ? "true" : "false"); h.title = "From the game's update log";
+    var c = mk("div", "pn"), h = mk("button", "ph"), o = !!OPEN[p.v], nm = mk("b", "", p.n); c.setAttribute("data-k", p.v); if (p.c) nm.style.color = p.c;
+    h.type = "button"; h.appendChild(mk("b", "", p.v)); h.appendChild(nm); h.appendChild(mk("span", "dt", p.d)); var sh = mk("span", "sh", o ? "\u25BE" : "\u25B8"); h.appendChild(sh); if (window.TY && TY.attachTip) TY.attachTip(sh, function(){ return mk("div", "", "Tap the line to open or close it."); }, "#1f7a63", true);
+    h.setAttribute("aria-expanded", o ? "true" : "false"); 
     var b = mk("div", "pb"); b.hidden = !o;
     var dr = droidRow(p.v); if (dr) b.appendChild(dr); (p.h || []).forEach(function(x){ b.appendChild(mk("h4", "", x)); }); (p.secs || []).forEach(function(x){ b.appendChild(mk("h4", "", x.h)); if (x.l) b.appendChild(ul(x.l)); }); if (p.i) b.appendChild(ul(p.i)); if (p.f) { b.appendChild(mk("h4", "", p.fh || "Bug Fixes")); b.appendChild(ul(p.f, "fx")); }
-    h.onclick = function(){ o = !o; OPEN[p.v] = o; b.hidden = !o; sh.textContent = o ? "Hide details" : "Show details"; h.setAttribute("aria-expanded", o ? "true" : "false"); fit(); };
+    h.onclick = function(){ o = !o; OPEN[p.v] = o; b.hidden = !o; sh.textContent = o ? "\u25BE" : "\u25B8"; h.setAttribute("aria-expanded", o ? "true" : "false"); fit(); };
     c.appendChild(h); c.appendChild(b); return c;
   }
   function fit(){ if (window.parent !== window) try { window.parent.postMessage({type: "guides-h"}, "*"); } catch (e) {} }
   function drawPatch(m){
-    var P = window.PATCH_NOTES || [];
-    m.appendChild(mk("p", "pnote", "Copied as written in the game's update log, newest first. So far: v1.03 to v1.43.3 (May to Dec 2026). Only v1.00 to v1.02 are not copied yet. Tap an update to open it."));
-    var pk = mk("div", "pk"); [["nw", "#8cff3a", "New", "A new feature, droid or shop item (lines that start with Added, New or Start of)."], ["im", "#ff8a3d", "Improved", "A change to something that was already there: changed, increased, reduced, moved, removed."], ["fx", "#fff", "Fixed", "A bug fix."]].forEach(function(k){ var sp = mk("span", "", ""); sp.style.color = k[1]; sp.appendChild(mk("i")); sp.appendChild(document.createTextNode(k[2])); if (window.TY && TY.attachTip) TY.attachTip(sp, function(){ return mk("div", "", k[3]); }, k[1], true); pk.appendChild(sp); }); m.appendChild(pk);
+    if (S.sub === "site") { drawSite(m); return; }
+    var P = window.PATCH_NOTES || [], body = mk("div", "fbody");
+    body.appendChild(mk("p", "pnote", "Copied as written in the game's update log, newest first. So far: v1.03 to v1.43.3 (May to Dec 2026). Only v1.00 to v1.02 are not copied yet. Tap an update to open it."));
+    var pk = mk("div", "pk"); [["nw", "#8cff3a", "New", "A new feature, droid or shop item (lines that start with Added, New or Start of)."], ["im", "#ff8a3d", "Improved", "A change to something that was already there: changed, increased, reduced, moved, removed."], ["fx", "#fff", "Fixed", "A bug fix."]].forEach(function(k){ var sp = mk("span", "", ""); sp.style.color = k[1]; sp.appendChild(mk("i")); sp.appendChild(document.createTextNode(k[2])); if (window.TY && TY.attachTip) TY.attachTip(sp, function(){ return mk("div", "", k[3]); }, k[1], true); pk.appendChild(sp); }); body.appendChild(pk);
     var tb = mk("div", "row"), all = mk("button", "", "Show all details"), non = mk("button", "", "Hide all details"); all.type = non.type = "button";
-    all.onclick = function(){ P.forEach(function(p){ OPEN[p.v] = true; }); draw(); }; non.onclick = function(){ OPEN = {}; draw(); }; tb.appendChild(all); tb.appendChild(non); m.appendChild(tb);
-    m.appendChild(mk("div", "yr", "2026")); P.forEach(function(p){ m.appendChild(patchNote(p)); });
+    all.onclick = function(){ P.forEach(function(p){ OPEN[p.v] = true; }); draw(); }; non.onclick = function(){ OPEN = {}; draw(); }; tb.appendChild(all); tb.appendChild(non); body.appendChild(tb);
+    body.appendChild(mk("div", "yr", "2026")); var pl = mk("div", "pl"); P.forEach(function(p){ pl.appendChild(patchNote(p)); }); body.appendChild(pl);
+      m.appendChild(body);
+  }
+  /* Site Updates: this helper's own history (data/site_updates.js), v1.0NN */
+  function md(t){ var f = document.createDocumentFragment(); String(t).split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/).forEach(function(x){ if (!x) return; var m;
+    if ((m = x.match(/^\*\*([^*]+)\*\*$/))) f.appendChild(mk("b", "", m[1])); else if ((m = x.match(/^`([^`]+)`$/))) f.appendChild(mk("code", "", m[1])); else if ((m = x.match(/^\*([^*]+)\*$/))) f.appendChild(mk("i", "", m[1])); else f.appendChild(document.createTextNode(x)); }); return f; }
+  function ulm(a){ var u = mk("ul"); a.forEach(function(x){ var li = mk("li"); li.appendChild(md(typeof x === "string" ? x : x.t)); if (typeof x !== "string" && x.s) li.appendChild(ulm(x.s)); u.appendChild(li); }); return u; }
+  function siteNote(e){
+    var k = "s" + e.v, c = mk("div", "pn"), h = mk("button", "ph"), o = !!OPEN[k], nm = mk("b", "", e.n);
+    h.type = "button"; h.appendChild(mk("b", "", e.v)); h.appendChild(nm); h.appendChild(mk("span", "dt", e.d + (e.t ? ", " + e.t : ""))); var sh = mk("span", "sh", o ? "\u25BE" : "\u25B8"); h.appendChild(sh);
+    if (window.TY && TY.attachTip) TY.attachTip(sh, function(){ return mk("div", "", "Tap the line to open or close it."); }, "#1f7a63", true);
+    h.setAttribute("aria-expanded", o ? "true" : "false"); c.setAttribute("data-k", k);
+    var b = mk("div", "pb"); b.hidden = !o;
+    e.secs.forEach(function(x){ if (x.h) b.appendChild(mk("h4", "", x.h)); b.appendChild(ulm(x.l)); });
+    h.onclick = function(){ o = !o; OPEN[k] = o; b.hidden = !o; sh.textContent = o ? "\u25BE" : "\u25B8"; h.setAttribute("aria-expanded", o ? "true" : "false"); fit(); };
+    c.appendChild(h); c.appendChild(b); return c;
+  }
+  function drawSite(m){
+    var P = window.SITE_UPDATES || [], body = mk("div", "fbody");
+    body.appendChild(mk("p", "pnote", "The updates of this helper site itself, newest first. Their numbers look like v1.019 (the game's own versions are v1.19, so the extra 0 tells them apart). Tap an update to open it."));
+    var tb = mk("div", "row"), all = mk("button", "", "Show all details"), non = mk("button", "", "Hide all details"); all.type = non.type = "button";
+    all.onclick = function(){ P.forEach(function(p){ OPEN["s" + p.v] = true; }); draw(); }; non.onclick = function(){ OPEN = {}; draw(); }; tb.appendChild(all); tb.appendChild(non); body.appendChild(tb);
+    body.appendChild(mk("div", "yr", "2026")); var pl = mk("div", "pl"); P.forEach(function(p){ pl.appendChild(siteNote(p)); }); body.appendChild(pl);
+    m.appendChild(body);
+  }
+  /* search the guides, and the "All" list of every guide and its pages */
+  var PAGES = {traits: "Every trait you can roll at the Trait Scanner", notes: "The game's own update log", site: "The updates of this helper site"};
+  function pageCount(id){ var T = window.TRAITS || {}; return id === "traits" ? ((T.reg || []).length + (T.rb || []).length + (T.ic || []).length) : id === "notes" ? (window.PATCH_NOTES || []).length : (window.SITE_UPDATES || []).length; }
+  function flatT(a, o){ (a || []).forEach(function(x){ if (typeof x === "string") o.push(x); else { o.push(x.t); flatT(x.s, o); } }); return o; }
+  function plain(t){ return String(t || "").replace(/\*\*|`|\*/g, ""); }
+  function goTo(sec, sub, key){
+    S.sec = sec; S.sub = sub; S.cs = false; S.cb = false; Q = ""; ALL = false; document.getElementById("gq").value = ""; if (key && key.charAt(0) !== "t") OPEN[key] = true; save(); draw();
+    if (key) { var el = document.querySelector('[data-k="' + key.replace(/"/g, "") + '"]'); if (el) try { el.scrollIntoView({block: "start"}); } catch (e) {} } }
+  function drawAll(m){
+    SEC.forEach(function(s){ var g = mk("div", "grp"); g.appendChild(mk("h2", "", s[1])); s[2].forEach(function(x){
+      var r = mk("div", "row"), b = mk("button", "", x[1] + " (" + pageCount(x[0]) + ")"); b.type = "button"; b.onclick = function(){ goTo(s[0], x[0], ""); }; r.appendChild(b); r.appendChild(mk("span", "pnote", PAGES[x[0]] || "")); g.appendChild(r); }); m.appendChild(g); });
+  }
+  function drawSearch(m){
+    var terms = Q.toLowerCase().split(/\s+/).filter(Boolean), hit = function(t){ t = t.toLowerCase(); return terms.every(function(w){ return t.indexOf(w) > -1; }); }, any = function(t){ t = t.toLowerCase(); return terms.some(function(w){ return t.indexOf(w) > -1; }); }, total = 0;
+    function group(title, rows){ if (!rows.length) return; total += rows.length; m.appendChild(mk("div", "rsg", title + " (" + rows.length + ")"));
+      rows.slice(0, 40).forEach(function(r){ var b = mk("button", "rs"); b.type = "button"; b.appendChild(mk("b", "", r.t)); if (r.d) b.appendChild(mk("em", "", r.d)); (r.l || []).forEach(function(x){ b.appendChild(mk("span", "", x.length > 200 ? x.slice(0, 197) + "\u2026" : x)); }); b.onclick = r.go; m.appendChild(b); });
+      if (rows.length > 40) m.appendChild(mk("div", "pnote", "and " + (rows.length - 40) + " more: type a little more to narrow it down.")); }
+    var T = window.TRAITS || {reg: [], rb: [], ic: []}, tr = [];
+    T.reg.concat(T.rb, T.ic).forEach(function(t){ var txt = [t.n, t.d, t.slot, t.droid, t.best, t.note].concat(t.lv || []).join(" "); if (hit(txt)) tr.push({t: t.n, d: (t.droid ? "Iconic trait, " + t.droid : "Trait") + (t.slot ? ", " + t.slot : ""), l: [t.d || ""], go: function(){ goTo("droids", "traits", "t" + t.n); }}); });
+    group("Droid Traits", tr);
+    function upd(list, sub, pre, strip){ var rows = []; list.forEach(function(p){
+      var lines = []; flatT(p.h, lines); flatT(p.i, lines); flatT(p.f, lines); (p.secs || []).forEach(function(x){ lines.push(x.h); flatT(x.l, lines); }); lines = lines.filter(Boolean).map(strip);
+      if (!hit([p.v, p.n, p.d].concat(lines).join(" "))) return;
+      var show = lines.filter(hit).slice(0, 3); if (!show.length) show = lines.filter(any).slice(0, 3);
+      rows.push({t: p.v + (p.n ? "  " + p.n : ""), d: p.d, l: show, go: function(){ goTo("patch", sub, pre + p.v); }}); }); return rows; }
+    group("Game Updates", upd(window.PATCH_NOTES || [], "notes", "", function(x){ return x; }));
+    group("Site Updates", upd(window.SITE_UPDATES || [], "site", "s", plain));
+    if (!total) m.appendChild(mk("p", "pnote", "Nothing found for \u201C" + Q + "\u201D."));
   }
   function draw(){
     var cr = document.getElementById("crumb"); cr.innerHTML = "";
-    var sec = SEC.filter(function(s){ return s[0] === S.sec; })[0] || SEC[0], sub = sec[2].filter(function(s){ return s[0] === S.sub; })[0] || sec[2][0];
-    cr.appendChild(mk("span", "", "Guides")); cr.appendChild(mk("span", "", "\u203A")); cr.appendChild(mk("span", "", sec[1])); cr.appendChild(mk("span", "", "\u203A")); cr.appendChild(mk("b", "", sub[1]));
-    var r = document.getElementById("sec"); r.innerHTML = ""; SEC.forEach(function(s){ var b = mk("button", s[0] === sec[0] ? "on" : "", s[1]); b.type = "button"; b.onclick = function(){ if (s[0] === sec[0]) S.cs = !S.cs; else { S.sec = s[0]; S.sub = s[2][0][0]; S.cs = false; S.cb = false; } save(); draw(); }; b.title = s[0] === sec[0] ? (S.cs ? "Show what is below" : "Hide everything below") : ""; r.appendChild(b); });
-    var u = document.getElementById("sub"); u.innerHTML = ""; u.hidden = !!S.cs; sec[2].forEach(function(s){ var b = mk("button", s[0] === sub[0] ? "on" : "", s[1]); b.type = "button"; b.onclick = function(){ if (s[0] === sub[0]) S.cb = !S.cb; else { S.sub = s[0]; S.cb = false; } save(); draw(); }; b.title = s[0] === sub[0] ? (S.cb ? "Show it" : "Hide it") : ""; u.appendChild(b); });
-    var ar = S.cs ? " \u25B8" : " \u25BE"; r.querySelector("button.on").textContent += ar; if (!S.cs) u.querySelector("button.on").textContent += S.cb ? " \u25B8" : " \u25BE";
-    var m = document.getElementById("main"); m.innerHTML = ""; m.hidden = !!(S.cs || S.cb);
+    var sec = SEC.filter(function(s){ return s[0] === S.sec; })[0] || SEC[0], sub = sec[2].filter(function(s){ return s[0] === S.sub; })[0] || null, mode = Q.length >= 2 ? "q" : (ALL ? "all" : "");
+    document.getElementById("gall").className = ALL ? "on" : "";
+    cr.appendChild(mk("span", "", "Guides"));
+    if (mode) { cr.appendChild(mk("span", "", "\u203A")); cr.appendChild(mk("b", "", mode === "q" ? "Search results" : "All guides")); }
+    else { cr.appendChild(mk("span", "", "\u203A")); if (sub) cr.appendChild(mk("span", "", sec[1])); else cr.appendChild(mk("b", "", sec[1])); if (sub) { cr.appendChild(mk("span", "", "\u203A")); cr.appendChild(mk("b", "", sub[1])); } }
+    var r = document.getElementById("sec"); r.innerHTML = ""; SEC.forEach(function(s){ var b = mk("button", !mode && s[0] === sec[0] ? "on" : "", s[1]); b.type = "button";
+      b.onclick = function(){ if (mode) { Q = ""; ALL = false; document.getElementById("gq").value = ""; S.sec = s[0]; S.cs = false; } else if (s[0] === sec[0]) S.cs = !S.cs; else { S.sec = s[0]; S.sub = ""; S.cs = false; S.cb = false; } save(); draw(); };
+      b.title = mode ? "Open " + s[1] : (s[0] === sec[0] ? (S.cs ? "Show what is below" : "Hide everything below") : "Show the pages of " + s[1]); r.appendChild(b); });
+    var u = document.getElementById("sub"); u.innerHTML = ""; u.hidden = !!(S.cs || mode); sec[2].forEach(function(s){ var b = mk("button", sub && s[0] === sub[0] ? "on" : "", s[1]); b.type = "button";
+      b.onclick = function(){ if (sub && s[0] === sub[0]) S.cb = !S.cb; else { S.sub = s[0]; S.cb = false; } save(); draw(); };
+      b.title = sub && s[0] === sub[0] ? (S.cb ? "Show it" : "Hide it") : "Open " + s[1]; u.appendChild(b); });
+    var rb = r.querySelector("button.on"); if (rb) rb.textContent += S.cs ? " \u25B8" : " \u25BE"; var ub = u.querySelector("button.on"); if (ub && !S.cs) ub.textContent += S.cb ? " \u25B8" : " \u25BE";
+    var m = document.getElementById("main"); m.innerHTML = ""; m.hidden = !mode && !!(S.cs || (sub && S.cb));
+    if (mode === "q") { drawSearch(m); fit(); return; }
+    if (mode === "all") { drawAll(m); fit(); return; }
+    if (!sub) { m.appendChild(mk("p", "pnote", "Pick one of the pages above.")); fit(); return; }
     if (sec[0] === "patch") { drawPatch(m); fit(); return; }
     var T = window.TRAITS || {reg: [], rb: [], ic: []};
     var lg = mk("div", "grp"); lg.appendChild(mk("h2", "", "Trait levels")); lg.appendChild(mk("p", "n", "The badge color tells you the level of a trait. Iconic droids have their own orange badge."));
@@ -112,6 +180,10 @@ button:hover{border-color:var(--accent)}button.on{background:#12324a;border-colo
     m.appendChild(grp("Iconic traits", "One per Iconic droid, in orange. Iconic droids can't roll six of the regular traits (Credit Per Second Multiplier, Upgrade Chip Bonus, Mission Efficiency, Passive Credits, Overclocked, Fusion Preservation), and their traits stay through a Super Rebirth.", T.ic.map(function(t){ t.iconic = 1; return t; })));
     if (window.parent !== window) try { window.parent.postMessage({type: "guides-h"}, "*"); } catch (e) {}
   }
+  var gq = document.getElementById("gq");
+  gq.addEventListener("input", function(){ Q = gq.value.trim(); if (Q.length >= 2) ALL = false; draw(); });
+  gq.addEventListener("keydown", function(e){ if (e.key === "Escape" && gq.value) { gq.value = ""; Q = ""; draw(); e.stopPropagation(); } });
+  document.getElementById("gall").onclick = function(){ ALL = !ALL; if (ALL) { Q = ""; gq.value = ""; } draw(); };
   draw();
 })();
 </script>

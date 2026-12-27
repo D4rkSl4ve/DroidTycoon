@@ -462,6 +462,7 @@ function openFuse(p, path){
     document.addEventListener("keydown", escKey);
     no.onclick = function(){ document.removeEventListener("keydown", escKey); ov.remove(); FUSEOPEN = null; };
     go.onclick = function(){ document.removeEventListener("keydown", escKey); ov.remove(); FUSEOPEN = null; doFuse(p, sel, vOut, path); };
+    ov.addEventListener("click", function(e){ if (e.target === ov) no.onclick(); });   /* a tap on blank space = Cancel (nothing was changed yet) */
     bt.appendChild(go); bt.appendChild(no); dl.appendChild(bt);
   }
   draw(); document.body.appendChild(ov); ov.tabIndex = -1; try { ov.focus({preventScroll: true}); } catch (e) {}   /* so Esc works at once */

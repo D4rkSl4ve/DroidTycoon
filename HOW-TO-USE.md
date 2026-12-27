@@ -139,10 +139,10 @@ Each droid tile shows small icons for where that droid is in your base: a **stat
 Tap the **🔓** next to a placed droid (Droidex card, Path Guide > My Droids, or the Base Map editor) to lock it: **you keep this droid**. A locked droid is never shown as Safe to Sell and is never used as a Fusion ingredient. The lock stays with the droid when you move it and goes if you sell it. It does not change Ready for Rebirth. Tap **🔒** to unlock. **Iconic droids are always locked**: they show a 🔒 that can't be turned off. Unassigned droids can't be locked.
 
 ### Tools
-Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, or collapse it. Your numbers are saved on this device.
+Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, or collapse it. Your numbers are saved on this device. Tap anywhere on a collapsed calculator to open it; tap the title line of an open one to collapse it.
 
 - **Upgrade Variant Calculator:** pick a rarity and the variant a droid is at. It shows the chips needed to reach each variant above it, added up. Add up to 8 droids for a total.
-- **Rebirth Credit Timer:** type the credits you have now, then again a little later (the time between tells how fast you earn). It shows when you will have enough for the next rebirth. Before any reading it uses your account numbers for a first estimate. Tap **Rebirth** to set the goal to the next rebirth's credits. When the estimate says the time has passed, or you reach the goal, a green **I have the credits: check them in the Path Guide** button appears. Tap it and the credits are ticked in the Path Guide (tap again to undo). You can also get here from the Path Guide: hover **Missing Requirements** and tap the **credits pill** at the top of the card.
+- **Rebirth Credit Timer:** type the credits you have now, then again a little later (the time between tells how fast you earn). It shows when you will have enough for the next rebirth. Before any reading it uses the numbers in the **Telemetry Update** for a first estimate: **Credits Per Second** and **Scrap Value Level** (hover each for pictures of where to read it in the game: the Offline Earning station, and Nova Shop > Workshop > Scrap Value), the **Active Bonus** slider (None, 1.5x, 2x, 2.5x, 3x, for an event) and **B2EMO equipped as Companion** (2x Scrap Credits). With B2EMO equipped the check line shows the two pops the game shows, side by side (the hit, then the same amount again with the B2EMO icon). Optional boxes: **One hit pays** (what pops up on a hit; it replaces the worked-out hit) and **Hits until the scrap disappears**. Tap **Rebirth** to set the goal to the next rebirth's credits. When the estimate says the time has passed, or you reach the goal, a green **I have the credits: check them in the Path Guide** button appears. Tap it and the credits are ticked in the Path Guide (tap again to undo). You can also get here from the Path Guide: hover **Missing Requirements** and tap the **credits pill** at the top of the card.
 - **Play-Time Tracker:** tap **Start** when you begin playing and **Stop** when you quit. It adds up the hours for this loop.
 - **Chip Station Calculator:**
   - Slide **Chip Stations** to None, 1 or 2 (hover for the Nova Shop costs). With None, only a sample-droid picker and the **Ideal Setup** list show, so you can see the order of things to work on.
@@ -153,8 +153,12 @@ Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, o
   - **Collect check:** type the chips you have and what each station shows (like 29.70K) to see what you should collect and your running total, then compare with your screen.
 
 ### Guides
-Reference pages for the game.
-- **Patch Notes > Game updates:** the game's update log, copied as written, newest first. Tap an update to open it, or use Show all details. Green lines are new, orange lines are improvements, white are fixes (sorted by the wording, since the game does not mark them), and each update shows the droids it adds or mentions. The border is your lightsaber glow. It is typed in by hand (`data/patch_notes.js`), so it covers v1.03 to v1.43.3 so far; new updates are added when you send them.
+Reference pages for the game and for this helper.
+- **Buttons and pages:** the top buttons are **Droids** and **Patch Notes**. Tap one and its pages show as buttons just below (Droids: Droid Traits; Patch Notes: Game Updates and Site Updates). Tap a page to open it.
+- **☰ All:** lists every guide with its pages and how many items each has. Tap one to go there.
+- **Search:** type two or more letters. It looks through the traits, the Game Updates and the Site Updates and lists what it finds with a few matching lines. Tap a result to open it.
+- **Patch Notes > Game Updates:** the game's update log, copied as written, newest first. Tap an update line to open it (a ▸ / ▾ tick shows the state), or use Show all details. Green lines are new, orange lines are improvements, white are fixes (sorted by the wording, since the game does not mark them), and each update shows the droids it adds or mentions. The border is your lightsaber glow. It is typed in by hand (`data/patch_notes.js`).
+- **Patch Notes > Site Updates:** this helper's own history, newest first, numbered v1.0NN (the game's versions look like v1.43, so the extra 0 tells them apart), with the date and time. It is the same text as `CHANGELOG.md` and is kept in `data/site_updates.js`.
 - **Droids > Droid Traits:** every trait you can roll at the Trait Scanner. Each has its badge (the color shows the level: Default, Gold, Diamond, Rainbow), what it does, where it works, and the values at each level. Iconic traits show the Iconic droid that owns them.
 
 The layout size is the hub's **Layout** setting (see the top bar). There are no separate layout buttons on the pages.
@@ -204,6 +208,15 @@ A Kyber droid is bought **inactive** and counts only up to **Stellar**. It becom
 The name **Fusion Plan** opens the Fusion Plan tab; the count (*1 ready · 1 close*) opens the recipes, and **Fusion Recipes for Path** lists what to get. When a recipe your path needs is ready, the hub shows one line with a green **Fusion Ready** button. A recipe that is one droid away shows **One droid away**, and the ones you track show **Tracking** with what you still have to get. A separate **Upgrades** box lists droids you hold that should be raised first.
 
 ---
+
+## The notification bars (hub)
+
+The bars under the tabs (Path Guide, Unassigned Location, Sell, Waiting, Sandcrawler, Suggestions, Fusion, Upgrades, Find a Droid) can be arranged.
+- **⚙ View Options** (the small gear after the last tab): switch each bar **on or off**, drag the bars **up or down** to change their order, and drop one **beside** another to share a line (for example Unassigned Location and Upgrades on one line). While dragging, a dashed **New line here** strip appears between lines; drop on it to squeeze a bar in without moving the others. Keys: **Arrow** keys move the bar, **Shift + Up / Down** puts it on its own new line. **Find a Droid** stays last. Handy on a phone, where bars take a lot of room.
+- **Suggestions** has its own bar (it used to sit under the Sandcrawler list).
+- **Upgrades bar ⚙:** **1-Line**, **2-Lines** or **Auto**, and which parts show: droid name, location, chip and Kyber cost, upgrade arrow. Each droid sits in its own bubble. With 1 or 2 lines, what does not fit becomes a **+N more** button.
+- **Bubbles:** the same bubble look is used for the droids in Unassigned Location, the Suggestions, the two Fusion buttons and every recipe line inside them.
+- **🔒 Lock** (next to **Reset layout**, here and in the Path Guide notification options): while it is on, Reset, moving the parts and the on/off switches wait until you unlock it.
 
 ## 5. Nova Shop Iconic strip
 

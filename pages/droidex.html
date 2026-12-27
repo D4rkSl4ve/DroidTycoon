@@ -166,7 +166,7 @@ function tileIcons(name, cls, demo){
   if (icOn("sell")) SL.filter(function(x){ return x && x.d === name && (x.code ? (H.pc[name] || []).indexOf(x.code) > -1 : H.owned[name] !== undefined); }).forEach(function(x){
     var sc = mk("button", "sellic", "\u{1F4B0}"); sc.type = "button"; sc.title = (x.extra ? "Extra copy: safe to sell" : "Safe to sell: no later rebirth needs it") + "\nTap after you sell it" + (x.code ? " (" + TY.locName(x.code) + ")" : ""); sc.setAttribute("aria-label", "Sold " + name);
     sc.onclick = function(e){ e.stopPropagation(); if (demo) return; doSold(name, x.code); draw(); }; row.appendChild(sc); any = true; });
-  if (icOn("sell") && !demo) (H.placed[name] || []).forEach(function(v, i){ var c = H.pc[name][i]; if (H.lk && H.lk[c]) { row.appendChild(TY.lockBtn(true, function(){ TY.setLock(c, false); draw(); }, name)); any = true; } });   /* locked: the lock sits where the 💰 would be */
+  if (icOn("sell") && !demo) (H.placed[name] || []).forEach(function(v, i){ var c = H.pc[name][i]; if (H.lk && H.lk[c]) { row.appendChild(TY.lockBtn(true, function(){ TY.setLock(c, false); draw(); }, name, TY.isIconic(name))); any = true; } });   /* locked: the lock sits where the 💰 would be */
   if (row.children.length > 2) row.className += " tight";   /* many icons: the pins show only their code, so the tile stays on one line */
   return any ? row : null;
 }
@@ -218,7 +218,7 @@ function openCard(name, cls, rar, note){
   function again(n){ openCard(name, cls, rar, n); }
   function mv(lc, v, code){ lc.style.cursor = "pointer"; lc.setAttribute("role", "button"); lc.tabIndex = 0; lc.title += "\nTap to move this droid to another station"; lc.onclick = function(e){ e.stopPropagation(); placeFor(name, cls, v, "move", lc, code); }; lc.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lc.onclick(e); } }; return lc; }
   function vp(v){ return TY.stepPill({v: Math.max(0, v | 0)}); }
-  (H.placed[name] || []).forEach(function(v, i){ any = true; var c = H.pc[name][i]; ln(sb, mv(TY.loc(c), v, c), vp(v), TY.lockBtn(!!(H.lk && H.lk[c]), function(on){ TY.setLock(c, on); again(); draw(); }, name)); });
+  (H.placed[name] || []).forEach(function(v, i){ any = true; var c = H.pc[name][i]; ln(sb, mv(TY.loc(c), v, c), vp(v), TY.lockBtn(!!(H.lk && H.lk[c]), function(on){ TY.setLock(c, on); again(); draw(); }, name, TY.isIconic(name))); });
   (H.bp[name] || []).forEach(function(v, i){ any = true; var c = H.bpc[name][i]; ln(sb, TY.loc(c, "Blueprint held at "), vp(v), mk("span", "mu", "blueprint held")); });
   if (!(H.placed[name] || []).length && H.bought[name] && H.bought[name].length) { any = true; ln.apply(null, [sb, TY.craftIco(name, {vars: H.bought[name], act: function(a){ placeFor(name, cls, H.bought[name][0], "bought", a); }})].concat(H.bought[name].map(vp), [mk("span", "mu", "Unassigned: bought, no location yet")])); }
   else if (!(H.placed[name] || []).length && H.owned[name] !== undefined) { any = true; var np = TY.noLoc(); np.style.cursor = "pointer"; np.setAttribute("role", "button"); np.tabIndex = 0; np.title = "Unassigned: you have it, but it has no location yet.\nTap to place it on the Base Map."; np.onclick = function(e){ e.stopPropagation(); placeFor(name, cls, H.owned[name], "manual", np); }; ln(sb, np, vp(H.owned[name]), mk("span", "mu", "Unassigned: owned, no location yet")); }

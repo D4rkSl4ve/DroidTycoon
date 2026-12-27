@@ -68,7 +68,7 @@ One page that holds every tool as a tab.
 
 Layout and view settings are per device and per browser, so the tablet and the PC can differ.
 
-## Set 12 additions
+## v1.012 additions
 
 - **Pop-up color and size:** `TY.POPS`, `TY.popGet/popSet/popApply`, `TY.hexParse/popFix/popNear/RESERVED` (custom color code, lightened if too dark, never a variant/rarity/class/Kyber color) set `--pop` and `--popg` on the document. `TY.popSize/popSizeSet` hold the map window size (1, 1.25 default, 1.5). Stored in `tycoon.theme.v1`, reapplied on the `storage` event.
 - **Place window (`#place` in `index.html`):** an iframe of `pages/base_map.html?place=1&group=&d=&v=[&from=]`. The hub zooms the iframe (`PZ()`, `pzApply()`) and sizes it from the `place-h` message. Messages: pages post `place-open`, the map posts `place-h`, `placed`, `place-group-set`, `place-esc`, the hub posts `place-group`, `place-variant`, `place-trash`, `place-size`. `PL.srcWin` is the page that opened it. `#pdim` dims the page behind it.
@@ -79,7 +79,7 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Base Map:** names use `fitNames()` (starts large, steps down to fit, hover shows the full name).
 - **Shared (`js/ty_shared.js`):** `TY.varRow`, `kyNeedTag`, `kyPlus`, `kyIcon`, `classColor`, `upNeed`, `badgeIc`, `iconNum`, `noLoc`, `notOwned`, `loc/locName/locIn`.
 
-## Set 13 additions
+## v1.013 additions
 
 - **`pages/fusion_plan.html`:** `buildPlans(LK, REF)` makes a plan per recipe (REF adds a synthetic Default need for recipes the path does not touch), `mkCard(p, idx, ref)` draws a card, `calcRoute`/`routeDiv`/`routeTip` are the Best Route (cheapest variant to fuse at: raise cheaper-rarity ingredients first), `publishReady` writes `tycoon.fusionready.v1`, `openFuse`/`doFuse` are the Fusing dialog (`FUSEOPEN` reopens it when a `placed` message arrives; Esc and Cancel share one handler). The ingredient lock (`CLAIM`, `HOLD[..].by`) keeps a copy in one recipe. `refSection`/`trackSection` draw the bottom list and the Tracking group.
 - **Tracking:** `TY.trackAll()/trackSet(name, on)` keep `tycoon.fusiontrack.v1 = {recipeName: 1}`. `computeFusion` in `pages/path.html` handles tracked recipes last (they never take a copy another recipe holds), with no rebirth numbers and T = Default, and marks list/near entries `track:true`. The hub (`renderMix`) shows an entry only if the path needs it (`fus.own`) or `track` is set; the Path Guide's own lists hide tracked entries.
@@ -88,7 +88,7 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Perks:** `scripts/build_perks.py` and `.github/workflows/build-perks.yml` build `data/perks_data.js` (`window.PERKS_DATA`) from `csv-imports/droid_perks-*.csv`.
 - **Preview inliner:** the preview build inlines each page and script as a literal; keep the `<script src>` lines in that exact form.
 
-## Set 14 additions
+## v1.014 additions
 
 - **Global Undo (`TY.hist` in `js/ty_shared.js`):** wraps `Storage.prototype.setItem/removeItem` for `pathGuide.v1`, `baseMap.v2`, `sandcrawler.v1`, `tycoon.game.v1`, `tycoon.kyber.v1` (and `cantinaTraders.v1` only while a label is active). Each write is diffed into events (`rm`, `pl`, `mv`, `own+/-`, `ownv`, `buy+/-`, `rb`, `path`, `cr`, `ky`) with ops `{k, p, b, a}`; entries `{id, t, ev, ops, l?}` go to `tycoon.history.v1` (cap 30; writes within 700 ms with the same label merge). `TY.hist.label(text)` names the next 1.5 s of writes (Reset game, resets, Super Rebirth, "Fused X"). API: `list/label/on/status/conflicts/apply(entry, force)/clear`. `apply` restores only that entry's ops, and bumps `sandcrawler.v1` `seen/seenV` first so a restored droid does not use up a purchase. The hub panel is `#hpanel`; the old per-page undo code was removed.
 - **`TY.missCard(o)`:** the shared Missing Requirements hover card (Path Guide Next card and the hub pill).
@@ -97,7 +97,7 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Path Guide My Droids:** `oneLine(r, r1, r2, rmx)` moves line 2 into line 1 (`.or.one`); the card carries the rarity class for the `--rc` left edge.
 - **Notification look:** the first icon of each `.nb .tx` is boxed to 26 px (`.i22`, `.i22img`, `.fl22`, `.ty-loc`), labels share one size; `#ty-tip` z-index 9100.
 
-## Set 15 additions
+## v1.015 additions
 
 - **Tools (`pages/tools.html`):** two calculators in a free layout (`LK = tycoon.tools.layout.v1`). Chip Station Calculator state `Q` (`tycoon.tools.chips.v1`): `st` stations, `base`/`sel` per station, `two` Companion Slot, `slots` (`none`, `uc` with `p` percent, or `bb8`), `iconic`, `event` (0, 1.5, 2, 2.5 or 3; a saved `true` means 2), `off`, `capOn`/`cap`, `every`, `seeS`/`hv` (Collect check).
 - **Chip formula (`mult()`):** per station `base x (1 + sum of uc percentages) x (2 if BB-8) x event`. BB-8 counts when `Q.iconic` or a slot holds him. Verified against in-game payouts: BB-8 pays a second popup equal to the first; percentages add.
@@ -108,7 +108,7 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Hub:** `TABINFO` / `TABFLOW` / `tabGuideDraw()` (the tab guide; add a line to `TABINFO` when a tab changes). New Tools tab entry in `TOOLS`.
 - **Base Map:** `pushSolve(id, nx, ny)` (push-aside) and `LAY.locked`. **Sandcrawler:** `vfiltDraw()` (View Filtered) and `nbvDraw()`.
 
-## Set 16 additions
+## v1.016 additions
 
 - **Droidex (`pages/droidex.html`):** `tileIcons(name, cls, demo)` draws the station pins (`TY.loc`), blueprint-holder pins, `TY.craftIco`, the not-placed pin and 💰 on the tile; `holdNow()` refreshes `HL = TY.holdings()` on every `draw()`. `placeFor(name, cls, v, mode, loc, code)` posts `{type:"place-open", ...}` to the hub (opens the Base Map pop-up) or opens `base_map.html?place=1` standalone. `doSold(name, code)` removes the slot from `baseMap.v2` or the owned flag from `pathGuide.v1`. A `storage` listener redraws on `baseMap.v2`, `sandcrawler.v1`, `pathGuide.v1`, `tycoon.derived.v1`. View Options (`openOpts`) use `TY.optionsDialog` and `TY.optSwitch`; hidden icons are saved in `droidex.v2` as `hide:{loc,bp,craft,nl,sell}`. Sort `V.sort` is `"n"` (game order) or `"az"` (digits first, then `localeCompare` numeric). Per column uses `TY.optStepper` (3 to 60); **In-Game** sets `cols 5, p 4, fit false`.
 - **Iconic order:** `ICON_FIRST` was removed from `droidex`, `path`, `base_map`, `sandcrawler`. The order is `data/droids.js` row order (= the CSV, = the in-game order).
@@ -118,7 +118,7 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Guides (`pages/guides.html`, hub id `guides`):** reads `window.TRAITS` from `data/traits_data.js` (written by hand from the in-game Trait Scanner; not built from a CSV). `TY.traitBadge(src, level, tip, size)` is the shared badge.
 - **Workflows:** see the Data pipeline section.
 
-## Set 17 additions
+## v1.017 additions
 
 - **Rebirth cap:** `scripts/build_data.py` derives `REBIRTHS` from the highest `N-SRBx` token in the sheet (`MIN_REBIRTHS` 50 to `MAX_REBIRTHS` 99), writes `"maxRebirth"` into `paths_data.js` and `window.TY_META = {maxRebirth, kyberColors}` into `droids.js`. `TY.maxRb()` (PATHS_DATA.maxRebirth, then TY_META, then the highest rebirth key, then derived `maxrb`, never below 50) replaces every hard-coded 50 (hub stepper, `path.html`, `sandcrawler.html`, rulers `t / M * 100 %`, `f.to` default with migration via `f.tmx`). `TY.colors()` reads the Kyber color list from PATHS_DATA, then TY_META. Red is Kyber index 4; Yellow shows as "Yellow+".
 - **Tools:** Chip Station level 9 pill (`VL` last entry) is half yellow / half red (`TY.kyStyle` of both); `bmPrefill` selects it for Yellow or Red.
@@ -129,11 +129,22 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Guides:** `pages/guides.html` has a second top button, Patch Notes, drawn by `drawPatch()` from `window.PATCH_NOTES` (`data/patch_notes.js`; entry format in Set 18 additions; a line is text or `{t, s:[sub lines]}`). Open state is kept only while the page is open.
 - **Data:** rebuilt from `droid_data-20261227.csv` and `credits-20261227.csv` (990 path entries, 55 rebirths). The workflow list of committed files is unchanged.
 
-## Set 18 additions
+## v1.018 additions
 
 - **Patch Notes:** `data/patch_notes.js` now holds 81 entries (v1.03 to v1.43.3). An entry is `{v, n, d, c?, h?:[bold lines], secs?:[{h, l:[lines]}], i:[lines], fh?, f:[fixes]}`; `secs` draws several headed sections in order. A second global, `window.PATCH_DROIDS = {version: [droid names]}`, lists the droids shown on that update (names exactly as in the Droidex / `droids.js`, so `images/<name>.png` exists). `pages/guides.html`: `pcls()` colors a line `nw` (starts with Added / New / Start of / Introduced / Unlocked / Enabled) or `im` (everything else); sub-lines inherit; fixes are `fx`. The card border is `var(--pop)` with `var(--popg)` glow (set by `TY.popApply`). `droidRow()` draws the pictures (`window.DROID_IMG` in the single-file preview, `../images/<name>.png` otherwise) with `TY.attachTip`.
 - **Double-tap to lower:** `TY.varRow(cur, onPick, {min})` (`js/ty_shared.js`): buttons below `min` get class `lower`; the first tap arms (`.arm`, text "Tap again", disarms after 4 s or when another button is tapped), the second fires. Used by the Base Map station picker and move window and the Path Guide owned-variant row.
 - **Unassigned Location bar:** `waitingList()` in `index.html` also lists droids in `pathGuide.v1.owned` (through `TY.holdings().owned`) that have no placed copy and are not already in `sandcrawler.v1.bought` (`manual:1`).
+
+## v1.019 additions
+
+- **Site Updates:** `data/site_updates.js` holds `window.SITE_UPDATES = [{v, n, d, t?, secs:[{h, l:[lines]}]}]`, newest first (`v` like `v1.019`, `t` = time in US Eastern). A line is text or `{t, s:[sub lines]}`; `**bold**`, `*italic*` and `` `code` `` work. It is the `CHANGELOG.md` text turned into data (one entry per `## v1.0NN` heading; the first bold line is the short name `n`). To add a version, put a new entry at the top. Write picture paths as `images\/name.png` inside text so nothing treats them as pictures.
+- **Guides (`pages/guides.html`):** `PAGES` lists the pages under each top button; `pageCount()` counts items for the ☰ All list; the search (two letters or more) walks `window.TRAITS`, `window.PATCH_NOTES` and `window.SITE_UPDATES` (`plain()` strips markup, `siteNote()` draws a Site Updates entry; `ulm`/`upd` keep the open state). Patch Notes lines open on a tap of the line with a ▸ / ▾ tick.
+- **Notification bars (`index.html`):** boxes `#nrb #nsell #nwait #nsand #nsug #nmix #nupg #nfind` in `#alerts` (flex-wrap, `.nbbr` breaks, `.nb{flex:1 1 300px}`). `NB_DEF`, `NB_NAMES`, `st.nbl` (layout: array of lines, each an array of bar ids), `st.nbh` (hidden bars), `st.nbk` (lock); `nbLines()` and `nbApply()` place the bars. `nbDialog()` is the View Options dialog (lanes, the `.nbgap` "New line here" strips, keyboard moves). The ⚙ (`.sdg.nbvo`) is last in `#tools` through `style.order = 999`. `sugBox(L,P,ST,D)` draws Suggestions into `#nsug` (`COLL.sug = "ng"`, still switched by `st.sdsg`).
+- **Upgrades bar:** `renderUpg()`; `upgDialog()`; `st.upl` (0 Auto, 1, 2 lines) and `st.upv` (`UPG_PARTS`, read with `upOn(k)`). In 1/2-line mode a flow container `.ugw` holds the header `.ugh` and the droid items `.ugi`; rows are found from each item's centre y (tolerance 6 px) and the rest becomes a `+N more` pill. `.nb .bub` is the shared bubble class.
+- **Lock buttons:** `lockBtnOpt(key, dlg)` and `lockDim(c, key)` for the notification-bar dialog (`st.nbk`) and the Path Guide one (`st.rbk`).
+- **Tools (`pages/tools.html`):** a collapsed calculator opens on a tap on the card; an open one collapses on a tap on its `.th` title line (not the grip, tick or any input). Rebirth Credit Timer state gains `ev` (0, 1.5, 2, 2.5, 3) and `b2` (B2EMO); `mult() = (ev||1) * (b2?2:1)` multiplies the worked-out hit only (`hitVal()`), never a typed *One hit pays*; `scrapBonus(bx)` draws the Active Bonus slider and the B2EMO line. With B2EMO the check line shows two pops (`one = sec*c*(ev||1)`, then `+one`, the B2EMO icon, `+one`). `fld()` puts the hover on the label and the box only. The Credits Per Second and Scrap Value Level hovers are function builders (the timer's `tip()` accepts a function): Offline Earning Stats (three step cards, the final tip with the credits icon and the Mando "This is the way..." icon).
+- **Images:** new `offline_earning-128.png`, `offline_earning-420.png`, `scrap_value-128.png`, `workshop-128.png`, `nova_shop-128.png`, `this_is_the_way-128.png` (icons) and `nova_shop_location-420.png`, `nova_shop_workshop-420.png`, `nova_shop_scrap_value-420.png` (hover pictures). All are in the Icons legend in `index.html`.
+- **Droidex / Fusion Plan:** `TY.lockBtn(..., TY.isIconic(name))` on the Droidex lock buttons (Iconic droids show the fixed lock); the Fusion Plan Fusing dialog cancels on a tap on blank space.
 
 ## Data pipeline
 
@@ -181,4 +192,4 @@ notes/                your own working notes and handoffs (nothing on the site r
 
 ## Version notes
 
-See `CHANGELOG.md` for every set of updates.
+See `CHANGELOG.md` for every version.

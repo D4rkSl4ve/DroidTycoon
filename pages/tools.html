@@ -24,7 +24,7 @@ button:hover{border-color:var(--accent)}
 .th b{flex:1 1 auto}
 .tgl{background:none;border:0;color:var(--mute);font-size:.9rem;min-height:22px;padding:0 4px;cursor:pointer}
 .tgl:hover{color:var(--ink)}
-.tool.col .tb{display:none}.tool.col .th{margin-bottom:0}.tool.col .th .ds{display:none}
+.tool.col,.tool .th{cursor:pointer}.tool.col .grip{cursor:grab}.tool.col .tb{display:none}.tool.col .th{margin-bottom:0}.tool.col .th .ds{display:none}
 .grip{display:none;cursor:grab;touch-action:none;color:var(--mute);font-size:1rem;line-height:1;padding:0 3px;user-select:none;-webkit-user-select:none}
 body.free .grip{display:inline-block}body.locked .grip{display:none!important}
 .tool.dragging{opacity:.55;outline:2px dashed var(--accent)}
@@ -112,16 +112,16 @@ body.free .grip{display:inline-block}body.locked .grip{display:none!important}
 .see{display:inline-flex;align-items:center;gap:5px;font-size:.76rem}
 .mu{color:var(--mute)}
 
-.cc .tyo-sw{position:relative;width:46px;height:26px;border-radius:999px;border:1.5px solid #4a5a7a;background:#1a2438;padding:0;cursor:pointer;flex:none;transition:background .12s,border-color .12s;min-height:0}
-.cc .tyo-sw::after{content:"";position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#9fb0cc;transition:transform .12s,background .12s}
-.cc .tyo-sw[aria-checked=true]{background:#1f7a4a;border-color:#4cd07d}
-.cc .tyo-sw[aria-checked=true]::after{transform:translateX(20px);background:#fff}
-.cc .cs{touch-action:none;user-select:none;position:relative;width:132px;height:38px;cursor:pointer;outline:none}
-.cc .cs:focus-visible{outline:2px solid #6fb3ff;outline-offset:2px;border-radius:8px}
-.cc .ctr{position:absolute;left:16.67%;right:16.67%;top:9px;height:4px;border-radius:2px;background:#2f4a78;display:block}
-.cc .cth{position:absolute;top:2px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#2f9fe6;border:2px solid #7ec8ff;box-sizing:border-box;transition:left .14s ease}
-.cc .cl{position:absolute;top:22px;transform:translateX(-50%);font-size:.75rem;color:#9fb0cc;opacity:.6;padding:0 2px}
-.cc .cl.sel{font-weight:800;opacity:1;text-decoration:underline;text-underline-offset:3px}
+.cc .tyo-sw,.rtm .tyo-sw{position:relative;width:46px;height:26px;border-radius:999px;border:1.5px solid #4a5a7a;background:#1a2438;padding:0;cursor:pointer;flex:none;transition:background .12s,border-color .12s;min-height:0}
+.cc .tyo-sw::after,.rtm .tyo-sw::after{content:"";position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#9fb0cc;transition:transform .12s,background .12s}
+.cc .tyo-sw[aria-checked=true],.rtm .tyo-sw[aria-checked=true]{background:#1f7a4a;border-color:#4cd07d}
+.cc .tyo-sw[aria-checked=true]::after,.rtm .tyo-sw[aria-checked=true]::after{transform:translateX(20px);background:#fff}
+.cc .cs,.rtm .cs{touch-action:none;user-select:none;position:relative;width:132px;height:38px;cursor:pointer;outline:none}
+.cc .cs:focus-visible,.rtm .cs:focus-visible{outline:2px solid #6fb3ff;outline-offset:2px;border-radius:8px}
+.cc .ctr,.rtm .ctr{position:absolute;left:16.67%;right:16.67%;top:9px;height:4px;border-radius:2px;background:#2f4a78;display:block}
+.cc .cth,.rtm .cth{position:absolute;top:2px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#2f9fe6;border:2px solid #7ec8ff;box-sizing:border-box;transition:left .14s ease}
+.cc .cl,.rtm .cl{position:absolute;top:22px;transform:translateX(-50%);font-size:.75rem;color:#9fb0cc;opacity:.6;padding:0 2px}
+.cc .cl.sel,.rtm .cl.sel{font-weight:800;opacity:1;text-decoration:underline;text-underline-offset:3px}
 .cc .tyo-sl{display:inline-block;width:84px;max-width:100%;vertical-align:middle}
 .cc .tyo-sl input{width:100%;margin:0;accent-color:#2f6fb5;cursor:pointer}
 .cc .tyo-sll{display:flex;justify-content:space-between;font-size:.75rem;color:#9fb0cc;margin-top:2px}
@@ -217,11 +217,12 @@ function rowEl(row, i){
   function mark(){ Array.prototype.forEach.call(sg.children, function(c, k){ c.classList.toggle("on", k === hi); }); }
   inp.addEventListener("input", function(){ show(); if (!inp.value.trim() && row.n) { row.n = ""; save(); } });
   inp.addEventListener("focus", function(){ if (inp.value && inp.value !== row.n) show(); });
-  inp.addEventListener("blur", function(){ setTimeout(function(){ sg.hidden = true; }, 120); });
+  function takeIn(){ var t = inp.value.trim(); if (!t) return; var d = findDroid(t); if (d && d["Droid Name"] !== row.n) pick(d); }   /* what was typed and matches a droid is taken in */
+  inp.addEventListener("blur", function(){ setTimeout(function(){ takeIn(); sg.hidden = true; }, 120); });
   inp.addEventListener("keydown", function(e){
     if (e.key === "ArrowDown" && cur.length) { e.preventDefault(); hi = (hi + 1) % cur.length; mark(); }
     else if (e.key === "ArrowUp" && cur.length) { e.preventDefault(); hi = (hi - 1 + cur.length) % cur.length; mark(); }
-    else if (e.key === "Escape") { sg.hidden = true; }
+    else if (e.key === "Escape") { takeIn(); sg.hidden = true; inp.blur(); }
     else if (e.key === "Enter") { var d = hi >= 0 ? cur[hi] : (findDroid(inp.value) || cur[0]); if (d) { e.preventDefault(); pick(d); } }
   });
   inp.addEventListener("change", function(){ var d = findDroid(inp.value); if (d && d["Droid Name"] !== row.n) pick(d); });
@@ -313,8 +314,10 @@ function settle(movedId){ cardsEl.classList.add("pushing"); relayout(movedId); s
 });
 DEF.forEach(function(id){
   var c = cel(id), t = c.querySelector(".tgl");
-  t.onclick = function(){ L.col[id] = !L.col[id]; if (!L.col[id]) delete L.col[id]; layApply(); setTimeout(function(){ sameW(); settle(null); }, 0); };
-  TY.attachTip(t, function(){ return mk("div", "", L.col[id] ? "Open this calculator." : "Collapse: show only the title."); }, "#8b9ab5");
+  function togCol(){ L.col[id] = !L.col[id]; if (!L.col[id]) delete L.col[id]; layApply(); setTimeout(function(){ sameW(); settle(null); }, 0); }
+  t.onclick = function(ev){ ev.stopPropagation(); togCol(); };
+  c.addEventListener("click", function(ev){ if (ev.target.closest(".grip") || ev.target.closest(".tgl") || ev.target.closest("input,select,textarea,a")) return; if (L.col[id] || ev.target.closest(".th")) togCol(); });   /* a collapsed calculator opens with a tap anywhere on it; an open one collapses with a tap on its title line (the move handle stays the handle) */
+  TY.attachTip(t, function(){ return mk("div", "", L.col[id] ? "Open this calculator. A tap anywhere on it also opens it." : "Collapse: show only the title. A tap on the title line also collapses it."); }, "#8b9ab5");
   var g = c.querySelector(".grip");
   g.addEventListener("pointerdown", function(e){
     if (L.locked || !L.move) return; e.preventDefault(); c.classList.add("dragging");
@@ -691,11 +694,11 @@ layApply(); relayout(null);
 function lay(){ document.body.classList.toggle("ph", TY.layout() === "phone"); }
 TY.onLayout(function(){ lay(); draw(); }); window.addEventListener("resize", sameW); lay(); draw();
 
-/* ---- Rebirth Credit Timer: type the credits you have now and again a little later; the time between the two tells how fast you earn, and from that when you will have enough. Your account numbers give a first estimate before any reading. ---- */
+/* ---- Rebirth Credit Timer: type the credits you have now and again a little later; the time between the two tells how fast you earn, and from that when you will have enough. Your Telemetry Update gives a first estimate before any reading. ---- */
 (function(){
   var host = document.getElementById("rt"); if (!host) return;
-  var K = "tycoon.tools.timer.v1", Z = {rd: [], rb: "", g: "", mu: "", of: "", lv: "", ht: "", np: "", hs: "", cps: "", sl: "", gr: "", fold: false}, Q = JSON.parse(JSON.stringify(Z));
-  try { var o = JSON.parse(localStorage.getItem(K)); if (o && typeof o === "object") { if (Array.isArray(o.rd)) Q.rd = o.rd.filter(function(x){ return x && isFinite(x.t) && isFinite(x.c); }); ["rb", "g", "mu", "of", "lv", "ht", "np", "hs", "cps", "sl", "gr"].forEach(function(k){ Q[k] = String(o[k] || ""); }); Q.fold = !!o.fold; } } catch (e) {}
+  var K = "tycoon.tools.timer.v1", Z = {rd: [], rb: "", g: "", mu: "", of: "", lv: "", ht: "", np: "", hs: "", cps: "", sl: "", gr: "", ev: 0, b2: false, fold: false}, Q = JSON.parse(JSON.stringify(Z));
+  try { var o = JSON.parse(localStorage.getItem(K)); if (o && typeof o === "object") { if (Array.isArray(o.rd)) Q.rd = o.rd.filter(function(x){ return x && isFinite(x.t) && isFinite(x.c); }); ["rb", "g", "mu", "of", "lv", "ht", "np", "hs", "cps", "sl", "gr"].forEach(function(k){ Q[k] = String(o[k] || ""); }); Q.fold = !!o.fold; Q.ev = [1.5, 2, 2.5, 3].indexOf(+o.ev) >= 0 ? +o.ev : 0; Q.b2 = !!o.b2; } } catch (e) {}
   function sv(){ try { localStorage.setItem(K, JSON.stringify(Q)); } catch (e) {} }
   var CRD = (window.CREDITS_DATA && window.CREDITS_DATA.credits) || {}, U = {"": 1, k: 1e3, m: 1e6, b: 1e9, t: 1e12, qa: 1e15, qi: 1e18, qt: 1e18};
   function parseC(str){ var m = /^\s*([\d][\d,]*\.?\d*|\.\d+)\s*(k|m|b|t|qa|qi|qt)?\s*$/i.exec(String(str || "")); if (!m) return null; var v = parseFloat(m[1].replace(/,/g, "")) * U[(m[2] || "").toLowerCase()]; return isFinite(v) ? v : null; }
@@ -705,11 +708,12 @@ TY.onLayout(function(){ lay(); draw(); }); window.addEventListener("resize", sam
   function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   function cr(n, ttl){ if (!(window.TY && TY.iconNum)) return document.createTextNode(gmC(n)); var w = mk("span"); w.style.cssText = "display:inline-flex;flex:none"; var pp = TY.iconNum("cr", gmC(n), ttl || ("Credits: " + Math.round(n).toLocaleString("en-US"))); pp.style.width = "fit-content"; pp.style.minWidth = "0"; w.appendChild(pp); return w; }
   function clk(t){ return new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}); }
-  function hitVal(){ var t = cval(Q.ht); if (t) return t; var c = cval(Q.cps), l = num(Q.sl); if (c && l && l >= 1) return 0.5 * l * c; return null; }
+  function hitVal(){ var t = cval(Q.ht); if (t) return t; var c = cval(Q.cps), l = num(Q.sl); if (c && l && l >= 1) return 0.5 * l * c * mult(); return null; }
+  function mult(){ return (Q.ev || 1) * (Q.b2 ? 2 : 1); }   /* the Active Bonus and B2EMO (2x Scrap Credits) multiply what a hit pays */
   function estRate(){ var h = hitVal(), n = num(Q.np); if (!h) return null; if (!n || n < 1) return 60 * 7 * h; return 60 * (n + 20) * h / (1.4 + 0.4 * n); }
   function clock(t){ return new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit", second: "2-digit"}); }
   function mins(m){ if (m < 1) return "under a minute"; if (m < 90) return Math.round(m) + " min"; var h = Math.floor(m / 60), r = Math.round(m - h * 60); if (r === 60) { h++; r = 0; } return h + " h " + r + " min"; }
-  function tip(el, txt){ el.setAttribute("data-noon", "1"); if (window.TY && TY.attachTip) TY.attachTip(el, function(){ var d = mk("div"); d.textContent = txt; return d; }, "#2bb3f0"); else el.title = txt; }
+  function tip(el, txt){ el.setAttribute("data-noon", "1"); if (window.TY && TY.attachTip) TY.attachTip(el, typeof txt === "function" ? txt : function(){ var d = mk("div"); d.textContent = txt; return d; }, "#2bb3f0"); else el.title = typeof txt === "function" ? "" : txt; }
   /* the goal is the rebirth amount (set with the Rebirth button): one tap ticks the credits in the Path Guide, the same as tapping its credits pill.
      Shown when the typed credits reached the goal, or (guess = true) when the estimate says the time has already passed. */
   function pgBtn(out, D, rb, guess){
@@ -725,7 +729,32 @@ TY.onLayout(function(){ lay(); draw(); }); window.addEventListener("resize", sam
   var out, inf, tipEl, htRow, tick = 0;
   function fld(parent, label, key, ph, tx, w){
     var r = mk("div", "r"), b = mk("b", "", label), i = mk("input"); i.type = "text"; i.inputMode = "decimal"; i.placeholder = ph; i.value = Q[key]; i.style.width = (w || 110) + "px"; i.setAttribute("aria-label", label);
-    i.oninput = function(){ Q[key] = i.value; sv(); upd(); }; r.appendChild(b); r.appendChild(i); tip(r, tx); parent.appendChild(r); return i;
+    i.oninput = function(){ Q[key] = i.value; sv(); upd(); }; r.appendChild(b); r.appendChild(i); tip(b, tx); tip(i, tx); parent.appendChild(r); return i;   /* the hover sits on the words and the box only, not the whole empty row */
+  }
+  /* the Active Bonus slider (None / 1.5x / 2x / 2.5x / 3x, the same as the Chip Station Calculator) and the B2EMO switch: both multiply what a hit pays */
+  function scrapBonus(bx){
+    var e = mk("div", "r"); e.appendChild(mk("b", "", "Active Bonus"));
+    var EV = [0, 1.5, 2, 2.5, 3], EL = ["None", "1.5x", "2x", "2.5x", "3x"], ET = ["No Active Bonus.", "Active Bonus: 1.5x Scrap Credits. It multiplies what each hit pays by 1.5.", "Active Bonus: 2x Scrap Credits (the usual event bonus). Each hit pays double.", "Active Bonus: 2.5x Scrap Credits, for players who bought an item from the event with real money.", "Active Bonus: 3x Scrap Credits. Each hit pays triple."];
+    var cur = Q.ev || 0, k0 = Math.max(0, EV.indexOf(cur));
+    var sl2 = mk("span", "slw"), cs2 = mk("div", "cs"), th2 = mk("i", "cth"); cs2.style.width = "160px"; cs2.setAttribute("role", "slider"); cs2.setAttribute("aria-label", "Active Bonus"); cs2.setAttribute("aria-valuemin", "0"); cs2.setAttribute("aria-valuemax", "4"); cs2.setAttribute("aria-valuenow", String(k0)); cs2.tabIndex = 0;
+    cs2.appendChild(mk("u", "ctr")); th2.style.left = ((k0 + 0.5) / 5 * 100) + "%"; cs2.appendChild(th2);
+    EL.forEach(function(t, k){ var sp = mk("span", "cl" + (k0 === k ? " sel" : ""), t); sp.style.left = ((k + 0.5) / 5 * 100) + "%"; tip(sp, ET[k]); cs2.appendChild(sp); });
+    function setK(k){ Q.ev = EV[k]; sv(); draw(); var n = host.querySelector('.cs[aria-label="Active Bonus"]'); if (n) n.focus(); }
+    cs2.onkeydown = function(ev2){ var d = ev2.key === "ArrowRight" || ev2.key === "ArrowUp" ? 1 : ev2.key === "ArrowLeft" || ev2.key === "ArrowDown" ? -1 : 0; if (d) { ev2.preventDefault(); setK(Math.max(0, Math.min(4, k0 + d))); } };
+    var down = false;
+    function at(ev2){ var rc = cs2.getBoundingClientRect(), x = Math.max(rc.width / 10, Math.min(rc.width * 9 / 10, ev2.clientX - rc.left)); return {x: x, w: rc.width}; }
+    cs2.addEventListener("pointerdown", function(ev2){ down = true; try { cs2.setPointerCapture(ev2.pointerId); } catch (x) {} th2.style.transition = "none"; th2.style.left = at(ev2).x + "px"; ev2.preventDefault(); });
+    cs2.addEventListener("pointermove", function(ev2){ if (down) th2.style.left = at(ev2).x + "px"; });
+    function end2(ev2){ if (!down) return; down = false; var g = at(ev2), k = Math.max(0, Math.min(4, Math.round(g.x / g.w * 5 - 0.5))); if (k === k0) { th2.style.transition = ""; th2.style.left = ((k + 0.5) / 5 * 100) + "%"; return; } setK(k); }
+    cs2.addEventListener("pointerup", end2); cs2.addEventListener("pointercancel", end2);
+    sl2.appendChild(cs2); e.appendChild(sl2);
+    var tx = mk("span", "mu", "No Active Bonus");
+    if (cur) { tx = mk("span", "abn"); var bz = mk("span", "", "\u26A1"); bz.style.color = "#ffd23f"; tx.appendChild(bz); tx.appendChild(document.createTextNode(" " + EL[k0] + " Scrap Credits")); tx.style.cssText = "color:#fff;font-weight:700;font-size:.78rem"; tip(tx, "Shown like the game's Active Bonuses panel. It multiplies what each hit pays."); }
+    e.appendChild(tx); bx.appendChild(e);
+    var r3 = mk("div", "cr"), b3 = mk("b", "", "B2EMO"), im = mk("img"); im.src = "../images/B2EMO.png"; im.alt = ""; im.style.cssText = "height:20px;width:auto;flex:none;vertical-align:middle;pointer-events:none"; b3.insertBefore(im, b3.firstChild); b3.style.cssText = "display:inline-flex;align-items:center;gap:5px"; r3.appendChild(b3);   /* the same companion line as BB-8 in the Chip Station Calculator: icon, name, then the pills */
+    var pw = mk("div", "pl");
+    [[false, "Not Equipped", "No B2EMO bonus."], [true, "B2EMO Equipped as Companion", "B2EMO equipped as a companion; 2x Scrap Credits, so each hit pays double. It stacks with an Active Bonus (a 2x event and B2EMO make 4x)."]].forEach(function(o){ var pb = mk("button", Q.b2 === o[0] ? "on" : "", o[1]); pb.type = "button"; pb.onclick = function(){ Q.b2 = o[0]; sv(); draw(); }; tip(pb, o[2]); pw.appendChild(pb); });
+    r3.appendChild(pw); bx.appendChild(r3);
   }
   function draw(){
     var kp = host.querySelector('input[aria-label="Credits now"]'), keep = kp ? kp.value : "";
@@ -735,13 +764,36 @@ TY.onLayout(function(){ lay(); draw(); }); window.addEventListener("resize", sam
     function add(){ var v = parseC(ci.value); if (v === null) return; var mm = /^\s*[\d,]*\.?(\d*)\s*([a-z]*)/i.exec(ci.value), rs = Math.pow(10, -(mm ? mm[1].length : 0)) * (U[((mm && mm[2]) || "").toLowerCase()] || 1); ci.value = ""; Q.rd.push({t: Date.now(), c: v, r: rs}); if (Q.rd.length > 30) Q.rd.shift(); sv(); draw(); }
     ci.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); add(); } });
     var ab = mk("button", "", "Add"); ab.type = "button"; ab.onclick = add; r2.appendChild(ci); r2.appendChild(ab); tip(ci, "Type what the screen shows (like 1.36B), then press Enter or tap Add. The time is noted when you add it. Add it again a few minutes later; the longer between readings, the closer the estimate."); tip(ab, "Save this reading with the time right now."); host.appendChild(r2);
-    var tg = mk("button", "tg", (Q.fold ? "\u25B8 " : "\u25BE ") + "My account numbers"); tg.type = "button"; tg.onclick = function(){ Q.fold = !Q.fold; sv(); draw(); }; tip(tg, Q.fold ? "Show my account numbers" : "Hide my account numbers"); host.appendChild(tg);
+    var tg = mk("button", "tg", (Q.fold ? "\u25B8 " : "\u25BE ") + "Telemetry Update"); tg.type = "button"; tg.onclick = function(){ Q.fold = !Q.fold; sv(); draw(); }; tip(tg, Q.fold ? "Show the Telemetry Update" : "Hide the Telemetry Update"); host.appendChild(tg);
     if (!Q.fold) {
       var bx = mk("div", "nb");
-      fld(bx, "Credits per second", "cps", "e.g. 13.22B/s", "On View Stats (Player Stats, page 1): Credits per second, like 13.22B/s.", 110);
-      fld(bx, "Scrap Value level", "sl", "e.g. 3", "On the Nova Shop, Workshop page: the Scrap Value level, like 3 or 40. Type 0 if it is still Level 0.", 70);
+      var cpsIn = fld(bx, "Credits Per Second", "cps", "e.g. 13.22B/s", function(){   /* where to read it, with a picture of the station */
+        var w = mk("div"); w.style.maxWidth = "300px"; var h = mk("div", "", "Where to find it"); h.style.cssText = "font-weight:700;margin-bottom:4px"; w.appendChild(h);
+        w.appendChild(mk("div", "", "Walk up to the Offline Earning station in your base. Its screen shows your Credits Per Second, like 521/s. Type that number here."));
+        var pic = mk("img"); pic.src = "../images/offline_earning-420.png"; pic.alt = "The Offline Earning station"; pic.style.cssText = "display:block;width:170px;height:auto;aspect-ratio:420/582;margin:4px auto"; w.appendChild(pic);
+        var m = mk("div", "mu", "Not sure which one it is? It is the teal screen on a pole, like the picture. You can also find the number on View Stats (Player Stats, page 1)."); w.appendChild(m); return w; }, 110);
+      var cpl = cpsIn.parentNode.firstChild; var cpi = mk("img"); cpi.src = "../images/offline_earning-128.png"; cpi.alt = ""; cpi.style.cssText = "height:20px;width:auto;flex:none;vertical-align:middle;margin-right:5px;pointer-events:none"; cpl.insertBefore(cpi, cpl.firstChild); cpl.style.cssText = "display:inline-flex;align-items:center";
+      var svIn = fld(bx, "Scrap Value Level", "sl", "e.g. 40", function(){   /* Offline Earning Stats: where to read the Scrap Value Level, three steps with a picture each */
+        var w = mk("div"); w.style.width = "400px"; w.style.maxWidth = "100%";
+        var h = mk("div", "", "Offline Earning Stats"); h.style.cssText = "font-weight:800;font-size:.95rem;margin-bottom:2px"; w.appendChild(h);
+        var sub = mk("div", "mu", "Three quick taps to find your Scrap Value Level."); sub.style.marginBottom = "8px"; w.appendChild(sub);
+        function pic(f, ar){ var i = mk("img"); i.src = f; i.alt = ""; i.style.cssText = "display:block;width:100%;height:auto;aspect-ratio:" + ar + ";border-radius:8px;margin-top:6px"; return i; }   /* the ratio keeps the card its full height before the picture has loaded, so it is placed right */
+        function step(n, icon, title, txt, f, ar){
+          var c = mk("div"); c.style.cssText = "background:#0f1a2e;border:1px solid #223a5e;border-radius:10px;padding:8px 10px;margin-bottom:7px";
+          var r = mk("div"); r.style.cssText = "display:flex;align-items:center;font-weight:700;font-size:.9rem";
+          var nb = mk("span", "", String(n)); nb.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#2bb3f0;color:#04121c;font-size:.78rem;margin-right:8px;flex:none"; r.appendChild(nb);
+          var im = mk("img"); im.src = icon; im.alt = ""; im.style.cssText = "height:22px;width:auto;margin-right:6px"; r.appendChild(im); r.appendChild(document.createTextNode(title)); c.appendChild(r);
+          var t = mk("div", "", txt); t.style.cssText = "margin-top:4px;line-height:1.35"; c.appendChild(t); c.appendChild(pic(f, ar)); w.appendChild(c);
+        }
+        step(1, "../images/nova_shop-128.png", "Go to the Nova Shop", "It is behind the Cantina and the platform, by the Super Rebirth droid. Walk up to the gold droid under the NOVA SHOP sign.", "../images/nova_shop_location-420.png", "420/241");
+        step(2, "../images/workshop-128.png", "Open the Workshop", "In the menu on the left, pick Workshop.", "../images/nova_shop_workshop-420.png", "420/94");
+        step(3, "../images/scrap_value-128.png", "Read your Scrap Value Level", "Find the Scrap Value tile. Its Level is the number to type here. New players see Level 0; the price on the right is what the next Level costs in Nova Crystals.", "../images/nova_shop_scrap_value-420.png", "420/88");
+        var t4 = mk("div"); t4.style.cssText = "background:#0f1a2e;border:1px solid #2bb3f0;border-radius:10px;padding:8px 10px;line-height:1.35"; t4.appendChild(document.createTextNode("Raise your Scrap Value and your Credits Per Second whenever you can. Both are multipliers: every Scrap Value Level, and more Credits Per Second, makes each hit at the Scrap Station pay more ")); var ci2 = mk("img"); ci2.src = "../images/credits-128.png"; ci2.alt = ""; ci2.style.cssText = "height:16px;width:auto;vertical-align:-3px;margin:0 2px"; t4.appendChild(ci2); t4.appendChild(document.createTextNode("credits."));
+        var mw = mk("div"); mw.style.cssText = "display:flex;align-items:center;margin-top:6px;font-weight:800"; var mi = mk("img"); mi.src = "../images/this_is_the_way-128.png"; mi.alt = "Mando says"; mi.style.cssText = "height:24px;width:24px;margin-right:7px;flex:none"; mw.appendChild(mi); mw.appendChild(document.createTextNode("This is the way...")); t4.appendChild(mw); w.appendChild(t4); return w; }, 70);
+      var svl = svIn.parentNode.firstChild, svi = mk("img"); svi.src = "../images/scrap_value-128.png"; svi.alt = ""; svi.style.cssText = "height:20px;width:auto;flex:none;vertical-align:middle;margin-right:5px;pointer-events:none"; svl.insertBefore(svi, svl.firstChild); svl.style.cssText = "display:inline-flex;align-items:center";
+      scrapBonus(bx);
       tipEl = mk("div", "mu inf"); bx.appendChild(tipEl);
-      htRow = fld(bx, "One hit pays (optional)", "ht", "e.g. 20.48T", "The number that pops up on most hits. Fill it in if a companion changes it (like 20.48T), or while Scrap Value is Level 0 (like 49). The card then uses your number. Leave it empty and the card works it out from Credits per second and Scrap Value level.", 100);
+      htRow = fld(bx, "One hit pays (optional)", "ht", "e.g. 20.48T", "The number that pops up on most hits. Fill it in if a companion changes it (like 20.48T), or while Scrap Value is Level 0 (like 49). The card then uses your number as it is, so it already counts the Active Bonus and B2EMO. Leave it empty and the card works it out from Credits Per Second and Scrap Value Level.", 100);
       fld(bx, "Hits until the scrap disappears (optional)", "np", "e.g. 4", "Hit the Scrap Station one at a time until the scrap disappears, and count. Do it two or three times. Recount after your damage changes (rebirth perks, pickaxe level, a companion). Leave it empty for a rougher guess; fill it in for a closer one.", 70);
       inf = mk("div", "mu inf"); bx.appendChild(inf);
       htRow = htRow.parentNode; host.appendChild(bx);
@@ -759,9 +811,9 @@ TY.onLayout(function(){ lay(); draw(); }); window.addEventListener("resize", sam
     out = mk("div", "res"); host.appendChild(out); upd();
   }
   function upd(){
-    if (inf) { inf.innerHTML = ""; tipEl.innerHTML = ""; var c = cval(Q.cps), l = num(Q.sl); if (c && l && l >= 1) { var sec = 0.5 * l; inf.appendChild(document.createTextNode(gmC(c) + "/s \u00D7 (" + +l.toFixed(2) + " \u00D7 0.5) = ")); inf.appendChild(cr(sec * c)); inf.appendChild(document.createTextNode(". Does that match what pops up when you hit? If not, check your numbers.")); }
+    if (inf) { inf.innerHTML = ""; tipEl.innerHTML = ""; var c = cval(Q.cps), l = num(Q.sl); if (c && l && l >= 1) { var sec = 0.5 * l; inf.appendChild(document.createTextNode(gmC(c) + "/s \u00D7 (" + +l.toFixed(2) + " \u00D7 0.5)" + (Q.ev ? " \u00D7 " + Q.ev + " Active Bonus" : "") + " = ")); var one = sec * c * (Q.ev || 1); if (Q.b2) { /* B2EMO pays the hit twice: the game shows two pops side by side, so show the same two */ inf.appendChild(document.createTextNode("+")); inf.appendChild(cr(one)); inf.appendChild(document.createTextNode(" +")); var b2i = mk("img"); b2i.src = "../images/B2EMO.png"; b2i.alt = "B2EMO"; b2i.style.cssText = "height:20px;width:auto;vertical-align:middle;margin:0 3px"; tip(b2i, "B2EMO: this is the extra pop. B2EMO pays every hit a second time, the same amount as the first pop."); inf.appendChild(b2i); inf.appendChild(cr(one)); } else inf.appendChild(cr(one)); inf.appendChild(document.createTextNode(". Does that match what pops up when you hit? If not, check your numbers.")); }
       var th = cval(Q.ht); if (th) { inf.appendChild(document.createTextNode(" The card is using the ")); inf.appendChild(cr(th)); inf.appendChild(document.createTextNode(" you typed in One hit pays.")); }
-      if (l === 0) { var b1 = mk("b", "", "Tip: "); tipEl.appendChild(b1); tipEl.appendChild(document.createTextNode("Scrap Value Level 1 costs 25 NC at the Nova Shop (Workshop). ")); if (c) { tipEl.appendChild(document.createTextNode("Each hit would pay about ")); tipEl.appendChild(cr(0.5 * c)); tipEl.appendChild(document.createTextNode(" instead of the flat hit.")); } else tipEl.appendChild(document.createTextNode("Each hit would pay far more than the flat hit.")); } }
+      if (l === 0) { var b1 = mk("b", "", "Tip: "); tipEl.appendChild(b1); tipEl.appendChild(document.createTextNode("Scrap Value Level 1 costs 25 NC at the Nova Shop (Workshop). ")); if (c) { tipEl.appendChild(document.createTextNode("Each hit would pay about ")); tipEl.appendChild(cr(0.5 * c * mult())); tipEl.appendChild(document.createTextNode(" instead of the flat hit.")); } else tipEl.appendChild(document.createTextNode("Each hit would pay far more than the flat hit.")); } }
     show();
   }
   function show(){
@@ -780,13 +832,13 @@ TY.onLayout(function(){ lay(); draw(); }); window.addEventListener("resize", sam
     var meas = null; if (base && last.t - base.t >= 120000 && last.c > base.c) { var sp = (last.t - base.t) / 60000; meas = {rate: (last.c - base.c) / sp, span: sp}; }
     var est = estRate(), rate = meas ? meas.rate : est, tol = meas ? Math.min(0.2, Math.max(0.04, 0.25 / Math.sqrt(meas.span))) : (num(Q.np) ? 0.2 : 0.4), shown = false;
     if (meas) { var rsl = ((last.r || 0) + (base.r || 0)) / 2, re = rsl / (last.c - base.c) + (last.r || 0) / 2 / left; if (re > tol) { tol = Math.min(0.6, re); shown = re > 0.08; } }
-    if (!rate) { big.textContent = "Type your credits again in a few minutes."; sm.appendChild(document.createTextNode("Still need ")); sm.appendChild(cr(left)); sm.appendChild(document.createTextNode(". Fill in My account numbers for a first guess, or type your credits again in a few minutes.")); out.appendChild(big); out.appendChild(sm); return; }
+    if (!rate) { big.textContent = "Type your credits again in a few minutes."; sm.appendChild(document.createTextNode("Still need ")); sm.appendChild(cr(left)); sm.appendChild(document.createTextNode(". Fill in the Telemetry Update for a first guess, or type your credits again in a few minutes.")); out.appendChild(big); out.appendChild(sm); return; }
     var m = left / rate - since;
     if (m <= 0) { big.textContent = "Any moment now."; out.appendChild(big); pgBtn(out, D, rb, true); return; }
     big.textContent = "Done in about " + mins(m) + " \u00B7 around " + clk(Date.now() + m * 60000); out.appendChild(big);
     sm.appendChild(document.createTextNode("Between " + mins(m * (1 - tol)) + " (" + clk(Date.now() + m * (1 - tol) * 60000) + ") and " + mins(m * (1 + tol)) + " (" + clk(Date.now() + m * (1 + tol) * 60000) + ") \u00B7 earning ")); sm.appendChild(cr(rate)); sm.appendChild(document.createTextNode(" a minute \u00B7 still need ")); sm.appendChild(cr(left)); sm.appendChild(document.createTextNode(" at the last reading")); out.appendChild(sm);
-    var s3 = mk("div", "sm"); s3.textContent = meas ? "From your readings, " + Math.round(meas.span) + " min apart" + (shown ? ". The game shows your credits to only a few digits, so a longer wait between readings makes it closer." : (meas.span < 5 ? ". A few more minutes between readings makes it closer." : ".")) : "A first guess from your account numbers, good to about " + (num(Q.np) ? "20" : "40") + "%. " + (num(Q.np) ? "" : "Fill in Hits until the scrap disappears to tighten it. ") + "Type your credits again in a few minutes to make it closer."; out.appendChild(s3);
-    if (meas && est) { var s4 = mk("div", "sm"), dm = left / est - since; s4.textContent = "Your account numbers said about " + (dm > 0 ? mins(dm) : "now") + "."; out.appendChild(s4); }
+    var s3 = mk("div", "sm"); s3.textContent = meas ? "From your readings, " + Math.round(meas.span) + " min apart" + (shown ? ". The game shows your credits to only a few digits, so a longer wait between readings makes it closer." : (meas.span < 5 ? ". A few more minutes between readings makes it closer." : ".")) : "A first guess from your Telemetry Update, good to about " + (num(Q.np) ? "20" : "40") + "%. " + (num(Q.np) ? "" : "Fill in Hits until the scrap disappears to tighten it. ") + "Type your credits again in a few minutes to make it closer."; out.appendChild(s3);
+    if (meas && est) { var s4 = mk("div", "sm"), dm = left / est - since; s4.textContent = "Your Telemetry Update said about " + (dm > 0 ? mins(dm) : "now") + "."; out.appendChild(s4); }
   }
   draw(); setInterval(show, 1000);
   window.addEventListener("storage", function(ev){ if (ev.key === "tycoon.derived.v1" || ev.key === "pathGuide.v1") draw(); });
