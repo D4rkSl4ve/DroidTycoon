@@ -52,7 +52,7 @@ Change something in one page and the others update.
 
 **Notices** (tap the small arrow on one to collapse it)
 - **Safe to sell:** crafted droids in your base that your plan no longer needs. Sell one in the game, then **tap it here** to take it out of your base. If you tapped by mistake, the **↶ Undo** list at the top brings it back.
-- **Waiting to place:** droids you have bought but not put in your base yet. Tap one, choose the variant, the area and the station.
+- **Waiting to place:** droids you have bought, or marked as owned in the Path Guide, but not put in your base yet. Tap one, choose the variant, the area and the station.
 - **Fusion / Chips / Kyber:** how many fusions, chips and Kyber crystals your plan needs.
 - **Find results:** the results of your last search.
 
@@ -136,7 +136,7 @@ Each droid tile shows small icons for where that droid is in your base: a **stat
 **The droid card:** tap a droid and its card opens next to where you tapped. In "In your base" every placed copy has its pin, its variant and a **🔓/🔒 lock**. The **Buy (Jawa)** button is always there: tap it when you buy a copy; it saves it as Unassigned and opens the location picker. A **fusion droid** can't be bought, so its card shows **Fuse it**: each ingredient with its own Jawa (or a check mark when you have it), and an **I fused it** button once you have fused it in the game.
 
 ### The lock
-Tap the **🔓** next to a placed droid (Droidex card, Path Guide > My Droids, or the Base Map editor) to lock it: **you keep this droid**. A locked droid is never shown as Safe to Sell and is never used as a Fusion ingredient. The lock stays with the droid when you move it and goes if you sell it. It does not change Ready for Rebirth. Tap **🔒** to unlock. Iconic droids and Unassigned droids can't be locked.
+Tap the **🔓** next to a placed droid (Droidex card, Path Guide > My Droids, or the Base Map editor) to lock it: **you keep this droid**. A locked droid is never shown as Safe to Sell and is never used as a Fusion ingredient. The lock stays with the droid when you move it and goes if you sell it. It does not change Ready for Rebirth. Tap **🔒** to unlock. **Iconic droids are always locked**: they show a 🔒 that can't be turned off. Unassigned droids can't be locked.
 
 ### Tools
 Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, or collapse it. Your numbers are saved on this device.
@@ -154,7 +154,7 @@ Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, o
 
 ### Guides
 Reference pages for the game.
-- **Patch Notes > Game updates:** the game's update log, copied as written, newest first. Tap an update to open it, or use Show all details. It is typed in by hand (`data/patch_notes.js`), so it only goes as far as the last update that was added.
+- **Patch Notes > Game updates:** the game's update log, copied as written, newest first. Tap an update to open it, or use Show all details. Green lines are new, orange lines are improvements, white are fixes (sorted by the wording, since the game does not mark them), and each update shows the droids it adds or mentions. The border is your lightsaber glow. It is typed in by hand (`data/patch_notes.js`), so it covers v1.03 to v1.43.3 so far; new updates are added when you send them.
 - **Droids > Droid Traits:** every trait you can roll at the Trait Scanner. Each has its badge (the color shows the level: Default, Gold, Diamond, Rainbow), what it does, where it works, and the values at each level. Iconic traits show the Iconic droid that owns them.
 
 The layout size is the hub's **Layout** setting (see the top bar). There are no separate layout buttons on the pages.
@@ -167,7 +167,7 @@ Tap a **location icon** (for example **AS9**) anywhere in the Path Guide or the 
 
 - The droid's station **glows** in your pop-up color and the other droids are dimmed. Empty stations stay bright.
 - **Move it:** tap an empty station. If a droid is already there, you are asked to **replace** it or **swap** places.
-- **Upgrade it:** tap the droid's own glowing station. A bar of variant buttons opens. A variant can only go up, so the lower ones are grayed out. A Kyber droid also shows its color row (re-roll up or down). Pick a variant and the bar closes.
+- **Upgrade it:** tap the droid's own glowing station. A bar of variant buttons opens. The lower variants are dimmed: tap one once and it says **Tap again**, tap it again to go lower (this asks twice so a slip does not lower a droid). A Kyber droid also shows its color row (re-roll up or down). Pick a variant and the bar closes.
 - **Remove it:** tap the **🗑️** by the ✕. You are asked first, and after it is removed an **↩ Undo** button brings it back. This is not the same as *Safe to Sell*, which only lists droids you no longer need.
 - **💰** (when it appears) takes back a blueprint you bought by mistake.
 - **Esc** closes the bar, then the window.

@@ -309,7 +309,7 @@ function loadBase(){
     var b = JSON.parse(localStorage.getItem(BASE_KEY)), sl = (b && b.slots) || {}; BMS = sl;
     Object.keys(sl).forEach(function(code){
       var s = sl[code]; if (!s || !s.d) return; var vi = Math.max(0, VARIANTS.indexOf(s.v)), T = s.k === "blueprint" ? BP : INV;
-      (T[s.d] = T[s.d] || []).push({code:code, v:vi, lk:s.lk ? 1 : 0});
+      (T[s.d] = T[s.d] || []).push({code:code, v:vi, lk:(s.lk || TY.isIconic(s.d)) ? 1 : 0});
     });
   } catch (e) {}
   VIA = {};
@@ -638,7 +638,7 @@ function picker(d){
   }
   w.appendChild(el("span", "pl", "Bought " + d + "; which variant?"));
   w.classList.add("wide");
-  w.appendChild(TY.varRow(st.owned[d] === undefined ? -1 : st.owned[d], function(i){ if (i === 7) TY.kySet(d, -1); st.owned[d] = i; pend = null; pick = null; save(); render(); placeFor(d, i, "manual", null); }, {nowrap:true, none:function(){ setOwn(d, null); }}));
+  w.appendChild(TY.varRow(st.owned[d] === undefined ? -1 : st.owned[d], function(i){ if (i === 7) TY.kySet(d, -1); st.owned[d] = i; pend = null; pick = null; save(); render(); placeFor(d, i, "manual", null); }, {nowrap:true, min:(st.owned[d] === undefined || st.owned[d] === null) ? undefined : st.owned[d], none:function(){ setOwn(d, null); }}));
   if (st.owned[d] === 7 || floorVars(d).indexOf(7) > -1 || kyNeedMax(d) >= 0) w.appendChild(TY.kyRow(d, render, function(){ st.owned[d] = 7; pend = null; pick = null; save(); placeFor(d, 7, "manual", null); }));
   return w;
 }
@@ -906,7 +906,7 @@ function render(){
         }
       }
       if (sx) { var sb2 = el("button", "sellic", "💰"); sb2.title = (sx.extra ? "Extra copy: safe to sell" : "Safe to sell: no later rebirth needs it") + "\nTap after you sell it" + (cp.code ? " (" + TY.locName(cp.code) + ")" : ""); sb2.setAttribute("aria-label", "Sold " + x.d); sb2.onclick = function(e){ e.stopPropagation(); doSell(sx); }; r2.appendChild(sb2); }
-      if (cp.code && !x.iconic && BMS[cp.code] && BMS[cp.code].k !== "blueprint") r2.appendChild(TY.lockBtn(!!cp.lk, function(on){ TY.setLock(cp.code, on); loadBase(); render(); }, x.d));   /* locked: the lock sits where the 💰 would be */
+      if (cp.code && BMS[cp.code] && BMS[cp.code].k !== "blueprint") r2.appendChild(TY.lockBtn(!!cp.lk, function(on){ TY.setLock(cp.code, on); loadBase(); render(); }, x.d, !!x.iconic));   /* locked: the lock sits where the 💰 would be */
       var gf = TY.flask(x.d, "g", {set: !!(FS.star[x.d] && FS.star[x.d].state === "set")}); if (gf) r2.appendChild(gf);
       /* line 3: the extras */
       if (cp.manual) { var rm = el("button", "rmx", "✕"); rm.title = "Remove this droid from My Droids\n(added by hand, Unassigned)"; rm.setAttribute("aria-label", "Remove " + x.d); rm.onclick = function(){ setOwn(x.d, null); }; r.appendChild(rm); }
@@ -1062,7 +1062,7 @@ $("path").addEventListener("change", function(){ st.path = this.value; pick = nu
   function commit(){ var n = parseInt(ri.value, 10); if (isNaN(n)) { ri.value = st.rb; return; } st.rb = Math.max(0, Math.min(TY.maxRb(), n)); ri.value = st.rb; pick = null; save(); render(); }
   ri.addEventListener("focus", function(){ ri.select(); });
   ri.addEventListener("change", commit);
-  ri.addEventListener("keydown", function(e){ if (e.key === "Enter") { commit(); ri.blur(); } else if (e.key === "Escape") { ri.value = st.rb; ri.blur(); } });
+  ri.addEventListener("keydown", function(e){ if (e.key === "Enter") { commit(); ri.blur(); } else if (e.key === "Escape") { commit(); ri.blur(); } });
   ri.addEventListener("input", function(){ ri.value = ri.value.replace(/[^0-9]/g, ""); });
 })();
 $("dn").addEventListener("click", function(){ st.rb = Math.max(0, st.rb - 1); pick = null; save(); render(); });
@@ -1191,7 +1191,7 @@ $("vfit").addEventListener("click", function(){ VIEW.fit = true; saveView(); app
   function commit(){ var n = parseInt(vi.value, 10); if (isNaN(n)) { vi.value = curFrom(); return; } moveWin(n); vi.value = curFrom(); }
   vi.addEventListener("focus", function(){ vi.select(); });
   vi.addEventListener("input", function(){ vi.value = vi.value.replace(/[^0-9]/g, ""); });
-  vi.addEventListener("keydown", function(e){ e.stopPropagation(); if (e.key === "Enter") { commit(); vi.blur(); } else if (e.key === "Escape") { vi.value = curFrom(); vi.blur(); } });
+  vi.addEventListener("keydown", function(e){ e.stopPropagation(); if (e.key === "Enter") { commit(); vi.blur(); } else if (e.key === "Escape") { commit(); vi.blur(); } });
   vi.addEventListener("change", commit);
   vi.addEventListener("blur", function(){ vi.value = curFrom(); });
 })();

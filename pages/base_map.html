@@ -180,7 +180,7 @@ var ALL = {}, ORDER = {}, n0 = 0;
 AREAS.forEach(function(a){ (a.abs || a.st).forEach(function(s){ ALL[s[0]] = {code:s[0], t:s[1], k:s[2], area:a.id, group:a.group || a.id}; ORDER[s[0]] = n0++; }); });
 var ACLS = {worker:"Worker", astromech:"Astromech", battle:"Battle"};
 var GROUPS = [["worker","Worker"],["fusion","Fusion"],["companion","Companion"],["astromech","Astromech"],["battle","Battle"],["lounges","Lounges"]];
-var KEY = "baseMap.v2", DKEY = "tycoon.derived.v1", data = {slots:{}, open:null}, sel = null, qv = "", DER = {sell:[]}, SELL = {};
+var PKCLOSE = null, KEY = "baseMap.v2", DKEY = "tycoon.derived.v1", data = {slots:{}, open:null}, sel = null, qv = "", DER = {sell:[]}, SELL = {};
 try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.slots) data = sv; } catch (e) {}
 function normalize(){ Object.keys(data.slots).forEach(function(c){ var s = data.slots[c], a = ALL[c]; if (!s || !a || !s.d) { delete data.slots[c]; return; } s.k = a.k === "holder" ? "blueprint" : "crafted"; if (!s.v || RAR[s.d] === "Iconic") s.v = "Default"; }); }
 normalize();
@@ -232,7 +232,7 @@ function infoCard(code, inl){
   if (sl && sl.d) {
     if (!inl) { l = el("div", ""); l.appendChild(rarTint(el("span", "", sl.d), sl.d)); l.appendChild(document.createTextNode(" ")); var ka = (sl.v === "Kyber" && sl.k !== "blueprint") ? TY.kyGet(sl.d) : -2; if (ka >= 0) { var kb = vbd(sl.d, "Kyber"), kcs = TY.kyStyle(ka); kb.textContent = "Kyber"; kb.title = "Kyber " + TY.kyName(ka) + " (active)"; kb.style.background = kcs[0]; kb.style.color = kcs[1]; l.appendChild(kb); } else if (ka === -1) { l.appendChild(TY.kyNeedTag(sl.d)); } else { l.appendChild(vbd(sl.d, sl.v)); } c.appendChild(l); }
     if (SELL[code]) { ics.appendChild(el("span", "ic", "💰")); rows++; }
-    else if (sl.lk) { ics.appendChild(el("span", "ic", "🔒")); l = el("div", "", "Locked: you chose to keep this droid. It is never Safe to Sell or used for a Fusion."); c.appendChild(l); rows++; }
+    else if (sl.lk || (sl.k !== "blueprint" && isIconic(sl.d))) { ics.appendChild(el("span", "ic", "🔒")); l = el("div", "", isIconic(sl.d) ? "Locked: Iconic droids are always locked. It is never Safe to Sell or used for a Fusion." : "Locked: you chose to keep this droid. It is never Safe to Sell or used for a Fusion."); c.appendChild(l); rows++; }
     if (SELL[code]) {}
     else if (sl.k === "blueprint") {
       if (x.none) { ics.appendChild(el("span", "ic", "↔️")); rows++; }
@@ -315,14 +315,15 @@ function listenFor(code, btn){
   try { rec.start(); } catch (e) { rec = null; }
 }
 function picker(code){
+  PKCLOSE = null;
   var s = ALL[code], cur = data.slots[code] || null, hold = s.k === "holder", prot = s.k === "protocol", list = prot ? PROT : NAMES, pk = el("div", "pk");
-  var xb = el("button", "x", "×"); xb.title = "Close"; xb.setAttribute("aria-label", "Close"); xb.onclick = function(){ sel = null; render(); }; pk.appendChild(xb);
+  var xb = el("button", "x", "×"); xb.title = "Close"; xb.setAttribute("aria-label", "Close"); xb.onclick = function(){ if (PKCLOSE) PKCLOSE(); else { sel = null; render(); } }; pk.appendChild(xb);
   pk.appendChild(el("div", "pt", code + " · " + s.t + (cur ? " — " + cur.d + " (" + cur.v + (hold ? ", blueprint" : "") + ")" : " — empty")));
   var ic0 = cur ? infoCard(code, true) : null; if (ic0) { ic0.classList.add("inl"); pk.appendChild(ic0); }
   if (s.k === "craft") { pk.appendChild(el("div", "hint", "A craft table: where you start crafts, so it doesn’t hold a droid here.")); return pk; }
   var inp = el("input"); inp.placeholder = hold ? "Blueprint name" : (prot ? "Protocol droid" : "Droid name"); inp.setAttribute("list", prot ? "dl-prot" : "dl-all");
   inp.value = cur ? cur.d : ""; inp.autocomplete = "off"; inp.setAttribute("aria-label", hold ? "Blueprint name" : "Droid name");
-  var vs = TY.varRow(cur ? VARIANTS.indexOf(cur.v) : -1, function(i){ var v = VARIANTS[i]; if (data.slots[code]) { if (v === "Kyber" && data.slots[code].v !== "Kyber") TY.kySet(data.slots[code].d, -1); data.slots[code].v = v; save(); render(); } }, {nowrap:true, disabled:!cur || isIconic(cur.d), title:(cur && isIconic(cur.d)) ? "Iconic droids are always Default" : ""});
+  var vs = TY.varRow(cur ? VARIANTS.indexOf(cur.v) : -1, function(i){ var v = VARIANTS[i]; if (data.slots[code]) { if (v === "Kyber" && data.slots[code].v !== "Kyber") TY.kySet(data.slots[code].d, -1); data.slots[code].v = v; save(); render(); } }, {nowrap:true, min:cur ? VARIANTS.indexOf(cur.v) : undefined, disabled:!cur || isIconic(cur.d), title:(cur && isIconic(cur.d)) ? "Iconic droids are always Default" : ""});
   var accepted = false;
   function accept(){
     if (accepted) return;
@@ -333,6 +334,7 @@ function picker(code){
     if (!(cur && cur.d === m)) fill(code, m, "Default");
     FOCUS_VAR = isIconic(m) ? null : code; render();
   }
+  PKCLOSE = function(){ var t = inp.value.trim(); if (!accepted && t && !(cur && cur.d === t)) { var m2 = find(t, list); if (m2) { accept(); return; } } sel = null; render(); };
   inp.onchange = accept;
   inp.onkeydown = function(e){ if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); accept(); } };
   inp.addEventListener("input", function(e){ if (e.inputType === undefined || e.inputType === "insertReplacementText") { var h = NORM[norm(inp.value)]; if (h && list.indexOf(h) > -1) accept(); } });
@@ -340,7 +342,7 @@ function picker(code){
   var mic = el("button", "mic", "🎤"); mic.title = "Say the droid and variant, like “Mouse gold”"; mic.setAttribute("aria-label", "Voice entry"); mic.onclick = function(){ listenFor(code, mic); };
   var tr = el("button", "emp", "🗑️"); tr.title = "Empty"; tr.setAttribute("aria-label", "Empty this station"); tr.onclick = function(){ if (cur && cur.lk && !tr._ask) { tr._ask = 1; tr.textContent = "🔒 Remove?"; tr.title = "This droid is locked. Tap again to remove it anyway."; return; } delete data.slots[code]; save(); render(); };
   pk.appendChild(inp); pk.appendChild(mic); pk.appendChild(tr);
-  if (cur && !hold) pk.appendChild(TY.lockBtn(!!cur.lk, function(on){ if (on) cur.lk = 1; else delete cur.lk; save(); render(); }, cur.d));
+  if (cur && !hold) pk.appendChild(TY.lockBtn(!!cur.lk, function(on){ if (on) cur.lk = 1; else delete cur.lk; save(); render(); }, cur.d, isIconic(cur.d)));
   pk.appendChild(vs);
   if (cur && hold && !isIconic(cur.d)) {
     var cb = TY.loc(code, "Blueprint at "); cb.title += "\nBlueprint requires crafting and location; move it from the holder station.\nNot crafted yet, so it can't count for a rebirth.\nTap to pick its station";
@@ -378,13 +380,20 @@ function floatPk(pk, code){
   }
   setTimeout(place, 0); setTimeout(place, 150);
 }
-document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sel && !/INPUT|SELECT|TEXTAREA/.test((e.target && e.target.tagName) || "")) { sel = null; render(); } });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sel && !(PLACE && (ptr || pvar || pcode))) { if (e.target && e.target.blur && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName || "")) e.target.blur(); if (sel && PKCLOSE) PKCLOSE(); else { sel = null; render(); } } });   /* Esc closes the picker, also from inside its search box */
+/* a tap on blank space closes the picker (normal mode) or the variant / replace question (move window) */
+document.addEventListener("pointerdown", function(e){
+  var t = e.target; if (!t || !t.closest) return;
+  if (t.closest(".pk, .tile, .pcbar, .tip, button, input, select, textarea, a, .ah, .grip, .opts, .tyo, [role=dialog]")) return;
+  if (PLACE) { if ((pvar || pcode) && !ptr && !gone) { pvar = null; pcode = null; render(); } }
+  else if (sel) { if (PKCLOSE) PKCLOSE(); else { sel = null; render(); } }
+}, true);
 function render(){
   Array.prototype.forEach.call(document.querySelectorAll(".pk.pkf"), function(n){ n.remove(); });
   if (!sel) SCROLLED = null;
   var open = openSet(), tc = 0, tb = 0, hits = search(), M = null, SB = 0;
   try { DER = JSON.parse(localStorage.getItem(DKEY)) || {sell:[]}; } catch (e) { DER = {sell:[]}; }
-  SELL = {}; (DER.sell || []).forEach(function(x){ var sl = data.slots[x.code]; if (x.code && sl && sl.k === "crafted" && sl.d === x.d && !sl.lk) SELL[x.code] = x; });
+  SELL = {}; (DER.sell || []).forEach(function(x){ var sl = data.slots[x.code]; if (x.code && sl && sl.k === "crafted" && sl.d === x.d && !sl.lk && !isIconic(sl.d)) SELL[x.code] = x; });
   var sb = $("sell"); sb.innerHTML = ""; var sc = Object.keys(SELL).sort(function(a, b){ return ORDER[a] - ORDER[b]; });
   sb.hidden = !sc.length;
   if (sc.length) {
@@ -481,7 +490,7 @@ function render(){
         if (isH && nd.up && !nd.none) ics.push(el("span", "ic", "⬆️"));
         if (fc) ics.push(flaskEl());
         if (isH && nd.none) ics.push(el("span", "ic", "↔️"));
-        if (sl.lk && !SELL[code] && !isH) ics.unshift(el("span", "ic", "🔒"));   /* the lock takes the spot of the 💰 */
+        if ((sl.lk || (sl.k !== "blueprint" && isIconic(sl.d))) && !SELL[code] && !isH) ics.unshift(el("span", "ic", "🔒"));   /* the lock takes the spot of the 💰 */
         var rt = !!SELL[code];
         ics.forEach(function(ic){ if (rt) ic.classList.add("lft"); else rt = true; t.appendChild(ic); });
         t.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") tipShow(t, code); });
@@ -513,6 +522,7 @@ function render(){
     var vx = data.slots[pvar]; pb.innerHTML = ""; pb.appendChild(el("div", "", vx.d + " at " + pvar + " is " + vx.v + ". Which variant is it now?"));
     if (ALL[pvar].k === "holder") pb.appendChild(el("div", "", "It is only a blueprint on a holder, so it is not crafted yet. To craft it, just tap the station where it should go."));
     pb.appendChild(TY.varRow(VARIANTS.indexOf(vx.v), function(i){ var v = VARIANTS[i], sl = data.slots[pvar]; if (!sl) return; if (v === "Kyber" && sl.v !== "Kyber") TY.kySet(sl.d, -1); sl.v = v; if (PLACE.from === pvar) PLACE.v = i; pvar = null; save(); render(); }, {nowrap:true, min:VARIANTS.indexOf(vx.v)}));
+    if (vx.k !== "blueprint") { var lw = el("div", "lkrow"); lw.style.cssText = "margin-top:6px;display:flex;align-items:center;gap:8px;font-size:.78rem"; lw.appendChild(TY.lockBtn(!!vx.lk, function(on){ if (on) vx.lk = 1; else delete vx.lk; save(); render(); }, vx.d, isIconic(vx.d))); lw.appendChild(el("span", "", isIconic(vx.d) ? "Locked: Iconic droids are always locked." : vx.lk ? "Locked: you keep this droid." : "Lock it to keep this droid (never Safe to Sell or used for a Fusion).")); pb.appendChild(lw); }
     if (vx.v === "Kyber" && vx.k !== "blueprint") pb.appendChild(TY.kyRow(vx.d, render));
   }
   if (PLACE && pcode) {

@@ -65,7 +65,7 @@ var css = ".ty-fl{display:inline-flex;align-items:center;justify-content:center;
 "#ty-tip[hidden]{display:none}#ty-tip h4{margin:0 0 2px;font-size:13px}#ty-tip .sub{color:#8b9ab5;margin-bottom:3px}" +
 "#ty-tip .rec{margin-top:5px;padding-top:5px;border-top:1px solid #16314a}#ty-tip .rec:first-of-type{border-top:0;margin-top:2px;padding-top:0}" +
 "#ty-tip .ing{display:flex;gap:6px;align-items:baseline}#ty-tip .st{width:14px;text-align:center;flex:none}" +
-"#ty-tip .ty-c{display:inline-block;padding:0 7px;border-radius:8px;color:#071018;font-weight:700;font-size:.85em}#ty-tip .ty-r{font-weight:600}.ty-vr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0}.ty-vr.nw{flex-wrap:nowrap;overflow-x:auto}.ty-vr.nw .ty-vb{flex:1 1 auto}.ty-vb{flex:none;min-height:28px;padding:0 8px;font-size:.72rem;font-weight:700;border:1px solid transparent;border-radius:6px;cursor:pointer;white-space:nowrap;font-family:inherit}.ty-vr .ty-vb{min-height:28px;padding:0 7px;font-size:.72rem;line-height:1.2}.ty-vr.big .ty-vb{min-height:44px;padding:0 1px;font-size:clamp(10px,2.6vw,12px)}.ty-kr button{min-height:28px;padding:0 8px;font-size:.72rem}.ty-vr.sm .ty-vb{font-size:.66rem;padding:0 4px}.ty-vr.xs .ty-vb{font-size:.6rem;padding:0 2px}.ty-vb.none{background:#0f1626;color:#e8eef8;border-color:#1f2c47}.ty-vb.cur{box-shadow:0 0 0 2px #2bb3f0}.ty-vb.sug{box-shadow:0 0 0 3px #2bb3f0}.ty-vb:disabled{opacity:.45;cursor:default}.ty-vr.big .ty-vb{flex:1 1 0;min-width:0;min-height:44px;padding:0 1px;font-size:clamp(10px,2.6vw,12px);border-radius:7px}#ty-tip .ty-ci{height:12px;width:auto;vertical-align:-2px}#ty-tip .ing.up{font-size:.9em;margin:-1px 0 2px}#ty-tip .ty-v{display:inline-block;padding:0 6px;border-radius:5px;font-size:.78em;font-weight:700;line-height:1.5}#ty-tip .ing .ty-loc{color:#e8a0aa;margin-left:4px}#ty-tip .locr .ty-loc{cursor:default}#ty-tip .ok{color:#3ddc97}#ty-tip .no{color:#ff8a8a}#ty-tip .cf{color:#f0c24a}#ty-tip .mu{color:#8b9ab5}" +
+"#ty-tip .ty-c{display:inline-block;padding:0 7px;border-radius:8px;color:#071018;font-weight:700;font-size:.85em}#ty-tip .ty-r{font-weight:600}.ty-vr{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0}.ty-vb.lower{opacity:.7}.ty-vb.arm{opacity:1;outline:2px dashed #fff;outline-offset:1px;font-weight:800}.ty-vr.nw{flex-wrap:nowrap;overflow-x:auto}.ty-vr.nw .ty-vb{flex:1 1 auto}.ty-vb{flex:none;min-height:28px;padding:0 8px;font-size:.72rem;font-weight:700;border:1px solid transparent;border-radius:6px;cursor:pointer;white-space:nowrap;font-family:inherit}.ty-vr .ty-vb{min-height:28px;padding:0 7px;font-size:.72rem;line-height:1.2}.ty-vr.big .ty-vb{min-height:44px;padding:0 1px;font-size:clamp(10px,2.6vw,12px)}.ty-kr button{min-height:28px;padding:0 8px;font-size:.72rem}.ty-vr.sm .ty-vb{font-size:.66rem;padding:0 4px}.ty-vr.xs .ty-vb{font-size:.6rem;padding:0 2px}.ty-vb.none{background:#0f1626;color:#e8eef8;border-color:#1f2c47}.ty-vb.cur{box-shadow:0 0 0 2px #2bb3f0}.ty-vb.sug{box-shadow:0 0 0 3px #2bb3f0}.ty-vb:disabled{opacity:.45;cursor:default}.ty-vr.big .ty-vb{flex:1 1 0;min-width:0;min-height:44px;padding:0 1px;font-size:clamp(10px,2.6vw,12px);border-radius:7px}#ty-tip .ty-ci{height:12px;width:auto;vertical-align:-2px}#ty-tip .ing.up{font-size:.9em;margin:-1px 0 2px}#ty-tip .ty-v{display:inline-block;padding:0 6px;border-radius:5px;font-size:.78em;font-weight:700;line-height:1.5}#ty-tip .ing .ty-loc{color:#e8a0aa;margin-left:4px}#ty-tip .locr .ty-loc{cursor:default}#ty-tip .ok{color:#3ddc97}#ty-tip .no{color:#ff8a8a}#ty-tip .cf{color:#f0c24a}#ty-tip .mu{color:#8b9ab5}" +
 "#ty-tip .rule{margin-top:5px;padding-top:5px;border-top:1px solid #16314a;color:#8b9ab5;font-size:11.5px}" +
 ".ty-kb{display:inline-flex;align-items:center;gap:4px;padding:0 7px;border-radius:5px;font-weight:700;line-height:1.5;white-space:nowrap}" +
 ".ty-kb em{display:inline-flex;font-style:normal}.ty-kb em svg{width:13px;height:13px}.ty-kb i{width:8px;height:11px;background:currentColor;clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%);display:inline-block}" +
@@ -208,7 +208,7 @@ TY.path = function(){ var g = ls("tycoon.game.v1"); return String((g && g.path) 
 TY.vnames = function(){ return (W.PATHS_DATA && W.PATHS_DATA.variants) || ["Default", "Gold", "Diamond", "Rainbow", "Beskar", "Galactic", "Stellar", "Kyber"]; };
 TY.holdings = function(){
   var V = TY.vnames(), H = {placed:{}, pc:{}, bp:{}, bpc:{}, bought:{}, owned:{}, lk:{}}, b = ls("baseMap.v2"), sl = (b && b.slots) || {}, PR = {};
-  Object.keys(sl).forEach(function(c){ var s = sl[c]; if (!s || !s.d) return; var vi = Math.max(0, V.indexOf(s.v)), isB = s.k === "blueprint", T = isB ? H.bp : H.placed, C = isB ? H.bpc : H.pc; if (s.lk) H.lk[c] = 1; (T[s.d] = T[s.d] || []).push(vi); (C[s.d] = C[s.d] || []).push(c); });
+  Object.keys(sl).forEach(function(c){ var s = sl[c]; if (!s || !s.d) return; var vi = Math.max(0, V.indexOf(s.v)), isB = s.k === "blueprint", T = isB ? H.bp : H.placed, C = isB ? H.bpc : H.pc; if (s.lk || TY.isIconic(s.d)) H.lk[c] = 1;   /* Iconic droids are always locked */ (T[s.d] = T[s.d] || []).push(vi); (C[s.d] = C[s.d] || []).push(c); });
   var sc = ls("sandcrawler.v1"), bo = (sc && sc.bought && sc.bought[TY.path()]) || {};
   Object.keys(bo).forEach(function(d){ var a = Array.isArray(bo[d]) ? bo[d] : [bo[d]]; if (a.length) H.bought[d] = a.slice(); });
   var pg = ls("pathGuide.v1"); if (pg && pg.owned) H.owned = pg.owned;
@@ -219,13 +219,17 @@ TY.holdings = function(){
 /* LOCK: you chose to keep this droid. The lock is saved on the placed droid (baseMap.v2 slot, "lk"), so it moves with the droid and goes when the droid is sold.
    A locked droid never shows as Safe to Sell and is never picked as a Fusion ingredient; it does not change Ready for Rebirth. */
 TY.setLock = function(code, on){ var b = ls("baseMap.v2"); if (!b || !b.slots || !b.slots[code] || !b.slots[code].d) return false; if (on) b.slots[code].lk = 1; else delete b.slots[code].lk; try { localStorage.setItem("baseMap.v2", JSON.stringify(b)); } catch (e) { return false; } return true; };
-TY.lockBtn = function(on, fn, name){
+TY.isIconic = function(d){ var r = false; try { (W.BASE_DROIDS || []).forEach(function(x){ if (x["Droid Name"] === d && x.Rarity === "Iconic") r = true; }); } catch (e) {} return r; };
+TY.lockBtn = function(on, fn, name, auto){
+  if (auto) on = true;
   var b = mk("button", "ty-lk" + (on ? " on" : "")); b.type = "button"; b.textContent = on ? "\u{1F512}" : "\u{1F513}"; b.setAttribute("aria-label", on ? "Locked: tap to unlock" : "Tap to lock this droid");
   if (!TY._lkCss) { TY._lkCss = 1; var st = W.document.createElement("style"); st.textContent = ".ty-lk{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:23px;min-width:26px;padding:0 4px;border-radius:6px;border:1.5px solid #3a4a66;background:#10161e;font-size:13px;line-height:1;cursor:pointer;opacity:.55;vertical-align:middle;flex:none}.ty-lk.on{border-color:#f0b429;background:#1a2438;opacity:1}.ty-lk:hover{opacity:1}"; W.document.head.appendChild(st); }
   var tx = on ? "Locked: you chose to keep this droid.\nIt never shows as Safe to Sell and is never used for a Fusion.\nIt keeps the lock when you move it; the lock goes if you sell it.\nTap to unlock."
               : "Tap to lock " + (name || "this droid") + ".\nA locked droid never shows as Safe to Sell and is never used for a Fusion.\nIt keeps the lock when you move it.";
+  if (auto) tx = "Iconic droids are always locked.\nAn Iconic droid is never shown as Safe to Sell and is never used for a Fusion.\nIt can't be unlocked.";
   if (TY.attachTip) TY.attachTip(b, function(){ var d = mk("div"); d.style.whiteSpace = "pre-line"; d.textContent = tx; return d; }, "#f0b429"); else b.title = tx;
-  if (fn) b.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); if (TY.tipHide) TY.tipHide(); fn(!on); });
+  if (auto) { b.className += " auto"; b.style.cursor = "help"; b.setAttribute("aria-label", "Locked: Iconic droids are always locked"); }
+  else if (fn) b.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); if (TY.tipHide) TY.tipHide(); fn(!on); });
   return b; };
 /* ingredient statuses for one recipe: [{name, state:"ok"|"craft"|"no", v}] */
 TY.status = function(rec, H){
@@ -379,9 +383,14 @@ TY.varRow = function(cur, onPick, o){
   o = o || {}; ensureCss(document);
   var row = mk("div", "ty-vr" + (o.nowrap ? " nw" : "") + (o.big ? " big" : "")), V = TY.vnames();
   function add(label, i, fn, extra){ var b = mk("button", "ty-vb" + (extra || ""), label); b.type = "button"; if (o.disabled) { b.disabled = true; if (o.title) b.title = o.title; }
-    if (i !== null && o.min !== undefined && i < o.min) { b.disabled = true; b.title = "A variant can only go up"; }
+    var lower = i !== null && o.min !== undefined && i < o.min;   /* going lower: tap twice, so it is never a slip */
+    if (lower) { b.classList.add("lower"); b.title = "Lower than now: tap twice to go down"; }
     if (i !== null) { var c = VPAL[i] || VPAL[0]; b.style.background = c[0]; b.style.color = c[1]; if (cur === i) b.classList.add("cur"); if (o.sug === i) b.classList.add("sug"); }
-    b.addEventListener("click", function(e){ e.stopPropagation(); fn(); }); row.appendChild(b); }
+    b.addEventListener("click", function(e){ e.stopPropagation();
+      if (lower) { if (!b._arm) { disarm(); b._arm = setTimeout(function(){ disarm(); }, 4000); b.classList.add("arm"); b._txt = b.textContent; b.textContent = "Tap again"; b.title = "Tap again to go down to " + b._txt; return; } disarm(); }
+      else disarm();
+      fn(); }); row.appendChild(b); }
+  function disarm(){ [].forEach.call(row.querySelectorAll(".ty-vb.arm"), function(x){ clearTimeout(x._arm); x._arm = 0; x.classList.remove("arm"); if (x._txt) x.textContent = x._txt; }); }
   if (o.none) add("None", null, o.none, " none");
   V.forEach(function(nm, i){ add(nm, i, function(){ onPick(i); }); });
   /* when the row is in a narrow box, step the buttons down so all of them stay in view on one line */

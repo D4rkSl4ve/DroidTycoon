@@ -2,6 +2,20 @@
 
 Every set of updates, newest first. A "set" is one batch of files uploaded to GitHub.
 
+## Set 18 · Dec 27, 2026
+**Patch Notes, caught up**
+- **81 updates, v1.03 to v1.43.3** (May to Dec 2026), copied as written from the game's update log, newest first. Only v1.00 to v1.02 are not copied yet.
+- **Colors like the official notes:** lines that start with *Added*, *New* or *Start of* are **green** (new), other lines are **orange** (improved), and **Bug Fixes** are **white**. A small legend with hover sits above the list. *The wiki does not mark new versus improved, so this is sorted by the wording.*
+- **Droid pictures:** a small row at the top of each update shows the droids that update introduces or mentions (hover for the name).
+- **Border:** each update is outlined in your **lightsaber glow** (the pop-up color you picked), and follows it when you change it.
+- Some updates have several headings (for example v1.37, v1.22.1, v1.21.1); they are drawn as written.
+
+**Changing a variant**
+- **Going lower asks twice.** When you tap a variant that is lower than the current one (Base Map station picker and move window, Path Guide My Droids), the button turns dashed and says **Tap again**; a second tap confirms. Going higher is still one tap. It disarms after 4 seconds or when you tap another button.
+
+**Unassigned Location**
+- The hub's *Unassigned Location* bar now also lists droids you marked as **owned in the Path Guide** that have no place in your base yet (before it only showed Sandcrawler purchases). Tap one to place it; it leaves the list once placed.
+
 ## Set 17 · Dec 27, 2026
 **Kyber Red, Yellow+ and 55 rebirths**
 - The game added **rebirths 51 to 55** and a new Kyber color, **Red**, above Yellow. Kyber **Yellow** is now written **Yellow+** (Red is the top one). The data builder reads the highest rebirth in the sheet (50 to 99), so the next time the game adds rebirths you only upload the new CSV; no code change. It writes `maxRebirth` into `paths_data.js` and a small `window.TY_META` (max rebirth and the Kyber color list) into `droids.js`.
@@ -17,14 +31,18 @@ Every set of updates, newest first. A "set" is one batch of files uploaded to Gi
 - **View Options** now has three switches: **Droid pictures**, **Station pins** (station pins, blueprint holder pins, crafting icon and the Unassigned pin together) and **Safe to sell**. *This corrects the Set 16 notes, which listed Blueprint holder pins and Not placed pin as separate switches.*
 
 **Lock (new)**
-- A small **🔓 / 🔒** on each placed copy of a droid: the Droidex card and tile, Path Guide > My Droids, and the Base Map station editor (the Base Map tile and hover card show the 🔒). Tap to lock or unlock.
-- The lock goes **with the droid**: moving or swapping it on the Base Map carries the lock; selling or removing it clears the lock (the Base Map asks first: "This droid is locked. Sell or remove it anyway?"). Two copies of one droid lock independently. Unassigned and Iconic droids can't be locked.
+- A small **🔓 / 🔒** on each placed copy of a droid: the Droidex card and tile, Path Guide > My Droids, and the Base Map station editor and the Base Map move window (tap the droid to get "Which variant is it now?"; the lock is under it) (the Base Map tile and hover card show the 🔒). Tap to lock or unlock.
+- The lock goes **with the droid**: moving or swapping it on the Base Map carries the lock; selling or removing it clears the lock (the Base Map asks first: "This droid is locked. Sell or remove it anyway?"). Two copies of one droid lock independently. **Iconic droids are always shown locked** (a 🔒 that can't be unlocked: they are never Safe to Sell or used for a Fusion). Unassigned droids can't be locked.
 - A locked droid **never shows Safe to Sell** (the 🔒 takes the spot of the 💰) and is **never used as a Fusion ingredient** (Path Guide fusion plan, Droidex Fuse it counts). **Ready for Rebirth ignores the lock.**
 - Hover text explains the lock; it is in the Icons legend.
 
 **Buy and Unassigned**
 - One standard **Buy (Jawa)** icon and one **Unassigned location** icon (new art, `buy_jawa-128.png`, `unassigned_blueprint-128.png`) on every tab. Working stations (xS#) count toward Ready for Rebirth; blueprint holders (xH#) don't.
 - The Missing Requirements hover notes when a droid sits only in a holder.
+
+**Base Map fixes**
+- **One rule for every dialog:** **Esc** or a tap on blank space closes it; if you changed something it is taken in, if not it is cancelled. The Base Map station picker takes in a droid name you typed (when it matches a droid); the rebirth boxes (hub and Path Guide) keep the number you typed; the Tools droid box takes in a typed droid name; the Fusion confirm dialog cancels on a blank tap. The option windows, variant pickers and the Droidex card already worked this way.
+- **Esc** now closes the station picker even while the cursor is in its search box, and a tap on blank space closes the picker (or, in the move window, the variant / replace question). Tapping inside the picker or on another station still works as before.
 
 **View Options windows**
 - Every View Options window (Droidex, Sandcrawler and the others) can be **dragged by its title bar** (grip ⠿). After the first drag the page behind stays usable so you can watch the change. Esc, ✕ and Done close it.
