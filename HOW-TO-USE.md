@@ -131,7 +131,12 @@ A **timer and alarm for world missions.**
 - If the page says **Audio Locked**, tap anywhere on the page once. Browsers only allow sound after a tap.
 
 ### Droidex tile icons and View Options
-Each droid tile shows small icons for where that droid is in your base: a **station pin** (tap it to move the droid), a **blueprint holder pin**, the **crafting icon** (mark it bought), a **not placed pin** and **💰** (safe to sell; tap to sell). Tap the **⚙** next to the droid count to turn any of them off; a preview shows the result. **In-Game** next to Per column sets 5 columns by 4 rows like the game. When a filter is on, **#/A-Z** puts numbers first and then letters, and **Reset** clears the filter.
+Each droid tile shows small icons for where that droid is in your base: a **station pin** (tap it to move the droid), a **blueprint holder pin**, the **Unassigned location** icon (bought or owned but not placed; tap to place it), a **🔒** for a droid you locked, and **💰** (safe to sell; tap to sell). Tap the **⚙** next to the droid count for **View Options**: **Droid pictures**, **Station pins** (the pins and the Unassigned icon together) and **Safe to sell 💰**; a preview shows the result. The window can be **dragged by its title bar** so you can watch the page change. **In-Game** next to Per column sets 5 columns by 4 rows like the game, with a **Page N of M** label above each page; on a wide screen the pages sit side by side. When a filter is on, **#/A-Z** puts numbers first and then letters, and **Reset** clears the filter.
+
+**The droid card:** tap a droid and its card opens next to where you tapped. In "In your base" every placed copy has its pin, its variant and a **🔓/🔒 lock**. The **Buy (Jawa)** button is always there: tap it when you buy a copy; it saves it as Unassigned and opens the location picker. A **fusion droid** can't be bought, so its card shows **Fuse it**: each ingredient with its own Jawa (or a check mark when you have it), and an **I fused it** button once you have fused it in the game.
+
+### The lock
+Tap the **🔓** next to a placed droid (Droidex card, Path Guide > My Droids, or the Base Map editor) to lock it: **you keep this droid**. A locked droid is never shown as Safe to Sell and is never used as a Fusion ingredient. The lock stays with the droid when you move it and goes if you sell it. It does not change Ready for Rebirth. Tap **🔒** to unlock. Iconic droids and Unassigned droids can't be locked.
 
 ### Tools
 Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, or collapse it. Your numbers are saved on this device.
@@ -149,6 +154,7 @@ Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, o
 
 ### Guides
 Reference pages for the game.
+- **Patch Notes > Game updates:** the game's update log, copied as written, newest first. Tap an update to open it, or use Show all details. It is typed in by hand (`data/patch_notes.js`), so it only goes as far as the last update that was added.
 - **Droids > Droid Traits:** every trait you can roll at the Trait Scanner. Each has its badge (the color shows the level: Default, Gold, Diamond, Rainbow), what it does, where it works, and the values at each level. Iconic traits show the Iconic droid that owns them.
 
 The layout size is the hub's **Layout** setting (see the top bar). There are no separate layout buttons on the pages.

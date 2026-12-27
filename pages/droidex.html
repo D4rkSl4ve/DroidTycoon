@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
+<style>.fz-n{background:none;border:0;color:#e8eefc;font-weight:700;font-size:inherit;cursor:pointer;padding:0;text-decoration:underline dotted #5b6b8c}.fz-ok{color:#2fbf71;font-weight:900;width:20px;text-align:center}.fz-b{background:#13203a;border:1px solid #27d3f5;color:#cfeeff;border-radius:6px;padding:2px 9px;font-size:.72rem;font-weight:700;cursor:pointer}.fz-b:hover{background:#1c3156}
 :root{--bg:#070b14;--panel:#0f1626;--line:#1f2c47;--ink:#e8eef8;--mute:#8b9ab5;--accent:#2bb3f0;--warm:#f0a02b;
 color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -30,9 +30,11 @@ input[type=search]{background:#0a1020;border:1px solid var(--line);border-radius
 #perw{display:inline-flex;gap:3px;align-items:center}#perw input{width:3em;text-align:center;background:#0a1020;border:1px solid var(--line);border-radius:6px;min-height:26px;padding:0 2px;font-size:.8rem;font-weight:600;-moz-appearance:textfield}#perw input::-webkit-outer-spin-button,#perw input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}#perw .tyo-step{min-width:26px;padding:0;font-size:1rem;line-height:1}#pv{color:var(--mute);font-size:.66rem}
 .cols{display:grid;gap:6px;align-items:start}
 .col{display:flex;flex-direction:column;gap:5px}
+.cols.rowm{gap:5px 6px;align-items:stretch}
+body.dc .cols.rowm{gap:3px 6px}
 .gh{display:flex;gap:8px;align-items:baseline;margin:8px 0 4px;padding-top:4px;border-top:1px solid var(--line);font-size:.8rem;font-weight:700}
 .gh:first-child{margin-top:0;border-top:0;padding-top:0}.gh span{font-weight:400;font-size:.72rem;color:var(--mute)}
-.band{margin:8px 0 4px;padding-top:4px;border-top:1px dashed #6b5a1c;font-size:.72rem;color:#ffdf82}
+.bwrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start}.bnd .band{margin:0 0 4px}.band{margin:8px 0 4px;padding-top:4px;border-top:1px dashed #6b5a1c;font-size:.72rem;color:#ffdf82}
 .d{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--rc,var(--line));border-radius:6px;padding:5px 5px;min-width:0;display:flex;justify-content:space-between;align-items:center;gap:4px}
 .n{flex:1;min-width:0;font-size:.8rem;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .m{display:flex;flex-direction:row;align-items:center;gap:4px;flex:none;font-size:.66rem;color:var(--mute);white-space:nowrap}
@@ -47,14 +49,30 @@ body.dc .d .ty-fl{margin:0;height:17px;width:20px}
 .Worker{--cc:#4cd07d}.Battle{--cc:#ff5a5a}.Astromech{--cc:#a46bff}.Protocol{--cc:#c9a227}
 .Common{--rc:#8b9ab5}.Rare{--rc:#2bb3f0}.Epic{--rc:#b88cff}.Legendary{--rc:#f0a02b}.Mythic{--rc:#ff6b8a}.Iconic{--rc:#ffd84a}
 .d{cursor:pointer}
+.d.g{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;padding:0;background:#000;border:2px solid #b9b9b9;border-radius:2px;aspect-ratio:1/1.38;overflow:hidden}
+.d.g .gp{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:3px 3px 0}
+.d.g .gp{overflow:hidden}
+.d.g .gp img{width:132%;max-width:none;flex:none;object-fit:contain}
+.d.g .cap{padding:3px 3px 4px;text-align:center}
+.d.g .nm{font-weight:700;font-size:.72rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d.g .pl{display:flex;gap:4px;justify-content:center;align-items:center;margin-top:2px;font-size:.56rem;gap:3px;flex-wrap:wrap}
+.d.g .pl .c{padding:0 4px;border-radius:6px}
+.d.g .ov{display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center;min-height:23px;margin-top:2px}
+.d .pic{flex:none;width:46px;height:32px;object-fit:cover;border-radius:4px;background:#05080f;border:1px solid #1f2d4d}
+body.dc .d .pic{width:34px;height:24px}
 .ti{display:flex;flex:none;flex-wrap:nowrap;gap:2px;align-items:center;align-self:center}.n{-webkit-line-clamp:1}.d:has(.ti) .n{flex:1 1 auto;min-width:1.6em}.ti .ty-loc{height:17px;padding:0 3px 0 2px;gap:1px;font-size:.64rem;border-width:1px;border-radius:5px}.ti .ty-loc svg{width:9px;height:9px}.ti .ty-own{height:17px;width:auto}.ti .sellic{font-size:.9rem}.ti.tight .ty-loc svg{display:none}.ti.tight .ty-loc{padding:0 3px;font-size:.6rem}.ti .ty-own,.ti .ty-loc,.ti .ty-nl{flex:none}.ti .sellic{font-size:1rem;line-height:1;background:none;border:0;padding:0;min-height:0;cursor:pointer}
 .cv{position:fixed;inset:0;z-index:50;background:rgba(3,6,12,.8);display:flex;align-items:flex-start;justify-content:center;padding:8px;overflow:auto}
 .bc{--rc:#8b9ab5;--cc:#4cd07d;position:relative;width:min(360px,100%);margin:auto;background:linear-gradient(180deg,#101a2e,#0a1020);border:2px solid var(--rc);border-radius:12px;box-shadow:0 0 18px color-mix(in srgb,var(--rc) 45%,transparent);overflow:hidden}
-.bc .hd{display:flex;align-items:center;gap:8px;padding:6px 34px 6px 10px;background:color-mix(in srgb,var(--rc) 22%,#0a1020)}
-.bc .hd b{font-family:'Orbitron','Inter',sans-serif;font-size:.95rem;flex:1;color:var(--rc);overflow-wrap:anywhere}
-.bc .x{position:absolute;top:5px;right:6px;min-height:0;width:22px;height:22px;padding:0;border-radius:11px;line-height:1;font-size:.8rem}
-.bc .im{height:150px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--cc) 38%,transparent),transparent 68%),#060a14}
-.bc .im img{max-height:138px;max-width:92%;object-fit:contain;filter:drop-shadow(0 5px 6px #000)}
+.bc .nb{padding:6px 12px 8px;text-align:center}
+.bc .nm{font-family:'Orbitron','Inter',sans-serif;font-weight:800;font-size:1.45rem;line-height:1.1;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 6px #000}
+.bc .cl{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:5px}
+.bc .pkr{margin-top:8px;text-align:right}
+.bc .pkh{display:inline-flex;align-items:center;gap:5px;color:#27d3f5;font-family:'Orbitron','Inter',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;cursor:help}
+.bc .pki{width:26px;height:15px;fill:#27d3f5}
+.bc .pkt{font-weight:700;font-size:.86rem;margin-top:1px}
+.bc .x{position:absolute;z-index:2;top:5px;right:6px;min-height:0;width:22px;height:22px;padding:0;border-radius:11px;line-height:1;font-size:.8rem}
+.bc .im{height:210px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--cc) 38%,transparent),transparent 68%),#060a14}
+.bc .im img{max-height:196px;max-width:92%;object-fit:contain;filter:drop-shadow(0 5px 6px #000)}
 .bc .im .ph{font-size:2.4rem;opacity:.35}
 .bc .sc{padding:6px 10px;border-top:1px solid var(--line)}
 .bc .sc h4{margin:0 0 4px;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700}
@@ -63,7 +81,7 @@ body.dc .d .ty-fl{margin:0;height:17px;width:20px}
 .bc .ln{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin:3px 0;font-size:.74rem}
 .bc .mu{color:var(--mute)}
 .bc .sellic{font-size:1.35rem;line-height:1;cursor:pointer;background:none;border:0;padding:0;min-height:0}
-.bc .ty-own{height:28px;width:auto;flex:none}
+.bc .ty-own{height:28px;width:auto;flex:none}.bc .ty-loc.ty-una{height:30px}body.dc .ti .ty-loc.ty-una{height:19px}
 .none{color:var(--mute);font-size:.85rem;padding:8px 2px}
 </style>
 </head>
@@ -95,7 +113,7 @@ var rows = (window.BASE_DROIDS && window.BASE_DROIDS.length) ? window.BASE_DROID
 var seen = {}; rows = rows.filter(function(r){ if (seen[r[0]]) return false; seen[r[0]] = 1; return true; });
 
 var KEY = "droidex.v2", V = {view:"all", sort:"n", hide:{}, cols:5, dens:"n", fit:true, p:20};
-try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv) { if (sv.view) V.view = sv.view; V.sort = sv.sort === "az" ? "az" : "n"; if (sv.hide && typeof sv.hide === "object") V.hide = sv.hide; V.cols = Math.max(0, Math.min(5, sv.cols | 0)); V.dens = sv.dens === "c" ? "c" : "n"; V.fit = sv.fit !== false; V.p = Math.max(3, Math.min(60, sv.p | 0 || 20)); } } catch (e) {}
+try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv) { if (sv.view) V.view = sv.view; V.sort = sv.sort === "az" ? "az" : "n"; if (sv.hide && typeof sv.hide === "object") V.hide = sv.hide; V.cols = Math.max(0, Math.min(5, sv.cols | 0)); V.dens = sv.dens === "c" ? "c" : sv.dens === "g" ? "g" : "n"; V.fit = sv.fit !== false; V.p = Math.max(3, Math.min(60, sv.p | 0 || 20)); } } catch (e) {}
 function icOn(k){ return !(V.hide && V.hide[k]); }
 function saveV(){ try { localStorage.setItem(KEY, JSON.stringify(V)); } catch (e) {} }
 var grid = document.getElementById("grid"), count = document.getElementById("count"), q = document.getElementById("q");
@@ -103,24 +121,35 @@ var PNOW = 20, perSync = null;
 function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
 function norm(x){ return String(x).toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
 var RAR_ORDER = ["Common", "Rare", "Epic", "Legendary", "Mythic", "Iconic"], CLS_ORDER = ["Worker", "Battle", "Astromech", "Protocol"];
+function gameTile(r, demo){
+  /* In-Game rows: like a tile of the in-game Droidex (black, grey frame, big picture), with the name, class and rarity under the picture and the base icons on top of it */
+  var c = mk("div", "d g " + r[2]); c.title = r[0];
+  c.onclick = function(){ if (!demo) openCard(r[0], r[1], r[2]); };
+  var ov = mk("div", "ov"), ic = tileIcons(r[0], r[1], demo); if (ic) ov.appendChild(ic); var fl = window.TY ? TY.flask(r[0], "r", {info:true}) : null; if (fl) ov.appendChild(fl); var pc = mk("div", "gp"), im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = dxImg(r[0]); im.onerror = function(){ im.style.display = "none"; }; pc.appendChild(im); c.appendChild(pc);
+  var cap = mk("div", "cap"); cap.appendChild(mk("div", "nm", r[0])); var pl = mk("div", "pl"); pl.appendChild(mk("span", "c " + r[1], r[1])); pl.appendChild(mk("span", "r", r[2])); cap.appendChild(pl); cap.appendChild(ov); c.appendChild(cap);
+  return c;
+}
 function card(r, demo){
+  if (V.dens === "g") return gameTile(r, demo);
   var c = mk("div", "d " + r[2]); c.title = r[0];
   c.onclick = function(){ if (!demo) openCard(r[0], r[1], r[2]); }; var n = mk("div", "n", r[0]), m = mk("div", "m");
   m.appendChild(mk("span", "c " + r[1], r[1])); m.appendChild(mk("span", "r", r[2]));
+  if (icOn("pic")) { var im = document.createElement("img"); im.className = "pic"; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = dxImg(r[0]); im.onerror = function(){ im.style.display = "none"; }; c.appendChild(im); }
   c.appendChild(n); var ic = tileIcons(r[0], r[1], demo); if (ic) c.appendChild(ic); var fl = window.TY ? TY.flask(r[0], "r", {info:true}) : null; if (fl) c.appendChild(fl); c.appendChild(m); return c;
 }
 /* the base icons on a tile: same icons and same actions as "In your base" in the droid card (no Jawa here: most droids are not owned) */
 var HL = null, SLL = [];
 var DEMO_H = {placed: {"Mouse": [1, 0]}, pc: {"Mouse": ["WS1", "WS4"]}, bp: {"R4": [2]}, bpc: {"R4": ["WH1"]}, bought: {"BDX Explorer": [3]}, bpb: {}, owned: {"R5": 2}}, DEMO_S = [{d: "Mouse", code: "WS4", v: 0, extra: true}];
 var DEMO_ROWS = [["Mouse", "Worker", "Common"], ["R4", "Astromech", "Rare"], ["BDX Explorer", "Worker", "Rare"], ["R5", "Astromech", "Rare"]];
-var ICON_OPTS = [["loc", "Station pins", "Where each copy of a droid is placed (WS1, WS4\u2026). Tap one to move that droid."], ["bp", "Blueprint holder pins", "The holder a blueprint of the droid sits in."], ["craft", "Sandcrawler crafting icon", "Bought at the Sandcrawler, waiting to be crafted and placed. Tap it to pick the station."], ["nl", "Not placed pin", "You own the droid but it is not on the Base Map. Tap it to assign a station."], ["sell", "Safe to sell \u{1F4B0}", "A copy you can sell. Tap it after you sell it."]];
+var PIC_OPT = ["pic", "Droid pictures", "A small picture of each droid at the left of its tile. In-Game rows always show the picture."];
+var ICON_OPTS = [["loc", "Station pins", "Where each copy of a droid is: a station it works at (WS1, WS4\u2026) or a holder its blueprint sits in (WH1\u2026), or the Unassigned icon when you own it but it has no location yet. Tap a pin to move or place that droid."], ["sell", "Safe to sell \u{1F4B0}", "A copy you can sell. Tap it after you sell it."]];
 function openOpts(anchor){
-  var dlg = TY.optionsDialog({title: "Droidex View Options", anchor: anchor, width: 600, rows: [{label: "Preview", hint: "Sample tiles, not your droids. Mouse sits on two stations and one copy is safe to sell, R4 is a blueprint in a holder, BDX Explorer was bought at the Sandcrawler, R5 is owned but not placed.", wide: true, sticky: true, build: function(c){
+  var dlg = TY.optionsDialog({title: "Droidex View Options", anchor: anchor, width: 600, rows: [{label: "Preview", hint: "Sample tiles, not your droids. Mouse sits on two stations and one copy is safe to sell, R4 is a blueprint in a holder, BDX Explorer and R5 are Unassigned (bought or owned, no location yet).", wide: true, sticky: true, build: function(c){
     var box = mk("div"); box.style.cssText = "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%;box-sizing:border-box;padding:6px 8px;border-radius:8px;border:1px solid #1f2d4d;background:#0a1020"; c.appendChild(box);
-    function paintBox(){ box.textContent = ""; DEMO_ROWS.forEach(function(r){ box.appendChild(card(r, true)); }); }
+    function paintBox(){ box.textContent = ""; box.style.gridTemplateColumns = "repeat(" + (V.dens === "g" ? 4 : 2) + ",minmax(0,1fr))"; DEMO_ROWS.forEach(function(r){ box.appendChild(card(r, true)); }); }
     var locked = false;
     return function(){ if (!locked) { locked = true; var keep = V.hide; V.hide = {}; paintBox(); var hh = box.offsetHeight; V.hide = keep; if (hh) box.style.minHeight = hh + "px"; } paintBox(); };
-  }}].concat(ICON_OPTS.map(function(o){ return {label: o[1], hint: o[2], build: function(c){ return TY.optSwitch(c, function(){ return icOn(o[0]); }, function(on){ V.hide = V.hide || {}; if (on) delete V.hide[o[0]]; else V.hide[o[0]] = 1; saveV(); draw(); dlg.sync(); }, o[1]); }}; }))});
+  }}].concat([PIC_OPT].concat(ICON_OPTS).map(function(o){ return {label: o[1], hint: o[2], build: function(c){ if (o[0] === "pic" && V.dens === "g") { var rw = c.parentNode || c; rw.style.opacity = ".45"; rw.style.pointerEvents = "none"; rw.title = "In-Game rows always show the picture"; } return TY.optSwitch(c, function(){ return icOn(o[0]); }, function(on){ V.hide = V.hide || {}; if (on) delete V.hide[o[0]]; else V.hide[o[0]] = 1; saveV(); draw(); dlg.sync(); }, o[1]); }}; }))});
 }
 function holdNow(){ HL = window.TY ? TY.holdings() : null; try { SLL = (JSON.parse(localStorage.getItem("tycoon.derived.v1")) || {}).sell || []; } catch (e) { SLL = []; } }
 function tileIcons(name, cls, demo){
@@ -129,12 +158,15 @@ function tileIcons(name, cls, demo){
   var row = mk("div", "ti"), any = false;
   function mvp(lc, v, code){ lc.style.cursor = "pointer"; lc.setAttribute("role", "button"); lc.tabIndex = 0; lc.title += "\nTap to move this droid to another station"; lc.onclick = function(e){ e.stopPropagation(); if (!demo) placeFor(name, cls, v, "move", lc, code); }; lc.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); lc.onclick(e); } }; return lc; }
   if (icOn("loc")) (H.placed[name] || []).forEach(function(v, i){ var c = H.pc[name][i]; row.appendChild(mvp(TY.loc(c), v, c)); any = true; });
-  if (icOn("bp")) (H.bp[name] || []).forEach(function(v, i){ row.appendChild(TY.loc(H.bpc[name][i], "Blueprint held at ")); any = true; });
-  if (icOn("craft") && (H.bought[name] || []).length) { row.appendChild(TY.craftIco(name, {vars: H.bought[name], act: function(a){ if (!demo) placeFor(name, cls, H.bought[name][0], "bought", a); }})); any = true; }
-  if (icOn("nl") && H.owned[name] !== undefined && !(H.placed[name] || []).length) { var np = TY.noLoc(); np.style.cursor = "pointer"; np.setAttribute("role", "button"); np.tabIndex = 0; np.title = "Owned, not placed yet.\nTap to assign it to a station on the Base Map."; np.onclick = function(e){ e.stopPropagation(); if (!demo) placeFor(name, cls, H.owned[name], "manual", np); }; row.appendChild(np); any = true; }
+  if (icOn("loc")) (H.bp[name] || []).forEach(function(v, i){ row.appendChild(TY.loc(H.bpc[name][i], "Blueprint held at ")); any = true; });
+  if (icOn("loc") && !(H.placed[name] || []).length) {   /* one Unassigned icon: bought (hover names the variants) or owned without a location */
+    if ((H.bought[name] || []).length) { row.appendChild(TY.craftIco(name, {vars: H.bought[name], act: function(a){ if (!demo) placeFor(name, cls, H.bought[name][0], "bought", a); }})); any = true; }
+    else if (H.owned[name] !== undefined) { var np = TY.noLoc(); np.style.cursor = "pointer"; np.setAttribute("role", "button"); np.tabIndex = 0; np.title = "Unassigned: you have it, but it has no location yet.\nTap to place it on the Base Map."; np.onclick = function(e){ e.stopPropagation(); if (!demo) placeFor(name, cls, H.owned[name], "manual", np); }; row.appendChild(np); any = true; }
+  }
   if (icOn("sell")) SL.filter(function(x){ return x && x.d === name && (x.code ? (H.pc[name] || []).indexOf(x.code) > -1 : H.owned[name] !== undefined); }).forEach(function(x){
     var sc = mk("button", "sellic", "\u{1F4B0}"); sc.type = "button"; sc.title = (x.extra ? "Extra copy: safe to sell" : "Safe to sell: no later rebirth needs it") + "\nTap after you sell it" + (x.code ? " (" + TY.locName(x.code) + ")" : ""); sc.setAttribute("aria-label", "Sold " + name);
     sc.onclick = function(e){ e.stopPropagation(); if (demo) return; doSold(name, x.code); draw(); }; row.appendChild(sc); any = true; });
+  if (icOn("sell") && !demo) (H.placed[name] || []).forEach(function(v, i){ var c = H.pc[name][i]; if (H.lk && H.lk[c]) { row.appendChild(TY.lockBtn(true, function(){ TY.setLock(c, false); draw(); }, name)); any = true; } });   /* locked: the lock sits where the 💰 would be */
   if (row.children.length > 2) row.className += " tight";   /* many icons: the pins show only their code, so the tile stays on one line */
   return any ? row : null;
 }
@@ -154,6 +186,7 @@ function doSold(name, code){
   if (code) { var b = lsj("baseMap.v2") || {slots: {}}; if (b.slots) delete b.slots[code]; localStorage.setItem("baseMap.v2", JSON.stringify(b)); }
   else { var pg = lsj("pathGuide.v1"); if (pg && pg.owned) { delete pg.owned[name]; localStorage.setItem("pathGuide.v1", JSON.stringify(pg)); } }
 }
+var LASTY = null, LASTX = null; document.addEventListener("click", function(e){ LASTY = e.clientY; LASTX = e.clientX; }, true);
 function openCard(name, cls, rar, note){
   CUR = {n: name, c: cls, r: rar};
   var old = document.getElementById("cv"); if (old) old.remove();
@@ -161,11 +194,22 @@ function openCard(name, cls, rar, note){
   var rc = window.TY ? TY.rarColor(rar) : "#8b9ab5", cc = window.TY ? TY.classColor(cls) : "#4cd07d"; bc.style.setProperty("--rc", rc); bc.style.setProperty("--cc", cc || "#4cd07d");
   function close(){ CUR = null; cv.remove(); document.removeEventListener("keydown", esc); } function esc(e){ if (e.key === "Escape") close(); }
   document.addEventListener("keydown", esc); cv.addEventListener("click", function(e){ if (e.target === cv) close(); });
-  var hd = mk("div", "hd"); hd.appendChild(mk("b", "", name)); var cp = mk("span", "c " + cls, cls); hd.appendChild(cp); hd.appendChild(mk("span", "r " + rar, rar)); hd.lastChild.style.color = rc; bc.appendChild(hd);
   var x = mk("button", "x", "\u2715"); x.type = "button"; x.title = "Close"; x.onclick = close; bc.appendChild(x);
   var im = mk("div", "im"), src = dxImg(name);
   function ph(){ im.innerHTML = ""; im.appendChild(mk("span", "ph", "\u{1F916}")); }
   if (src) { var ig = mk("img"); ig.alt = name; ig.onerror = ph; ig.src = src; im.appendChild(ig); } else ph(); bc.appendChild(im);
+  /* like the in-game Droidex panel: the name centered under the picture, class and rarity under the name, the droid perk at the bottom right */
+  var nb = mk("div", "nb"); nb.appendChild(mk("div", "nm", name));
+  var cl2 = mk("div", "cl"); cl2.appendChild(mk("span", "c " + cls, cls)); var rr2 = mk("span", "r " + rar, rar); rr2.style.color = rc; cl2.appendChild(rr2); nb.appendChild(cl2);
+  var pk = window.PERKS_DATA && PERKS_DATA.droids && PERKS_DATA.droids[name];
+  if (pk && pk.perk) {
+    var pr = mk("div", "pkr"), ph2 = mk("div", "pkh"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 28 16"); svg.setAttribute("class", "pki"); svg.innerHTML = '<circle cx="6" cy="3" r="2.2"/><path d="M3 7.5h6l1 5.5H8.6L8 16H4l-.6-3H2z" transform="translate(0,-1)"/><path d="M15 8a5 5 0 0 1 10 0v1h-1v6h-8V9h-1z" transform="translate(1,0)"/><circle cx="21.5" cy="8" r="1" fill="#0a1020"/>';
+    ph2.appendChild(svg); ph2.appendChild(mk("span", "", "Droid Perk"));
+    if (window.TY && TY.attachTip) TY.attachTip(ph2, function(){ var d = mk("div"); d.appendChild(mk("b", "", "Droid perk")); d.appendChild(mk("div", "", "The person and droid icon marks a companion perk: it is what this droid gives you.")); if (pk.how) d.appendChild(mk("div", "", "How: " + pk.how)); if (pk.trait) d.appendChild(mk("div", "", pk.trait)); return d; }, "#27d3f5");
+    pr.appendChild(ph2); pr.appendChild(mk("div", "pkt", pk.perk)); nb.appendChild(pr);
+  }
+  bc.appendChild(nb);
   function sec(t){ var d = mk("div", "sc"); d.appendChild(mk("h4", "", t)); bc.appendChild(d); return d; }
   function ln(parent){ var d = mk("div", "ln"); for (var i = 1; i < arguments.length; i++) { var a = arguments[i]; if (a == null) continue; d.appendChild(typeof a === "string" ? document.createTextNode(a) : a); } parent.appendChild(d); return d; }
   /* where it is in your base */
@@ -174,12 +218,29 @@ function openCard(name, cls, rar, note){
   function again(n){ openCard(name, cls, rar, n); }
   function mv(lc, v, code){ lc.style.cursor = "pointer"; lc.setAttribute("role", "button"); lc.tabIndex = 0; lc.title += "\nTap to move this droid to another station"; lc.onclick = function(e){ e.stopPropagation(); placeFor(name, cls, v, "move", lc, code); }; lc.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); lc.onclick(e); } }; return lc; }
   function vp(v){ return TY.stepPill({v: Math.max(0, v | 0)}); }
-  (H.placed[name] || []).forEach(function(v, i){ any = true; var c = H.pc[name][i]; ln(sb, mv(TY.loc(c), v, c), vp(v)); });
+  (H.placed[name] || []).forEach(function(v, i){ any = true; var c = H.pc[name][i]; ln(sb, mv(TY.loc(c), v, c), vp(v), TY.lockBtn(!!(H.lk && H.lk[c]), function(on){ TY.setLock(c, on); again(); draw(); }, name)); });
   (H.bp[name] || []).forEach(function(v, i){ any = true; var c = H.bpc[name][i]; ln(sb, TY.loc(c, "Blueprint held at "), vp(v), mk("span", "mu", "blueprint held")); });
-  if (H.bought[name] && H.bought[name].length) { any = true; ln.apply(null, [sb, TY.craftIco(name, {vars: H.bought[name], act: function(a){ placeFor(name, cls, H.bought[name][0], "bought", a); }})].concat(H.bought[name].map(vp), [mk("span", "mu", "bought at the Sandcrawler, waiting to be crafted and placed")])); }
-  if (!(H.placed[name] || []).length && H.owned[name] !== undefined) { any = true; var np = TY.noLoc(); np.style.cursor = "pointer"; np.setAttribute("role", "button"); np.tabIndex = 0; np.title = "Owned, not placed yet.\nTap to assign it to a station on the Base Map."; np.onclick = function(e){ e.stopPropagation(); placeFor(name, cls, H.owned[name], "manual", np); }; ln(sb, np, vp(H.owned[name]), mk("span", "mu", "owned, not on the Base Map")); }
+  if (!(H.placed[name] || []).length && H.bought[name] && H.bought[name].length) { any = true; ln.apply(null, [sb, TY.craftIco(name, {vars: H.bought[name], act: function(a){ placeFor(name, cls, H.bought[name][0], "bought", a); }})].concat(H.bought[name].map(vp), [mk("span", "mu", "Unassigned: bought, no location yet")])); }
+  else if (!(H.placed[name] || []).length && H.owned[name] !== undefined) { any = true; var np = TY.noLoc(); np.style.cursor = "pointer"; np.setAttribute("role", "button"); np.tabIndex = 0; np.title = "Unassigned: you have it, but it has no location yet.\nTap to place it on the Base Map."; np.onclick = function(e){ e.stopPropagation(); placeFor(name, cls, H.owned[name], "manual", np); }; ln(sb, np, vp(H.owned[name]), mk("span", "mu", "Unassigned: owned, no location yet")); }
   SELL.forEach(function(x){ any = true; var sc = mk("button", "sellic", "\u{1F4B0}"); sc.type = "button"; sc.title = (x.extra ? "Extra copy: safe to sell" : "Safe to sell: no later rebirth needs it") + "\nTap after you sell it" + (x.code ? " (" + TY.locName(x.code) + ")" : ""); sc.setAttribute("aria-label", "Sold " + name); sc.onclick = function(e){ e.stopPropagation(); doSold(name, x.code); again("Sold " + name + (x.code ? " from " + x.code : "") + ". The Undo button at the top lists it."); }; ln(sb, sc, mk("b", "", x.extra ? "Extra copy, safe to sell" : "Safe to sell"), x.code ? TY.loc(x.code) : null, x.v !== undefined ? vp(x.v) : null); });
-  if (!any) ln(sb, TY.notOwned(name, {done: function(){ again("Acquired " + name + ". Tap the crafting icon to pick its station."); }}), mk("span", "mu", "Not in your base yet. Tap the Jawa when you acquire it."));
+  /* the Buy (Jawa) button is on every card, always: you can buy another copy any time. It adds the blueprint as Unassigned and opens the location picker.
+     A fusion droid is not sold (the game gives no blueprints for it): its card shows the ingredients instead, each with its own Jawa, and an "I fused it" button. */
+  var mbf = TY.madeBy(name);
+  if (!mbf) ln(sb, TY.notOwned(name, {done: function(){ again("Bought " + name + ". Pick its location on the Base Map, or leave it Unassigned."); }}), mk("span", "mu", any ? "Buy another from the Jawa: tap it when you buy it." : "Not in your base yet. Talk to the Jawa: tap it when you buy it."));
+  else {
+    var need = {}, order = []; mbf.parts.forEach(function(x){ if (!need[x]) { need[x] = 0; order.push(x); } need[x]++; });
+    function haveOf(x){ return Math.max((H.placed[x] || []).length, (H.bought[x] || []).length, H.owned[x] !== undefined ? 1 : 0); }
+    var allIn = true;
+    ln(sb, TY.flask(name, "r", {info: true}), mk("b", "", any ? "Fuse another" : "Fuse it"), mk("span", "mu", "Not sold by the Jawa: buy the " + mbf.parts.length + " ingredients, then fuse them in the game."));
+    order.forEach(function(x){ var hv = haveOf(x), ok = hv >= need[x], sub = TY.madeBy(x), dd = (window.BASE_DROIDS || []).filter(function(r){ return r["Droid Name"] === x; })[0]; if (!ok) allIn = false;
+      var nm = mk("button", "fz-n", x); nm.type = "button"; nm.title = "Open the card of " + x; if (dd) nm.onclick = function(e){ e.stopPropagation(); openCard(x, dd.Class, dd.Rarity); };
+      var st = ok ? mk("span", "fz-ok", "\u2713") : (sub ? TY.flask(x, "r", {info: true}) : TY.notOwned(x, {done: function(){ again("Bought " + x + " for " + name + ". Pick its location on the Base Map, or leave it Unassigned."); }}));
+      ln(sb, st, nm, mk("span", "mu", "have " + Math.min(hv, need[x]) + " of " + need[x] + (!ok && sub ? " \u00B7 a fusion droid: fuse it first" : "")), null).className += " fz"; });
+    var fb = mk("button", "fz-b", "I fused it"); fb.type = "button";
+    fb.title = (allIn ? "All the ingredients are in your base. Fuse them in the game, then tap here." : "Tap here after you fuse it in the game.") + "\nIt goes to My Droids as Unassigned, and the Base Map opens so you pick its location.";
+    fb.onclick = function(e){ e.stopPropagation(); var rc = null; try { rc = fb.getBoundingClientRect(); } catch (x) {} TY.acquirePick(name, fb, {title: "Fused " + name + "; which variant?", rect: rc, done: function(){ again("Fused " + name + ". Pick its location on the Base Map, or leave it Unassigned."); }}); };
+    ln(sb, fb, mk("span", "mu", allIn ? "Ready to fuse." : "Waiting for the ingredients."));
+  }
   if (note) { var nt = mk("div", "mu", note); nt.style.cssText = "font-size:.7rem;margin-top:3px;color:#8fd6a6"; sb.appendChild(nt); }
   /* upgrades and Chip Station */
   var CD = window.CHIPS_DATA, CR = window.CHIP_RATES, st = CD && CD.steps && CD.steps[rar];
@@ -208,11 +269,19 @@ function openCard(name, cls, rar, note){
     if (mb) ln(s3, TY.flask(name, "r", {info: true}), mk("b", "", "Made by Fusion:"), mb.parts.join(" + "));
     if (ui.length) ui.forEach(function(r){ ln(s3, TY.flask(name, "g", {info: true}), "Used in", mk("b", "", r.name), mk("span", "mu", "(" + r.parts.join(" + ") + ")")); });
   }
-  /* perk and trait of Iconic droids */
-  var pk = window.PERKS_DATA && PERKS_DATA.droids && PERKS_DATA.droids[name];
-  if (pk) { var s4 = sec("Perk"); ln(s4, mk("b", "", pk.perk)); if (pk.how) ln(s4, mk("span", "mu", pk.how)); if (pk.trait) ln(s4, mk("span", "mu", pk.trait)); }
   var s5 = mk("div", "sc"); var f = mk("div", "mu", "Price, value and credits per second: not added yet."); f.style.fontSize = ".68rem"; s5.appendChild(f); bc.appendChild(s5);
   document.body.appendChild(cv);
+  /* the card pops up right where the droid was tapped, kept inside the part of the screen you can see: in the hub this page is a tall frame that is partly scrolled off, so the visible top and bottom are measured from the hub window */
+  if (!old && LASTY !== null) {
+    var px = LASTX, py = LASTY;
+    var place = function(){
+      var vh = window.innerHeight, vw = window.innerWidth, vt = 0, vb = vh;
+      try { var fe = window.frameElement; if (fe) { var fr = fe.getBoundingClientRect(); vt = Math.max(0, -fr.top); vb = Math.min(vh, window.parent.innerHeight - fr.top); } } catch (e) {}
+      var ch = bc.offsetHeight, cw = bc.offsetWidth, top = Math.max(vt + 8, Math.min(py - 24, vb - ch - 8)), left = Math.max(8, Math.min((px || 0) - cw / 2, vw - cw - 8));
+      cv.style.paddingTop = top + "px"; if (px !== null && vw > cw + 16) { cv.style.justifyContent = "flex-start"; cv.style.paddingLeft = left + "px"; bc.style.margin = "0"; }
+    };
+    place(); setTimeout(function(){ if (cv.parentNode) place(); }, 350);   /* again once the picture has loaded and the card has its final height */
+  }
 }
 window.addEventListener("storage", function(e){ if (/^(baseMap\.v2|sandcrawler\.v1|pathGuide\.v1|tycoon\.derived\.v1)$/.test(e.key || "")) { draw(); if (CUR) openCard(CUR.n, CUR.c, CUR.r); } });
 function head(txt, n){ var h = mk("div", "gh", txt); h.appendChild(mk("span", "", n + (n === 1 ? " droid" : " droids"))); return h; }
@@ -230,25 +299,27 @@ function groups(list){
   }
   return [{t:"", rows:list}];
 }
-/* each group flows down its columns; more than columns x per-column continues in a "Next band" underneath */
+/* each group flows left to right, row by row, like the in-game Droidex; more than columns x per-column continues in a "Next band" underneath */
 function paint(gs, P, N){
   grid.innerHTML = "";
   gs.forEach(function(g){
     if (g.t) grid.appendChild(head(g.t, g.rows.length));
     var n = g.rows.length, cn = Math.max(1, Math.min(N, n)), r = Math.min(P, Math.ceil(n / cn)), per = cn * r;
+    /* In-Game tiles are a fixed size, so the bands sit side by side and fill the width first; a new line starts only when the next band no longer fits */
+    var wrap = null; if (V.dens === "g" && n > per) { wrap = mk("div", "bwrap"); grid.appendChild(wrap); }
     for (var i = 0, b = 0; i < n; i += per, b++) {
-      var chunk = g.rows.slice(i, i + per);
-      if (b > 0) grid.appendChild(mk("div", "band", "Next band: " + (i + 1) + " to " + Math.min(n, i + per)));
-      var gr = mk("div", "cols"); gr.style.gridTemplateColumns = "repeat(" + N + ",minmax(0,1fr))";
-      var rr = Math.max(1, Math.ceil(chunk.length / cn)); /* a short last band still spreads across every column */
-      for (var c = 0; c < cn; c++) { var part = chunk.slice(c * rr, (c + 1) * rr); if (!part.length) break; var col = mk("div", "col"); part.forEach(function(x){ col.appendChild(card(x)); }); gr.appendChild(col); }
-      grid.appendChild(gr);
+      var chunk = g.rows.slice(i, i + per), host = grid;
+      var lab = mk("div", "band", wrap ? "Page " + (b + 1) + " of " + Math.ceil(n / per) : "Next band: " + (i + 1) + " to " + Math.min(n, i + per));
+      if (wrap) { host = mk("div", "bnd"); wrap.appendChild(host); host.appendChild(lab); } else if (b > 0) grid.appendChild(lab);
+      var gr = mk("div", "cols rowm"); gr.style.gridTemplateColumns = "repeat(" + N + ",minmax(0," + (V.dens === "g" ? "112px" : "1fr") + "))"; if (V.dens === "g") gr.style.justifyContent = "start";
+      chunk.forEach(function(x){ gr.appendChild(card(x)); }); /* left to right, then the next row, like the in-game Droidex */
+      host.appendChild(gr);
     }
   });
 }
 function draw(){
   holdNow();
-  document.body.classList.toggle("dc", V.dens === "c");
+  document.body.classList.toggle("dc", V.dens === "c"); document.body.classList.toggle("dg", V.dens === "g");
   var k = norm(q.value), list = rows.filter(function(r){ return !k || norm(r[0]).indexOf(k) > -1 || norm(r[1]).indexOf(k) > -1 || norm(r[2]).indexOf(k) > -1; });
   if (V.view === "fusion") list = list.filter(function(r){ return window.TY && TY.madeBy(r[0]); });
   var fx = V.view !== "all"; document.getElementById("vfx").style.display = fx ? "inline-flex" : "none";
@@ -275,6 +346,7 @@ var gb = document.getElementById("gear"); if (window.TY && TY.attachTip) TY.atta
 document.getElementById("rst").onclick = function(){ V.view = "all"; V.sort = "n"; q.value = ""; saveV(); draw(); };
 seg("vc", [["Auto", 0, "cols"], ["1", 1, "cols"], ["2", 2, "cols"], ["3", 3, "cols"], ["4", 4, "cols"], ["5", 5, "cols"]]);
 seg("vd", [["Comfortable", "n", "dens"], ["Compact", "c", "dens"]]);
+(function(){ var b = mk("button", "", "In-Game"); b.dataset.v = "g"; b.title = "Tiles like the in-game Droidex: big picture, 5 columns, 4 rows"; b.onclick = function(){ V.dens = "g"; V.cols = 5; V.p = 4; V.fit = false; saveV(); draw(); }; document.getElementById("vd").appendChild(b); })();
 if (window.TY && TY.optStepper) { if (TY.hold) TY.hold(".tyo-step"); perSync = TY.optStepper(document.getElementById("perw"), function(){ return PNOW; }, function(v){ V.p = v; V.fit = false; saveV(); draw(); }, 3, function(){ return 60; }, ""); document.getElementById("perw").firstChild.setAttribute("aria-label", "Fewer per column"); document.getElementById("perw").lastChild.setAttribute("aria-label", "More per column"); }
 document.getElementById("igb").addEventListener("click", function(){ V.cols = 5; V.p = 4; V.fit = false; saveV(); draw(); });
 document.getElementById("fitb").addEventListener("click", function(){ V.fit = true; saveV(); draw(); });

@@ -78,7 +78,7 @@ var css = ".ty-fl{display:inline-flex;align-items:center;justify-content:center;
 "#ty-tip .ty-vp{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.72rem;font-weight:800;line-height:1.3;border:1px solid rgba(0,0,0,.35)}" +
 ".ty-in{display:inline-flex!important;align-items:center;gap:3px;height:19px;box-sizing:border-box;padding:0 5px 0 3px;border:1.5px solid var(--bc,#00fc70);border-radius:6px;background:#0b1220;color:var(--bc,#00fc70);font-weight:800;font-size:.74rem;line-height:1;vertical-align:middle;white-space:nowrap;font-family:Inter,system-ui,sans-serif;margin:0 1px}.ty-in img{height:14px;width:auto;aspect-ratio:1;display:block}.ty-in.cry img{aspect-ratio:71/128}.ty-in b{display:inline!important;font-weight:800}.ty-in.rb img{width:14px}.ty-in .g{display:inline-flex;align-items:center;font-size:12px;line-height:1}.ty-in.gl{gap:3px;padding:0 5px 0 3px}"+
 ".ty-cft{width:auto;height:15px;display:block;pointer-events:none;object-fit:contain}"+
-".ty-loc{line-height:1;height:20px;box-sizing:border-box;padding:0 6px 0 4px;gap:3px;border:1.5px solid #6f7a93;border-radius:6px;background:#1a2133;color:#d3dae8;font-size:.76rem;font-weight:700}.ty-loc svg{width:13px;height:13px}.ty-loc.ty-no{border-style:dashed;border-color:#b8c2d8;padding:0 5px;background:#0b1220}";
+".ty-loc{line-height:1;height:20px;box-sizing:border-box;padding:0 6px 0 4px;gap:3px;border:1.5px solid #6f7a93;border-radius:6px;background:#1a2133;color:#d3dae8;font-size:.76rem;font-weight:700}.ty-loc svg{width:13px;height:13px}.ty-loc.ty-no{border-style:dashed;border-color:#b8c2d8;padding:0 5px;background:#0b1220}.ty-loc.ty-una{border:1.5px solid #f0a02b!important;border-style:solid!important;background:#5b6b8c!important;padding:0 3px!important;border-radius:6px;width:auto;height:23px;box-sizing:border-box;display:inline-flex;align-items:center;position:relative;vertical-align:middle;flex:none}.ty-loc.ty-una img{height:100%;width:auto;display:block;pointer-events:none}.ti .ty-loc.ty-una{height:22px}";
 function injectCss(){ if (document.getElementById("ty-css")) return; var s = mk("style"); s.id = "ty-css"; s.textContent = css; (document.head || document.documentElement).appendChild(s); }
 injectCss();
 
@@ -109,7 +109,7 @@ TY.kyOff = function(title){ var b = mk("span", "ty-off"); b.innerHTML = POWER; b
    A rolled color covers every lower one (roll Blue and a Green need is met; a Yellow need after a Green roll means re-roll). kc overrides the need color. */
 TY.kyNeedTag = function(d, kc, extra, compact){
   var P = W.PATHS_DATA, C = W.CHIPS_DATA, g = ls("tycoon.game.v1") || {}, rb = +g.rb || 0, pp = (P && P.paths && P.paths[TY.path()]) || {}, best = -1, bestR = 0, rar = "", cols = (P && P.kyberColors) || [];
-  for (var r = rb + 1; r <= 50; r++) { var L = pp[r] || []; for (var i = 0; i < L.length; i++) if (L[i].droid === d && L[i].variant === "Kyber") { rar = L[i].rarity || rar; var c = L[i].kcolor ? cols.indexOf(L[i].kcolor) : -1; if (c > best) { best = c; bestR = r; } } }
+  for (var r = rb + 1; r <= TY.maxRb(); r++) { var L = pp[r] || []; for (var i = 0; i < L.length; i++) if (L[i].droid === d && L[i].variant === "Kyber") { rar = L[i].rarity || rar; var c = L[i].kcolor ? cols.indexOf(L[i].kcolor) : -1; if (c > best) { best = c; bestR = r; } } }
   var need = (kc !== undefined && kc !== null && kc >= 0) ? kc : best, n = (C && C.kyberCrystals && rar) ? (C.kyberCrystals[rar] || 0) : 0;
   var cs = need >= 0 ? TY.kyStyle(need) : ["#f1efe8", "#2c2c2a"], b = mk("span", "ty-kn"), dd = mk("span", "d");
   b.style.background = cs[0]; b.style.color = cs[1]; b.style.borderColor = cs[0];
@@ -144,7 +144,7 @@ var PINOFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22.5s7.2-
 /* a droid that is not on the Base Map yet: a pin with a slash */
 /* the Jawa icon: a droid you do not own yet. Give it the droid name (d) and it is a button, as at the Sandcrawler: tap it when you have acquired the droid and pick the variant. o: {sug, done} */
 TY.notOwned = function(d, o){
-  var i = mk("img", "ty-own"); i.src = (TY.imgBase || "../images/") + "jawa_blueprint_offer-128.png"; i.alt = "Not owned yet"; i.title = "Not owned yet; acquire the blueprint.";
+  var i = mk("img", "ty-own"); i.src = (TY.imgBase || "../images/") + "buy_jawa-128.png"; i.alt = "Buy"; i.title = "Not owned yet.\nTalk to the Jawa: tap when you have bought this blueprint.";
   if (d) { o = o || {}; i.style.cursor = "pointer"; i.setAttribute("role", "button"); i.tabIndex = 0;
     i.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); var rc = null; try { rc = i.getBoundingClientRect(); } catch (x) {}   /* measured BEFORE a hover card around it closes, so the window opens next to the icon */ if (TY.tipHide) TY.tipHide(); TY.acquirePick(d, i, {sug: o.sug === undefined ? 0 : o.sug, done: o.done, rect: rc, path: o.path}); });
     i.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); i.click(); } }); }
@@ -161,7 +161,9 @@ TY.floorCount = function(){
 /* level 0 = fine, 1 = getting close (warn threshold reached), 2 = at or over the limit (the oldest blueprint is about to vanish) */
 TY.floorState = function(){ var c = TY.floorCfg(), n = TY.floorCount(), left = c.limit - n; return {n: n, limit: c.limit, warn: c.warn, left: left, level: left <= 0 ? 2 : (left <= c.warn ? 1 : 0)}; };
 TY.floorTitle = function(f){ return "Blueprints on the floor: " + f.n + " of " + f.limit + ".\nEvery blueprint without a station counts" + (TY.floorCfg().extra ? ", plus the " + TY.floorCfg().extra + " you added by hand." : ".") + (f.left < 0 ? "\nOver the limit: the game has already dropped the oldest one(s)." : f.left === 0 ? "\nAt the limit: acquiring another makes the oldest one disappear." : f.level === 1 ? "\n" + f.left + " left before the limit." : ""); };
-TY.noLoc = function(){ var b = mk("span", "ty-loc ty-no"); b.innerHTML = PINOFF; b.title = "Not placed: this droid isn't on the Base Map yet"; return b; };
+/* the one "unassigned" icon: you own the blueprint (bought, however you got it) but it has no location yet. Same size and slot as a station pin. */
+TY.unassigned = function(){ var b = mk("span", "ty-loc ty-no ty-una"), i = mk("img"); i.src = (TY.imgBase || "../images/") + "unassigned_blueprint-128.png"; i.alt = "Unassigned"; b.appendChild(i); b.title = "Unassigned: you have it, but it has no location yet."; return b; };
+TY.noLoc = TY.unassigned;
 TY.loc = function(code, prefix){ var b = mk("span", "ty-loc"); b.innerHTML = PIN; b.appendChild(document.createTextNode(code)); b.title = (prefix || "Working at ") + TY.locName(code); return b; };
 /* turns a "where" text such as "WS1", "via Mouse WS2" or "⚗ WS2" into text + a pin element */
 TY.locIn = function(host, str){
@@ -177,18 +179,18 @@ var RRI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.07 8.75A9.5 9
 TY.classColor = function(c){ return ({Worker:"#4cd07d", Battle:"#ff5a5a", Astromech:"#a46bff", Protocol:"#c9a227"})[c] || "#e8eef8"; };
 TY.kyPlus = function(i){ return TY.kyName(i) + (i < TY.colors().length - 1 ? "+" : ""); };
 TY.kyTag = function(i, plus, reroll){ var c = TY.kyStyle(i), b = mk("span", "ty-kb" + (reroll ? " ty-rr" : "")); b.style.background = c[0]; b.style.color = c[1]; if (reroll) { var ri = mk("em"); ri.innerHTML = RRI; b.appendChild(ri); } else b.appendChild(mk("i")); b.appendChild(document.createTextNode((plus ? TY.kyPlus(i) : TY.kyName(i)))); return b; };
-/* the purchase icon: bought at the Sandcrawler, waiting to be crafted and placed. One icon and one hover everywhere; o = {vars:[variant indexes], iconic, act(anchor), extra() -> node} */
+/* the unassigned icon for a blueprint you bought: same icon everywhere, hover names the variant(s) you bought. o = {vars:[variant indexes], iconic, act(anchor), extra() -> node} */
 TY.craftIco = function(d, o){
-  o = o || {}; var g = mk("img", "ty-cft"), i = mk("span", "ty-in ty-cfb"); i.style.setProperty("--bc", "#f0a02b"); i.style.padding = "0 3px"; i.style.cursor = "help"; g.src = (TY.imgBase || "../images/") + "sandcrawler_blueprint2-128.png"; g.alt = "Bought at the Sandcrawler, waiting to be crafted and placed"; i.appendChild(g);   /* in a bubble, like the upgrade arrow, so it reads on any colored pill */
+  o = o || {}; var i = TY.unassigned(); i.removeAttribute("title"); i.style.cursor = o.act ? "pointer" : "help"; i.firstChild.alt = "Unassigned: bought, no location yet";
   TY.attachTip(i, function(){
     var VN = TY.vnames(), vs = o.vars || (TY.holdings().bought[d] || []), w = mk("div");
-    w.appendChild(mk("b", "", "Bought at the Sandcrawler: " + vs.map(function(v){ return o.iconic && v === 0 ? "Iconic" : VN[v]; }).join(", ")));
-    var m = mk("div", "", "Waiting to be crafted and placed."); m.style.opacity = ".75"; w.appendChild(m);
-    if (o.act) { var tp = mk("div", "", "Tap to pick its station on the Base Map."); tp.style.opacity = ".75"; w.appendChild(tp); }
+    w.appendChild(mk("b", "", "Unassigned Location: " + vs.map(function(v){ return o.iconic && v === 0 ? "Iconic" : VN[v]; }).join(", ")));
+    var m = mk("div", "", "You bought it from the Jawa and it has no location yet."); m.style.opacity = ".75"; w.appendChild(m);
+    if (o.act) { var tp = mk("div", "", "Tap to place it on the Base Map."); tp.style.opacity = ".75"; w.appendChild(tp); }
     var x = o.extra && o.extra(); if (x) w.appendChild(x);
     return w;
   }, "#f0a02b");
-  if (o.act) { i.style.cursor = "pointer"; i.addEventListener("click", function(e){ e.stopPropagation(); TY.tipHide(); o.act(i); }); }
+  if (o.act) { i.setAttribute("role", "button"); i.tabIndex = 0; i.addEventListener("click", function(e){ e.stopPropagation(); TY.tipHide(); o.act(i); }); }
   return i;
 };
 TY.flask = function(d, kind, extra){
@@ -205,8 +207,8 @@ TY.flask = function(d, kind, extra){
 TY.path = function(){ var g = ls("tycoon.game.v1"); return String((g && g.path) || "1"); };
 TY.vnames = function(){ return (W.PATHS_DATA && W.PATHS_DATA.variants) || ["Default", "Gold", "Diamond", "Rainbow", "Beskar", "Galactic", "Stellar", "Kyber"]; };
 TY.holdings = function(){
-  var V = TY.vnames(), H = {placed:{}, pc:{}, bp:{}, bpc:{}, bought:{}, owned:{}}, b = ls("baseMap.v2"), sl = (b && b.slots) || {}, PR = {};
-  Object.keys(sl).forEach(function(c){ var s = sl[c]; if (!s || !s.d) return; var vi = Math.max(0, V.indexOf(s.v)), isB = s.k === "blueprint", T = isB ? H.bp : H.placed, C = isB ? H.bpc : H.pc; (T[s.d] = T[s.d] || []).push(vi); (C[s.d] = C[s.d] || []).push(c); });
+  var V = TY.vnames(), H = {placed:{}, pc:{}, bp:{}, bpc:{}, bought:{}, owned:{}, lk:{}}, b = ls("baseMap.v2"), sl = (b && b.slots) || {}, PR = {};
+  Object.keys(sl).forEach(function(c){ var s = sl[c]; if (!s || !s.d) return; var vi = Math.max(0, V.indexOf(s.v)), isB = s.k === "blueprint", T = isB ? H.bp : H.placed, C = isB ? H.bpc : H.pc; if (s.lk) H.lk[c] = 1; (T[s.d] = T[s.d] || []).push(vi); (C[s.d] = C[s.d] || []).push(c); });
   var sc = ls("sandcrawler.v1"), bo = (sc && sc.bought && sc.bought[TY.path()]) || {};
   Object.keys(bo).forEach(function(d){ var a = Array.isArray(bo[d]) ? bo[d] : [bo[d]]; if (a.length) H.bought[d] = a.slice(); });
   var pg = ls("pathGuide.v1"); if (pg && pg.owned) H.owned = pg.owned;
@@ -214,14 +216,27 @@ TY.holdings = function(){
   Object.keys(H.placed).forEach(function(d){ var P = H.placed[d].map(function(v, i){ return [v, H.pc[d][i]]; }).sort(function(a, c){ return c[0] - a[0]; }); H.placed[d] = P.map(function(x){ return x[0]; }); H.pc[d] = P.map(function(x){ return x[1]; }); });
   return H;
 };
+/* LOCK: you chose to keep this droid. The lock is saved on the placed droid (baseMap.v2 slot, "lk"), so it moves with the droid and goes when the droid is sold.
+   A locked droid never shows as Safe to Sell and is never picked as a Fusion ingredient; it does not change Ready for Rebirth. */
+TY.setLock = function(code, on){ var b = ls("baseMap.v2"); if (!b || !b.slots || !b.slots[code] || !b.slots[code].d) return false; if (on) b.slots[code].lk = 1; else delete b.slots[code].lk; try { localStorage.setItem("baseMap.v2", JSON.stringify(b)); } catch (e) { return false; } return true; };
+TY.lockBtn = function(on, fn, name){
+  var b = mk("button", "ty-lk" + (on ? " on" : "")); b.type = "button"; b.textContent = on ? "\u{1F512}" : "\u{1F513}"; b.setAttribute("aria-label", on ? "Locked: tap to unlock" : "Tap to lock this droid");
+  if (!TY._lkCss) { TY._lkCss = 1; var st = W.document.createElement("style"); st.textContent = ".ty-lk{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:23px;min-width:26px;padding:0 4px;border-radius:6px;border:1.5px solid #3a4a66;background:#10161e;font-size:13px;line-height:1;cursor:pointer;opacity:.55;vertical-align:middle;flex:none}.ty-lk.on{border-color:#f0b429;background:#1a2438;opacity:1}.ty-lk:hover{opacity:1}"; W.document.head.appendChild(st); }
+  var tx = on ? "Locked: you chose to keep this droid.\nIt never shows as Safe to Sell and is never used for a Fusion.\nIt keeps the lock when you move it; the lock goes if you sell it.\nTap to unlock."
+              : "Tap to lock " + (name || "this droid") + ".\nA locked droid never shows as Safe to Sell and is never used for a Fusion.\nIt keeps the lock when you move it.";
+  if (TY.attachTip) TY.attachTip(b, function(){ var d = mk("div"); d.style.whiteSpace = "pre-line"; d.textContent = tx; return d; }, "#f0b429"); else b.title = tx;
+  if (fn) b.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); if (TY.tipHide) TY.tipHide(); fn(!on); });
+  return b; };
 /* ingredient statuses for one recipe: [{name, state:"ok"|"craft"|"no", v}] */
 TY.status = function(rec, H){
   var used = {}, V = TY.vnames();
   return rec.parts.map(function(g){
-    var n = used[g] = (used[g] || 0) + 1, pl = H.placed[g] || [], bp = (H.bp[g] || []).concat(H.bought[g] || []);
-    if (n <= pl.length) return {name:g, state:"ok", text:V[pl[n - 1]], vi:pl[n - 1], loc:{code:H.pc[g][n - 1]}};
-    if (pl.length === 0 && n === 1 && H.owned[g] !== undefined) return {name:g, state:"ok", text:V[H.owned[g]], vi:H.owned[g]};
-    var k = n - pl.length - (pl.length === 0 && H.owned[g] !== undefined ? 1 : 0);
+    /* a locked droid is one you chose to keep: it is never counted as a fusion ingredient */
+    var pl = [], pcs = []; (H.placed[g] || []).forEach(function(v, i){ var cd = (H.pc[g] || [])[i]; if (!(H.lk && H.lk[cd])) { pl.push(v); pcs.push(cd); } });
+    var n = used[g] = (used[g] || 0) + 1, bp = (H.bp[g] || []).concat(H.bought[g] || []);
+    if (n <= pl.length) return {name:g, state:"ok", text:V[pl[n - 1]], vi:pl[n - 1], loc:{code:pcs[n - 1]}};
+    if (pl.length === 0 && !(H.placed[g] || []).length && n === 1 && H.owned[g] !== undefined) return {name:g, state:"ok", text:V[H.owned[g]], vi:H.owned[g]};
+    var k = n - pl.length - (pl.length === 0 && !(H.placed[g] || []).length && H.owned[g] !== undefined ? 1 : 0);
     if (k >= 1 && k <= bp.length) { var isBp = !!(H.bp[g] && k <= H.bp[g].length); return {name:g, state:"craft", text:V[bp[k - 1]], vi:bp[k - 1], loc:isBp ? {code:H.bpc[g][k - 1], bp:true} : {shop:true}}; }
     return {name:g, state:"no", text:"needed"};
   });
@@ -232,7 +247,7 @@ TY.upNeed = function(d, vi){
   var P = W.PATHS_DATA, C = W.CHIPS_DATA, g = ls("tycoon.game.v1") || {}, rb = +g.rb || 0;
   if (!P || !C || vi === undefined) return null;
   var V = TY.vnames(), pp = P.paths[TY.path()] || {};
-  for (var r = rb + 1; r <= 50; r++) {
+  for (var r = rb + 1; r <= TY.maxRb(); r++) {
     var L = pp[r] || [];
     for (var i = 0; i < L.length; i++) if (L[i].droid === d) {
       var v = V.indexOf(L[i].variant), rar = L[i].rarity;
@@ -553,7 +568,7 @@ TY.optionsDialog = function(o){
   if (optOpen) optOpen.close();
   var ov = doc.createElement("div"); ov.id = "tyo"; var bx = doc.createElement("div"); bx.className = "tyo-box"; bx.setAttribute("role", "dialog"); bx.setAttribute("aria-label", o.title); ov.appendChild(bx);
   function mk(tag, cls, txt){ var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  var hd = mk("div", "tyo-h"); hd.appendChild(mk("b", "", o.title)); var xb = mk("button", "tyo-x", "\u2715"); xb.type = "button"; xb.setAttribute("aria-label", "Close"); hd.appendChild(xb); bx.appendChild(hd);
+  var hd = mk("div", "tyo-h"); var ttl = mk("b", ""); var gp = mk("span", "tyo-grip", "\u283F"); gp.style.cssText = "color:#8b9ab5;margin-right:6px;font-size:16px"; ttl.appendChild(gp); ttl.appendChild(doc.createTextNode(o.title)); hd.appendChild(ttl); hd.style.cursor = "move"; hd.style.touchAction = "none"; hd.title = "Drag to move this window, so you can see the changes behind it"; hd.style.userSelect = "none"; var xb = mk("button", "tyo-x", "\u2715"); xb.type = "button"; xb.setAttribute("aria-label", "Close"); hd.appendChild(xb); bx.appendChild(hd);
   if (o.width) bx.style.width = "min(94vw," + o.width + "px)";   /* a wider dialog when a row needs room, e.g. a preview */
   var syncs = [], api = {};
   function close(){ doc.removeEventListener("keydown", onKey, true); if (ov.parentNode) ov.parentNode.removeChild(ov); if (optOpen === api) optOpen = null; }
@@ -564,6 +579,13 @@ TY.optionsDialog = function(o){
     if (r.sticky) { row.style.position = "sticky"; row.style.top = "-12px"; row.style.zIndex = "2"; row.style.background = "#0c1426"; } bx.appendChild(row); var s = r.build(c); if (s) syncs.push(s); });
   var fr = mk("div", "tyo-f"), dn = mk("button", "tyo-done", "Done"); dn.type = "button"; dn.onclick = close; fr.appendChild(dn); bx.appendChild(fr);
   api.sync = function(){ syncs.forEach(function(f){ f(); }); }; api.close = close; api.isOpen = function(){ return !!ov.parentNode; };
+  /* drag by the title bar: the window can be moved anywhere on the page. After the first move the dimming goes and the page behind stays usable, so the changes can be watched live (Esc, the cross or Done close it). */
+  (function(){ var sx, sy, bl, bt, drag = false;
+    hd.addEventListener("pointerdown", function(e){ if (e.target === xb || e.button > 0) return; drag = true; sx = e.clientX; sy = e.clientY; bl = bx.offsetLeft; bt = bx.offsetTop; try { hd.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+    hd.addEventListener("pointermove", function(e){ if (!drag) return; var vw = win.innerWidth, vh = win.innerHeight, w = bx.offsetWidth, h = Math.min(bx.offsetHeight, vh - 16);
+      bx.style.left = Math.round(Math.max(8 - w + 80, Math.min(bl + e.clientX - sx, vw - 80))) + "px"; bx.style.top = Math.round(Math.max(8, Math.min(bt + e.clientY - sy, vh - 40))) + "px";
+      ov.style.background = "transparent"; ov.style.pointerEvents = "none"; bx.style.pointerEvents = "auto"; bx.style.maxHeight = "calc(100vh - " + (parseInt(bx.style.top, 10) + 8) + "px)"; });
+    function up(){ drag = false; } hd.addEventListener("pointerup", up); hd.addEventListener("pointercancel", up); })();
   doc.body.appendChild(ov); api.sync();
   var q = o.anchor ? o.anchor.getBoundingClientRect() : {left: 8, bottom: 8}, vw = win.innerWidth, vh = win.innerHeight, w = bx.offsetWidth, h = bx.offsetHeight;
   bx.style.left = Math.round(Math.max(8, Math.min(q.left, vw - w - 8))) + "px"; var ty = q.bottom + 8; if (ty + h > vh - 8) ty = Math.max(8, vh - 8 - h); bx.style.top = Math.round(ty) + "px";
@@ -578,7 +600,9 @@ TY.onLayout = function(fn){ window.addEventListener("storage", function(e){ if (
 
 /* ---- Kyber activation ---- */
 var KC = {green:["#3ddc97", "#06251a"], blue:["#4aa3ff", "#041a33"], purple:["#b072ff", "#1a0636"], yellow:["#ffd23f", "#2a2000"], red:["#ff5a5a", "#2a0508"], orange:["#ff9a3d", "#2a1300"], white:["#f2f5fa", "#0a1020"], pink:["#ff7fc8", "#33001f"], black:["#2a2f3d", "#e8eef8"]};
-TY.colors = function(){ var c = W.PATHS_DATA && W.PATHS_DATA.kyberColors; if (c && c.length) return c; var d = ls("tycoon.derived.v1"); return (d && d.kcolors) || []; };
+/* the last rebirth in the game (50 now; the data file says when it grows, like 55): read from the path data, else from the saved copy the Path Guide keeps, else 50 */
+TY.maxRb = function(){ var P = W.PATHS_DATA, n = (P && +P.maxRebirth) || (W.TY_META && +W.TY_META.maxRebirth); if (!n && P && P.paths) { Object.keys(P.paths).forEach(function(p){ Object.keys(P.paths[p]).forEach(function(r){ if (+r > (n || 0)) n = +r; }); }); } if (!n) { var d = ls("tycoon.derived.v1"); n = d && +d.maxrb; } return n > 50 ? n : 50; };
+TY.colors = function(){ var c = (W.PATHS_DATA && W.PATHS_DATA.kyberColors) || (W.TY_META && W.TY_META.kyberColors); if (c && c.length) return c; var d = ls("tycoon.derived.v1"); return (d && d.kcolors) || []; };
 TY.kyName = function(i){ var c = TY.colors(); return i >= 0 && i < c.length ? c[i] : ""; };
 TY.kyAll = function(){ var o = ls(TY.KY_KEY); return o && typeof o === "object" ? o : {}; };
 TY.kyGet = function(d){ var v = TY.kyAll()[d]; return typeof v === "number" ? v : -1; };       /* -1 = inactive */
@@ -693,6 +717,12 @@ TY.addBought = function(path, d, mode, v){
   if (mode === "better" && b.length) { var li = 0; b.forEach(function(x, i){ if (x < b[li]) li = i; }); b[li] = v; } else b.push(v);
   sc.bought[path][d] = b; try { localStorage.setItem("sandcrawler.v1", JSON.stringify(sc)); } catch (e) {}
 };
+/* after a purchase: open the Base Map pop-up so the blueprint can be given its location (station or holder). The hub sets TY.onPlace; a page inside the hub asks the hub. */
+TY.placeNext = function(d, v, q){
+  var cls = ""; try { (W.BASE_DROIDS || []).forEach(function(x){ if (x["Droid Name"] === d) cls = x.Class; }); } catch (e) {}
+  var g = ({Worker: "worker", Astromech: "astromech", Battle: "battle", Protocol: "lounges"})[cls] || "worker", ar = q ? {l: q.left, t: q.top, r: q.right, b: q.bottom} : null;
+  if (TY.onPlace) TY.onPlace(d, v, g, ar); else if (W.parent !== W) W.parent.postMessage({type: "place-open", d: d, v: v, group: g, rect: ar, from: ""}, "*");
+};
 /* "Acquired <droid>; select variant:" popup next to a tapped icon: the variant row + the Kyber row, saved as bought at the Sandcrawler (sandcrawler.v1, per path).
    o: {path, mode:"add"|"better", sug:variant to highlight, done:function after saving} */
 TY.acquirePick = function(d, anchor, o){
@@ -704,10 +734,10 @@ TY.acquirePick = function(d, anchor, o){
     sh = mk("div"); sh.id = "ty-acq"; sh.hidden = true; var c0 = mk("div", "ty-ac"); c0.appendChild(mk("div", "ty-at")); c0.appendChild(mk("div", "ty-av")); sh.appendChild(c0); doc.body.appendChild(sh);
     sh.addEventListener("click", function(e){ if (e.target === sh) sh.hidden = true; }); doc.addEventListener("keydown", function(e){ if (e.key === "Escape" && !sh.hidden) sh.hidden = true; });
   }
-  var c = sh.firstChild, box = c.lastChild; c.firstChild.textContent = (o.mode === "better" ? "Upgraded " : "Acquired ") + d + "; select variant:"; box.innerHTML = "";
-  function apply(v){ TY.addBought(path, d, o.mode, v); sh.hidden = true; if (o.done) o.done(); }
+  var c = sh.firstChild, box = c.lastChild; c.firstChild.textContent = o.title || ((o.mode === "better" ? "Upgraded " : "Bought ") + d + "; which variant?"); box.innerHTML = "";
+  function apply(v){ var q0 = o.rect || null; if (!q0) try { q0 = c.getBoundingClientRect(); } catch (e) {} TY.addBought(path, d, o.mode, v); sh.hidden = true; if (o.done) o.done(); if (o.mode !== "better" && !o.noPlace) TY.placeNext(d, v, q0); }   /* bought: the variant is known, so the station pick follows right away; Esc there leaves it Unassigned */
   if (o.demo) { /* a sample in the guide: pick a variant, but nothing is saved anywhere */
-    c.firstChild.textContent = "Sample: acquired " + d + "; select variant:";
+    c.firstChild.textContent = "Sample: bought " + d + "; which variant?";
     box.appendChild(TY.varRow(-1, function(i){ sh.hidden = true; if (o.done) o.done(i); }, {nowrap: true, sug: o.sug === undefined ? 0 : o.sug}));
     var dn = mk("div", "ty-at", "This is a sample: nothing is saved. In the real bar the Kyber row is here too."); dn.style.marginTop = "5px"; box.appendChild(dn);
   } else {
@@ -874,10 +904,11 @@ TY.missCard = function(o){
       else held = chip(Math.max(0, q.h), -1, q.iconic);
       var items = [mk("span", "", "You have"), held];
       (q.locs || []).slice().sort(function(a, b){ return (b.v || 0) - (a.v || 0); }).forEach(function(c){ items.push(TY.loc(c.code, c.bp ? "Blueprint at " : "Working at ")); });
-      if (!(q.locs || []).length) items.push(mk("span", "", "(bought, not placed yet)"));
+      if (!(q.locs || []).length) items.push(mk("span", "", "(Unassigned: bought, no location yet)"));
       rec.appendChild(row.apply(null, items));
+      if ((q.locs || []).length && !(q.locs || []).some(function(c){ return !c.bp; }) && q.h >= 0) { var hn = mk("div", "", "Only the blueprint is in " + (q.locs || []).map(function(c){ return c.code; }).join(", ") + ". Craft it in a working station: a blueprint in a holder does not count for the rebirth."); hn.style.cssText = "margin-top:3px;color:#ffb3b3;font-size:.8em"; rec.appendChild(hn); }
     } else {
-      var no = TY.notOwned(); no.style.height = "18px"; no.style.width = "auto"; rec.appendChild(row(no, "Not owned yet; acquire the blueprint."));
+      var no = TY.notOwned(); no.style.height = "18px"; no.style.width = "auto"; rec.appendChild(row(no, "Not owned yet. Talk to the Jawa: tap when you have bought it."));
     }
     n.appendChild(rec);
   });

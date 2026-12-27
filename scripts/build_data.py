@@ -25,7 +25,8 @@ CLASSES = {"Worker", "Battle", "Astromech", "Protocol"}
 RARITIES = {"Common", "Rare", "Epic", "Legendary", "Mythic", "Iconic"}
 NAME_COLUMNS = ("Droid Name", "Droid Blueprint Name")
 TOKEN_RE = re.compile(r"^\s*(\d+)-SRB([1-6])\s*$")
-PATHS, REBIRTHS, DROIDS_PER_REBIRTH = 6, 50, 3
+PATHS, MIN_REBIRTHS, MAX_REBIRTHS, DROIDS_PER_REBIRTH = 6, 50, 99, 3
+REBIRTHS = MIN_REBIRTHS   # the real number is the highest rebirth in the sheet (50 or more); set in build()
 
 warnings = []
 
@@ -69,7 +70,17 @@ def read_sheet(csv_path):
 
 
 def build(csv_path):
+    global REBIRTHS
     df, name_col, kyber_cols = read_sheet(csv_path)
+    # the last rebirth is read from the sheet: the highest "N-SRBx" number found (never fewer than 50), so a game update like 50 -> 55 needs no code change
+    top = MIN_REBIRTHS
+    for c in df.columns:
+        for cell in df[c]:
+            for t in str(cell).split(","):
+                m = TOKEN_RE.match(t)
+                if m and MIN_REBIRTHS < int(m.group(1)) <= MAX_REBIRTHS:
+                    top = max(top, int(m.group(1)))
+    REBIRTHS = top
     droids, seen = [], {}
     paths_map = {str(p): {str(r): [] for r in range(1, REBIRTHS + 1)} for p in range(1, PATHS + 1)}
     entries = 0
@@ -121,7 +132,7 @@ def build(csv_path):
                 warn("Path %d, rebirth %d lists %d droid(s); expected %d. Check for a typo in the sheet." % (p, r, n, DROIDS_PER_REBIRTH))
 
     paths = {"sourceFile": os.path.basename(csv_path), "totalDroids": len(droids),
-             "totalEntries": entries, "variants": VARIANTS,
+             "totalEntries": entries, "maxRebirth": REBIRTHS, "variants": VARIANTS,
              "kyberColors": [col for _, col in kyber_cols if col], "paths": paths_map}
     return droids, paths
 
@@ -133,13 +144,13 @@ def main():
     with open(os.path.join("data", "droids.js"), "w", encoding="utf-8") as f:
         f.write("// Auto-generated from " + csv_path + "\n")
         f.write("window.BASE_DROIDS = " + json.dumps(droids, indent=2) + ";\n")
-    with open(os.path.join("data", "droids.json"), "w", encoding="utf-8") as f:   # same list as droids.js; build_perks.py reads it for the exact droid names
-        f.write(json.dumps(droids, indent=2) + "\n")
+        # the last rebirth and the Kyber colors, for the pages that do not load the big path file (hub, Tools): they read window.TY_META
+        f.write("window.TY_META = " + json.dumps({"maxRebirth": paths["maxRebirth"], "kyberColors": paths["kyberColors"]}) + ";\n")
     with open(os.path.join("data", "paths_data.js"), "w", encoding="utf-8") as f:
         f.write("// Auto-generated from " + csv_path + "\n")
         f.write("window.PATHS_DATA = " + json.dumps(paths, indent=2) + ";\n")
-    print("Wrote data/droids.js, data/droids.json (%d droids) and data/paths_data.js (%d path entries) from %s"
-          % (len(droids), paths["totalEntries"], csv_path))
+    print("Wrote data/droids.js (%d droids) and data/paths_data.js (%d path entries, rebirths 1-%d, Kyber colors: %s) from %s"
+          % (len(droids), paths["totalEntries"], paths["maxRebirth"], ", ".join(paths["kyberColors"]), csv_path))
     if warnings:
         print("%d warning(s) above. The data was still built." % len(warnings))
 

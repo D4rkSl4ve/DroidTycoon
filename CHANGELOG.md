@@ -2,6 +2,42 @@
 
 Every set of updates, newest first. A "set" is one batch of files uploaded to GitHub.
 
+## Set 17 · Dec 27, 2026
+**Kyber Red, Yellow+ and 55 rebirths**
+- The game added **rebirths 51 to 55** and a new Kyber color, **Red**, above Yellow. Kyber **Yellow** is now written **Yellow+** (Red is the top one). The data builder reads the highest rebirth in the sheet (50 to 99), so the next time the game adds rebirths you only upload the new CSV; no code change. It writes `maxRebirth` into `paths_data.js` and a small `window.TY_META` (max rebirth and the Kyber color list) into `droids.js`.
+- Every place that stopped at 50 now follows the real last rebirth through the new `TY.maxRb()`: the hub rebirth stepper, the Path Guide and Sandcrawler (loops, rulers, steppers, the rebirth window), and the derived data.
+- A new red **Kyber Red** tag shows on the droids that need it. In the Chip Station Calculator the top level is now a half-yellow, half-red **Yellow or Red** pill (the game pays the same chips per minute for both), and a droid with either color sets it.
+- New credit amounts for rebirths 51 to 55 are in the credits data (written like `26Qt`).
+
+**Droidex**
+- **Order:** the list reads left to right, row by row, like the game. **In-Game** (5 by 4) shows a "Page 1 of 6" label above each page, and when the screen is wide the pages sit **side by side** before wrapping below.
+- **Card:** a new baseball-card look. It opens **next to where you tapped**, inside the part of the frame you can see (no more scrolling down to find it).
+- **Droid pictures** switch in View Options. **In-Game rows** style for the icon lines.
+- **Buy (Jawa) on every card**, owned or not: tap it when you buy another copy; it saves the blueprint as **Unassigned** and opens the location picker. Fusion droids are not sold by the Jawa, so their card shows a **Fuse it** block instead: each ingredient with its own Jawa (or a check mark when you already have it), "have X of N", and an **I fused it** button that saves the droid as Unassigned and opens the picker.
+- **View Options** now has three switches: **Droid pictures**, **Station pins** (station pins, blueprint holder pins, crafting icon and the Unassigned pin together) and **Safe to sell**. *This corrects the Set 16 notes, which listed Blueprint holder pins and Not placed pin as separate switches.*
+
+**Lock (new)**
+- A small **🔓 / 🔒** on each placed copy of a droid: the Droidex card and tile, Path Guide > My Droids, and the Base Map station editor (the Base Map tile and hover card show the 🔒). Tap to lock or unlock.
+- The lock goes **with the droid**: moving or swapping it on the Base Map carries the lock; selling or removing it clears the lock (the Base Map asks first: "This droid is locked. Sell or remove it anyway?"). Two copies of one droid lock independently. Unassigned and Iconic droids can't be locked.
+- A locked droid **never shows Safe to Sell** (the 🔒 takes the spot of the 💰) and is **never used as a Fusion ingredient** (Path Guide fusion plan, Droidex Fuse it counts). **Ready for Rebirth ignores the lock.**
+- Hover text explains the lock; it is in the Icons legend.
+
+**Buy and Unassigned**
+- One standard **Buy (Jawa)** icon and one **Unassigned location** icon (new art, `buy_jawa-128.png`, `unassigned_blueprint-128.png`) on every tab. Working stations (xS#) count toward Ready for Rebirth; blueprint holders (xH#) don't.
+- The Missing Requirements hover notes when a droid sits only in a holder.
+
+**View Options windows**
+- Every View Options window (Droidex, Sandcrawler and the others) can be **dragged by its title bar** (grip ⠿). After the first drag the page behind stays usable so you can watch the change. Esc, ✕ and Done close it.
+
+**Hub**
+- **Icons legend:** every icon and pill in one list with an **area filter** and a "Real size by area" table (the new Lock, Kyber Yellow or Red pill and the Buy/Unassigned icons included).
+
+**Guides**
+- **Patch Notes > Game updates:** the game's update log copied as written, newest first, in the wiki's open/close layout, with Show all / Hide all. v1.38.1 to v1.43.3 so far. Source: `data/patch_notes.js` (hand-copied; add a block at the top for each new patch).
+
+**Data**
+- `data/` rebuilt from the Dec 27 CSVs: 115 droids, 990 path entries, rebirths 1 to 55, Kyber colors Green, Blue, Purple, Yellow, Red. No workflow change is needed (it already runs when `scripts/build_data.py` changes).
+
 ## Set 16 · Dec 25, 2026
 **Droidex**
 - **Droid card, "In your base":** the location pins now work. Tap a station pin to move that droid (the Base Map pop-up opens), the crafting icon marks it bought, the slashed pin places it by hand, and **💰** sells it (removes it from the Base Map or the Path Guide; the **Undo** button lists it). A Jawa droid you do not own sends you to the acquire choice. The area name ("Workers - Station 1") is gone from the card because the pin already says WS1; it stays in the pin's hover.

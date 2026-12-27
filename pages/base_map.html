@@ -232,6 +232,8 @@ function infoCard(code, inl){
   if (sl && sl.d) {
     if (!inl) { l = el("div", ""); l.appendChild(rarTint(el("span", "", sl.d), sl.d)); l.appendChild(document.createTextNode(" ")); var ka = (sl.v === "Kyber" && sl.k !== "blueprint") ? TY.kyGet(sl.d) : -2; if (ka >= 0) { var kb = vbd(sl.d, "Kyber"), kcs = TY.kyStyle(ka); kb.textContent = "Kyber"; kb.title = "Kyber " + TY.kyName(ka) + " (active)"; kb.style.background = kcs[0]; kb.style.color = kcs[1]; l.appendChild(kb); } else if (ka === -1) { l.appendChild(TY.kyNeedTag(sl.d)); } else { l.appendChild(vbd(sl.d, sl.v)); } c.appendChild(l); }
     if (SELL[code]) { ics.appendChild(el("span", "ic", "💰")); rows++; }
+    else if (sl.lk) { ics.appendChild(el("span", "ic", "🔒")); l = el("div", "", "Locked: you chose to keep this droid. It is never Safe to Sell or used for a Fusion."); c.appendChild(l); rows++; }
+    if (SELL[code]) {}
     else if (sl.k === "blueprint") {
       if (x.none) { ics.appendChild(el("span", "ic", "↔️")); rows++; }
       else if (x.nr != null) { if (x.ups && x.ups.length) stepLines(c, sl.d, x.ups); else { l = el("div"); l.appendChild(vbd(sl.d, VARIANTS[x.nv])); l.appendChild(document.createTextNode(" (" + x.nr + ")")); c.appendChild(l); } rows++; if (x.up) ics.appendChild(el("span", "ic", "⬆️")); }
@@ -271,8 +273,9 @@ function swapOk(){ var ex = data.slots[pcode], k = ALL[PLACE.from].k; return !!(
 function placeDo(code, swap){
   var from = PLACE.from, old = data.slots[code];
   if (from && from === code) { pcode = null; render(); return; }
-  if (from) { delete data.slots[from]; if (swap && old && old.d) fill(from, old.d, old.v); }
-  fill(code, PLACE.d, VARIANTS[PLACE.v]); if (from) PLACE.from = code; pcode = null; try { window.parent.postMessage({type:"placed", d:PLACE.d, code:code}, "*"); } catch (e) {} render(); }
+  var lkM = from && data.slots[from] && data.slots[from].lk, lkO = swap && old && old.lk;   /* the lock goes with the droid */
+  if (from) { delete data.slots[from]; if (swap && old && old.d) { fill(from, old.d, old.v); if (lkO) { data.slots[from].lk = 1; save(); } } }
+  fill(code, PLACE.d, VARIANTS[PLACE.v]); if (lkM && data.slots[code]) { data.slots[code].lk = 1; save(); } if (from) PLACE.from = code; pcode = null; try { window.parent.postMessage({type:"placed", d:PLACE.d, code:code}, "*"); } catch (e) {} render(); }
 function placeClick(code){ if (gone || ptr) return; if (!placeOk(code)) return; if (PLACE.from && PLACE.from === code) { var sx = data.slots[code]; if (sx && sx.d && !isIconic(sx.d)) { pvar = pvar === code ? null : code; pcode = null; render(); } return; } if (data.slots[code] && data.slots[code].d) { pcode = code; render(); return; } placeDo(code); }
 window.addEventListener("message", function(e){ var m = e.data; if (PLACE && m && m.type === "place-size") { render(); } else if (PLACE && m && m.type === "place-group") { PLACE.group = m.group; pcode = null; pvar = null; render(); } else if (PLACE && m && m.type === "place-trash") { var tsl = PLACE.from && data.slots[PLACE.from]; if (tsl && tsl.d && !gone) { ptr = PLACE.from; pvar = null; pcode = null; render(); } } else if (PLACE && m && m.type === "place-variant") { PLACE.v = m.v | 0; pcode = null; render(); } });
 window.baseFind = function(q){ qv = q || ""; var h = search(); if (h && h.length) { var g = ALL[h[0]].group, o = openSet(); if (!o[g]) showGroup(g); } render(); };
@@ -335,8 +338,10 @@ function picker(code){
   inp.addEventListener("input", function(e){ if (e.inputType === undefined || e.inputType === "insertReplacementText") { var h = NORM[norm(inp.value)]; if (h && list.indexOf(h) > -1) accept(); } });
   inp.enterKeyHint = "next";
   var mic = el("button", "mic", "🎤"); mic.title = "Say the droid and variant, like “Mouse gold”"; mic.setAttribute("aria-label", "Voice entry"); mic.onclick = function(){ listenFor(code, mic); };
-  var tr = el("button", "emp", "🗑️"); tr.title = "Empty"; tr.setAttribute("aria-label", "Empty this station"); tr.onclick = function(){ delete data.slots[code]; save(); render(); };
-  pk.appendChild(inp); pk.appendChild(mic); pk.appendChild(tr); pk.appendChild(vs);
+  var tr = el("button", "emp", "🗑️"); tr.title = "Empty"; tr.setAttribute("aria-label", "Empty this station"); tr.onclick = function(){ if (cur && cur.lk && !tr._ask) { tr._ask = 1; tr.textContent = "🔒 Remove?"; tr.title = "This droid is locked. Tap again to remove it anyway."; return; } delete data.slots[code]; save(); render(); };
+  pk.appendChild(inp); pk.appendChild(mic); pk.appendChild(tr);
+  if (cur && !hold) pk.appendChild(TY.lockBtn(!!cur.lk, function(on){ if (on) cur.lk = 1; else delete cur.lk; save(); render(); }, cur.d));
+  pk.appendChild(vs);
   if (cur && hold && !isIconic(cur.d)) {
     var cb = TY.loc(code, "Blueprint at "); cb.title += "\nBlueprint requires crafting and location; move it from the holder station.\nNot crafted yet, so it can't count for a rebirth.\nTap to pick its station";
     cb.style.cursor = "pointer"; cb.setAttribute("role", "button"); cb.tabIndex = 0;
@@ -379,7 +384,7 @@ function render(){
   if (!sel) SCROLLED = null;
   var open = openSet(), tc = 0, tb = 0, hits = search(), M = null, SB = 0;
   try { DER = JSON.parse(localStorage.getItem(DKEY)) || {sell:[]}; } catch (e) { DER = {sell:[]}; }
-  SELL = {}; (DER.sell || []).forEach(function(x){ var sl = data.slots[x.code]; if (x.code && sl && sl.k === "crafted" && sl.d === x.d) SELL[x.code] = x; });
+  SELL = {}; (DER.sell || []).forEach(function(x){ var sl = data.slots[x.code]; if (x.code && sl && sl.k === "crafted" && sl.d === x.d && !sl.lk) SELL[x.code] = x; });
   var sb = $("sell"); sb.innerHTML = ""; var sc = Object.keys(SELL).sort(function(a, b){ return ORDER[a] - ORDER[b]; });
   sb.hidden = !sc.length;
   if (sc.length) {
@@ -476,6 +481,7 @@ function render(){
         if (isH && nd.up && !nd.none) ics.push(el("span", "ic", "⬆️"));
         if (fc) ics.push(flaskEl());
         if (isH && nd.none) ics.push(el("span", "ic", "↔️"));
+        if (sl.lk && !SELL[code] && !isH) ics.unshift(el("span", "ic", "🔒"));   /* the lock takes the spot of the 💰 */
         var rt = !!SELL[code];
         ics.forEach(function(ic){ if (rt) ic.classList.add("lft"); else rt = true; t.appendChild(ic); });
         t.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") tipShow(t, code); });
@@ -501,7 +507,7 @@ function render(){
     pb.appendChild(el("div", "", "Changed your mind? The Undo button at the top of the page lists it."));
     var okb = el("button", "", "OK"); okb.onclick = function(){ gone = null; render(); }; pb.appendChild(okb);
   } else if (PLACE && ptr) {
-    var tx = data.slots[ptr]; pb.innerHTML = ""; pb.className = "pcbar"; pb.appendChild(el("div", "", "Remove " + tx.d + " (" + tx.v + ") from " + ptr + "? It leaves your Base Map. The Undo button at the top of the page can bring it back."));
+    var tx = data.slots[ptr]; pb.innerHTML = ""; pb.className = "pcbar"; pb.appendChild(el("div", "", (tx.lk ? "🔒 This droid is locked. Sell or remove it anyway? " : "") + "Remove " + tx.d + " (" + tx.v + ") from " + ptr + "? It leaves your Base Map. The Undo button at the top of the page can bring it back."));
     var yb2 = el("button", "", "🗑️ Yes, remove it"); yb2.onclick = function(){ trashDo(ptr); }; var nb2 = el("button", "", "Cancel"); nb2.onclick = function(){ ptr = null; render(); }; pb.appendChild(yb2); pb.appendChild(nb2);
   } else if (PLACE && pvar && !pcode) {
     var vx = data.slots[pvar]; pb.innerHTML = ""; pb.appendChild(el("div", "", vx.d + " at " + pvar + " is " + vx.v + ". Which variant is it now?"));

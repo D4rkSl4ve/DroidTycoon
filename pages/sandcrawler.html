@@ -101,7 +101,7 @@ function $(id){ return document.getElementById(id); }
 function lsj(k){ try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
 function loadS(){
   S = lsj(SKEY); S.bought = S.bought || {}; S.f = S.f || {};
-  var f = S.f; if (!Array.isArray(f.rar)) f.rar = RARS.slice(); if (f.to == null) f.to = 50; if (f.follow == null) f.follow = true; if (f.cols == null) f.cols = 0; if (!f.dens) f.dens = "n";
+  var f = S.f; if (!Array.isArray(f.rar)) f.rar = RARS.slice(); if (f.to == null) f.to = TY.maxRb(); if (f.tmx !== TY.maxRb()) { if (f.to === (f.tmx || 50)) f.to = TY.maxRb(); f.tmx = TY.maxRb(); } if (f.follow == null) f.follow = true; if (f.cols == null) f.cols = 0; if (!f.dens) f.dens = "n";
 }
 function saveS(){ try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} }
 function nrm(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
@@ -126,7 +126,7 @@ function best(a){ var h = -1; a.forEach(function(v){ if (v > h) h = v; }); retur
 /* ---- the droids of a path ---- */
 function build(P){
   var rq = (window.PATHS_DATA && PATHS_DATA.paths[P]) || {}, map = {}, order = [];
-  for (var r = 1; r <= 50; r++) (rq[r] || []).forEach(function(e){
+  for (var r = 1; r <= TY.maxRb(); r++) (rq[r] || []).forEach(function(e){
     var m = map[e.droid]; if (!m) { m = map[e.droid] = {d:e.droid, cls:e["class"], rar:e.rarity, n:[], fus:FR[e.droid] || null}; order.push(m); }
     m.n.push({r:r, v:VN.indexOf(e.variant), kc:e.kcolor ? (PATHS_DATA.kyberColors || []).indexOf(e.kcolor) : -1});
   });
@@ -318,7 +318,7 @@ function trackedUse(d, own){
 }
 function fromRb(g){ if (S.f.follow && !S.f.next) return Math.max(1, g.rb + 1); return S.f.from != null ? S.f.from : 1; }
 
-/* bought but not placed yet: the dashed pin opens the Base Map to pick its station (same as My Droids) */
+/* bought, no location yet: the Unassigned icon opens the Base Map to pick its location (same as My Droids) */
 var GRPOF = {Worker:"worker", Astromech:"astromech", Battle:"battle", Protocol:"lounges"};
 var PPS = null;
 function placeOpen(d, v, kind, anchor, from){
@@ -329,9 +329,11 @@ function placeOpen(d, v, kind, anchor, from){
   else window.open("base_map.html?place=1&group=" + g + "&d=" + encodeURIComponent(d) + "&v=" + v + (from ? "&from=" + encodeURIComponent(from) : ""), "_blank");
 }
 function tapify(b, act){ b.style.cursor = "pointer"; b.setAttribute("role", "button"); b.tabIndex = 0; b.onclick = function(e){ e.stopPropagation(); act(b); }; b.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.onclick(e); } }; return b; }
-function placePin(d, v, kind){
-  var b = TY.noLoc(); b.title = (kind === "manual" ? "Not placed yet." : "Purchased at the Sandcrawler—not crafted or placed yet.") + "\nTap to assign it to a station on the Base Map.";
-  return tapify(b, function(a){ placeOpen(d, v, kind || "bought", a); });
+function placePin(d, v, kind, o){   /* the one Unassigned icon; for a purchase its hover names the variant(s) you bought */
+  o = o || {}; var b;
+  if (kind === "manual") { b = TY.noLoc(); b.title = "Unassigned: you have it, but it has no location yet.\nTap to place it on the Base Map."; return tapify(b, function(a){ placeOpen(d, v, kind, a); }); }
+  var vs = o.vars || [v]; b = TY.craftIco(d, {vars: vs, iconic: o.iconic, act: function(a){ placeOpen(d, vs[0], "bought", a); }, extra: o.note ? function(){ var n = el("div", "mute", o.note); n.style.marginTop = "3px"; return n; } : null});
+  return b;
 }
 function moveChip(d, v, code){
   var b = TY.loc(code); b.title += "\nTap to move this droid to another station";
@@ -352,7 +354,7 @@ function rowEl(P, x, rowH){
   r.style.gridTemplateColumns = "28px " + nameW + "px " + (82 + locW) + "px 8px 30px 26px 26px 8px 26px 8px 1fr";
   var headDim = x.h >= 0 && x.L[0].cov;
   r.appendChild(el("div", "rb" + (headDim || x.met ? " dm" : ""), x.L[0].r)); var nmE = el("div", "nm" + (headDim || x.met ? " dm" : ""), m.d), rf = TY.flask(m.d, "r"); if (rf) nmE.appendChild(rf); r.appendChild(nmE);
-  var cart = el("button", "ib cart" + (x.cp.length ? " got" : "")); var cim = TY.notOwned(); cim.alt = "Blueprint"; cim.removeAttribute("title"); cart.appendChild(cim); cart.title = x.cp.length ? "Tap when you have acquired another blueprint." : "Not owned yet; acquire the blueprint.\nTap when you have acquired it.";
+  var cart = el("button", "ib cart" + (x.cp.length ? " got" : "")); var cim = TY.notOwned(); cim.alt = "Blueprint"; cim.removeAttribute("title"); cart.appendChild(cim); cart.title = x.cp.length ? "Talk to the Jawa: tap when you have bought another blueprint." : "Not owned yet.\nTalk to the Jawa: tap when you have bought it.";
   if (x.need > 1 && x.cp.length) cart.appendChild(el("span", "n", Math.min(x.cp.length, x.need) + "/" + x.need));
   if (x.cp.length < x.need || !x.cp.length) cart.onclick = function(){ openPick(P, m, "add", x, cart); };
   r.appendChild(cart);
@@ -366,8 +368,8 @@ function rowEl(P, x, rowH){
     ln.appendChild(nb); });
   (m.ing || []).forEach(function(g){
     var ok = g.got >= g.c, chip = el("span", "ing" + (ok ? " ok" : "") + (g.shared ? " sh" : ""));
-    chip.appendChild(document.createTextNode(g.d + (g.c > 1 ? " ×" + g.c : ""))); if (g.shared) chip.appendChild(el("u", "", "shared")); if (!ok && g.got > 0) chip.appendChild(el("u", "", g.got + "/" + g.c)); if (g.gf && g.gf.length) { var ci = placePin(g.d, g.gf.slice().sort(function(a, b){ return a - b; })[0]); chip.appendChild(ci); chip.appendChild(TY.craftIco(g.d, {vars: g.gf.slice().sort(function(a, b){ return a - b; }), act: function(an){ placeOpen(g.d, g.gf.slice().sort(function(a, b){ return a - b; })[0], "bought", an); }})); }
-    chip.title = ok ? "Acquired" : "Tap when acquired";
+    chip.appendChild(document.createTextNode(g.d + (g.c > 1 ? " ×" + g.c : ""))); if (g.shared) chip.appendChild(el("u", "", "shared")); if (!ok && g.got > 0) chip.appendChild(el("u", "", g.got + "/" + g.c)); if (g.gf && g.gf.length) { var gfs = g.gf.slice().sort(function(a, b){ return a - b; }); chip.appendChild(placePin(g.d, gfs[0], "bought", {vars: gfs})); }
+    chip.title = ok ? "Bought" : "Tap when you have bought it";
     chip.onclick = function(){ if (!ok) openPick(P, {d:g.d, rar:(infoOf(g.d) || {}).rar || "Common", n:[]}, "add", {L:[], h:-1}, chip); else { var b = bought(P, g.d); if (b.length && !(all_has(g.d))) { b.pop(); setBought(P, g.d, b); } } };
     ln.appendChild(chip);
   });
@@ -384,8 +386,8 @@ function rowEl(P, x, rowH){
   pl.slice().sort(function(a, b){ return b.v - a.v || a.code.localeCompare(b.code, undefined, {numeric: true}); }).forEach(function(q){
     var mc = moveChip(m.d, m.rar === "Iconic" ? 0 : q.v, q.code); if (m.rar !== "Iconic") mc.title = mc.title.replace("\nTap", " (" + VN[q.v] + ")\nTap"); loc.appendChild(mc);
   });
-  if (x.bs.length) { var pp = placePin(m.d, x.bs.slice().sort(function(a, b){ return a - b; })[0], "bought"); if (tot > 1) pp.title = pp.title.replace("\nTap", "\nYou have " + tot + " copies; " + nOff + (nOff === 1 ? " still needs" : " still need") + " a station.\nTap"); cnt(pp, nOff, false, nOff + " of your " + tot + " copies are not placed yet"); loc.appendChild(pp); var bsv = x.bs.slice().sort(function(a, b){ return a - b; }); loc.appendChild(TY.craftIco(m.d, {vars: bsv, iconic: m.rar === "Iconic", act: function(an){ placeOpen(m.d, bsv[0], "bought", an); }})); }
-  else if (OW[m.d] !== undefined) { var pm = placePin(m.d, m.rar === "Iconic" ? 0 : OW[m.d], "manual"); cnt(pm, nOff, false, nOff + " of your " + tot + " copies are not placed yet"); loc.appendChild(pm); }
+  if (x.bs.length) { var bsv = x.bs.slice().sort(function(a, b){ return a - b; }); var pp = placePin(m.d, bsv[0], "bought", {vars: bsv, iconic: m.rar === "Iconic", note: tot > 1 ? "You have " + tot + " copies; " + nOff + (nOff === 1 ? " still needs" : " still need") + " a location." : ""}); cnt(pp, nOff, false, nOff + " of your " + tot + " copies are Unassigned"); loc.appendChild(pp); }
+  else if (OW[m.d] !== undefined) { var pm = placePin(m.d, m.rar === "Iconic" ? 0 : OW[m.d], "manual"); cnt(pm, nOff, false, nOff + " of your " + tot + " copies are Unassigned"); loc.appendChild(pm); }
   var vst = el("div", "vst"); vst.appendChild(k[7]);
   /* the variant pill carries where it is: a station pin for each placed copy, or the "no location yet" icon for a blueprint that is not crafted/placed */
   if (x.h >= 0 && bb && loc.children.length) { bb.style.cssText += ";display:inline-flex;align-items:center;gap:5px;width:auto;max-width:none;overflow:visible"; while (loc.firstChild) bb.appendChild(loc.firstChild); }
@@ -427,14 +429,14 @@ function tipNode(x){
     var hp = (TY.holdings().placed[f.d] || []).length ? TY.holdings() : null;
     if (hF >= 0) { /* the fused droid is already made: no ingredients are needed, it only has to be upgraded (the pills next to its name) */
       var rowM = el("div", "ingr"), stM = el("span", "st ok", "✓"); rowM.appendChild(stM); rowM.appendChild(document.createTextNode(f.d + " ")); rowM.appendChild(el("span", "vb v" + hF, VN[hF])); rowM.appendChild(document.createTextNode(" "));
-      if (hp) rowM.appendChild(TY.loc(hp.pc[f.d][0], "")); else rowM.appendChild(el("span", "mu", "held, not placed yet"));
+      if (hp) rowM.appendChild(TY.loc(hp.pc[f.d][0], "")); else rowM.appendChild(el("span", "mu", "held, Unassigned"));
       rowM.appendChild(document.createTextNode(" ")); rowM.appendChild(el("span", "mu", "already made, no ingredients needed")); blk.appendChild(rowM);
     }
     else f.ing.forEach(function(g){
       for (var i = 0; i < g.c; i++) {
         var row = el("div", "ingr"), st = el("span", "st");
         if (i < g.gp.length) { st.textContent = "✓"; st.className = "st ok"; row.appendChild(st); row.appendChild(document.createTextNode(g.d + " ")); row.appendChild(el("span", "mu", "in your base, " + VN[g.gp[i]])); }
-        else if (i < g.gp.length + g.gf.length) { st.appendChild(img("../images/sandcrawler_blueprint2-128.png")); row.appendChild(st); row.appendChild(document.createTextNode(g.d + " ")); row.appendChild(el("span", "mu", "bought, " + VN[g.gf[i - g.gp.length]] + ": craft and place it")); }
+        else if (i < g.gp.length + g.gf.length) { st.appendChild(img("../images/unassigned_blueprint-128.png")); row.appendChild(st); row.appendChild(document.createTextNode(g.d + " ")); row.appendChild(el("span", "mu", "bought, " + VN[g.gf[i - g.gp.length]] + ": Unassigned, place it")); }
         else { st.textContent = "✗"; st.className = "st no"; row.appendChild(st); row.appendChild(document.createTextNode(g.d + " ")); row.appendChild(el("span", "mu", "needed")); }
         blk.appendChild(row);
       }
@@ -487,18 +489,18 @@ function novaDraw(P){
 /* ---- ruler ---- */
 function rulerDraw(a, z, rb, next){
   var r = $("rul"); r.innerHTML = "";
-  r.appendChild(el("div", "tr")); var w = el("div", "wn"); w.style.left = (Math.max(0, a) / 50 * 100) + "%"; w.style.width = (Math.max(1, z - a) / 50 * 100) + "%"; r.appendChild(w);
-  if (!next) { var me = el("div", "me"); me.style.left = (rb / 50 * 100) + "%"; me.title = "You are here"; r.appendChild(me); }
-  [0, 10, 20, 30, 40, 50].forEach(function(t){ var k = el("span", "tk", t); k.style.left = (t * 2) + "%"; r.appendChild(k); });
+  r.appendChild(el("div", "tr")); var w = el("div", "wn"); w.style.left = (Math.max(0, a) / TY.maxRb() * 100) + "%"; w.style.width = (Math.max(1, z - a) / TY.maxRb() * 100) + "%"; r.appendChild(w);
+  if (!next) { var me = el("div", "me"); me.style.left = (rb / TY.maxRb() * 100) + "%"; me.title = "You are here"; r.appendChild(me); }
+  (function(){ var M = TY.maxRb(), L = []; for (var t = 0; t <= M; t += 10) L.push(t); if (M - L[L.length - 1] >= 4) L.push(M); L.forEach(function(t){ var k = el("span", "tk", t); k.style.left = (t / M * 100) + "%"; r.appendChild(k); }); })();
 }
-function rulerSet(e){ var r = $("rul").getBoundingClientRect(), v = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 50); loadS(); S.f.from = Math.max(1, v); S.f.follow = false; saveS(); render(); }
+function rulerSet(e){ var r = $("rul").getBoundingClientRect(), v = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * TY.maxRb()); loadS(); S.f.from = Math.max(1, v); S.f.follow = false; saveS(); render(); }
 var dragging = false;
 $("rul").addEventListener("pointerdown", function(e){ dragging = true; try { this.setPointerCapture(e.pointerId); } catch (x) {} rulerSet(e); });
 $("rul").addEventListener("pointermove", function(e){ if (dragging) rulerSet(e); });
 $("rul").addEventListener("pointerup", function(){ dragging = false; });
 
 /* ---- controls ---- */
-function nudge(key, d){ loadS(); var g = game(); if (key === "from") { S.f.from = Math.max(0, Math.min(50, fromRb(g) + d)); S.f.follow = false; } else S.f.to = Math.max(0, Math.min(50, S.f.to + d)); saveS(); render(); }
+function nudge(key, d){ loadS(); var g = game(); if (key === "from") { S.f.from = Math.max(0, Math.min(TY.maxRb(), fromRb(g) + d)); S.f.follow = false; } else S.f.to = Math.max(0, Math.min(TY.maxRb(), S.f.to + d)); saveS(); render(); }
 function winNext(){ loadS(); var v = lastView, nx = v.rows[v.idx + v.shown]; if (nx) { S.f.from = firstRb(nx); S.f.follow = false; saveS(); render(); } }
 function winPrev(){ loadS(); var v = lastView, i = Math.max(0, v.idx - v.cap * v.cols), p = v.rows[i]; S.f.from = p ? firstRb(p) : 1; S.f.follow = false; saveS(); render(); }
 function followOn(){ return !!S.f.follow && !S.f.next; }
@@ -536,8 +538,8 @@ function openOpts(anchor){
   function win(set){ return function(v){ loadS(); set(v); saveS(); render(); }; }
   OPT = TY.optionsDialog({title: "Sandcrawler View Options", anchor: anchor, rows: [
     {label: "Follow Active Rebirth", hint: "Start the window at your next rebirth and keep it there", build: function(c){ return TY.optChoices(c, [{label: "Off", sel: function(){ return !followOn(); }, pick: function(){ followSet(false); }}, {label: "On", sel: function(){ return followOn(); }, pick: function(){ followSet(true); }}]); }},
-    {label: "Window starts at rebirth", hint: "The first rebirth you see", build: function(c){ return TY.optStepper(c, function(){ return fromRb(game()); }, win(function(v){ S.f.from = v; S.f.follow = false; }), 0, function(){ return 50; }, ""); }},
-    {label: "Window ends at rebirth", hint: "The last rebirth you see", build: function(c){ return TY.optStepper(c, function(){ return S.f.to; }, win(function(v){ S.f.to = v; }), 0, function(){ return 50; }, ""); }},
+    {label: "Window starts at rebirth", hint: "The first rebirth you see", build: function(c){ return TY.optStepper(c, function(){ return fromRb(game()); }, win(function(v){ S.f.from = v; S.f.follow = false; }), 0, function(){ return TY.maxRb(); }, ""); }},
+    {label: "Window ends at rebirth", hint: "The last rebirth you see", build: function(c){ return TY.optStepper(c, function(){ return S.f.to; }, win(function(v){ S.f.to = v; }), 0, function(){ return TY.maxRb(); }, ""); }},
     {label: "Move the window", hint: "Page back or forward by what is on the screen", build: function(c){ return TY.optChoices(c, [{label: "\u2039 Prev", sel: function(){ return false; }, pick: winPrev}, {label: "Next \u203A", sel: function(){ return false; }, pick: winNext}]); }},
     {label: "Floor limit", hint: "How many blueprints the floor holds before the oldest one disappears", build: function(c){ return TY.optStepper(c, function(){ return TY.floorCfg().limit; }, fl(function(f, v){ TY.floorSet(v, f.warn, f.extra); }), 1, function(){ return 99; }, "blueprints"); }},
     {label: "Warn when left", hint: "The Floor counter turns amber when this many spots are left", build: function(c){ return TY.optStepper(c, function(){ return TY.floorCfg().warn; }, fl(function(f, v){ TY.floorSet(f.limit, v, f.extra); }), 0, function(){ return 99; }, "left"); }},

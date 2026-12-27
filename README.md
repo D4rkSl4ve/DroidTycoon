@@ -16,7 +16,7 @@ It works on a tablet, a phone or a PC, needs no account, and saves your progress
 - **Droidex:** every droid, searchable, with fusion recipes
 - **Mission Alert:** a timer and alarm for world missions
 - **Tools:** an Upgrade Variant Calculator and a Chip Station Calculator (chips per minute, the ideal setup, and a check against your screen), a Rebirth Credit Timer and a Play-Time Tracker
-- **Guides:** reference pages for the game (Droid Traits)
+- **Guides:** reference pages for the game (Droid Traits, Patch Notes)
 - **Undo:** one button for the whole site that lists your last 30 changes and brings back just the one you pick
 - **Map pop-up window:** tap any location icon to see, move, upgrade or remove that droid
 

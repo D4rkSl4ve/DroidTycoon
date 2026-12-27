@@ -26,6 +26,11 @@ button:hover{border-color:var(--accent)}button.on{background:#12324a;border-colo
 .tr .t{min-width:0}.tr b{display:block;font-size:.8rem}.tr .d{font-size:.74rem;color:#cfd7e6;margin-top:1px}
 .tr .b{font-size:.72rem;margin-top:3px;color:var(--mute)}.tr .b i{font-style:normal;color:var(--warm);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px}.legend .lg{display:inline-flex;align-items:center;gap:4px;font-size:.8rem}.tr.ic{border-color:#7a5a1c}.tr b .sl{font-weight:600;font-size:.66rem;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 6px;margin-left:6px}.tr .lv{display:flex;flex-wrap:nowrap;gap:2px 8px;margin-top:3px}.tr .q{display:inline-flex;align-items:center;font-size:.74rem;font-weight:700}.tr .mu{color:var(--mute)}.tr b.dn{display:inline;color:#ffd84a}.tr .todo{color:var(--mute);font-style:italic}
+.yr{display:inline-block;font-family:'Orbitron','Inter',sans-serif;font-style:italic;font-weight:800;font-size:1rem;background:#8fd3d8;color:#0c2a33;border-radius:8px;padding:2px 14px;margin:0 0 8px}
+.pn{border:1px solid #2c5560;border-radius:8px;background:#22434b;margin:0 0 6px}.pn .ph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;width:100%;text-align:left;background:none;border:0;padding:6px 10px;min-height:34px;font-size:.82rem;cursor:pointer}
+.pn .ph b{font-weight:700}.pn .ph .dt{color:#c9d6dc}.pn .ph .sh{margin-left:auto;color:#d6f21b;font-size:.78rem}.pn .ph .sh:before{content:"["}.pn .ph .sh:after{content:"]"}
+.pn .pb{padding:2px 14px 10px 10px;border-top:1px solid #2c5560;font-size:.8rem;line-height:1.35}.pn .pb ul{margin:6px 0 4px;padding-left:22px}.pn .pb li{margin:3px 0}.pn .pb ul ul{margin:2px 0}.pn .pb h4{margin:10px 0 2px;font-size:.82rem}
+.pnote{font-size:.72rem;color:var(--mute);margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -39,6 +44,7 @@ button:hover{border-color:var(--accent)}button.on{background:#12324a;border-colo
 <script src="../data/colors.js"></script>
 <script src="../js/ty_shared.js"></script>
 <script src="../data/traits_data.js"></script>
+<script src="../data/patch_notes.js"></script>
 <script>
 (function(){
   if (window.parent !== window) document.body.classList.add("emb");
@@ -46,7 +52,7 @@ button:hover{border-color:var(--accent)}button.on{background:#12324a;border-colo
   try { var o = JSON.parse(localStorage.getItem(K)); if (o && o.sec && o.sub) S = o; } catch (e) {}
   function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   function save(){ try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} }
-  var SEC = [["droids", "Droids", [["traits", "Droid Traits"]]]];
+  var SEC = [["droids", "Droids", [["traits", "Droid Traits"]]], ["patch", "Patch Notes", [["notes", "Game updates"]]]];
   var LV = ["Default", "Gold", "Diamond", "Rainbow"];
   function traitCard(t){
     var c = mk("div", "tr" + (t.iconic ? " ic" : "")), top = t.iconic ? "iconic" : 3;
@@ -65,6 +71,25 @@ button:hover{border-color:var(--accent)}button.on{background:#12324a;border-colo
     var g = mk("div", "grp"); g.appendChild(mk("h2", "", title)); if (note) g.appendChild(mk("p", "n", note));
     var w = mk("div", "g"); list.forEach(function(t){ w.appendChild(traitCard(t)); }); g.appendChild(w); return g;
   }
+  var OPEN = {};
+  function ul(a){ var u = mk("ul"); a.forEach(function(x){ var li = mk("li", "", typeof x === "string" ? x : x.t); if (typeof x !== "string" && x.s) li.appendChild(ul(x.s)); u.appendChild(li); }); return u; }
+  function patchNote(p){
+    var c = mk("div", "pn"), h = mk("button", "ph"), o = !!OPEN[p.v], nm = mk("b", "", p.n); if (p.c) nm.style.color = p.c;
+    h.type = "button"; h.appendChild(mk("b", "", p.v)); h.appendChild(nm); h.appendChild(mk("span", "dt", p.d)); var sh = mk("span", "sh", o ? "Hide details" : "Show details"); h.appendChild(sh);
+    h.setAttribute("aria-expanded", o ? "true" : "false"); h.title = "From the game's update log";
+    var b = mk("div", "pb"); b.hidden = !o;
+    if (p.i) b.appendChild(ul(p.i)); if (p.f) { b.appendChild(mk("h4", "", "Bug Fixes")); b.appendChild(ul(p.f)); }
+    h.onclick = function(){ o = !o; OPEN[p.v] = o; b.hidden = !o; sh.textContent = o ? "Hide details" : "Show details"; h.setAttribute("aria-expanded", o ? "true" : "false"); fit(); };
+    c.appendChild(h); c.appendChild(b); return c;
+  }
+  function fit(){ if (window.parent !== window) try { window.parent.postMessage({type: "guides-h"}, "*"); } catch (e) {} }
+  function drawPatch(m){
+    var P = window.PATCH_NOTES || [];
+    m.appendChild(mk("p", "pnote", "Copied as written in the game's update log, newest first. Only the updates from v1.38 (7 Nov 2026) to v1.43.3 are here so far; older ones are not copied yet. Tap an update to open it."));
+    var tb = mk("div", "row"), all = mk("button", "", "Show all details"), non = mk("button", "", "Hide all details"); all.type = non.type = "button";
+    all.onclick = function(){ P.forEach(function(p){ OPEN[p.v] = true; }); draw(); }; non.onclick = function(){ OPEN = {}; draw(); }; tb.appendChild(all); tb.appendChild(non); m.appendChild(tb);
+    m.appendChild(mk("div", "yr", "2026")); P.forEach(function(p){ m.appendChild(patchNote(p)); });
+  }
   function draw(){
     var cr = document.getElementById("crumb"); cr.innerHTML = "";
     var sec = SEC.filter(function(s){ return s[0] === S.sec; })[0] || SEC[0], sub = sec[2].filter(function(s){ return s[0] === S.sub; })[0] || sec[2][0];
@@ -73,6 +98,7 @@ button:hover{border-color:var(--accent)}button.on{background:#12324a;border-colo
     var u = document.getElementById("sub"); u.innerHTML = ""; u.hidden = !!S.cs; sec[2].forEach(function(s){ var b = mk("button", s[0] === sub[0] ? "on" : "", s[1]); b.type = "button"; b.onclick = function(){ if (s[0] === sub[0]) S.cb = !S.cb; else { S.sub = s[0]; S.cb = false; } save(); draw(); }; b.title = s[0] === sub[0] ? (S.cb ? "Show it" : "Hide it") : ""; u.appendChild(b); });
     var ar = S.cs ? " \u25B8" : " \u25BE"; r.querySelector("button.on").textContent += ar; if (!S.cs) u.querySelector("button.on").textContent += S.cb ? " \u25B8" : " \u25BE";
     var m = document.getElementById("main"); m.innerHTML = ""; m.hidden = !!(S.cs || S.cb);
+    if (sec[0] === "patch") { drawPatch(m); fit(); return; }
     var T = window.TRAITS || {reg: [], rb: [], ic: []};
     var lg = mk("div", "grp"); lg.appendChild(mk("h2", "", "Trait levels")); lg.appendChild(mk("p", "n", "The badge color tells you the level of a trait. Iconic droids have their own orange badge."));
     var lr = mk("div", "legend"); [["Default", 0, "The weakest level."], ["Gold", 1, "Second level."], ["Diamond", 2, "Third level."], ["Rainbow", 3, "The strongest level, and the one most players keep."], ["Iconic", "iconic", "Only on Iconic droids, one trait for each."]].forEach(function(x){

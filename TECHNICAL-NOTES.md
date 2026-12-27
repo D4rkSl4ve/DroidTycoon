@@ -118,6 +118,17 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Guides (`pages/guides.html`, hub id `guides`):** reads `window.TRAITS` from `data/traits_data.js` (written by hand from the in-game Trait Scanner; not built from a CSV). `TY.traitBadge(src, level, tip, size)` is the shared badge.
 - **Workflows:** see the Data pipeline section.
 
+## Set 17 additions
+
+- **Rebirth cap:** `scripts/build_data.py` derives `REBIRTHS` from the highest `N-SRBx` token in the sheet (`MIN_REBIRTHS` 50 to `MAX_REBIRTHS` 99), writes `"maxRebirth"` into `paths_data.js` and `window.TY_META = {maxRebirth, kyberColors}` into `droids.js`. `TY.maxRb()` (PATHS_DATA.maxRebirth, then TY_META, then the highest rebirth key, then derived `maxrb`, never below 50) replaces every hard-coded 50 (hub stepper, `path.html`, `sandcrawler.html`, rulers `t / M * 100 %`, `f.to` default with migration via `f.tmx`). `TY.colors()` reads the Kyber color list from PATHS_DATA, then TY_META. Red is Kyber index 4; Yellow shows as "Yellow+".
+- **Tools:** Chip Station level 9 pill (`VL` last entry) is half yellow / half red (`TY.kyStyle` of both); `bmPrefill` selects it for Yellow or Red.
+- **Lock:** `lk:1` on the `baseMap.v2` slot (`slots {CODE:{k,d,v,lk}}`). `TY.setLock(code, on)`, `TY.lockBtn(on, fn, name)` (shared button with hover), `TY.holdings().lk {code:1}`. `TY.status()` skips locked placed copies (a locked copy never fills a fusion ingredient). `path.html`: `loadBase` copies `lk` into `INV`/`BP`; `sell` filters `x.cp.lk`; `computeFusion` filters locked copies. `base_map.html`: `placeDo` carries `lk` on move and swap (save after `fill`), `SELL` skips locked slots, the tile and `infoCard` show 🔒, `trashDo` and the editor's Empty button ask first. The 💰 and 🔒 never show together.
+- **Droidex:** Buy block (`TY.notOwned`) on every non-fusion card; fusion cards use `TY.madeBy(name)` and draw the Fuse it block (`.fz`, `.fz-n`, `.fz-ok`, `.fz-b`; `haveOf = max(placed, bought, owned)`); `TY.acquirePick(d, anchor, {title})`. The card opens at the last click (`LASTX`/`LASTY`, kept with a capture listener) inside the visible part of the frame (`frameElement.getBoundingClientRect()` and `parent.innerHeight`). In-Game bands use `.bwrap` (flex wrap) with `.bnd` labels "Page N of M".
+- **`TY.optionsDialog`:** the title bar is a drag handle (pointer events); after the first drag the overlay stops blocking the page behind.
+- **Icons legend (`index.html`):** rows are `["name", drawFn, text, "drawn in ..."]` with an area filter and a "Real size by area" table; add every new icon or pill to both.
+- **Guides:** `pages/guides.html` has a second top button, Patch Notes, drawn by `drawPatch()` from `window.PATCH_NOTES` (`data/patch_notes.js`: `{v, n, d, c?, i:[lines], f:[fixes]}`; a line is text or `{t, s:[sub lines]}`). Open state is kept only while the page is open.
+- **Data:** rebuilt from `droid_data-20261227.csv` and `credits-20261227.csv` (990 path entries, 55 rebirths). The workflow list of committed files is unchanged.
+
 ## Data pipeline
 
 The game data starts as CSV files in `csv-imports/`. GitHub Actions run the matching script in `scripts/` and write the generated files in `data/`. **Do not edit the generated files by hand.**

@@ -309,7 +309,7 @@ function loadBase(){
     var b = JSON.parse(localStorage.getItem(BASE_KEY)), sl = (b && b.slots) || {}; BMS = sl;
     Object.keys(sl).forEach(function(code){
       var s = sl[code]; if (!s || !s.d) return; var vi = Math.max(0, VARIANTS.indexOf(s.v)), T = s.k === "blueprint" ? BP : INV;
-      (T[s.d] = T[s.d] || []).push({code:code, v:vi});
+      (T[s.d] = T[s.d] || []).push({code:code, v:vi, lk:s.lk ? 1 : 0});
     });
   } catch (e) {}
   VIA = {};
@@ -356,7 +356,7 @@ function computeFusion(F){
     var chosen = [], ok = true, missing = [];
     dist.forEach(function(d){
       var m = r.parts.filter(function(p){ return p === d; }).length;
-      var cps = (INV[d] || []).map(function(c){ return {d:d, code:c.code, v:c.v, kind:"crafted"}; }).concat((BP[d] || []).map(function(c){ return {d:d, code:c.code, v:c.v, kind:"blueprint"}; })).sort(function(a, b){ return b.v - a.v; }); if (tr) cps = cps.filter(function(c){ return !out.chosenCodes[c.code] && !out.nearCodes[c.code]; });   /* a tracked recipe never takes a copy another recipe already holds */
+      var cps = (INV[d] || []).map(function(c){ return {d:d, code:c.code, v:c.v, kind:"crafted", lk:c.lk}; }).concat((BP[d] || []).map(function(c){ return {d:d, code:c.code, v:c.v, kind:"blueprint", lk:c.lk}; })).sort(function(a, b){ return b.v - a.v; }).filter(function(c){ return !c.lk; }); if (tr) cps = cps.filter(function(c){ return !out.chosenCodes[c.code] && !out.nearCodes[c.code]; });   /* a tracked recipe never takes a copy another recipe already holds */
       chosen = chosen.concat(cps.slice(0, m));
       if (cps.length < m) { ok = false; for (var q = cps.length; q < m; q++) missing.push(d); }
     });
@@ -466,7 +466,7 @@ function craftExtra(d){
   if (ru.length) w.appendChild(el("div", "mute", "Also for the recipe: " + ru.join(", ")));
   return w.firstChild ? w : null;
 }
-/* My Droids: tap the "not placed" pin (or the purchase icon) to pick its station on the Base Map */
+/* My Droids: tap the Unassigned icon to pick its location on the Base Map */
 var PP = null, GRPOF = {Worker:"worker", Astromech:"astromech", Battle:"battle", Protocol:"lounges"};
 function placeFor(d, v, kind, anchor, from){
   PP = from ? null : {d: d, v: v, n: (INV[d] || []).length, kind: kind};
@@ -485,7 +485,7 @@ function settlePlace(){
 function placePin(d, v, kind){
   var b = TY.noLoc(); b.style.cursor = "pointer"; b.setAttribute("role", "button"); b.tabIndex = 0;
   var have2 = (INV[d] || []).length, bought2 = floorVars(d).length, all2 = have2 + bought2 + (kind === "manual" ? 1 : 0);
-  b.title = (kind === "bought" ? "Purchased at the Sandcrawler—not crafted or placed yet." : "Not placed yet.") + (all2 > 1 && have2 ? "\nYou have " + all2 + " copies; " + have2 + (have2 === 1 ? " is" : " are") + " placed." : "") + "\nTap to assign it to a station on the Base Map.";
+  b.title = "Unassigned: " + (kind === "bought" ? "bought, " : "you have it, but it has ") + "no location yet." + (all2 > 1 && have2 ? "\nYou have " + all2 + " copies; " + have2 + (have2 === 1 ? " is" : " are") + " placed." : "") + "\nTap to place it on the Base Map.";
   b.onclick = function(e){ e.stopPropagation(); placeFor(d, v, kind, b); };
   b.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.onclick(e); } };
   return b;
@@ -546,8 +546,8 @@ function icoImg(src, alt){ var i = el("img"); i.src = src; i.alt = alt; return i
 /* tap a needed-variant badge = "I bought that blueprint": adds it to the Sandcrawler purchases (a Kyber one comes inactive) */
 function buyTap(b, d, v, kc){
   if (isIc(d) || covered(d, v, kc)) return;
-  b.style.cursor = "pointer"; if (b.__o) b.__o.note = (b.__o.note ? b.__o.note + ". " : "") + "Tap if you bought this blueprint (it goes to My Droids as bought, not placed)"; else b.title += "\nTap if you bought this blueprint (it goes to My Droids as bought, not placed)";
-  b.onclick = function(e){ e.stopPropagation(); if (v === 7 && TY.kyGet(d) < 0) TY.kySet(d, -1); var a = floorVars(d); a.push(v); a.sort(function(x, y){ return x - y; }); setSandBought(d, a); render(); };
+  b.style.cursor = "pointer"; if (b.__o) b.__o.note = (b.__o.note ? b.__o.note + ". " : "") + "Tap if you bought this blueprint (it goes to My Droids as Unassigned, and the Base Map opens so you pick its location)"; else b.title += "\nTap if you bought this blueprint (it goes to My Droids as Unassigned, and the Base Map opens so you pick its location)";
+  b.onclick = function(e){ e.stopPropagation(); if (v === 7 && TY.kyGet(d) < 0) TY.kySet(d, -1); var a = floorVars(d); a.push(v); a.sort(function(x, y){ return x - y; }); var rc0 = null; try { rc0 = b.getBoundingClientRect(); } catch (x) {} setSandBought(d, a); render(); TY.placeNext(d, v, rc0); };
 }
 function needBadge(d, it){
   var icl = it.v === 0 && isIc(d), b = el("span", "vb " + (icl ? "vi" : "v" + it.v)), kcol = (it.v === 7 && it.kc >= 0) ? TY.kyStyle(it.kc) : null;
@@ -570,7 +570,7 @@ function upLine(d, steps){
 function costTotals(){
   var C = CD(); if (!C) return null;
   var held = {}, kdone = {}, chips = {}, ky = {}, tc = 0, tk = 0, rNow = st.rb + 1, r;
-  for (r = rNow; r <= 50; r++) reqs(r).forEach(function(q){
+  for (r = rNow; r <= TY.maxRb(); r++) reqs(r).forEach(function(q){
     var d = q[0], v = q[1], rar = info(d)[1], c = 0, k = 0; if (rar === "Iconic" || !C.totals[rar] || v === 0) return;
     if (held[d] === undefined) held[d] = Math.max(0, heldIdx(d));
     if (v === 7) {
@@ -582,11 +582,11 @@ function costTotals(){
     if (k) { ky[r] = (ky[r] || 0) + k; tk += k; }
     if (v > held[d]) held[d] = v;
   });
-  var nx = null; for (r = rNow + 1; r <= 50; r++) if (ky[r]) { nx = {r:r, k:ky[r]}; break; }
+  var nx = null; for (r = rNow + 1; r <= TY.maxRb(); r++) if (ky[r]) { nx = {r:r, k:ky[r]}; break; }
   return {rNow:rNow, chipsNow:chips[rNow] || 0, chipsTotal:tc, kyNow:ky[rNow] || 0, kyNext:nx, kyTotal:tk};
 }
 function setVar(code, i){ var dd = BMS[code] && BMS[code].d; if (i === 7 && dd && !(BMS[code].v === "Kyber")) TY.kySet(dd, -1); writeBase(function(sl){ if (sl[code]) sl[code].v = VARIANTS[i]; }); render(); }
-function fut(){ var F = {}; for (var r = st.rb + 1; r <= 50; r++) reqs(r).forEach(function(q){ (F[q[0]] = F[q[0]] || []).push({r:r, v:q[1], kc:q[2]}); }); return F; }
+function fut(){ var F = {}; for (var r = st.rb + 1; r <= TY.maxRb(); r++) reqs(r).forEach(function(q){ (F[q[0]] = F[q[0]] || []).push({r:r, v:q[1], kc:q[2]}); }); return F; }
 function note(txt){
   var m = $("msg"); m.textContent = txt || "";
 }
@@ -636,7 +636,7 @@ function picker(d){
     if (!iconic) { var bk = el("button", "pb", "← Variant"); bk.onclick = function(){ pend = null; render(); }; w.appendChild(bk); }
     return w;
   }
-  w.appendChild(el("span", "pl", "Acquired " + d + "; select variant:"));
+  w.appendChild(el("span", "pl", "Bought " + d + "; which variant?"));
   w.classList.add("wide");
   w.appendChild(TY.varRow(st.owned[d] === undefined ? -1 : st.owned[d], function(i){ if (i === 7) TY.kySet(d, -1); st.owned[d] = i; pend = null; pick = null; save(); render(); placeFor(d, i, "manual", null); }, {nowrap:true, none:function(){ setOwn(d, null); }}));
   if (st.owned[d] === 7 || floorVars(d).indexOf(7) > -1 || kyNeedMax(d) >= 0) w.appendChild(TY.kyRow(d, render, function(){ st.owned[d] = 7; pend = null; pick = null; save(); placeFor(d, 7, "manual", null); }));
@@ -731,13 +731,12 @@ function twoLine(d, vi, r, F, kc, need, big){
     if (ownv !== undefined) nestPin(placePin(d, info(d)[1] === "Iconic" ? 0 : ownv, "manual"));
     else if (!fv0.length && !ok && big && h !== undefined) nestPin(TY.noLoc());   /* the "not placed" pin only when you actually have it; a droid not bought yet shows the Jawa alone */
   }
+  if (!kyL && !ok && BP[d]) { BP[d].forEach(function(c){ var bpe = TY.loc(c.code, "Blueprint at "); bpe.title += " (" + VARIANTS[c.v] + ")\nYou hold only the blueprint of this droid, not a crafted one."; l2.appendChild(bpe); }); }   /* holder pins follow the station pins */
   if (floorVars(d).length && !kyL) {   /* a bought, unplaced copy: its own pill (the variant you bought) holds the unplaced pin and the purchase icon, apart from the pill of what you have placed */
     var bcap = fvCap ? cvpEl : coverPill(d, r, vi, kc, F, true, floorVars(d)[0]); if (!fvCap) l2.appendChild(bcap);
-    var bpin = placePin(d, floorVars(d)[0], "bought"); bcap.appendChild(bpin);
     var cfi = craftIco(d, function(a){ placeFor(d, floorVars(d)[0], "bought", a); }); bcap.appendChild(cfi);
   }
   var gf = TY.flask(d, "g", {set: !!(FS.star[d] && FS.star[d].state === "set")}); if (gf) l2.appendChild(gf);
-  if (!kyL && !ok && BP[d]) { var bpe = el("span", "bpt", "BP " + BP[d].map(function(c){ return c.code; }).join(", ")); bpe.title = "You hold only the blueprint of this droid, not a crafted one.\nBlueprint at " + BP[d].map(function(c){ return TY.locName(c.code) + " (" + VARIANTS[c.v] + ")"; }).join(", "); l2.appendChild(bpe); }
   var lt = later(d, r, vi, F, big && need.__stp ? {kc: kc} : null, ok); if (lt) l2.appendChild(lt);
   tl.appendChild(l1); tl.appendChild(l2); return tl;
 }
@@ -753,7 +752,7 @@ function laterData(d, r, vi, F, skip, hideCov){
   return L.map(function(it){ return {r: it.r, v: it.v, kc: it.kc === undefined ? -1 : it.kc, cov: covered(d, it.v, it.kc), c: it.s && it.s.c || 0, k: it.s && it.s.k || 0}; });
 }
 function nextReq(F){
-  if (st.rb >= 50) return null;
+  if (st.rb >= TY.maxRb()) return null;
   var r = st.rb + 1, list = reqs(r), ckey = st.path + ":" + r, hasCr = !!D.credits[r]; st.cred = st.cred || {}; F = F || {};
   var items = list.map(function(q){
     var d = q[0], vi = q[1], kc = q[2] === undefined ? -1 : q[2], ok = covered(d, vi, q[2]), hI = heldIdx(d), o = {d: d, v: vi, kc: kc, ok: ok};
@@ -827,7 +826,7 @@ function render(){
   sandReconcile();
   if (!Object.keys(D.reqs).length) { $("next").textContent = "Couldn’t load ../data/paths_data.js."; return; }
   loadBase();
-  if (st.rb < 50) srArm = false;
+  if (st.rb < TY.maxRb()) srArm = false;
   var F = fut(), rows = [], sell = []; FUT = F;
   FS = computeFusion(F);
   $("path").value = st.path; if (document.activeElement !== $("rb")) $("rb").value = st.rb;
@@ -845,7 +844,7 @@ function render(){
     else if (s.k === 2) copies.slice(1).forEach(function(cp){ sell.push({d:d, cp:cp, extra:true}); });
   });
   rows.sort(function(a, b){ return a.s.k - b.s.k; });
-  sell = sell.filter(function(x){ return !((x.cp.code && (FS.chosenCodes[x.cp.code] || FS.nearCodes[x.cp.code])) || (FS.reserved[x.d] && !x.extra)); });   /* droids slated for a fusion aren't for sale */
+  sell = sell.filter(function(x){ return !x.cp.lk && !((x.cp.code && (FS.chosenCodes[x.cp.code] || FS.nearCodes[x.cp.code])) || (FS.reserved[x.d] && !x.extra)); });   /* droids slated for a fusion aren't for sale */
 
   var sb = $("sell"); sb.innerHTML = ""; sb.hidden = !sell.length;
   function doSell(x){
@@ -906,10 +905,11 @@ function render(){
           r2.appendChild(mic("⬆", x.s.r, ut, "up", umid));
         }
       }
-      var gf = TY.flask(x.d, "g", {set: !!(FS.star[x.d] && FS.star[x.d].state === "set")}); if (gf) r2.appendChild(gf);
       if (sx) { var sb2 = el("button", "sellic", "💰"); sb2.title = (sx.extra ? "Extra copy: safe to sell" : "Safe to sell: no later rebirth needs it") + "\nTap after you sell it" + (cp.code ? " (" + TY.locName(cp.code) + ")" : ""); sb2.setAttribute("aria-label", "Sold " + x.d); sb2.onclick = function(e){ e.stopPropagation(); doSell(sx); }; r2.appendChild(sb2); }
+      if (cp.code && !x.iconic && BMS[cp.code] && BMS[cp.code].k !== "blueprint") r2.appendChild(TY.lockBtn(!!cp.lk, function(on){ TY.setLock(cp.code, on); loadBase(); render(); }, x.d));   /* locked: the lock sits where the 💰 would be */
+      var gf = TY.flask(x.d, "g", {set: !!(FS.star[x.d] && FS.star[x.d].state === "set")}); if (gf) r2.appendChild(gf);
       /* line 3: the extras */
-      if (cp.manual) { var rm = el("button", "rmx", "✕"); rm.title = "Remove this droid from My Droids\n(added by hand, not placed on the Base Map)"; rm.setAttribute("aria-label", "Remove " + x.d); rm.onclick = function(){ setOwn(x.d, null); }; r.appendChild(rm); }
+      if (cp.manual) { var rm = el("button", "rmx", "✕"); rm.title = "Remove this droid from My Droids\n(added by hand, Unassigned)"; rm.setAttribute("aria-label", "Remove " + x.d); rm.onclick = function(){ setOwn(x.d, null); }; r.appendChild(rm); }
       oneLine(r, r1, r2, r.querySelector(".rmx"));
       oc.push({el: r, d: x.d, v: v0, n: x.iconic ? 999 : (ci === 0 && x.s && x.s.k ? x.s.r : 999)});
     });
@@ -926,8 +926,7 @@ function render(){
         var rfb = TY.flask(d, "r"); if (rfb) r1.appendChild(rfb);
         var vrb = el("span", "vr"); vrb.appendChild(badge(v, d, -1)); r1.appendChild(vrb);
         var cmb = el("span", "cm " + inf3[1]); cmb.appendChild(el("span", "c " + inf3[0], inf3[0])); cmb.appendChild(el("span", "r", inf3[1])); r1.appendChild(cmb);
-        r2.appendChild(placePin(d, v, "bought"));
-        var cfb = craftIco(d, function(a){ placeFor(d, v, "bought", a); }); cfb.title = "Bought at the Sandcrawler.\nCraft it, then tap to pick its station on the Base Map"; r2.appendChild(cfb);
+        var cfb = craftIco(d, function(a){ placeFor(d, v, "bought", a); }); r2.appendChild(cfb);
         var gfb = TY.flask(d, "g", {set: !!(FS.star[d] && FS.star[d].state === "set")}); if (gfb) r2.appendChild(gfb);
         var rmb = el("button", "rmx", "✕"); rmb.title = "Remove this purchase from My Droids\n(also clears it in the Sandcrawler)"; rmb.setAttribute("aria-label", "Remove " + d);
         rmb.onclick = function(){ var a = floorVars(d); a.splice(a.indexOf(v), 1); setSandBought(d, a); render(); };
@@ -980,7 +979,7 @@ function render(){
   $("osum").textContent = "My Droids (" + (shownN < cardN ? shownN + " of " + cardN : cardN) + ")";
   if (PP) setTimeout(settlePlace, 0);
   var nx = $("next"); nx.innerHTML = "";
-  if (st.rb >= 50) {
+  if (st.rb >= TY.maxRb()) {
     nx.appendChild(el("div", "nh", "Path " + st.path + " complete"));
     var nextPath = String(parseInt(st.path, 10) % 6 + 1);
     var sr = el("button", "go", srArm ? "Tap again to confirm: clears every droid that isn’t Iconic" : "Super Rebirth → Path " + nextPath);
@@ -1014,7 +1013,7 @@ function render(){
   }
 
   var lt = $("later"); lt.innerHTML = ""; ROWS = [];
-  for (var k = 1; k <= 50; k++) (function(k){   /* every rebirth, so the window can also go back to earlier ones */
+  for (var k = 1; k <= TY.maxRb(); k++) (function(k){   /* every rebirth, so the window can also go back to earlier ones */
     var row = el("div", "row"), key = "r" + k, rn = el("div", "rn", String(k));
     if (D.credits[k]) { var sm = el("small", ""); sm.title = "Credits needed for this rebirth"; sm.appendChild(TY.iconNum("cr", String(D.credits[k]), "Credits: " + D.credits[k])); rn.appendChild(sm); }
     row.appendChild(rn);
@@ -1023,7 +1022,7 @@ function render(){
     var rw = el("div", "rw" + (k <= st.rb ? " past" : "")); rw.appendChild(row); ROWS.push({k: k, el: rw});
   })(k);
   renderSearch(); applyView(); novaDraw(); placePk();
-  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, kcolors:TY.colors(), nextreq:nextReq(F), sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near, reserved:FS.reserved, own:FS.own}, need:stationNeeds(F), costs:costTotals()})); } catch (e) {}
+  try { localStorage.setItem("tycoon.derived.v1", JSON.stringify({t:Date.now(), path:st.path, rb:st.rb, kcolors:TY.colors(), maxrb:TY.maxRb(), nextreq:nextReq(F), sell:sell.map(function(x){ return {d:x.d, code:x.cp.code, v:x.cp.v, extra:!!x.extra}; }), fus:{codes:FS.codes, list:FS.list, near:FS.near, reserved:FS.reserved, own:FS.own}, need:stationNeeds(F), costs:costTotals()})); } catch (e) {}
 }
 
 var pq = "", srArm = false;
@@ -1040,14 +1039,14 @@ function renderSearch(){
     var bl = BP[d] ? BP[d].map(function(c){ return c.code + " (" + VARIANTS[c.v] + ")"; }).join(", ") : "";
     blk.appendChild(el("div", "pl2", "Crafted: " + (hv || "none") + (bl ? "   ·   Blueprint at: " + bl : "")));
     var row = el("div", "lt2"), any = false; row.appendChild(el("span", "", "Path " + st.path + ":"));
-    for (var r = 1; r <= 50; r++) reqs(r).forEach(function(q){
+    for (var r = 1; r <= TY.maxRb(); r++) reqs(r).forEach(function(q){
       if (q[0] !== d) return; any = true; var ok = covered(d, q[1], q[2]), rb = row.childNodes.length;
       var icq = q[1] === 0 && isIc(q[0]); row.appendChild(el("span", "vb " + (icq ? "vi" : "v" + q[1]) + (r <= st.rb ? " done" : "") + (ok ? " ok" : ""), (icq ? "Iconic" : VARIANTS[q[1]]) + " (" + (parseInt(r, 10)) + ")" + (ok ? " ✓" : "")));
     });
     if (!any) row.appendChild(el("span", "mute", "not needed on this path"));
     blk.appendChild(row);
     var others = [];
-    for (var p = 1; p <= 6; p++) { if (String(p) === st.path) continue; var found = false; for (var rr = 1; rr <= 50 && !found; rr++) ((D.reqs[p] && D.reqs[p][rr]) || []).forEach(function(q){ if (q[0] === d) found = true; }); if (found) others.push(p); }
+    for (var p = 1; p <= 6; p++) { if (String(p) === st.path) continue; var found = false; for (var rr = 1; rr <= TY.maxRb() && !found; rr++) ((D.reqs[p] && D.reqs[p][rr]) || []).forEach(function(q){ if (q[0] === d) found = true; }); if (found) others.push(p); }
     if (others.length) blk.appendChild(el("div", "pl2 mute", "Also used on Paths " + others.join(", ")));
     if (RBY[d]) blk.appendChild(el("div", "pl2 mute", "⚗ Fusion droid, made from " + RBY[d].parts.join(" + ")));
     if (USED[d] && USED[d].filter(ownR).length) blk.appendChild(el("div", "pl2 mute", "⚗ Used in fusion: " + USED[d].filter(ownR).map(function(r){ return r.name; }).join(", ")));
@@ -1060,14 +1059,15 @@ function renderSearch(){
 for (var p = 1; p <= 6; p++) { var o = el("option", "", "Path " + p); o.value = String(p); $("path").appendChild(o); }
 $("path").addEventListener("change", function(){ st.path = this.value; pick = null; save(); render(); });
 (function(){ var ri = $("rb");
-  function commit(){ var n = parseInt(ri.value, 10); if (isNaN(n)) { ri.value = st.rb; return; } st.rb = Math.max(0, Math.min(50, n)); ri.value = st.rb; pick = null; save(); render(); }
+  function commit(){ var n = parseInt(ri.value, 10); if (isNaN(n)) { ri.value = st.rb; return; } st.rb = Math.max(0, Math.min(TY.maxRb(), n)); ri.value = st.rb; pick = null; save(); render(); }
   ri.addEventListener("focus", function(){ ri.select(); });
   ri.addEventListener("change", commit);
   ri.addEventListener("keydown", function(e){ if (e.key === "Enter") { commit(); ri.blur(); } else if (e.key === "Escape") { ri.value = st.rb; ri.blur(); } });
   ri.addEventListener("input", function(){ ri.value = ri.value.replace(/[^0-9]/g, ""); });
 })();
 $("dn").addEventListener("click", function(){ st.rb = Math.max(0, st.rb - 1); pick = null; save(); render(); });
-$("up").addEventListener("click", function(){ st.rb = Math.min(50, st.rb + 1); pick = null; save(); render(); });
+(function(){ var m = TY.maxRb(), x = $("rb"); x.title = "Type a rebirth number (0 to " + m + ") and press Enter"; x.setAttribute("aria-label", "Rebirth number: type a number from 0 to " + m); })();
+$("up").addEventListener("click", function(){ st.rb = Math.min(TY.maxRb(), st.rb + 1); pick = null; save(); render(); });
 allNames().sort().forEach(function(n){ var o = el("option"); o.value = n; $("pdl").appendChild(o); });
 $("psq").addEventListener("input", function(){ pq = this.value; renderSearch(); });
 $("psc").addEventListener("click", function(){ $("psq").value = ""; pq = ""; renderSearch(); $("psq").focus(); });
@@ -1088,8 +1088,8 @@ window.pathSummary = function(q){
   m.sort(function(a, b){ var x = norm(a).indexOf(k) === 0 ? 0 : 1, y = norm(b).indexOf(k) === 0 ? 0 : 1; return x - y || a.localeCompare(b); });
   return m.slice(0, 3).map(function(d){
     var needs = [], others = [], r, p;
-    for (r = 1; r <= 50; r++) reqs(r).forEach(function(c){ if (c[0] === d) needs.push({v:c[1], r:r, done:r <= st.rb, ok:covered(d, c[1], c[2])}); });
-    for (p = 1; p <= 6; p++) { if (String(p) === st.path) continue; var f = false; for (var rr = 1; rr <= 50 && !f; rr++) ((D.reqs[p] && D.reqs[p][rr]) || []).forEach(function(c){ if (c[0] === d) f = true; }); if (f) others.push(p); }
+    for (r = 1; r <= TY.maxRb(); r++) reqs(r).forEach(function(c){ if (c[0] === d) needs.push({v:c[1], r:r, done:r <= st.rb, ok:covered(d, c[1], c[2])}); });
+    for (p = 1; p <= 6; p++) { if (String(p) === st.path) continue; var f = false; for (var rr = 1; rr <= TY.maxRb() && !f; rr++) ((D.reqs[p] && D.reqs[p][rr]) || []).forEach(function(c){ if (c[0] === d) f = true; }); if (f) others.push(p); }
     return {d:d, path:st.path, crafted:(INV[d] || []).map(function(c){ return {code:c.code, v:c.v}; }), bp:(BP[d] || []).map(function(c){ return {code:c.code, v:c.v}; }),
       owned:st.owned[d] !== undefined ? st.owned[d] : null, needs:needs, others:others, made:RBY[d] ? RBY[d].parts : null, used:USED[d] ? USED[d].filter(ownR).map(function(x){ return x.name; }) : null, more:Math.max(0, m.length - 3)};
   });
@@ -1151,9 +1151,9 @@ function fitP(n, from){
 }
 function rulerDraw(a, z){
   var r = $("prul"); r.innerHTML = ""; r.appendChild(el("div", "tr"));
-  var w = el("div", "wn"); w.style.left = (Math.max(0, a) / 50 * 100) + "%"; w.style.width = (Math.max(1, z - a) / 50 * 100) + "%"; r.appendChild(w);
-  var me = el("div", "me"); me.style.left = (st.rb / 50 * 100) + "%"; me.title = "You are here"; r.appendChild(me);
-  [0, 10, 20, 30, 40, 50].forEach(function(t){ var k = el("span", "tk", t); k.style.left = (t * 2) + "%"; r.appendChild(k); });
+  var w = el("div", "wn"); w.style.left = (Math.max(0, a) / TY.maxRb() * 100) + "%"; w.style.width = (Math.max(1, z - a) / TY.maxRb() * 100) + "%"; r.appendChild(w);
+  var me = el("div", "me"); me.style.left = (st.rb / TY.maxRb() * 100) + "%"; me.title = "You are here"; r.appendChild(me);
+  (function(){ var M = TY.maxRb(), L = []; for (var t = 0; t <= M; t += 10) L.push(t); if (M - L[L.length - 1] >= 4) L.push(M); L.forEach(function(t){ var k = el("span", "tk", t); k.style.left = (t / M * 100) + "%"; r.appendChild(k); }); })();
 }
 function applyView(){
   document.body.classList.toggle("dc", VIEW.dens === "c");
@@ -1202,7 +1202,7 @@ $("vnext").addEventListener("click", function(){ moveWin(curFrom() + CAPV * view
 $("vfol").addEventListener("click", function(){ VIEW.follow = true; saveView(); applyView(); });
 (function(){
   var dragging = false, r = $("prul");
-  function set(e){ var b = r.getBoundingClientRect(), v = Math.round(Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)) * 50); moveWin(v); }
+  function set(e){ var b = r.getBoundingClientRect(), v = Math.round(Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)) * TY.maxRb()); moveWin(v); }
   r.addEventListener("pointerdown", function(e){ dragging = true; try { r.setPointerCapture(e.pointerId); } catch (x) {} set(e); });
   r.addEventListener("pointermove", function(e){ if (dragging) set(e); });
   r.addEventListener("pointerup", function(){ dragging = false; });

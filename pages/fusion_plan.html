@@ -263,9 +263,9 @@ function render(){
       var nMiss = i.n - Math.min(i.n, i.copies.length);   /* the missing ones (Jawa icons) stay on the left, next to the droid name, whatever you acquire */
       for (var q = 0; q < i.n; q++) {
         var k = q < nMiss ? -1 : q - nMiss, cp = k < 0 ? null : i.copies[k];
-        if (!cp) { var nv = nd.filter(function(n){ return n.v !== 7; }), ms = TY.notOwned(i.d, {sug: nv.length ? nv[0].v : nd.length ? nd[0].v : 0, done: render});   /* highlight the variant the path needs first, as the Sandcrawler does */ ms.style.height = "20px"; ms.style.width = "auto"; rich(ms, "#7a2f36", function(){ return [ln(nm(i.d), " is missing: not owned yet. Tap it when you have acquired it."), ln("Watch for it at the Sandcrawler. A ", vpill(0), " one is enough; upgrade it with chips later.")]; }); row.appendChild(ms); continue; }
+        if (!cp) { var nv = nd.filter(function(n){ return n.v !== 7; }), ms = TY.notOwned(i.d, {sug: nv.length ? nv[0].v : nd.length ? nd[0].v : 0, done: render});   /* highlight the variant the path needs first, as the Sandcrawler does */ ms.style.height = "20px"; ms.style.width = "auto"; rich(ms, "#7a2f36", function(){ return [ln(nm(i.d), " is missing: not owned yet. Talk to the Jawa: tap it when you have bought it."), ln("Watch for it at the Sandcrawler. A ", vpill(0), " one is enough; upgrade it with chips later.")]; }); row.appendChild(ms); continue; }
         var ikc = (cp.v === 7) ? TY.kyGet(i.d) : -1, vp = ikc >= 0 ? TY.kyStyle(ikc) : (TY.VPAL[cp.v] || TY.VPAL[0]), cs = el("span", "vcap"); cs.style.background = vp[0]; cs.style.color = vp[1]; cs.appendChild(document.createTextNode(VN[cp.v]));
-        if (k === 0) { var cov = nd.filter(function(n){ return n.v <= cp.v; }); cov.slice(0, 5).forEach(function(n){ var rbp = TY.iconNum("rb", n.r); rich(rbp, "#1f7a4a", function(){ return [ln("Rebirth " + n.r + " needs ", vpill(n.v, n.kc)), ln("Covered by what you hold ", vpill(cp.v), " ", cp.code ? ["at ", TY.loc(cp.code, "Crafted at ")] : ["(not placed yet)"])]; }); cs.appendChild(rbp); }); if (cov.length > 5) cs.appendChild(el("span", "", "+" + (cov.length - 5))); }
+        if (k === 0) { var cov = nd.filter(function(n){ return n.v <= cp.v; }); cov.slice(0, 5).forEach(function(n){ var rbp = TY.iconNum("rb", n.r); rich(rbp, "#1f7a4a", function(){ return [ln("Rebirth " + n.r + " needs ", vpill(n.v, n.kc)), ln("Covered by what you hold ", vpill(cp.v), " ", cp.code ? ["at ", TY.loc(cp.code, "Crafted at ")] : ["(Unassigned)"])]; }); cs.appendChild(rbp); }); if (cov.length > 5) cs.appendChild(el("span", "", "+" + (cov.length - 5))); }
         rich(cs, "#1f7a4a", function(){ var ncov = nd.filter(function(n){ return n.v <= cp.v; }), L = [ln(nm(i.d), " you hold: ", vpill(cp.v), " ", cp.code ? TY.loc(cp.code, "Crafted at ") : TY.noLoc())]; if (ncov.length) { var rl = ln("Covers "); ncov.slice(0, 8).forEach(function(n){ rl.appendChild(TY.iconNum("rb", n.r)); rl.appendChild(document.createTextNode(" ")); }); L.push(rl); } else L.push(ln("It does not cover a rebirth need on this path yet.")); if (!cp.code) L.push(ln("Not on the Base Map, so no station is emptied if you use it.")); return L; });
         cs.appendChild(pinGo(cp.code ? TY.loc(cp.code) : TY.noLoc(), i.d, cp.v, cp.code, cp.src));
         row.appendChild(cs);
@@ -415,7 +415,7 @@ function placeOpen(d, v, code, src, pin){
 }
 function pinGo(pin, d, v, code, src){
   pin.removeAttribute("title"); pin.style.cursor = "pointer"; pin.setAttribute("role", "button"); pin.tabIndex = 0;
-  TY.attachTip(pin, function(){ var w = el("div"); w.appendChild(ln(nm(d), " ", vpill(v), " ", code ? TY.loc(code, "Crafted at ") : TY.noLoc())); w.appendChild(ln(code ? "Tap to move it to another station, or to change its variant, on the Base Map." : "Not placed yet. Tap to give it a station on the Base Map.")); return w; }, "#1f7a63", true);
+  TY.attachTip(pin, function(){ var w = el("div"); w.appendChild(ln(nm(d), " ", vpill(v), " ", code ? TY.loc(code, "Crafted at ") : TY.noLoc())); w.appendChild(ln(code ? "Tap to move it to another station, or to change its variant, on the Base Map." : "Unassigned. Tap to place it on the Base Map.")); return w; }, "#1f7a63", true);
   pin.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); TY.tipHide(); placeOpen(d, v, code, src, pin); });
   pin.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); pin.click(); } });
   return pin;
@@ -439,7 +439,7 @@ function openFuse(p, path){
     p.ing.forEach(function(i){
       var r = el("div", "row"); r.appendChild(nm(i.d, (i.n > 1 ? " ×" + i.n : "") + ":"));
       i.copies.forEach(function(cp, k){ var e = pill(cp.v); e.className += " pk" + (sel[i.d].indexOf(k) > -1 ? " on" : ""); e.appendChild(pinGo(cp.code ? TY.loc(cp.code) : TY.noLoc(), i.d, cp.v, cp.code, cp.src));
-        e.title = cp.code ? "Take it off " + cp.code + "." : "Not placed on the Base Map, so no station is emptied.";
+        e.title = cp.code ? "Take it off " + cp.code + "." : "Unassigned, so no station is emptied.";
         e.onclick = function(){ var a = sel[i.d]; if (a.indexOf(k) > -1) return; if (a.length >= i.n) a.shift(); a.push(k); draw(); };
         r.appendChild(e); });
       dl.appendChild(r);
@@ -471,8 +471,8 @@ function doFuse(p, sel, v, path){
   var b = lsj("baseMap.v2"); b.slots = b.slots || {}; var sc = lsj("sandcrawler.v1"), pg = lsj("pathGuide.v1"); pg.owned = pg.owned || {};
   p.ing.forEach(function(i){ sel[i.d].forEach(function(k){ var cp = i.copies[k];
     if (cp.src === "base" && cp.code) { delete b.slots[cp.code]; gone.push(i.d + " from " + cp.code); }
-    else if (cp.src === "sand") { var m = (sc.bought || {})[path] || {}, a = Array.isArray(m[i.d]) ? m[i.d].slice() : (m[i.d] === undefined ? [] : [m[i.d]]), at = a.indexOf(cp.v); if (at > -1) a.splice(at, 1); if (a.length) m[i.d] = a; else delete m[i.d]; gone.push(i.d + " (bought, not placed)"); }
-    else if (cp.src === "owned") { delete pg.owned[i.d]; gone.push(i.d + " (acquired, not placed)"); } }); });
+    else if (cp.src === "sand") { var m = (sc.bought || {})[path] || {}, a = Array.isArray(m[i.d]) ? m[i.d].slice() : (m[i.d] === undefined ? [] : [m[i.d]]), at = a.indexOf(cp.v); if (at > -1) a.splice(at, 1); if (a.length) m[i.d] = a; else delete m[i.d]; gone.push(i.d + " (bought, Unassigned)"); }
+    else if (cp.src === "owned") { delete pg.owned[i.d]; gone.push(i.d + " (owned, Unassigned)"); } }); });
   pg.owned[rc.name] = v;
   TY.hist.label("Fused " + rc.name + " (" + VN[v] + ")");   /* one item in the Undo history */
   localStorage.setItem("baseMap.v2", JSON.stringify(b)); localStorage.setItem("sandcrawler.v1", JSON.stringify(sc)); localStorage.setItem("pathGuide.v1", JSON.stringify(pg));

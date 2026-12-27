@@ -344,7 +344,8 @@ layApply(); relayout(null);
   var VL = [{n: "Default", s: vst(0)}, {n: "Gold", s: vst(1)}, {n: "Diamond", s: vst(2)}, {n: "Rainbow", s: vst(3)}, {n: "Beskar", s: vst(4)}, {n: "Galactic", s: vst(5)}, {n: "Stellar", s: vst(6)},
     {n: "Kyber", t: "inactive up to Purple", s: function(){ var w = vst(7)()[0], c = ["green", "blue", "purple"].map(function(x){ var q = kyIdx(x); return q >= 0 && TY.kyStyle ? TY.kyStyle(q)[0] : ({green: "#3ddc97", blue: "#4aa3ff", purple: "#b072ff"})[x]; });
       return c[0] && c[1] && c[2] ? ["linear-gradient(90deg," + w + " 0%," + c[0] + " 38%," + c[1] + " 68%," + c[2] + " 100%)", "#10161e"] : vst(7)(); }},
-    {n: "Kyber", t: "Yellow", s: function(){ var q = kyIdx("yellow"); return q >= 0 && TY.kyStyle ? TY.kyStyle(q) : ["#ffd23f", "#2a2000"]; }}];
+    {n: "Kyber", t: "Yellow or Red", note: "Yellow and Red give the same chips per minute.", s: function(){ var q = kyIdx("yellow"), r = kyIdx("red"), y = q >= 0 && TY.kyStyle ? TY.kyStyle(q) : ["#ffd23f", "#2a2000"];
+      if (r < 0 || !TY.kyStyle) return y; return ["linear-gradient(90deg," + y[0] + " 0%," + y[0] + " 50%," + TY.kyStyle(r)[0] + " 50%," + TY.kyStyle(r)[0] + " 100%)", "#1a0a00"]; }}];   /* Red is at par with Yellow at the Chip Stations: one pill, half and half */
   Q.sel = [0, 1].map(function(i){ var s = (Q.sel || [])[i]; return s && CR.rates[s.r] && s.l >= 1 && s.l <= 9 ? {r: s.r, l: +s.l} : null; });
   Q.slots = [0, 1].map(function(i){ var s = (Q.slots || [])[i] || {}; return {t: ["none", "bb8", "uc"].indexOf(s.t) > -1 ? s.t : "none", p: Math.max(0, Math.min(1000, +s.p || 0))}; });
   Q.bm = [0, 1].map(function(i){ return typeof (Q.bm || [])[i] === "string" ? Q.bm[i] : ""; }); Q.bmn = [0, 1].map(function(i){ return typeof (Q.bmn || [])[i] === "string" ? Q.bmn[i] : ""; });
@@ -355,11 +356,11 @@ layApply(); relayout(null);
   function bmPrefill(){
     var bm = null, ky = {}, ch = false; try { bm = JSON.parse(localStorage.getItem("baseMap.v2")); } catch (e) {} try { ky = JSON.parse(localStorage.getItem("tycoon.kyber.v1")) || {}; } catch (e) {}
     var kc = (window.TY && TY.colors && TY.colors()) || []; if (!kc.length) kc = ["Green", "Blue", "Purple", "Yellow"];
-    var sl = (bm && bm.slots) || {}, yi = kc.map(function(x){ return String(x).toLowerCase(); }).indexOf("yellow"), VNN = (window.TY && TY.vnames && TY.vnames()) || [];
+    var sl = (bm && bm.slots) || {}, kl = kc.map(function(x){ return String(x).toLowerCase(); }), yi = kl.indexOf("yellow"), ri = kl.indexOf("red"), VNN = (window.TY && TY.vnames && TY.vnames()) || [];
     [0, 1].forEach(function(i){ var s = sl[i ? "CS2" : "CS1"]; if (!s || !s.d) return;
       var dd = DR.filter(function(x){ return x["Droid Name"] === s.d; })[0]; if (!dd || !CR.rates[dd.Rarity]) return;
       var vi = VNN.indexOf(s.v || "Default"); if (vi < 0) return;
-      var lv = vi < 7 ? vi + 1 : (yi >= 0 && ky[s.d] === yi ? 9 : 8), sig = dd.Rarity + "|" + lv, cur = Q.sel[i] ? Q.sel[i].r + "|" + Q.sel[i].l : "";
+      var lv = vi < 7 ? vi + 1 : ((yi >= 0 && ky[s.d] === yi) || (ri >= 0 && ky[s.d] === ri) ? 9 : 8), sig = dd.Rarity + "|" + lv, cur = Q.sel[i] ? Q.sel[i].r + "|" + Q.sel[i].l : "";
       if (Q.bm[i] && Q.bm[i] !== cur) return;
       if (cur !== sig) { Q.sel[i] = {r: dd.Rarity, l: lv}; Q.base[i] = CR.rates[dd.Rarity][lv - 1]; ch = true; }
       if (Q.bm[i] !== sig || Q.bmn[i] !== s.d) { Q.bm[i] = sig; Q.bmn[i] = s.d; ch = true; } });
@@ -384,9 +385,9 @@ layApply(); relayout(null);
   var out, seeFn = function(){};
   var UCV = [["Default", 0, 20], ["Gold", 1, 40], ["Diamond", 2, 60], ["Rainbow", 3, 100]];
   function matchesOf(v){ var out = []; RR.forEach(function(r){ (CR.rates[r] || []).forEach(function(x, k){ if (x === v) out.push({r: r, l: k + 1}); }); }); return out; }
-  function vlabel(l){ return l === 8 ? "Kyber (inactive up to Purple)" : l === 9 ? "Kyber Yellow" : VL[l - 1].n; }
+  function vlabel(l){ return l === 8 ? "Kyber (inactive up to Purple)" : l === 9 ? "Kyber Yellow or Red" : VL[l - 1].n; }
   function bestWho(rates){ var k = 0; rates.forEach(function(x, q){ if (x > rates[k]) k = q; }); var s = Q.sel[k]; if (!s) return "at your best station";
-    return "with the highest droid; " + s.r + " " + (s.l === 9 ? "Kyber Yellow" : s.l === 8 ? "Kyber" : VL[s.l - 1].n); }
+    return "with the highest droid; " + s.r + " " + (s.l === 9 ? "Kyber Yellow or Red" : s.l === 8 ? "Kyber" : VL[s.l - 1].n); }
   function examplePick(parent){
     var sel = Q.sel[0], i = 0;
     var rp = mk("div", "pl"); RR.forEach(function(r){ var b = mk("button", sel && sel.r === r ? "on" : "", r); b.type = "button"; b.style.setProperty("--c", window.TY ? TY.rarColor(r) : "#8b9ab5"); b.classList.add("rr");

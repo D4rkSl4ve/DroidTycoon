@@ -576,3 +576,4 @@ window.BASE_DROIDS = [
     "Rarity": "Iconic"
   }
 ];
+window.TY_META = {"maxRebirth": 55, "kyberColors": ["Green", "Blue", "Purple", "Yellow", "Red"]};
