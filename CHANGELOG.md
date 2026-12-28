@@ -2,6 +2,28 @@
 
 Every version of the helper, newest first. A version is one batch of files uploaded to GitHub. Versions are numbered **v1.0NN** (the game's own versions look like v1.43, so the extra 0 tells them apart). The same history shows on the site under Guides, Patch Notes, **Site Updates**.
 
+## v1.020 · Dec 28, 2026 · 5:40 PM ET
+**Phone layout**
+- **A small top:** on a phone (Layout **Phone**, or **Auto** on a narrow screen) the top of the page is one line with the logo, **Awake** and a **⋯** button. Tap **⋯** to show or hide Icons, Pop-ups, Layout and the version stamp.
+- **Path and Rebirth on one line:** Path, the rebirth stepper, **↺** (Reset game, tap twice) and **↶** (Undo) share one line. Reset and Undo show just the symbol; the full name is in their hover.
+- **Tabs stay as you know them** (wrapping rows, the ⚙ right after the last tab) with **Find a Droid** under them. The bar that stays on screen when you scroll is now much shorter, because the notification bars scroll away with the page.
+- **Notification bars scroll away** with the page instead of riding in the sticky bar, so the tool you opened gets the screen. Their View Options still work the same.
+- **Tap a tab, land on the tool:** opening a tab scrolls the page so the tool starts right under the tabs.
+- PC and Tablet layouts are unchanged.
+
+**Account (sync), optional**
+- A new **☁ Account** button next to Layout. Sign in with **Google** or **Discord** and your progress, Path Guide, Base Map, Sandcrawler, Cantina Traders, Fusion Plan and Tools follow you to every device. Your newest change to each item wins, and the first time on a new device you choose which copy to keep ("Use the cloud copy" or "Use this device"; **Esc** closes the window without changing anything). Your tab order, hidden notification bars, Layout and Tools card arrangement stay on each device.
+- **Sync now** and **Sign out** are in the window, and **Delete my account and cloud data** (tap twice) removes everything saved in the cloud. What is on this device stays.
+- Not signed in, nothing changes and nothing is sent anywhere.
+- **☁ Account (sync)** is in the Icons list (both tables).
+
+**Tools tab**
+- **Every calculator starts collapsed** as just its title line. Tap a title to open it; it stays open for that visit. **Reset layout** collapses them all again.
+
+**Small fixes**
+- **The lock in View Options:** the 🔒 / 🔓 lock in **Notification Bars View Options** (and in the **Path Guide** window) now changes its icon and tip the moment you tap it. Before, it locked but kept showing the open lock.
+- **Symbols in Site Updates:** a few lines showed the code (such as u2699) instead of the symbol. They now show ⚙, ⋯ and 🔒 as they should.
+
 ## v1.019 · Dec 27, 2026 · 5:38 PM ET
 **Guides: pages, All and Search; Site Updates**
 - **Pages under each button:** tap **Droids** or **Patch Notes** and its pages show as buttons just below (Droids: Droid Traits; Patch Notes: **Game Updates** and **Site Updates**). Tap a page to open it. Tap the open page or the open button again to fold it.
@@ -11,18 +33,18 @@ Every version of the helper, newest first. A version is one batch of files uploa
 - **Patch Notes look:** each update line is only as wide as the longest title plus a little room, and opens when you **tap the line**. A **▸ / ▾** tick replaces the words "Show details". *Game Updates* is spelled with capital letters everywhere.
 
 **Notification bars: View Options**
-- **\u2699 View Options** (new: the small gear after the last tab, like the gear on the other bars): choose **which notification bars show**, drag them **up or down** to change their order, and drop one **next to another** so they share a line (for example Unassigned Location and Upgrades on one line), or on a dashed **New line here** strip to squeeze a bar onto its own line between two lines. Saved on this device. **Reset layout** puts them back. On a phone, two bars on one line stack by themselves when there is no room.
+- **⚙ View Options** (new: the small gear after the last tab, like the gear on the other bars): choose **which notification bars show**, drag them **up or down** to change their order, and drop one **next to another** so they share a line (for example Unassigned Location and Upgrades on one line), or on a dashed **New line here** strip to squeeze a bar onto its own line between two lines. Saved on this device. **Reset layout** puts them back. On a phone, two bars on one line stack by themselves when there is no room.
 - **Suggestions has its own bar** now (it used to sit under the Sandcrawler list), so it can be moved or hidden like the others.
-- **Upgrades bar options:** a \u2699 on the bar picks **1-Line, 2-Lines or Auto**, and which parts show: droid name, location, chip and Kyber cost, upgrade arrow. Each droid sits in its own **bubble** (edged in its rarity color), so it is clear which pills belong to which droid.
+- **Upgrades bar options:** a ⚙ on the bar picks **1-Line, 2-Lines or Auto**, and which parts show: droid name, location, chip and Kyber cost, upgrade arrow. Each droid sits in its own **bubble** (edged in its rarity color), so it is clear which pills belong to which droid.
 - **Same bubble look on more bars:** the droids in **Unassigned Location**, the **Suggestions**, the two **Fusion** buttons (Fusion Plan and Fusion Recipes for Path) and every recipe line inside them now sit in bubbles too. The left edge shows the droid's rarity color (the Fusion Recipes button has the red of its icon).
-- **Lock:** next to *Reset layout* (here and in the Path Guide notification options) there is a \uD83D\uDD12. When it is on, Reset, moving the parts and the on/off switches wait until you unlock it, so nothing changes by accident.
+- **Lock:** next to *Reset layout* (here and in the Path Guide notification options) there is a 🔒. When it is on, Reset, moving the parts and the on/off switches wait until you unlock it, so nothing changes by accident.
 
 **Tools tab**
 - **Rebirth Credit Timer: Active Bonus and B2EMO.** In the **Telemetry Update** (it used to be called *My account numbers*) there is now an **Active Bonus** slider (None, 1.5x, 2x, 2.5x, 3x, the same as the Chip Station Calculator) and a **B2EMO equipped** switch (2x Scrap Credits). Both multiply what one hit pays, so you no longer have to type a bigger Scrap Value level to make up for them. The line under the boxes shows the sum, for example *13.22B/s x (40 x 0.5) x 2 Active Bonus x 2 B2EMO*. If you type **One hit pays**, the card uses that number as it is (it already has the bonuses in it). With B2EMO equipped, the check line shows the two pops side by side, like the game does: the hit, then the same amount again with a small B2EMO icon (for example +13.87T, then B2EMO +13.87T), instead of one total.
 - **Credits Per Second, with a picture:** in the Telemetry Update, *Credits Per Second* now has the **Offline Earning station** icon in front of it. Hover it (or tap it on a phone) to see where to read the number, with a picture of the station, for players who do not know what it is. New pictures: `images/offline_earning-128.png` (icon) and `images/offline_earning-420.png` (hover picture), made from `offline_earning-original.png`. It is also in the Icons list.
-- **Scrap Value Level, with its icon:** *Scrap Value Level* has the **Scrap Value** icon in front of it. Hover it to see the way there, **Nova Shop \u203A Workshop \u203A Scrap Value**, with the Workshop and Scrap Value icons, to read your Level or buy more. New pictures: `images/scrap_value-128.png` and `images/workshop-128.png` (both in the Icons list).
+- **Scrap Value Level, with its icon:** *Scrap Value Level* has the **Scrap Value** icon in front of it. Hover it to see the way there, **Nova Shop › Workshop › Scrap Value**, with the Workshop and Scrap Value icons, to read your Level or buy more. New pictures: `images/scrap_value-128.png` and `images/workshop-128.png` (both in the Icons list).
 - **Where is the Nova Shop?** The *Scrap Value Level* hover is now **Offline Earning Stats**: three numbered steps, each in its own card with a picture. **1 Go to the Nova Shop** (behind the Cantina and the platform, by the Super Rebirth droid; walk up to the gold droid under the NOVA SHOP sign), **2 Open the Workshop**, **3 Read your Scrap Value Level** (a new player sees Level 0; the price is what the next Level costs in Nova Crystals). It ends with a tip to raise your Scrap Value and your Credits Per Second (both multiply what each hit pays) and Mando's *This is the way...*. New pictures: `images/this_is_the_way-128.png` (the Mando icon, also in the Icons list), `images/nova_shop-128.png` (icon, also in the Icons list), `images/nova_shop_location-420.png`, `images/nova_shop_workshop-420.png`, `images/nova_shop_scrap_value-420.png`.
-- **Tap to open, tap to collapse:** a collapsed calculator opens with a tap **anywhere on it** (not only the \u25B4 tick), and an open one collapses with a tap on its **title line**. Taps inside the calculator, and the \u283F move handle, do not open or collapse anything.
+- **Tap to open, tap to collapse:** a collapsed calculator opens with a tap **anywhere on it** (not only the ▴ tick), and an open one collapses with a tap on its **title line**. Taps inside the calculator, and the ⠿ move handle, do not open or collapse anything.
 
 **Small fixes**
 - **Iconic droids are always shown locked** on the Droidex too (the fixed lock, no unlock), the same as in the Path Guide.

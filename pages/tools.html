@@ -267,7 +267,8 @@ document.getElementById("clr").onclick = function(){ S.rows = [{r: "Common", v: 
 
 /* ---- the arrangement of the calculators: free placement like the Base Map. Collapse, Move (drag by the handle, the others slide aside), Lock, Reset ---- */
 var LK = "tycoon.tools.layout.v1", DEF = ["up", "chip", "rbt", "ptt"], GAP = 10, L = {pos: {}, user: {}, col: {}, move: false, locked: false};
-try { var lv = JSON.parse(localStorage.getItem(LK)); if (lv) { Object.keys(lv.pos || {}).forEach(function(k){ var q = lv.pos[k]; if (DEF.indexOf(k) > -1 && q && isFinite(q.x) && isFinite(q.y)) L.pos[k] = {x: Math.max(0, +q.x), y: Math.max(0, +q.y)}; }); L.col = lv.col || {}; L.user = lv.user || {}; L.move = !!lv.move; L.locked = !!lv.locked; } } catch (e) {}
+try { var lv = JSON.parse(localStorage.getItem(LK)); if (lv) { Object.keys(lv.pos || {}).forEach(function(k){ var q = lv.pos[k]; if (DEF.indexOf(k) > -1 && q && isFinite(q.x) && isFinite(q.y)) L.pos[k] = {x: Math.max(0, +q.x), y: Math.max(0, +q.y)}; }); L.user = lv.user || {}; L.move = !!lv.move; L.locked = !!lv.locked; } } catch (e) {}
+DEF.forEach(function(k){ L.col[k] = true; });   /* every calculator starts collapsed (title line only); a tap opens it for this visit */
 function saveL(){ try { localStorage.setItem(LK, JSON.stringify(L)); } catch (e) {} }
 var cardsEl = document.getElementById("cards"), bar = document.getElementById("lay");
 function cel(id){ return document.getElementById(id); }
@@ -307,7 +308,7 @@ function settle(movedId){ cardsEl.classList.add("pushing"); relayout(movedId); s
   b.onclick = function(){
     if (c[0] === "free") { if (L.locked && L.move) return; L.move = !L.move; }
     else if (c[0] === "lock") L.locked = !L.locked;
-    else { if (L.locked && L.move) return; L.pos = {}; L.user = {}; L.col = {}; layApply(); setTimeout(sameW, 0); settle(null); return; }
+    else { if (L.locked && L.move) return; L.pos = {}; L.user = {}; DEF.forEach(function(k){ L.col[k] = true; }); layApply(); setTimeout(sameW, 0); settle(null); return; }
     saveL(); layApply();
   };
   bar.appendChild(b);

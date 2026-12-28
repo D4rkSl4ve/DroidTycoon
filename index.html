@@ -148,6 +148,31 @@ button.vb.pvb.sel{box-shadow:0 0 0 2px var(--accent)}
 #place .ph button{min-height:26px;padding:0 9px;font-size:.74rem}
 .pop-b{position:relative;display:inline-flex}#icl{position:fixed;inset:0;z-index:9500;background:rgba(3,8,16,.55)}#icl[hidden]{display:none}#icl .bx{position:absolute;left:50%;top:48px;transform:translateX(-50%);width:min(96vw,860px);max-height:calc(100vh - 64px);overflow:auto;background:#0c1426;border:2px solid #2f6fb5;border-radius:12px;padding:12px 14px;box-shadow:0 10px 40px #000c}#icl h3{margin:0 0 2px;font-size:1rem}#icl .sub{color:#8b9ab5;font-size:.78rem;margin:0 0 8px}#icl .x{position:absolute;right:10px;top:8px;background:#1a2438;border:1px solid #3a4a68;color:#dbe3f1;border-radius:8px;min-height:28px;cursor:pointer}#icl table{width:100%;border-collapse:collapse}#icl td,#icl th{padding:6px 8px;border-top:1px solid #1d2740;vertical-align:middle;text-align:left;font-size:.82rem}#icl th{color:#ffd84a;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;border-top:0}#icl td.i{width:86px;text-align:center;white-space:nowrap}#icl td.i>img{height:34px;width:auto;vertical-align:middle}#icl td.lk{background:#0e1526}#icl td.sz{font-family:ui-monospace,Menlo,monospace;color:#9ad1ff;white-space:nowrap}#icl .rs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}#icl .rs>div{background:#0e1526;border:1px solid #263250;border-radius:8px;padding:6px 10px;text-align:center;font-size:.7rem;color:#8b9ab5;min-width:92px}#icl .rs .ic{display:flex;align-items:center;justify-content:center;min-height:34px;margin-bottom:3px}#icl .rs img.by{width:auto;display:block}#icl h4{margin:12px 0 0;font-size:.85rem;color:#ffd84a}#icl code{font-size:.74rem;color:#9ad1ff;word-break:break-all}#icl .old td{color:#8b9ab5}.pop-b>button{min-height:26px;padding:0 8px;font-size:.7rem;display:inline-flex;align-items:center;gap:5px}.pop-sw{width:12px;height:12px;border-radius:50%;border:1px solid #fff9;background:var(--pop,#2bb3f0);box-shadow:0 0 8px 2px var(--popg,transparent);flex:none}#popm{position:absolute;top:calc(100% + 4px);right:0;z-index:60;background:#0c1426;border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 10px 28px #000d;min-width:210px;width:420px;max-width:calc(100vw - 16px)}#popm[hidden]{display:none}#popm .t{font-size:.7rem;color:var(--mute);margin-bottom:6px}#popm button{display:flex;align-items:center;gap:8px;width:100%;min-height:28px;padding:0 6px;font-size:.74rem;background:transparent;border:1px solid transparent;border-radius:6px;text-align:left}#popm button.on{border-color:var(--ink)}#popm .szr button,#popm .cust button{width:auto;display:inline-flex;justify-content:center;padding:0 10px;border:1px solid var(--line);background:#0f1626}#popm .szr button.on{border-color:var(--pop,var(--accent))}#popm .sw{width:18px;height:18px;border-radius:50%;border:2px solid #fff6;flex:none}#popm .n{font-size:.62rem;color:var(--mute);margin-top:6px}#pdim{position:fixed;inset:0;z-index:44;pointer-events:none;background:rgba(2,6,16,.6)}#place[hidden]+#pdim{display:none}#place .ph #psell{border-color:#a8333f;background:#2a1015;padding:0 7px}#place .ph button.on{background:var(--accent);border-color:var(--accent);color:#04121c}
 #pf{height:320px;width:100%;min-width:min(540px,calc(100vw - 20px));display:block}
+
+/* ---- phone layout (body.ph): Layout "Phone", or "Auto" on a narrow screen. PC and Tablet are not touched. ---- */
+#hmore{display:none}
+body.ph .wrap{padding:4px}
+body.ph #hmeta{flex-wrap:wrap;gap:4px 6px;margin-bottom:2px}
+body.ph #hbrand .logo{height:30px}
+body.ph #hrt{flex:1;margin-left:auto;gap:4px}
+body.ph #hrt #awake{order:1}
+body.ph #hmore{display:inline-flex;align-items:center;justify-content:center;order:2;min-height:28px;min-width:34px;padding:0 10px;font-size:1rem;font-weight:800;line-height:1}
+body.ph #hmore[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:#04121c}
+body.ph #hrt:not(.more) #hacc,body.ph #hrt:not(.more) #hicw,body.ph #hrt:not(.more) #hpop,body.ph #hrt:not(.more) #hlay,body.ph #hrt:not(.more) #hv{display:none}
+body.ph #top{margin:-4px -4px 4px;padding:4px 4px 3px}
+body.ph #row1{display:block}
+body.ph #hctr{flex-wrap:nowrap;gap:4px;justify-content:space-between}
+body.ph #gpath{max-width:92px;min-width:0}
+body.ph #greset:not(.arm),body.ph #ghist:not(.undo){font-size:0;padding:0 9px;min-width:34px}
+body.ph #greset:not(.arm)::before{content:"\21BA";font-size:1rem}
+body.ph #ghist:not(.undo)::before{content:"\21B6";font-size:1rem}
+body.ph #row2{display:block;margin-top:4px}
+body.ph #row2 .tools{margin:0;padding-bottom:2px}
+body.ph .gq{max-width:none;width:100%;margin:4px 0 0}
+body.ph #alerts{max-height:none;overflow:visible}
+/* Layout "Phone" on a wide screen (a PC, or the preview): the page becomes a phone-width column in the middle */
+body.ph.phw .wrap{max-width:430px;margin:0 auto}
+#haccb.ok::after,#haccb.warn::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:middle;background:#3ddc97}#haccb.warn::after{background:#f0b429}
 </style>
 </head>
 <body>
@@ -162,7 +187,7 @@ button.vb.pvb.sel{box-shadow:0 0 0 2px var(--accent)}
   <button id="greset" class="greset" title="Reset the whole game: clears every tab and starts the next Path">↺ Reset game</button>
   <button id="ghist" class="greset hist" type="button" title="Undo history: the last 30 changes. Pick one to bring just that one back" aria-haspopup="true" aria-expanded="false">↶ Undo</button>
   </div>
-  <span class="rt" id="hrt"><span class="pop-b" id="hicw"><button type="button" id="hicb" title="Every icon in the app: what it is, what it does and its file name">Icons</button></span><span class="pop-b" id="hpop"><button type="button" id="hpopb" title="Pop-up window color: frame only, never the variant, rarity or class colors"><span class="pop-sw"></span>Pop-ups</button><div id="popm" hidden></div></span><span class="lay" id="hlay" role="group" aria-label="Layout for every page">Layout <button type="button" data-l="auto">Auto</button><button type="button" data-l="phone">Phone</button><button type="button" data-l="tablet">Tablet</button><button type="button" data-l="pc">PC</button></span><button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button><span class="chip v" id="hv"></span></span>
+  <span class="rt" id="hrt"><span class="pop-b" id="hicw"><button type="button" id="hicb" title="Every icon in the app: what it is, what it does and its file name">Icons</button></span><span class="pop-b" id="hpop"><button type="button" id="hpopb" title="Pop-up window color: frame only, never the variant, rarity or class colors"><span class="pop-sw"></span>Pop-ups</button><div id="popm" hidden></div></span><span class="pop-b" id="hacc"><button type="button" id="haccb" title="Sign in to keep your progress on every device">☁ Account</button></span><span class="lay" id="hlay" role="group" aria-label="Layout for every page">Layout <button type="button" data-l="auto">Auto</button><button type="button" data-l="phone">Phone</button><button type="button" data-l="tablet">Tablet</button><button type="button" data-l="pc">PC</button></span><button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button><span class="chip v" id="hv"></span></span>
 </header>
 <div id="row2"><div class="tools" id="tools"></div>
   <span class="gq"><span aria-hidden="true">🔎</span><input id="gfind" type="text" placeholder="Find a Droid" list="gdl" autocomplete="off" aria-label="Find a Droid"><button id="gmic" title="Say a droid name" aria-label="Say a droid name">🎤</button><button id="gfc" title="Clear search" aria-label="Clear search">🗑️</button></span></div>
@@ -185,7 +210,7 @@ button.vb.pvb.sel{box-shadow:0 0 0 2px var(--accent)}
 <div id="place" hidden><div class="ph"><b id="pt"></b><span id="pv"></span><span class="sp"></span><span id="pg" style="display:flex;gap:4px;flex-wrap:wrap"></span><button id="ptrash" hidden aria-label="Remove this droid from its station">🗑️</button><button id="psell" hidden>💰</button><button id="px" aria-label="Close" title="Close">✕</button></div><div class="ph" id="pvr" hidden></div><iframe id="pf" title="Place a droid on the Base Map"></iframe></div>
 <div id="pdim"></div>
 <script>
-["data/droids.js", "data/versions.js", "data/chips_data.js", "data/fusion_data.js", "data/colors.js", "js/ty_shared.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["data/droids.js", "data/versions.js", "data/chips_data.js", "data/fusion_data.js", "data/colors.js", "js/ty_shared.js", "js/ty_sync.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script>
 if (window.TY) TY.hold("#gdn, #gup");
@@ -450,7 +475,7 @@ function show(t){
 TOOLS.forEach(function(t){
   var b = document.createElement("button"); b.textContent = t.name; t.btn = b; toolsEl.appendChild(b);
   if (t.soon) { b.disabled = true; b.title = "Coming soon"; return; }
-  b.title = "Tap to open or hide. Drag to reorder."; b.addEventListener("click", function(){ if (t.dragged) { t.dragged = false; return; } st.open[t.id] = !st.open[t.id]; save(); show(t); }); enableDrag(t);
+  b.title = "Tap to open or hide. Drag to reorder."; b.addEventListener("click", function(){ if (t.dragged) { t.dragged = false; return; } st.open[t.id] = !st.open[t.id]; save(); show(t); phGo(t); }); enableDrag(t);
 
   var sec = document.createElement("section"); sec.className = "sec"; sec.hidden = true; t.sec = sec;
   var head = document.createElement("div"); head.className = "sh";
@@ -691,6 +716,9 @@ Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener
     ["Move handle", function(){ return [ctl("\u283F", 0, 18, 16, {col:"#8b9ab5"})]; }, "Drag to rearrange: Base Map areas, Tools calculators, the Iconic bar (\u283F Move). Appears in Move mode. Also on every View Options window title: drag it anywhere so you can watch the changes behind it.", "character \u283F (no file)"],
     ["Lock / unlock", function(){ return [ctl("\uD83D\uDD12 Locked", 0, 24, 12, {pad:"0 8px", bd:"#f0b429", bg:"#1a2438"}), ctl("\uD83D\uDD13 Lock", 0, 24, 12, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"})]; }, "Base Map and Tools: Lock freezes the layout so nothing moves by accident. On Path Guide cards a \uD83D\uDD12 with a number means locked until that rebirth, and \uD83D\uDD12 Keep in the hub means a droid a later rebirth still needs.", "emoji \uD83D\uDD12 \uD83D\uDD13 (no file); lock badge drawn in js/ty_shared.js"],
     ["Upgrade", function(){ return [TY.upBubble(), TY.badgeIc("up", 5), ctl("\u2B06", 0, 18, 15)]; }, "An upgrade is needed: the blue arrow in a bubble, the arrow with the rebirth number that needs it, or the plain arrow in a note.", "drawn in js/ty_shared.js; plain arrow is a character \u2B06"],
+    ["Account (sync)", function(){ return [ctl("\u2601 Account", 0, 24, 12, {pad:"0 10px", bd:"#3a4a68", bg:"#1a2438"})]; }, "The top of the hub, next to Layout. Optional: sign in with Google or Discord to keep your progress, Path Guide, Base Map, Tools and more on every device. A green dot means synced, an amber dot means it needs a look. Not signed in, the site works exactly as before.", "text \u2601 (no file)"],
+    ["More (phone)", function(){ return [ctl("\u22EF", 0, 24, 16, {pad:"0 10px", bd:"#3a4a68", bg:"#1a2438"})]; }, "Phone layout only: the button after Awake at the top. Tap it to show or hide Icons, Pop-ups, Layout and the version stamp, so the top of the page stays small.", "text \u22EF (no file)"],
+    ["Reset game and Undo (phone)", function(){ return [ctl("\u21BA", 0, 24, 16, {pad:"0 9px", bd:"#3a4a68", bg:"#1a2438"}), ctl("\u21B6", 0, 24, 16, {pad:"0 9px", bd:"var(--accent)", bg:"#12304a"})]; }, "Phone layout only: Reset game (\u21BA, tap twice) and Undo (\u21B6) are shown as just the symbol so Path, Rebirth, Reset and Undo fit on one line. Hover or long-press for the full name.", "text \u21BA \u21B6 (no file)"],
     ["View Options lock", function(){ return [ctl("\uD83D\uDD12", 0, 24, 14, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"}), ctl("\uD83D\uDD13", 0, 24, 14, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"})]; }, "Next to Reset layout in a View Options window (Notification Bars, Path Guide). Locked: Reset, moving the parts and the on/off switches wait until you unlock, so nothing changes by accident.", "emoji \uD83D\uDD12 \uD83D\uDD13 (no file)"],
     ["Droid lock (keep this droid)", function(){ return [TY.lockBtn(true), TY.lockBtn(false)]; }, "You chose to keep this droid. A locked droid never shows as Safe to Sell and is never used for a Fusion; it keeps the lock when you move it, and the lock goes if you sell it. It takes the spot of the \uD83D\uDCB0. Ready for Rebirth ignores the lock. Tap it to lock or unlock. Iconic droids are always shown locked and can\u2019t be unlocked.", "drawn in js/ty_shared.js (TY.lockBtn)"],
     ["Locked until rebirth", function(){ return [TY.badgeIc("lock", 5)]; }, "The droid or variant is locked until that rebirth.", "drawn in js/ty_shared.js"],
@@ -767,6 +795,9 @@ Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener
         ["Upgrade", [["Pills and cards (bubble)", function(){ return TY.upBubble(); }], ["Path Guide, hub, Base Map (arrow in notes)", function(){ return ctl("\u2B06", 0, 18, 15); }, "inline with the text"], ["Pills and cards (arrow + rebirth)", function(){ return TY.badgeIc("up", 5); }]]],
         ["Droid lock (keep this droid)", [["Droidex, tile and card", function(){ return TY.lockBtn(true); }, "same spot as the \uD83D\uDCB0"], ["Path Guide, My Droids", function(){ return TY.lockBtn(true); }, "after the location pin"], ["Base Map, tile and editor", function(){ return TY.lockBtn(true); }, "tile shows \uD83D\uDD12"]]],
         ["Locked until rebirth", [["Pills and cards", function(){ return TY.badgeIc("lock", 5); }]]],
+        ["Account (sync)", [["Hub, top of the page", function(){ return ctl("\u2601 Account", 0, 24, 12, {pad:"0 10px", bd:"#3a4a68", bg:"#1a2438"}); }]]],
+        ["More (phone)", [["Hub, top of the page (phone layout)", function(){ return ctl("\u22EF", 0, 24, 16, {pad:"0 10px", bd:"#3a4a68", bg:"#1a2438"}); }]]],
+        ["Reset game and Undo (phone)", [["Hub, Path and Rebirth line (phone layout)", function(){ var w = document.createElement("span"); w.style.cssText = "display:inline-flex;gap:4px"; w.appendChild(ctl("\u21BA", 0, 24, 16, {pad:"0 9px", bd:"#3a4a68", bg:"#1a2438"})); w.appendChild(ctl("\u21B6", 0, 24, 16, {pad:"0 9px", bd:"var(--accent)", bg:"#12304a"})); return w; }]]],
         ["Lock / unlock", [["Base Map, header", function(){ return ctl("\uD83D\uDD13 Lock", 0, 24, 12, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"}); }, "text button"], ["Tools, header", function(){ return ctl("\uD83D\uDD13 Lock", 0, 24, 12, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"}); }, "text button"], ["Hub, Keep note", function(){ return ctl("\uD83D\uDD12 Keep", 0, 18, 12); }, "inline with the text"]]],
         ["Star", [["Hub, Fusion track toggle", function(){ return ctl("\u2606", 0, 20, 17, {col:"#ffd84a"}); }, "17 px font"], ["Path Guide, Iconic", function(){ return ctl("\u2605", 0, 20, 17, {col:"#ffd84a"}); }, "inline with the text"], ["Fusion Plan, best route / spare", function(){ return ctl("\u2605", 0, 20, 17, {col:"#ffd84a"}); }, "inline with the text"]]],
         ["Tracking, warning, covered", [["Fusion Plan (\u25C9 \u26A0)", function(){ return ctl("\u25C9", 0, 18, 14, {col:"#2fbf71"}); }, "inline with the text"], ["Base Map, Path Guide (\u2697)", function(){ return ctl("\u2697\uFE0F", 0, 18, 15); }, "inline with the text"]]],
@@ -886,13 +917,65 @@ Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !m.hidden) { m.hidden = true; e.stopPropagation(); } }, true);
   window.addEventListener("load", paint);
 })();
+/* ---- Account: sign in with Google or Discord to keep progress on every device (optional) ---- */
+(function(){
+  var b = document.getElementById("haccb"), SY = window.TYSync, dlg = null, sure = 0;
+  if (!b || !SY) return;
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function when(ms){ if (!ms) return "not yet"; var d = new Date(ms), n = new Date(); return (d.toDateString() === n.toDateString() ? "today" : d.toLocaleDateString()) + " at " + d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}); }
+  function tip(x, msg){ TY.attachTip(x, function(){ var d = el("div"); d.textContent = msg; return d; }, "#2f6fb5"); }
+  function btn(label, fn, msg){ var x = el("button", "tyo-b", label); x.type = "button"; x.onclick = fn; if (msg) tip(x, msg); return x; }
+  function paint(){ var s = SY.state(); b.classList.toggle("ok", s.signedIn && !s.err && !s.conflict); b.classList.toggle("warn", s.signedIn && (!!s.err || !!s.conflict)); if (dlg && dlg.isOpen()) dlg.sync(); if (s.conflict && !(dlg && dlg.isOpen())) openDlg(); }
+  function providerName(p){ return p === "discord" ? "Discord" : p === "google" ? "Google" : p ? p : "your account"; }
+  function openDlg(){
+    dlg = TY.optionsDialog({title: "Account", anchor: b, width: 460, rows: [
+      {label: "Sign in", wide: true, hint: "Optional. Keep your progress, Path Guide, Base Map, Tools and more on every device. The site works fine without it.", build: function(c){
+        function draw(){ c.textContent = ""; var s = SY.state();
+          if (!s.signedIn) {
+            c.appendChild(btn("Sign in with Google", function(){ SY.signIn("google"); }, "Opens Google to sign in. The site never sees your password."));
+            c.appendChild(btn("Sign in with Discord", function(){ SY.signIn("discord"); }, "Opens Discord to sign in. The site never sees your password."));
+            if (s.err) { var m = el("div", "tyo-m", s.err); m.style.cssText = "flex-basis:100%;color:#f0b429"; c.appendChild(m); }
+          } else {
+            c.appendChild(el("span", "", "Signed in" + (s.name ? " as " + s.name : "") + (s.provider ? " (" + providerName(s.provider) + ")" : "")));
+            c.appendChild(btn("Sign out", function(){ SY.signOut(); }, "Signs out on this device. Your data stays here and in the cloud."));
+          } }
+        draw(); return draw; }},
+      {label: "Sync", wide: true, hint: "Your newest changes are saved to the cloud a few seconds after you make them, and loaded when you open the site.", build: function(c){
+        function draw(){ c.textContent = ""; var s = SY.state();
+          if (!s.signedIn) { c.appendChild(el("span", "tyo-m", "Not signed in.")); return; }
+          if (s.conflict) {
+            var q = el("div", "tyo-m", "This device and the cloud hold different data (cloud copy saved " + when(Date.parse(s.conflict.cloudAt)) + "). Pick the one to keep. The other is replaced."); q.style.cssText = "flex-basis:100%;color:#f0b429"; c.appendChild(q);
+            c.appendChild(btn("Use the cloud copy", function(){ SY.resolve("cloud"); }, "Replaces what this device has with the cloud copy."));
+            c.appendChild(btn("Use this device", function(){ SY.resolve("device"); }, "Replaces the cloud copy with what this device has."));
+            return; }
+          c.appendChild(el("span", s.err ? "" : "", s.busy ? "Syncing\u2026" : s.err ? s.err : "Last synced " + when(s.last)));
+          if (s.err) c.lastChild.style.color = "#f0b429";
+          c.appendChild(btn("Sync now", function(){ SY.syncNow(); }, "Saves your changes and loads anything newer from another device."));
+          if (s.note) { var n = el("div", "tyo-m", s.note); n.style.cssText = "flex-basis:100%;color:#3ddc97"; c.appendChild(n); } }
+        draw(); return draw; }},
+      {label: "What syncs", hint: "Syncs: your game progress, Path Guide, Base Map, Sandcrawler, Cantina Traders, Fusion Plan and the Tools. Stays on each device: the tab order, hidden notification bars, Layout and the Tools card arrangement, so your phone can look different from your PC.", build: function(c){ c.style.display = "none"; }},
+      {label: "Your data", hint: "We keep only a sign-in ID, your display name and your saved settings. Nothing else.", build: function(c){
+        function draw(){ c.textContent = ""; var s = SY.state(); if (!s.signedIn) return;
+          var d = btn(sure ? "Tap again to delete" : "Delete my account and cloud data", function(){
+            if (!sure) { sure = setTimeout(function(){ sure = 0; draw(); }, 4000); draw(); return; }
+            clearTimeout(sure); sure = 0; d.disabled = true; d.textContent = "Deleting\u2026";
+            SY.deleteAll().then(function(how){ var m = el("div", "tyo-m", how === "account" ? "Done. Your account and cloud data are deleted. This device keeps its own copy." : how === "data" ? "Your cloud copy is deleted and you are signed out. Your sign-in record stays until the site owner removes it. This device keeps its own copy." : "Could not delete right now. Try again."); m.style.cssText = "flex-basis:100%"; c.textContent = ""; c.appendChild(m); });
+          }, "Deletes your cloud copy and your account, and signs you out. This device keeps its own data.");
+          if (sure) { d.style.borderColor = "#e5534b"; d.style.color = "#ff8a80"; } c.appendChild(d); }
+        draw(); return draw; }}
+    ]});
+  }
+  b.addEventListener("click", function(){ if (dlg && dlg.isOpen()) dlg.close(); else openDlg(); });
+  SY.on(paint); paint(); SY.init();
+})();
+
 /* ---- Layout (Auto / Phone / Tablet / PC): one setting for every page, shared through localStorage ---- */
 (function(){
   var KEY = "tycoon.layout.v1", box = document.getElementById("hlay");
   function cur(){ var v = ""; try { v = JSON.parse(localStorage.getItem(KEY)) || ""; } catch (e) {} return ["auto", "phone", "tablet", "pc"].indexOf(v) > -1 ? v : "auto"; }
   function paint(){ var c = cur(); Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){ b.classList.toggle("on", b.getAttribute("data-l") === c); }); }
-  Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){ b.addEventListener("click", function(){ try { localStorage.setItem(KEY, JSON.stringify(b.getAttribute("data-l"))); } catch (e) {} paint(); }); });
-  window.addEventListener("storage", function(e){ if (e.key === KEY) paint(); });
+  Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){ b.addEventListener("click", function(){ try { localStorage.setItem(KEY, JSON.stringify(b.getAttribute("data-l"))); } catch (e) {} paint(); try { layout(); } catch (e2) {} }); });
+  window.addEventListener("storage", function(e){ if (e.key === KEY) { paint(); try { layout(); } catch (e2) {} } });
   paint();
 })();
 
@@ -980,11 +1063,12 @@ function renderWait(){
 }
 /* ---- Path Guide bar: the Path Guide's Next line in miniature (credits, ready or missing, then each droid with its pin, fusion icon and later steps) ---- */
 /* the lock in the View Options windows: with it on, nothing in the window changes (no Reset, no moving, no switches) until you unlock it */
-function lockBtnOpt(key, dlg){
-  var b = ce("button", "tyo-b"); b.type = "button"; b.style.cssText = "min-width:34px"; var on = !!st[key];
-  b.textContent = on ? "\uD83D\uDD12" : "\uD83D\uDD13"; b.setAttribute("aria-label", on ? "Locked: tap to unlock" : "Tap to lock this window");
-  TY.attachTip(b, function(){ var w = ce("div"); addt(w, on ? "Locked. Reset, moving and the on/off switches wait until you unlock." : "Tap to lock. Then Reset, moving and the on/off switches cannot be changed by accident."); return w; }, "#2f6fb5", true);
-  b.onclick = function(ev){ ev.stopPropagation(); if (st[key]) delete st[key]; else st[key] = 1; save(); dlg.sync(); }; return b;
+function lockBtnOpt(key, getDlg){   /* getDlg: a function that returns the dialog, because the dialog does not exist yet while its rows are being built */
+  var b = ce("button", "tyo-b"); b.type = "button"; b.style.cssText = "min-width:34px";
+  function paint(){ var on = !!st[key]; b.textContent = on ? "\uD83D\uDD12" : "\uD83D\uDD13"; b.setAttribute("aria-label", on ? "Locked: tap to unlock" : "Tap to lock this window"); b.setAttribute("aria-pressed", on ? "true" : "false"); }
+  paint();
+  TY.attachTip(b, function(){ var w = ce("div"); addt(w, st[key] ? "Locked. Reset, moving and the on/off switches wait until you unlock." : "Tap to lock. Then Reset, moving and the on/off switches cannot be changed by accident."); return w; }, "#2f6fb5", true);
+  b.onclick = function(ev){ ev.stopPropagation(); if (st[key]) delete st[key]; else st[key] = 1; save(); paint(); var d = getDlg && getDlg(); if (d && d.sync) d.sync(); }; return b;
 }
 function lockDim(c, key){ c.style.opacity = st[key] ? ".45" : ""; c.style.pointerEvents = st[key] ? "none" : ""; }
 /* what each part of a Path Guide mini card is, so the person can switch it on or off (Notifications View Options) */
@@ -1148,7 +1232,7 @@ function pgDialog(anchor){   /* Notifications View Options for the Path Guide ba
         if (n === 1) { lane.appendChild(chip("Name", true)); lane.appendChild(chip("Needed variant", true)); }
         L.o.filter(function(k){ return L.l[k] === n; }).forEach(function(k){ var e = chip(RBL_NAMES[k], false); e.__k = k; e.setAttribute("data-k", k); e.tabIndex = 0; e.setAttribute("role", "button"); e.title = "Drag to move it. Arrow keys also work"; e.addEventListener("pointerdown", function(ev){ if (ev.button > 0) return; startDrag(ev, e); }); e.addEventListener("keydown", function(ev){ key(ev, e); }); lane.appendChild(e); });
       });
-      var rs = ce("button", "tyo-b", "Reset layout"); rs.type = "button"; rs.title = "Back to the mini-card look"; rs.onclick = function(ev){ ev.stopPropagation(); if (st.rbk) return; delete st.rbl; save(); renderAll(); dlg.sync(); }; rs.disabled = rbLayoutIsDefault() || !!st.rbk; rs.style.opacity = rs.disabled ? ".4" : ""; var rw = ce("div"); rw.style.cssText = "align-self:flex-end;display:flex;gap:6px;align-items:center"; rw.appendChild(lockBtnOpt("rbk", dlg)); rw.appendChild(rs); box.appendChild(rw);
+      var rs = ce("button", "tyo-b", "Reset layout"); rs.type = "button"; rs.title = "Back to the mini-card look"; rs.onclick = function(ev){ ev.stopPropagation(); if (st.rbk) return; delete st.rbl; save(); renderAll(); dlg.sync(); }; rs.disabled = rbLayoutIsDefault() || !!st.rbk; rs.style.opacity = rs.disabled ? ".4" : ""; var rw = ce("div"); rw.style.cssText = "align-self:flex-end;display:flex;gap:6px;align-items:center"; rw.appendChild(lockBtnOpt("rbk", function(){ return dlg; })); rw.appendChild(rs); box.appendChild(rw);
     };
   }}].concat(RBV_PARTS.map(function(pt){ return {label: pt.label, hint: pt.hint, build: function(c){ var f0 = TY.optSwitch(c, function(){ return rbOn(pt.k); }, function(on){ if (st.rbk) return; if (on) { if (st.rbv) delete st.rbv[pt.k]; } else { st.rbv = st.rbv || {}; st.rbv[pt.k] = 1; } save(); renderAll(); dlg.sync(); }, pt.label); return function(){ f0(); lockDim(c, "rbk"); }; }}; }))});
 }
@@ -1662,7 +1746,7 @@ function nbDialog(anchor){
         var lane = ce("div"); lane.style.cssText = "flex:1 1 0;min-height:40px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 8px;background:#111b30;border:1px " + (ln.length ? "solid" : "dashed") + " #1d2c4a;border-radius:10px"; lanes.push(lane); row.appendChild(lane); box.appendChild(row);
         ln.forEach(function(k){ var e = chip(k); e.addEventListener("pointerdown", function(ev){ if (ev.button > 0) return; startDrag(ev, e); }); e.addEventListener("keydown", function(ev){ key(ev, e); }); lane.appendChild(e); });
       });
-      var rs = ce("button", "tyo-b", "Reset layout"); rs.type = "button"; rs.title = "Back to one bar per line, in the first order"; rs.onclick = function(ev){ ev.stopPropagation(); if (st.nbk) return; delete st.nbl; save(); nbApply(); dlg.sync(); }; rs.disabled = nbIsDefault() || !!st.nbk; rs.style.opacity = rs.disabled ? ".4" : ""; var rw = ce("div"); rw.style.cssText = "align-self:flex-end;display:flex;gap:6px;align-items:center"; rw.appendChild(lockBtnOpt("nbk", dlg)); rw.appendChild(rs); box.appendChild(rw);
+      var rs = ce("button", "tyo-b", "Reset layout"); rs.type = "button"; rs.title = "Back to one bar per line, in the first order"; rs.onclick = function(ev){ ev.stopPropagation(); if (st.nbk) return; delete st.nbl; save(); nbApply(); dlg.sync(); }; rs.disabled = nbIsDefault() || !!st.nbk; rs.style.opacity = rs.disabled ? ".4" : ""; var rw = ce("div"); rw.style.cssText = "align-self:flex-end;display:flex;gap:6px;align-items:center"; rw.appendChild(lockBtnOpt("nbk", function(){ return dlg; })); rw.appendChild(rs); box.appendChild(rw);
     };
   }}].concat(Object.keys(NB_NAMES).map(function(k){ return {label: NB_NAMES[k], hint: "Show or hide this bar. A bar also stays out of sight when it has nothing to say.", build: function(c){ var f0 = TY.optSwitch(c, function(){ return !(st.nbh && st.nbh[k]); }, function(on){ if (st.nbk) return; if (on) { if (st.nbh) delete st.nbh[k]; if (st.nbh && !Object.keys(st.nbh).length) delete st.nbh; } else { st.nbh = st.nbh || {}; st.nbh[k] = 1; } save(); nbApply(); dlg.sync(); }, NB_NAMES[k]); return function(){ f0(); lockDim(c, "nbk"); }; }}; }))});
 }
@@ -1708,10 +1792,25 @@ mic.addEventListener("click", function(){
 
 /* ---- phone portrait: title, Awake and the stamp scroll away; Path, Rebirth, Reset and the tabs stay ---- */
 var nq = window.matchMedia("(max-width:620px)");
+function phSet(){ var v = ""; try { v = JSON.parse(localStorage.getItem("tycoon.layout.v1")) || ""; } catch (e) {} return ["auto", "phone", "tablet", "pc"].indexOf(v) > -1 ? v : "auto"; }
 function layout(){
-  var meta = document.getElementById("hmeta"), br = document.getElementById("hbrand"), rt = document.getElementById("hrt"), r1 = document.getElementById("row1");
-  if (nq.matches) { meta.hidden = false; meta.appendChild(br); meta.appendChild(rt); }
+  var meta = document.getElementById("hmeta"), br = document.getElementById("hbrand"), rt = document.getElementById("hrt"), r1 = document.getElementById("row1"), top = document.getElementById("top"), al = document.getElementById("alerts");
+  var set = phSet(), metaOn = nq.matches || set === "phone", ph = metaOn && set !== "pc" && set !== "tablet";
+  if (metaOn) { meta.hidden = false; meta.appendChild(br); meta.appendChild(rt); }
   else { meta.hidden = true; r1.insertBefore(br, r1.firstChild); r1.appendChild(rt); }
+  document.body.classList.toggle("ph", ph);
+  document.body.classList.toggle("phw", ph && !nq.matches);
+  /* phone: the notification bars scroll away with the page instead of riding in the sticky bar, so the tool you opened gets the screen */
+  if (ph) { if (al.parentNode === top) top.parentNode.insertBefore(al, top.nextSibling); } else if (al.parentNode !== top) top.appendChild(al);
+  var mb = document.getElementById("hmore");
+  if (!mb) { mb = document.createElement("button"); mb.id = "hmore"; mb.type = "button"; mb.textContent = "\u22EF"; mb.setAttribute("aria-expanded", "false"); mb.setAttribute("aria-label", "More: Icons, Pop-ups, Layout and the version stamp"); mb.title = "More: Icons, Pop-ups, Layout and the version stamp";
+    mb.addEventListener("click", function(){ var on = !rt.classList.contains("more"); rt.classList.toggle("more", on); mb.setAttribute("aria-expanded", on ? "true" : "false"); fixTop(); }); rt.appendChild(mb); }
+  fixTop();
+}
+/* phone: after a tab opens its tool, bring the tool right under the tabs */
+function phGo(t){
+  if (!document.body.classList.contains("ph") || !st.open[t.id]) return;
+  setTimeout(function(){ try { t.sec.scrollIntoView({behavior: "smooth", block: "start"}); } catch (e) {} }, 90);
 }
 if (nq.addEventListener) nq.addEventListener("change", layout); layout(); renderAll();
 nbGuideDraw();   /* after the data and the helpers are ready */

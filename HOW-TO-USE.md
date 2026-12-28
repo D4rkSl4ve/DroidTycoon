@@ -40,7 +40,8 @@ Change something in one page and the others update.
 - **Rebirth − / +:** set the rebirth you are on.
 - **Reset game:** use this when you do a **Super Rebirth**. It clears every tab and starts the next Path. The Path after 6 goes back to 1. Tap it only when you really have rebirthed (the **Undo** list below can bring things back).
 - **↶ Undo:** hover or tap it to see your last 30 changes (removed, placed or moved droids, variants, rebirth and path changes, resets). Tap a line to bring back **only that one change**. If the station holds something else now, it asks before replacing it.
-- **Layout (Auto / Phone / Tablet / PC):** one setting for **every** page. Leave it on Auto unless a page looks too big or too small.
+- **Layout (Auto / Phone / Tablet / PC):** one setting for **every** page. Leave it on Auto unless a page looks too big or too small. On a phone the top is one small line (logo, **Awake** and a **⋯** button; tap **⋯** for Icons, Pop-ups, Layout and the version stamp), Path and Rebirth share one line with **↺** (Reset game) and **↶** (Undo), the notification bars scroll away with the page, and tapping a tab lands you right on the tool.
+- **☁ Account:** optional sign-in with Google or Discord so your progress follows you to every device (see **Account (sync)** below).
 - **Pop-ups:** the color of the floating windows (pick from the lightsaber color list, search it, or use your own color code) and the map window size. The same color glows the logo. Only the window frame changes, so the variant, rarity, class and Kyber colors always stay the same.
 - **☀ Awake:** keeps the screen from turning off while you play.
 
@@ -139,7 +140,7 @@ Each droid tile shows small icons for where that droid is in your base: a **stat
 Tap the **🔓** next to a placed droid (Droidex card, Path Guide > My Droids, or the Base Map editor) to lock it: **you keep this droid**. A locked droid is never shown as Safe to Sell and is never used as a Fusion ingredient. The lock stays with the droid when you move it and goes if you sell it. It does not change Ready for Rebirth. Tap **🔒** to unlock. **Iconic droids are always locked**: they show a 🔒 that can't be turned off. Unassigned droids can't be locked.
 
 ### Tools
-Small calculators. Drag one by its **Move** handle, **Lock** it, **Reset** it, or collapse it. Your numbers are saved on this device. Tap anywhere on a collapsed calculator to open it; tap the title line of an open one to collapse it.
+Small calculators. Every calculator starts **collapsed** (just its title line) each time you open the page. Drag one by its **Move** handle, **Lock** it, **Reset** it (this collapses them all again), or collapse it. Your numbers are saved on this device. Tap anywhere on a collapsed calculator to open it; tap the title line of an open one to collapse it.
 
 - **Upgrade Variant Calculator:** pick a rarity and the variant a droid is at. It shows the chips needed to reach each variant above it, added up. Add up to 8 droids for a total.
 - **Rebirth Credit Timer:** type the credits you have now, then again a little later (the time between tells how fast you earn). It shows when you will have enough for the next rebirth. Before any reading it uses the numbers in the **Telemetry Update** for a first estimate: **Credits Per Second** and **Scrap Value Level** (hover each for pictures of where to read it in the game: the Offline Earning station, and Nova Shop > Workshop > Scrap Value), the **Active Bonus** slider (None, 1.5x, 2x, 2.5x, 3x, for an event) and **B2EMO equipped as Companion** (2x Scrap Credits). With B2EMO equipped the check line shows the two pops the game shows, side by side (the hit, then the same amount again with the B2EMO icon). Optional boxes: **One hit pays** (what pops up on a hit; it replaces the worked-out hit) and **Hits until the scrap disappears**. Tap **Rebirth** to set the goal to the next rebirth's credits. When the estimate says the time has passed, or you reach the goal, a green **I have the credits: check them in the Path Guide** button appears. Tap it and the credits are ticked in the Path Guide (tap again to undo). You can also get here from the Path Guide: hover **Missing Requirements** and tap the **credits pill** at the top of the card.
@@ -217,6 +218,16 @@ The bars under the tabs (Path Guide, Unassigned Location, Sell, Waiting, Sandcra
 - **Upgrades bar ⚙:** **1-Line**, **2-Lines** or **Auto**, and which parts show: droid name, location, chip and Kyber cost, upgrade arrow. Each droid sits in its own bubble. With 1 or 2 lines, what does not fit becomes a **+N more** button.
 - **Bubbles:** the same bubble look is used for the droids in Unassigned Location, the Suggestions, the two Fusion buttons and every recipe line inside them.
 - **🔒 Lock** (next to **Reset layout**, here and in the Path Guide notification options): while it is on, Reset, moving the parts and the on/off switches wait until you unlock it.
+
+## Account (sync)
+
+Optional. Without it nothing changes and nothing is sent anywhere; your progress stays in this browser.
+- **Sign in:** tap **☁ Account**, then **Google** or **Discord**. A dot on the button shows you are signed in (green) or that something needs a look (amber).
+- **What follows you:** your Path and rebirth, Path Guide, Base Map, Sandcrawler, Cantina Traders, Fusion Plan, Tools numbers and the other saved progress. **What stays on each device:** tab order, hidden notification bars, Layout, the Tools card arrangement, the Droidex view, pop-up color and tips.
+- **Newest change wins.** Each saved item is compared by when it last changed, so changing different things on two devices does not lose either one. Your changes are sent a few seconds after you make them, and each device picks up the latest when you open the page or come back to it after a couple of minutes.
+- **First time on a new device:** if this device already has progress that differs from the cloud, a window asks **Use the cloud copy** or **Use this device**. **Esc** or a tap on blank space closes it without changing anything.
+- **Sync now** and **Sign out** are in the window. **Delete my account and cloud data** (tap twice) removes your cloud copy and your sign-in. What is on this device stays.
+- Only your saved progress is stored (about 3 MB at most), under your sign-in. No other player can read it.
 
 ## 5. Nova Shop Iconic strip
 

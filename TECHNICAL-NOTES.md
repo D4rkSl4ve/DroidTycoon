@@ -65,6 +65,7 @@ One page that holds every tool as a tab.
 | `tycoon.history.v1` | The last 30 changes behind the Undo button |
 | `tycoon.tools.v1` / `tycoon.tools.layout.v1` / `tycoon.tools.chips.v1` | Upgrade Variant Calculator rows, Tools layout (positions, Lock), Chip Station Calculator state |
 | `tycoon.tabguide.v1` | The hub tab guide collapsed (1) or open |
+| `tycoon.sync.v1` | Account (sync) state: sign-in tokens, user, provider, per-item change stamps (`seen`), last sync time. Never synced |
 
 Layout and view settings are per device and per browser, so the tablet and the PC can differ.
 
@@ -146,6 +147,39 @@ Layout and view settings are per device and per browser, so the tablet and the P
 - **Images:** new `offline_earning-128.png`, `offline_earning-420.png`, `scrap_value-128.png`, `workshop-128.png`, `nova_shop-128.png`, `this_is_the_way-128.png` (icons) and `nova_shop_location-420.png`, `nova_shop_workshop-420.png`, `nova_shop_scrap_value-420.png` (hover pictures). All are in the Icons legend in `index.html`.
 - **Droidex / Fusion Plan:** `TY.lockBtn(..., TY.isIconic(name))` on the Droidex lock buttons (Iconic droids show the fixed lock); the Fusion Plan Fusing dialog cancels on a tap on blank space.
 
+## v1.020 additions
+
+- **Phone layout (`index.html`):** `body.ph` (phone) and `body.phw` (wide phone); `layout()` sets them from `tycoon.layout.v1` (auto picks by width). The header is one row (`#hrt`) with a `#hmore` (⋯) button that toggles the `more` class on `#hrt`; `body.ph #hrt:not(.more)` hides Icons, Pop-ups, Layout, Account and the version stamp. Path, Rebirth, Reset game and Undo share one row. The notification bars (`#alerts`) are moved out of the sticky `#top` into the page flow on phone, so only the header and tabs stay pinned. Tabs wrap (the one-row swipe design was dropped because it pushed the ⚙ off screen). `phGo()` scrolls a newly opened tab so the tool starts under the tabs.
+- **Account (sync), `js/ty_sync.js` (hub only):** plain `fetch`, no library. `window.TYSync = {configured, on(fn), state(), signIn(provider), signOut(), syncNow(), resolve("cloud"|"device"), deleteAll(), init()}`. Sign-in is the implicit OAuth flow: `signIn` goes to `<url>/auth/v1/authorize?provider=google|discord&redirect_to=<this page>`; Supabase returns the tokens in the URL hash, which `init()` reads, stores in `tycoon.sync.v1` and clears from the address bar. Tokens refresh through `/auth/v1/token?grant_type=refresh_token`. Data goes through PostgREST (`/rest/v1/saves`).
+- **What is synced:** every `localStorage` key matching `^(tycoon\.|pathGuide\.|baseMap\.|sandcrawler\.|cantinaTraders\.)` except `SKIP` (`droidHub.v1`, `tycoon.layout.v1`, `tycoon.tools.layout.v1`, `tycoon.tips.v1`, `tycoon.theme.v1`, `tycoon.derived.v1` and `tycoon.sync.v1`). Saved copy format `{v:1, keys:{<key>:{v:"<string>", t:<ms changed>}}}`, one row per user, at most about 3 MB. Per key the newer `t` wins. A change is found by a 3 s scan comparing a hash of each value; it is pushed 5 s later. A pull happens at page load and when the tab is shown again after 2 minutes or more. When cloud data was applied the page reloads once (guard: `sessionStorage` `tycoon.sync.rl`, 15 s). First sign-in on a device whose data differs from the cloud raises a conflict window (**Use the cloud copy** / **Use this device**; Esc cancels). Signed out, the module does nothing and makes no network calls.
+- **Account dialog (`index.html`):** `TY.optionsDialog` (width 460) with rows Sign in, Sync, What syncs and Your data (two-tap **Delete my account and cloud data**, which calls the `delete_my_account` function and, if that is missing, deletes the `saves` row instead and says so). The dialog opens by itself on a conflict. `#haccb` carries a green or amber dot (`.ok` / `.warn`). **☁ Account (sync)** is in both Icons legend tables.
+- **Config and flags:** `CFG` at the top of `ty_sync.js` holds the Supabase Project URL and the publishable key (both public by design; what a player can read or change is limited by the row-level rules below). `window.TY_SYNC_CFG` overrides it (used by tests). `window.TY_SYNC_PREVIEW = true` turns sign-in off with a message (the single-file preview sets it). The secret / service_role key and the Google and Discord client secrets are never in the site; the client secrets live only in Supabase (Authentication, Sign In / Providers).
+- **Supabase setup (one time, already done):** Authentication URL Configuration: Site URL `https://d4rksl4ve.github.io/DroidTycoon/`, Redirect URL `https://d4rksl4ve.github.io/DroidTycoon/**`. Providers Google and Discord enabled, each with the callback `https://<project>.supabase.co/auth/v1/callback` set in the provider's own console (Google: app published to "In production", authorized domains `d4rksl4ve.github.io` and the project's `supabase.co` address). SQL:
+
+```sql
+create table public.saves (
+  user_id uuid primary key references auth.users on delete cascade,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.saves enable row level security;
+grant select, insert, update, delete on public.saves to authenticated;
+create policy "own row read"   on public.saves for select to authenticated using (auth.uid() = user_id);
+create policy "own row insert" on public.saves for insert to authenticated with check (auth.uid() = user_id);
+create policy "own row update" on public.saves for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create policy "own row delete" on public.saves for delete to authenticated using (auth.uid() = user_id);
+
+create function public.delete_my_account() returns void
+language sql security definer set search_path = '' as $$
+  delete from auth.users where id = auth.uid();
+$$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
+```
+- **Tools (`pages/tools.html`):** after the saved layout loads, every card (`up, chip, rbt, ptt`) is set collapsed (`L.col[k] = true`), so the saved collapsed state is ignored on load; **Reset** collapses all. The hub's `timer-goal` message still opens the Rebirth Credit Timer card when it is collapsed.
+- **Lock buttons:** `lockBtnOpt(key, getDlg)` now repaints its own icon, tip and `aria` on every tap and takes a function that returns the dialog (the dialog did not exist yet when the button was built, so the old `dlg` argument was `undefined` and the tap threw before it repainted). Both the notification-bar dialog and the Path Guide dialog pass `function(){ return dlg; }`.
+- **Site Updates text:** `data/site_updates.js` is built from the change history with `\uXXXX` codes already turned into the real characters (before, a few lines showed the code).
+
 ## Data pipeline
 
 The game data starts as CSV files in `csv-imports/`. GitHub Actions run the matching script in `scripts/` and write the generated files in `data/`. **Do not edit the generated files by hand.**
@@ -168,7 +202,7 @@ To update the data, upload a new dated CSV to `csv-imports/` (or edit one there)
 ```
 index.html            hub
 pages/                the tool pages
-js/                   ty_shared.js (shared by the pages)
+js/                   ty_shared.js (shared by the pages), ty_sync.js (Account sync, hub only)
 data/                 generated data (do not edit by hand)
 csv-imports/          source CSVs, one dated file per update
 scripts/              build_*.py
@@ -186,7 +220,7 @@ notes/                your own working notes and handoffs (nothing on the site r
 ## What is not built yet
 
 - **Hub welcome panel** for when every tab is closed.
-- **Cross-device sync** (a per-person code plus Export/Import backup).
+- **Backup / Export** of the saved progress as a file (Account sync covers moving between devices, not a downloadable backup).
 - **Header chip and Kyber totals** use each droid's own requirement, not the cheaper fusion-cover upgrade (an approximation).
 - **Data starts at rebirth 1.** There is no rebirth 0 data.
 
