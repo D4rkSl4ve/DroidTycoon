@@ -172,7 +172,7 @@ body.ph .gq{max-width:none;width:100%;margin:4px 0 0}
 body.ph #alerts{max-height:none;overflow:visible}
 /* Layout "Phone" on a wide screen (a PC, or the preview): the page becomes a phone-width column in the middle */
 body.ph.phw .wrap{max-width:430px;margin:0 auto}
-#haccb.ok::after,#haccb.warn::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:middle;background:#3ddc97}#haccb.warn::after{background:#f0b429}
+#hrt #haccb.out{background:#f0b429;border-color:#f0b429;color:#1b1500;font-weight:700}#hrt #haccb.out:hover{background:#ffc94d;border-color:#ffc94d}#haccb.ok::after,#haccb.warn::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:middle;background:#3ddc97}#haccb.warn::after{background:#f0b429}
 </style>
 </head>
 <body>
@@ -187,7 +187,7 @@ body.ph.phw .wrap{max-width:430px;margin:0 auto}
   <button id="greset" class="greset" title="Reset the whole game: clears every tab and starts the next Path">↺ Reset game</button>
   <button id="ghist" class="greset hist" type="button" title="Undo history: the last 30 changes. Pick one to bring just that one back" aria-haspopup="true" aria-expanded="false">↶ Undo</button>
   </div>
-  <span class="rt" id="hrt"><span class="pop-b" id="hicw"><button type="button" id="hicb" title="Every icon in the app: what it is, what it does and its file name">Icons</button></span><span class="pop-b" id="hpop"><button type="button" id="hpopb" title="Pop-up window color: frame only, never the variant, rarity or class colors"><span class="pop-sw"></span>Pop-ups</button><div id="popm" hidden></div></span><span class="pop-b" id="hacc"><button type="button" id="haccb" title="Sign in to keep your progress on every device">☁ Account</button></span><span class="lay" id="hlay" role="group" aria-label="Layout for every page">Layout <button type="button" data-l="auto">Auto</button><button type="button" data-l="phone">Phone</button><button type="button" data-l="tablet">Tablet</button><button type="button" data-l="pc">PC</button></span><button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button><span class="chip v" id="hv"></span></span>
+  <span class="rt" id="hrt"><span class="pop-b" id="hicw"><button type="button" id="hicb" title="Every icon in the app: what it is, what it does and its file name">Icons</button></span><span class="pop-b" id="hpop"><button type="button" id="hpopb" title="Pop-up window color: frame only, never the variant, rarity or class colors"><span class="pop-sw"></span>Pop-ups</button><div id="popm" hidden></div></span><span class="pop-b" id="hacc"><button type="button" id="haccb" title="Sign in to keep your progress on every device">☁ Sign-In</button></span><span class="lay" id="hlay" role="group" aria-label="Layout for every page">Layout <button type="button" data-l="auto">Auto</button><button type="button" data-l="phone">Phone</button><button type="button" data-l="tablet">Tablet</button><button type="button" data-l="pc">PC</button></span><button id="awake" class="awake" aria-pressed="false" title="Keep the screen from turning off">☀ Awake: Off</button><span class="chip v" id="hv"></span></span>
 </header>
 <div id="row2"><div class="tools" id="tools"></div>
   <span class="gq"><span aria-hidden="true">🔎</span><input id="gfind" type="text" placeholder="Find a Droid" list="gdl" autocomplete="off" aria-label="Find a Droid"><button id="gmic" title="Say a droid name" aria-label="Say a droid name">🎤</button><button id="gfc" title="Clear search" aria-label="Clear search">🗑️</button></span></div>
@@ -716,7 +716,7 @@ Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener
     ["Move handle", function(){ return [ctl("\u283F", 0, 18, 16, {col:"#8b9ab5"})]; }, "Drag to rearrange: Base Map areas, Tools calculators, the Iconic bar (\u283F Move). Appears in Move mode. Also on every View Options window title: drag it anywhere so you can watch the changes behind it.", "character \u283F (no file)"],
     ["Lock / unlock", function(){ return [ctl("\uD83D\uDD12 Locked", 0, 24, 12, {pad:"0 8px", bd:"#f0b429", bg:"#1a2438"}), ctl("\uD83D\uDD13 Lock", 0, 24, 12, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"})]; }, "Base Map and Tools: Lock freezes the layout so nothing moves by accident. On Path Guide cards a \uD83D\uDD12 with a number means locked until that rebirth, and \uD83D\uDD12 Keep in the hub means a droid a later rebirth still needs.", "emoji \uD83D\uDD12 \uD83D\uDD13 (no file); lock badge drawn in js/ty_shared.js"],
     ["Upgrade", function(){ return [TY.upBubble(), TY.badgeIc("up", 5), ctl("\u2B06", 0, 18, 15)]; }, "An upgrade is needed: the blue arrow in a bubble, the arrow with the rebirth number that needs it, or the plain arrow in a note.", "drawn in js/ty_shared.js; plain arrow is a character \u2B06"],
-    ["Account (sync)", function(){ return [ctl("\u2601 Account", 0, 24, 12, {pad:"0 10px", bd:"#3a4a68", bg:"#1a2438"})]; }, "The top of the hub, next to Layout. Optional: sign in with Google or Discord to keep your progress, Path Guide, Base Map, Tools and more on every device. A green dot means synced, an amber dot means it needs a look. Not signed in, the site works exactly as before.", "text \u2601 (no file)"],
+    ["Sign-In (sync)", function(){ var on = ctl("\u2601 Sign-In", 0, 24, 12, {pad:"0 10px", bd:"#f0b429", bg:"#f0b429", col:"#1b1500"}); on.style.fontWeight = "700"; var ok = ctl("\u2601 Sign-In", 0, 24, 12, {pad:"0 10px", bd:"#3a4a68", bg:"#1a2438"}); var d = document.createElement("i"); d.style.cssText = "display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;background:#3ddc97"; ok.appendChild(d); return [on, ok]; }, "The top of the hub, next to Layout. Optional: sign in with Google or Discord to keep your progress, Path Guide, Base Map, Tools and more on every device. Yellow means you are not signed in. Once you are, it turns plain with a green dot (synced); an amber dot means it needs a look. Not signed in, the site works exactly as before.", "text \u2601 (no file)"],
     ["More (phone)", function(){ return [ctl("\u22EF", 0, 24, 16, {pad:"0 10px", bd:"#3a4a68", bg:"#1a2438"})]; }, "Phone layout only: the button after Awake at the top. Tap it to show or hide Icons, Pop-ups, Layout and the version stamp, so the top of the page stays small.", "text \u22EF (no file)"],
     ["Reset game and Undo (phone)", function(){ return [ctl("\u21BA", 0, 24, 16, {pad:"0 9px", bd:"#3a4a68", bg:"#1a2438"}), ctl("\u21B6", 0, 24, 16, {pad:"0 9px", bd:"var(--accent)", bg:"#12304a"})]; }, "Phone layout only: Reset game (\u21BA, tap twice) and Undo (\u21B6) are shown as just the symbol so Path, Rebirth, Reset and Undo fit on one line. Hover or long-press for the full name.", "text \u21BA \u21B6 (no file)"],
     ["View Options lock", function(){ return [ctl("\uD83D\uDD12", 0, 24, 14, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"}), ctl("\uD83D\uDD13", 0, 24, 14, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"})]; }, "Next to Reset layout in a View Options window (Notification Bars, Path Guide). Locked: Reset, moving the parts and the on/off switches wait until you unlock, so nothing changes by accident.", "emoji \uD83D\uDD12 \uD83D\uDD13 (no file)"],
@@ -795,7 +795,7 @@ Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener
         ["Upgrade", [["Pills and cards (bubble)", function(){ return TY.upBubble(); }], ["Path Guide, hub, Base Map (arrow in notes)", function(){ return ctl("\u2B06", 0, 18, 15); }, "inline with the text"], ["Pills and cards (arrow + rebirth)", function(){ return TY.badgeIc("up", 5); }]]],
         ["Droid lock (keep this droid)", [["Droidex, tile and card", function(){ return TY.lockBtn(true); }, "same spot as the \uD83D\uDCB0"], ["Path Guide, My Droids", function(){ return TY.lockBtn(true); }, "after the location pin"], ["Base Map, tile and editor", function(){ return TY.lockBtn(true); }, "tile shows \uD83D\uDD12"]]],
         ["Locked until rebirth", [["Pills and cards", function(){ return TY.badgeIc("lock", 5); }]]],
-        ["Account (sync)", [["Hub, top of the page", function(){ return ctl("\u2601 Account", 0, 24, 12, {pad:"0 10px", bd:"#3a4a68", bg:"#1a2438"}); }]]],
+        ["Sign-In (sync)", [["Hub, top of the page (not signed in)", function(){ var e = ctl("\u2601 Sign-In", 0, 24, 12, {pad:"0 10px", bd:"#f0b429", bg:"#f0b429", col:"#1b1500"}); e.style.fontWeight = "700"; return e; }], ["Hub, top of the page (signed in)", function(){ var e = ctl("\u2601 Sign-In", 0, 24, 12, {pad:"0 10px", bd:"#3a4a68", bg:"#1a2438"}); var d = document.createElement("i"); d.style.cssText = "display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;background:#3ddc97"; e.appendChild(d); return e; }]]],
         ["More (phone)", [["Hub, top of the page (phone layout)", function(){ return ctl("\u22EF", 0, 24, 16, {pad:"0 10px", bd:"#3a4a68", bg:"#1a2438"}); }]]],
         ["Reset game and Undo (phone)", [["Hub, Path and Rebirth line (phone layout)", function(){ var w = document.createElement("span"); w.style.cssText = "display:inline-flex;gap:4px"; w.appendChild(ctl("\u21BA", 0, 24, 16, {pad:"0 9px", bd:"#3a4a68", bg:"#1a2438"})); w.appendChild(ctl("\u21B6", 0, 24, 16, {pad:"0 9px", bd:"var(--accent)", bg:"#12304a"})); return w; }]]],
         ["Lock / unlock", [["Base Map, header", function(){ return ctl("\uD83D\uDD13 Lock", 0, 24, 12, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"}); }, "text button"], ["Tools, header", function(){ return ctl("\uD83D\uDD13 Lock", 0, 24, 12, {pad:"0 8px", bd:"#3a4a68", bg:"#1a2438"}); }, "text button"], ["Hub, Keep note", function(){ return ctl("\uD83D\uDD12 Keep", 0, 18, 12); }, "inline with the text"]]],
@@ -925,7 +925,7 @@ Object.keys(BX).forEach(function(k){ BX[k].querySelector(".cv").addEventListener
   function when(ms){ if (!ms) return "not yet"; var d = new Date(ms), n = new Date(); return (d.toDateString() === n.toDateString() ? "today" : d.toLocaleDateString()) + " at " + d.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}); }
   function tip(x, msg){ TY.attachTip(x, function(){ var d = el("div"); d.textContent = msg; return d; }, "#2f6fb5"); }
   function btn(label, fn, msg){ var x = el("button", "tyo-b", label); x.type = "button"; x.onclick = fn; if (msg) tip(x, msg); return x; }
-  function paint(){ var s = SY.state(); b.classList.toggle("ok", s.signedIn && !s.err && !s.conflict); b.classList.toggle("warn", s.signedIn && (!!s.err || !!s.conflict)); if (dlg && dlg.isOpen()) dlg.sync(); if (s.conflict && !(dlg && dlg.isOpen())) openDlg(); }
+  function paint(){ var s = SY.state(); b.classList.toggle("out", !s.signedIn); b.classList.toggle("ok", s.signedIn && !s.err && !s.conflict); b.classList.toggle("warn", s.signedIn && (!!s.err || !!s.conflict)); if (dlg && dlg.isOpen()) dlg.sync(); if (s.conflict && !(dlg && dlg.isOpen())) openDlg(); }
   function providerName(p){ return p === "discord" ? "Discord" : p === "google" ? "Google" : p ? p : "your account"; }
   function openDlg(){
     dlg = TY.optionsDialog({title: "Account", anchor: b, width: 460, rows: [
@@ -1769,13 +1769,51 @@ window.addEventListener("resize", function(){ fixTop(); TOOLS.forEach(function(t
 
 /* ---- voice: say a droid name ---- */
 var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, listening = false, mic = document.getElementById("gmic");
+/* sound-alike: the voice engine writes letters and numbers as words ("are to thee to" for R2D2), so each word is turned back into its letter or digit */
+var SND = {a:"a",eh:"a",bee:"b",be:"b",b:"b",see:"c",sea:"c",c:"c",dee:"d",thee:"d",d:"d",e:"e",eff:"f",f:"f",gee:"g",jee:"g",g:"g",aitch:"h",h:"h",eye:"i",aye:"i",i:"i",jay:"j",j:"j",kay:"k",k:"k",okay:"k",ok:"k",el:"l",ell:"l",l:"l",em:"m",m:"m",en:"n",n:"n",oh:"o",owe:"o",o:"o",pee:"p",pea:"p",p:"p",queue:"q",cue:"q",q:"q",are:"r",our:"r",r:"r",ess:"s",s:"s",tea:"t",tee:"t",t:"t",you:"u",ewe:"u",u:"u",vee:"v",v:"v",w:"w",ex:"x",x:"x",why:"y",wye:"y",y:"y",zee:"z",zed:"z",z:"z",
+  zero:"0",won:"1",one:"1",two:"2",to:"2",too:"2",three:"3",tree:"3",four:"4",for:"4",fore:"4",five:"5",six:"6",seven:"7",eight:"8",ate:"8",nine:"9",niner:"9",ten:"10",dash:"",hyphen:"",minus:"",and:""};
+var TENW = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90}, TEENW = {eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19}, UNITW = {one:1,won:1,two:2,to:2,too:2,three:3,tree:3,four:4,for:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9};
+function sndKey(t, ohZero){
+  var w = t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean), out = [], i, x, v;
+  for (i = 0; i < w.length; i++) { x = w[i];
+    if (TENW[x] != null) { v = TENW[x]; if (UNITW[w[i + 1]] != null) { v += UNITW[w[i + 1]]; i++; } out.push(String(v)); }
+    else if (TEENW[x] != null) out.push(String(TEENW[x]));
+    else if (ohZero && x === "oh") out.push("0");
+    else out.push(SND[x] != null ? SND[x] : x);
+  }
+  return out.join("").replace(/[^a-z0-9]/g, "");
+}
+function lev(a, b){ var m = a.length, n = b.length, i, j, p = [], c; for (j = 0; j <= n; j++) p[j] = j; for (i = 1; i <= m; i++) { c = [i]; for (j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); p = c; } return p[n]; }
+/* how players really say a name out loud (the voice engine writes these as ordinary words); add more here as they are found */
+var SAID = {"Proto-Roller": ["motorola", "motorolla", "motor roller", "proto roller", "prototype roller", "protoroller", "photo roller"], "Haul-R": ["hauler", "howler", "holler", "howl r", "haul are", "hall r", "haulr", "howlr"], "BI-Bit": ["be it", "beit", "bebit", "bee bit", "bye bit", "buy bit", "bibbit", "bybit"], "Trak-R": ["trucker", "tracker", "trakker", "trakr", "trackr"], "KT": ["katie", "kitty", "cutie", "katy", "kate", "kt", "cat"], "KX": ["kicks", "kix", "cooks"], "BTL-R": ["butler", "buttler", "budler", "butlr"], "Sen-Tri": ["century", "sentry", "sentri", "sentree"], "ZRO-TEC": ["zerotech", "zrotech", "zerotec", "zerotek"], "Mouse": ["house", "mouse", "mouth", "mows"], "Gonk": ["gunk", "gonk", "gong", "gunck", "gank"], "B-U4D": ["beauford", "beaufort", "beauforde", "boford", "boeford", "bowford", "bewford", "buford", "bufford", "bueford"]};
+var dym = null;
+function dymHide(){ if (dym) { dym.remove(); dym = null; } }
+function dymShow(heard, list){
+  dymHide(); var r = gFind.getBoundingClientRect(); dym = document.createElement("div");
+  dym.style.cssText = "position:fixed;z-index:9400;left:" + Math.max(6, Math.min(r.left, window.innerWidth - 300)) + "px;top:" + (r.bottom + 4) + "px;max-width:min(94vw,360px);background:#111b30;border:1px solid #2f6fb5;border-radius:10px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.5);font-size:13px;color:#cfd8e8";
+  var h = document.createElement("div"); h.style.cssText = "margin-bottom:6px;color:#8b9ab5"; h.textContent = "Heard \u201C" + heard + "\u201D. Did you mean:"; dym.appendChild(h);
+  var w = document.createElement("div"); w.style.cssText = "display:flex;flex-wrap:wrap;gap:6px"; dym.appendChild(w);
+  list.forEach(function(n){ var b = document.createElement("button"); b.type = "button"; b.textContent = n; b.style.cssText = "background:#1a2438;color:#e8eef8;border:1px solid #3a4a68;border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer"; b.addEventListener("click", function(ev){ ev.stopPropagation(); gFind.value = n; dymHide(); pushFind(); }); TY.attachTip(b, function(){ var d = document.createElement("div"); d.textContent = "Find " + n; return d; }, "#2f6fb5"); w.appendChild(b); });
+  dym.addEventListener("click", function(ev){ ev.stopPropagation(); }); document.body.appendChild(dym);
+}
+document.addEventListener("pointerdown", function(e){ if (dym && !dym.contains(e.target)) dymHide(); }, true); document.addEventListener("keydown", function(e){ if (e.key === "Escape") dymHide(); }); window.addEventListener("blur", dymHide); window.addEventListener("scroll", dymHide, true); window.addEventListener("resize", dymHide); gFind.addEventListener("input", dymHide);
 function voiceSet(alts){
-  var pick = null, i, j, a, k;
+  dymHide(); var pick = null, i, j, a, k;
   for (i = 0; i < alts.length && !pick; i++) {
     a = alts[i].trim().replace(/[.!?]+$/, ""); if (/^clear\b/i.test(a)) { gFind.value = ""; pushFind(); return; }
     k = nrm(a); for (j = 0; j < NAMES.length; j++) if (nrm(NAMES[j]) === k) { pick = NAMES[j]; break; }
   }
   for (i = 0; i < alts.length && !pick; i++) { k = nrm(alts[i]); if (!k) continue; var m = NAMES.filter(function(n){ return nrm(n).indexOf(k) === 0; }); if (m.length === 1) pick = m[0]; }
+  if (!pick) {
+    var keys = []; alts.forEach(function(x){ [nrm(x), sndKey(x, false), sndKey(x, true)].forEach(function(y){ if (y && keys.indexOf(y) < 0) keys.push(y); }); });
+    var sc = NAMES.map(function(n){ var nk = nrm(n), d = 99, ok = false, forms = [nk].concat((SAID[n] || []).map(nrm));
+        forms.forEach(function(f){ keys.forEach(function(y){ var dd = lev(y, f); if (dd <= (f.length <= 5 ? 1 : 2) && dd < d) { d = dd; ok = true; } }); });
+        return {n: n, d: d, L: nk.length, ok: ok}; })
+      .filter(function(x){ return x.ok; }).sort(function(p, q){ return p.d - q.d || p.L - q.L; });
+    if (sc.length && sc[0].d === 0) pick = sc[0].n;
+    else if (sc.length === 1 || (sc.length > 1 && sc[0].d <= 1 && sc[1].d > sc[0].d)) pick = sc[0].n;
+    else if (sc.length) { gFind.value = (alts[0] || "").trim().replace(/[.!?]+$/, ""); pushFind(); dymShow(gFind.value, sc.slice(0, 5).map(function(x){ return x.n; })); return; }
+  }
   gFind.value = pick || (alts[0] || "").trim().replace(/[.!?]+$/, ""); pushFind();
 }
 function micMsg(s){ gFind.placeholder = s; setTimeout(function(){ if (!listening) gFind.placeholder = "Find a Droid"; }, 3500); }

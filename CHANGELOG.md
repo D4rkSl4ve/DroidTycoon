@@ -2,6 +2,16 @@
 
 Every version of the helper, newest first. A version is one batch of files uploaded to GitHub. Versions are numbered **v1.0NN** (the game's own versions look like v1.43, so the extra 0 tells them apart). The same history shows on the site under Guides, Patch Notes, **Site Updates**.
 
+## v1.020.1 · Dec 28, 2026 · 8:26 PM ET
+**Sign-In button**
+- The **☁ Account** button is now **☁ Sign-In**. It is **yellow** while you are not signed in, so it is easy to spot. Once you are signed in it turns plain with a **green dot** (an amber dot means it needs a look). The window itself is unchanged. The Icons list shows both looks under **Sign-In (sync)**.
+
+**Find a Droid: voice search understands droid names**
+- **Sound-alike letters and numbers:** the voice engine writes letters and numbers as words, so the search now turns them back ("are eight" is R8, "bee you for dee" is B-U4D, "L F T three R" is LFT-3R, "eg fifty eight" is EG-58, "L oh" is L0, "K T" is KT).
+- **How players say the names:** a built-in list of spoken names, for example Gonk ("gunk"), Mouse ("house"), B-U4D ("beau ford"), Proto-Roller ("motorola"), Trak-R ("trucker"), BTL-R ("butler"), Sen-Tri ("century"), Haul-R ("hauler"), BI-Bit ("be it"), ZRO-TEC ("zero tech") and KT ("Katie"). A name that is a letter or two off still finds the droid.
+- **Did you mean…:** when it cannot be sure, a small panel under the box shows what it heard and the closest droid names. Tap one to find it. **Esc** or a tap on blank space closes it without changing anything.
+- The microphone only works on the live site, not in the preview.
+
 ## v1.020 · Dec 28, 2026 · 5:40 PM ET
 **Phone layout**
 - **A small top:** on a phone (Layout **Phone**, or **Auto** on a narrow screen) the top of the page is one line with the logo, **Awake** and a **⋯** button. Tap **⋯** to show or hide Icons, Pop-ups, Layout and the version stamp.

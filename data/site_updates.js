@@ -2,6 +2,29 @@
    Each entry: v, n = short name, d = date, t = optional time (US Eastern), secs = [{h: heading (may be empty), l: [lines]}]. A line is text or {t, s:[sub lines]}; **bold**, *italic* and `code` work. */
 window.SITE_UPDATES = [
  {
+  "v": "v1.020.1",
+  "n": "Sign-In button",
+  "d": "28 December 2026",
+  "secs": [
+   {
+    "h": "",
+    "l": [
+     "The **☁ Account** button is now **☁ Sign-In**. It is **yellow** while you are not signed in, so it is easy to spot. Once you are signed in it turns plain with a **green dot** (an amber dot means it needs a look). The window itself is unchanged. The Icons list shows both looks under **Sign-In (sync)**."
+    ]
+   },
+   {
+    "h": "Find a Droid: voice search understands droid names",
+    "l": [
+     "**Sound-alike letters and numbers:** the voice engine writes letters and numbers as words, so the search now turns them back (\"are eight\" is R8, \"bee you for dee\" is B-U4D, \"L F T three R\" is LFT-3R, \"eg fifty eight\" is EG-58, \"L oh\" is L0, \"K T\" is KT).",
+     "**How players say the names:** a built-in list of spoken names, for example Gonk (\"gunk\"), Mouse (\"house\"), B-U4D (\"beau ford\"), Proto-Roller (\"motorola\"), Trak-R (\"trucker\"), BTL-R (\"butler\"), Sen-Tri (\"century\"), Haul-R (\"hauler\"), BI-Bit (\"be it\"), ZRO-TEC (\"zero tech\") and KT (\"Katie\"). A name that is a letter or two off still finds the droid.",
+     "**Did you mean…:** when it cannot be sure, a small panel under the box shows what it heard and the closest droid names. Tap one to find it. **Esc** or a tap on blank space closes it without changing anything.",
+     "The microphone only works on the live site, not in the preview."
+    ]
+   }
+  ],
+  "t": "8:26 PM"
+ },
+ {
   "v": "v1.020",
   "n": "Phone layout",
   "d": "28 December 2026",

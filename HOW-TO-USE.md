@@ -41,7 +41,7 @@ Change something in one page and the others update.
 - **Reset game:** use this when you do a **Super Rebirth**. It clears every tab and starts the next Path. The Path after 6 goes back to 1. Tap it only when you really have rebirthed (the **Undo** list below can bring things back).
 - **↶ Undo:** hover or tap it to see your last 30 changes (removed, placed or moved droids, variants, rebirth and path changes, resets). Tap a line to bring back **only that one change**. If the station holds something else now, it asks before replacing it.
 - **Layout (Auto / Phone / Tablet / PC):** one setting for **every** page. Leave it on Auto unless a page looks too big or too small. On a phone the top is one small line (logo, **Awake** and a **⋯** button; tap **⋯** for Icons, Pop-ups, Layout and the version stamp), Path and Rebirth share one line with **↺** (Reset game) and **↶** (Undo), the notification bars scroll away with the page, and tapping a tab lands you right on the tool.
-- **☁ Account:** optional sign-in with Google or Discord so your progress follows you to every device (see **Account (sync)** below).
+- **☁ Sign-In:** optional sign-in with Google or Discord so your progress follows you to every device (see **Account (sync)** below). It is yellow until you sign in.
 - **Pop-ups:** the color of the floating windows (pick from the lightsaber color list, search it, or use your own color code) and the map window size. The same color glows the logo. Only the window frame changes, so the variant, rarity, class and Kyber colors always stay the same.
 - **☀ Awake:** keeps the screen from turning off while you play.
 
@@ -49,7 +49,7 @@ Change something in one page and the others update.
 
 **⛶ Focus:** one tab takes the whole screen. The bar shows your tabs in the middle so you can switch, and Path, Rebirth and Awake stay on the right. **Exit focus** (or the Esc key) goes back.
 
-**Find a Droid:** type or use the mic, and it shows where that droid is in the Path Guide and on the Base Map. Tap a result to open that tab.
+**Find a Droid:** type or use the mic, and it shows where that droid is in the Path Guide and on the Base Map. Tap a result to open that tab. The mic understands how the names sound: letters and numbers said out loud ("are eight" is R8, "eg fifty eight" is EG-58), and the way players say names (Gonk as "gunk", Proto-Roller as "motorola"). When it is not sure, a **Did you mean…** panel shows what it heard and the closest names; tap one, or **Esc** / a tap on blank space to close it. The mic works on the live site only.
 
 **Notices** (tap the small arrow on one to collapse it)
 - **Safe to sell:** crafted droids in your base that your plan no longer needs. Sell one in the game, then **tap it here** to take it out of your base. If you tapped by mistake, the **↶ Undo** list at the top brings it back.
@@ -222,7 +222,7 @@ The bars under the tabs (Path Guide, Unassigned Location, Sell, Waiting, Sandcra
 ## Account (sync)
 
 Optional. Without it nothing changes and nothing is sent anywhere; your progress stays in this browser.
-- **Sign in:** tap **☁ Account**, then **Google** or **Discord**. A dot on the button shows you are signed in (green) or that something needs a look (amber).
+- **Sign in:** tap **☁ Sign-In** (yellow while you are signed out), then **Google** or **Discord**. Once you are in, the button turns plain with a dot: green when you are synced, amber when something needs a look.
 - **What follows you:** your Path and rebirth, Path Guide, Base Map, Sandcrawler, Cantina Traders, Fusion Plan, Tools numbers and the other saved progress. **What stays on each device:** tab order, hidden notification bars, Layout, the Tools card arrangement, the Droidex view, pop-up color and tips.
 - **Newest change wins.** Each saved item is compared by when it last changed, so changing different things on two devices does not lose either one. Your changes are sent a few seconds after you make them, and each device picks up the latest when you open the page or come back to it after a couple of minutes.
 - **First time on a new device:** if this device already has progress that differs from the cloud, a window asks **Use the cloud copy** or **Use this device**. **Esc** or a tap on blank space closes it without changing anything.
