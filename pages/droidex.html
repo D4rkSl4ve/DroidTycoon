@@ -48,7 +48,8 @@ body.dc .m{flex-direction:row;align-items:center;gap:6px}
 body.dc .d .ty-fl{margin:0;height:17px;width:20px}
 .Worker{--cc:#4cd07d}.Battle{--cc:#ff5a5a}.Astromech{--cc:#a46bff}.Protocol{--cc:#c9a227}
 .Common{--rc:#8b9ab5}.Rare{--rc:#2bb3f0}.Epic{--rc:#b88cff}.Legendary{--rc:#f0a02b}.Mythic{--rc:#ff6b8a}.Iconic{--rc:#ffd84a}
-.d{cursor:pointer}
+.d{cursor:pointer;position:relative}
+.d .trt{position:absolute;top:-7px;left:-6px;z-index:3;line-height:0}.d.g .trt{top:3px;left:3px}
 .d.g{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;padding:0;background:#000;border:2px solid #b9b9b9;border-radius:2px;aspect-ratio:1/1.38;overflow:hidden}
 .d.g .gp{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:3px 3px 0}
 .d.g .gp{overflow:hidden}
@@ -73,6 +74,7 @@ body.dc .d .pic{width:34px;height:24px}
 .bc .x{position:absolute;z-index:2;top:5px;right:6px;min-height:0;width:22px;height:22px;padding:0;border-radius:11px;line-height:1;font-size:.8rem}
 .bc .im{height:210px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--cc) 38%,transparent),transparent 68%),#060a14}
 .bc .im img{max-height:196px;max-width:92%;object-fit:contain;filter:drop-shadow(0 5px 6px #000)}
+.bc .im{position:relative}.bc .im .trc{position:absolute;top:8px;left:8px;z-index:3}
 .bc .im .ph{font-size:2.4rem;opacity:.35}
 .bc .sc{padding:6px 10px;border-top:1px solid var(--line)}
 .bc .sc h4{margin:0 0 4px;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:700}
@@ -101,7 +103,7 @@ body.dc .d .pic{width:34px;height:24px}
 <div id="grid"></div>
 </div>
 <script>
-["../data/droids.js","../data/fusion_data.js","../data/chips_data.js","../data/chip_rates.js","../data/paths_data.js","../data/perks_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["../data/droids.js","../data/fusion_data.js","../data/chips_data.js","../data/chip_rates.js","../data/paths_data.js","../data/perks_data.js","../data/traits_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script src="../data/colors.js"></script>
 <script src="../js/ty_shared.js"></script>
@@ -121,12 +123,16 @@ var PNOW = 20, perSync = null;
 function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
 function norm(x){ return String(x).toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
 var RAR_ORDER = ["Common", "Rare", "Epic", "Legendary", "Mythic", "Iconic"], CLS_ORDER = ["Worker", "Battle", "Astromech", "Protocol"];
+function trTile(c, r, demo){
+  var tt = !demo && window.TY && TY.traitOf ? TY.traitOf(r[0]) : null, tf = tt && TY.traitFind(r[0], r[1], tt.t); if (!tf) return;
+  var w = mk("span", "trt"); w.appendChild(TY.traitBadge(tf.f, tf.kind === "ic" ? "iconic" : 3, "Trait: " + tf.n + (tt.lk ? " (locked)" : ""), 22)); c.appendChild(w);
+}
 function gameTile(r, demo){
   /* In-Game rows: like a tile of the in-game Droidex (black, grey frame, big picture), with the name, class and rarity under the picture and the base icons on top of it */
   var c = mk("div", "d g " + r[2]); c.title = r[0];
   c.onclick = function(){ if (!demo) openCard(r[0], r[1], r[2]); };
   var ov = mk("div", "ov"), ic = tileIcons(r[0], r[1], demo); if (ic) ov.appendChild(ic); var fl = window.TY ? TY.flask(r[0], "r", {info:true}) : null; if (fl) ov.appendChild(fl); var pc = mk("div", "gp"), im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = dxImg(r[0]); im.onerror = function(){ im.style.display = "none"; }; pc.appendChild(im); c.appendChild(pc);
-  var cap = mk("div", "cap"); cap.appendChild(mk("div", "nm", r[0])); var pl = mk("div", "pl"); pl.appendChild(mk("span", "c " + r[1], r[1])); pl.appendChild(mk("span", "r", r[2])); cap.appendChild(pl); cap.appendChild(ov); c.appendChild(cap);
+  var cap = mk("div", "cap"); cap.appendChild(mk("div", "nm", r[0])); var pl = mk("div", "pl"); pl.appendChild(mk("span", "c " + r[1], r[1])); pl.appendChild(mk("span", "r", r[2])); cap.appendChild(pl); cap.appendChild(ov); c.appendChild(cap); trTile(c, r, demo);
   return c;
 }
 function card(r, demo){
@@ -135,7 +141,7 @@ function card(r, demo){
   c.onclick = function(){ if (!demo) openCard(r[0], r[1], r[2]); }; var n = mk("div", "n", r[0]), m = mk("div", "m");
   m.appendChild(mk("span", "c " + r[1], r[1])); m.appendChild(mk("span", "r", r[2]));
   if (icOn("pic")) { var im = document.createElement("img"); im.className = "pic"; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = dxImg(r[0]); im.onerror = function(){ im.style.display = "none"; }; c.appendChild(im); }
-  c.appendChild(n); var ic = tileIcons(r[0], r[1], demo); if (ic) c.appendChild(ic); var fl = window.TY ? TY.flask(r[0], "r", {info:true}) : null; if (fl) c.appendChild(fl); c.appendChild(m); return c;
+  c.appendChild(n); var ic = tileIcons(r[0], r[1], demo); if (ic) c.appendChild(ic); var fl = window.TY ? TY.flask(r[0], "r", {info:true}) : null; if (fl) c.appendChild(fl); c.appendChild(m); trTile(c, r, demo); return c;
 }
 /* the base icons on a tile: same icons and same actions as "In your base" in the droid card (no Jawa here: most droids are not owned) */
 var HL = null, SLL = [];
@@ -198,6 +204,10 @@ function openCard(name, cls, rar, note){
   var im = mk("div", "im"), src = dxImg(name);
   function ph(){ im.innerHTML = ""; im.appendChild(mk("span", "ph", "\u{1F916}")); }
   if (src) { var ig = mk("img"); ig.alt = name; ig.onerror = ph; ig.src = src; im.appendChild(ig); } else ph(); bc.appendChild(im);
+  /* the trait picked for this droid shows at the top left of the picture (pick it in the Trait section below) */
+  var trcW = mk("span", "trc"); im.appendChild(trcW);
+  function trcDraw(){ trcW.innerHTML = ""; var tt = window.TY && TY.traitOf ? TY.traitOf(name) : null, tf = tt && TY.traitFind(name, cls, tt.t); if (tf) trcW.appendChild(TY.traitBadge(tf.f, tf.kind === "ic" ? "iconic" : 3, "Trait: " + tf.n + (tt.lk ? " (locked)" : ""), 34)); }
+  trcDraw();
   /* like the in-game Droidex panel: the name centered under the picture, class and rarity under the name, the droid perk at the bottom right */
   var nb = mk("div", "nb"); nb.appendChild(mk("div", "nm", name));
   var cl2 = mk("div", "cl"); cl2.appendChild(mk("span", "c " + cls, cls)); var rr2 = mk("span", "r " + rar, rar); rr2.style.color = rc; cl2.appendChild(rr2); nb.appendChild(cl2);
@@ -226,7 +236,9 @@ function openCard(name, cls, rar, note){
   /* the Buy (Jawa) button is on every card, always: you can buy another copy any time. It adds the blueprint as Unassigned and opens the location picker.
      A fusion droid is not sold (the game gives no blueprints for it): its card shows the ingredients instead, each with its own Jawa, and an "I fused it" button. */
   var mbf = TY.madeBy(name);
-  if (!mbf) ln(sb, TY.notOwned(name, {done: function(){ again("Bought " + name + ". Pick its location on the Base Map, or leave it Unassigned."); }}), mk("span", "mu", any ? "Buy another from the Jawa: tap it when you buy it." : "Not in your base yet. Talk to the Jawa: tap it when you buy it."));
+  var ico = TY.isIconic(name);   /* Iconic droids are not sold by the Jawa: one copy only, from the Nova Shop (Loadlifter, Reclaim Iconic Droids station, 1M credits); Return it there to buy it again */
+  if (!mbf && ico && any) ln(sb, mk("span", "mu", "Only one Iconic droid at a time. To get it again, Return it at the Loadlifter (Reclaim Iconic Droids station) and re-buy it for 1M credits."));
+  else if (!mbf) ln(sb, TY.notOwned(name, {done: function(){ again("Bought " + name + ". Pick its location on the Base Map, or leave it Unassigned."); }}), mk("span", "mu", ico ? "Not in your base yet. Buy it at the Nova Shop (Loadlifter, Reclaim Iconic Droids station) for 1M credits: tap it when you buy it." : any ? "Buy another from the Jawa: tap it when you buy it." : "Not in your base yet. Talk to the Jawa: tap it when you buy it."));
   else {
     var need = {}, order = []; mbf.parts.forEach(function(x){ if (!need[x]) { need[x] = 0; order.push(x); } need[x]++; });
     function haveOf(x){ return Math.max((H.placed[x] || []).length, (H.bought[x] || []).length, H.owned[x] !== undefined ? 1 : 0); }
@@ -242,6 +254,11 @@ function openCard(name, cls, rar, note){
     ln(sb, fb, mk("span", "mu", allIn ? "Ready to fuse." : "Waiting for the ingredients."));
   }
   if (note) { var nt = mk("div", "mu", note); nt.style.cssText = "font-size:.7rem;margin-top:3px;color:#8fd6a6"; sb.appendChild(nt); }
+  /* the trait this droid has: pick it from the drop-down (or None) and lock it so the Trait Scanner can't re-roll it */
+  if (window.TY && TY.traitPicker && window.TRAITS) {
+    var stt = sec("Trait"); stt.appendChild(TY.traitPicker(name, cls, function(){ trcDraw(); draw(); }));
+    var th = mk("div", "mu", "Pick the trait this droid rolled. Lock it if you don't want to re-roll it. Traits clear at a Super Rebirth, except on Iconic droids."); th.style.cssText = "font-size:.66rem;margin-top:4px"; stt.appendChild(th);
+  }
   /* upgrades and Chip Station */
   var CD = window.CHIPS_DATA, CR = window.CHIP_RATES, st = CD && CD.steps && CD.steps[rar];
   var s1 = sec("Upgrades and Chip Station");
@@ -322,6 +339,7 @@ function draw(){
   document.body.classList.toggle("dc", V.dens === "c"); document.body.classList.toggle("dg", V.dens === "g");
   var k = norm(q.value), list = rows.filter(function(r){ return !k || norm(r[0]).indexOf(k) > -1 || norm(r[1]).indexOf(k) > -1 || norm(r[2]).indexOf(k) > -1; });
   if (V.view === "fusion") list = list.filter(function(r){ return window.TY && TY.madeBy(r[0]); });
+  if (V.view === "iconics") list = list.filter(function(r){ return r[2] === "Iconic"; });
   var fx = V.view !== "all"; document.getElementById("vfx").style.display = fx ? "inline-flex" : "none";
   if (fx && V.sort === "az") list = list.slice().sort(function(a, b){ var da = /^\d/.test(a[0]), db = /^\d/.test(b[0]); return da !== db ? (da ? -1 : 1) : a[0].localeCompare(b[0], undefined, {numeric: true, sensitivity: "base"}); });
   var gs = groups(list), N = ncols(), P = V.fit ? 10 : V.p;
@@ -335,12 +353,12 @@ function draw(){
   document.getElementById("fitb").className = V.fit ? "on" : "";
   document.getElementById("igb").className = !V.fit && V.cols === 5 && V.p === 4 ? "on" : "";
   if (!list.length) { var p = mk("div", "none", rows.length ? (V.view === "fusion" && !k ? "No Fusion Recipe droids found (couldn\u2019t load ../data/fusion_data.js)." : "No droids match.") : "Couldn\u2019t load ../data/droids.js."); grid.appendChild(p); }
-  var total = V.view === "fusion" ? rows.filter(function(r){ return window.TY && TY.madeBy(r[0]); }).length : rows.length;
-  count.textContent = (V.view === "fusion" ? "Fusion Recipe: " : "") + (list.length === total ? total + " Droids" : list.length + " of " + total);
+  var total = V.view === "fusion" ? rows.filter(function(r){ return window.TY && TY.madeBy(r[0]); }).length : V.view === "iconics" ? rows.filter(function(r){ return r[2] === "Iconic"; }).length : rows.length;
+  count.textContent = (V.view === "fusion" ? "Fusion Recipe: " : V.view === "iconics" ? "Iconics: " : "") + (list.length === total ? total + " Droids" : list.length + " of " + total);
   [["vw", "view"], ["vs", "sort"], ["vc", "cols"], ["vd", "dens"]].forEach(function(p){ Array.prototype.forEach.call(document.getElementById(p[0]).children, function(b){ b.className = String(b.dataset.v) === String(V[p[1]]) ? "on" : ""; }); });
 }
 function seg(id, list){ var e = document.getElementById(id); list.forEach(function(x){ var b = mk("button", "", x[0]); b.dataset.v = x[1]; b.onclick = function(){ V[x[2]] = x[1]; saveV(); draw(); }; e.appendChild(b); }); }
-seg("vw", [["All", "all", "view"], ["By Rarity", "rarity", "view"], ["By Class", "class", "view"], ["Fusion Recipe", "fusion", "view"]]);
+seg("vw", [["All", "all", "view"], ["By Rarity", "rarity", "view"], ["By Class", "class", "view"], ["Fusion Recipe", "fusion", "view"], ["Iconics", "iconics", "view"]]);
 document.getElementById("vs").appendChild((function(){ var b = mk("button", "", "#/A-Z"); b.dataset.v = "az"; b.title = "Names that start with a number first, then A to Z. Tap again for the game order."; b.onclick = function(){ V.sort = V.sort === "az" ? "n" : "az"; saveV(); draw(); }; return b; })());
 var gb = document.getElementById("gear"); if (window.TY && TY.attachTip) TY.attachTip(gb, function(){ var w = mk("div"); w.textContent = "Droidex View Options"; return w; }, "#2f6fb5", true); gb.onclick = function(e){ e.stopPropagation(); openOpts(gb); };
 document.getElementById("rst").onclick = function(){ V.view = "all"; V.sort = "n"; q.value = ""; saveV(); draw(); };

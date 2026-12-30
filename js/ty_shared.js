@@ -144,7 +144,7 @@ var PINOFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22.5s7.2-
 /* a droid that is not on the Base Map yet: a pin with a slash */
 /* the Jawa icon: a droid you do not own yet. Give it the droid name (d) and it is a button, as at the Sandcrawler: tap it when you have acquired the droid and pick the variant. o: {sug, done} */
 TY.notOwned = function(d, o){
-  var i = mk("img", "ty-own"); i.src = (TY.imgBase || "../images/") + "buy_jawa-128.png"; i.alt = "Buy"; i.title = "Not owned yet.\nTalk to the Jawa: tap when you have bought this blueprint.";
+  var i = mk("img", "ty-own"); i.src = (TY.imgBase || "../images/") + "buy_jawa-128.png"; i.alt = "Buy"; i.title = TY.isIconic(d) ? "Not owned yet.\nBuy it at the Nova Shop (Loadlifter, Reclaim Iconic Droids station) for 1M credits: tap when you have bought it." : "Not owned yet.\nTalk to the Jawa: tap when you have bought this blueprint.";
   if (d) { o = o || {}; i.style.cursor = "pointer"; i.setAttribute("role", "button"); i.tabIndex = 0;
     i.addEventListener("click", function(e){ e.stopPropagation(); e.preventDefault(); var rc = null; try { rc = i.getBoundingClientRect(); } catch (x) {}   /* measured BEFORE a hover card around it closes, so the window opens next to the icon */ if (TY.tipHide) TY.tipHide(); TY.acquirePick(d, i, {sug: o.sug === undefined ? 0 : o.sug, done: o.done, rect: rc, path: o.path}); });
     i.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); i.click(); } }); }
@@ -220,12 +220,13 @@ TY.holdings = function(){
    A locked droid never shows as Safe to Sell and is never picked as a Fusion ingredient; it does not change Ready for Rebirth. */
 TY.setLock = function(code, on){ var b = ls("baseMap.v2"); if (!b || !b.slots || !b.slots[code] || !b.slots[code].d) return false; if (on) b.slots[code].lk = 1; else delete b.slots[code].lk; try { localStorage.setItem("baseMap.v2", JSON.stringify(b)); } catch (e) { return false; } return true; };
 TY.isIconic = function(d){ var r = false; try { (W.BASE_DROIDS || []).forEach(function(x){ if (x["Droid Name"] === d && x.Rarity === "Iconic") r = true; }); } catch (e) {} return r; };
-TY.lockBtn = function(on, fn, name, auto){
+TY.lockBtn = function(on, fn, name, auto, txt){
   if (auto) on = true;
   var b = mk("button", "ty-lk" + (on ? " on" : "")); b.type = "button"; b.textContent = on ? "\u{1F512}" : "\u{1F513}"; b.setAttribute("aria-label", on ? "Locked: tap to unlock" : "Tap to lock this droid");
   if (!TY._lkCss) { TY._lkCss = 1; var st = W.document.createElement("style"); st.textContent = ".ty-lk{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:23px;min-width:26px;padding:0 4px;border-radius:6px;border:1.5px solid #3a4a66;background:#10161e;font-size:13px;line-height:1;cursor:pointer;opacity:.55;vertical-align:middle;flex:none}.ty-lk.on{border-color:#f0b429;background:#1a2438;opacity:1}.ty-lk:hover{opacity:1}"; W.document.head.appendChild(st); }
   var tx = on ? "Locked: you chose to keep this droid.\nIt never shows as Safe to Sell and is never used for a Fusion.\nIt keeps the lock when you move it; the lock goes if you sell it.\nTap to unlock."
               : "Tap to lock " + (name || "this droid") + ".\nA locked droid never shows as Safe to Sell and is never used for a Fusion.\nIt keeps the lock when you move it.";
+  if (txt) tx = txt;
   if (auto) tx = "Iconic droids are always locked.\nAn Iconic droid is never shown as Safe to Sell and is never used for a Fusion.\nIt can't be unlocked.";
   if (TY.attachTip) TY.attachTip(b, function(){ var d = mk("div"); d.style.whiteSpace = "pre-line"; d.textContent = tx; return d; }, "#f0b429"); else b.title = tx;
   if (auto) { b.className += " auto"; b.style.cursor = "help"; b.setAttribute("aria-label", "Locked: Iconic droids are always locked"); }
@@ -293,7 +294,7 @@ TY.novaSave = function(mode, ids){
 TY.novaBar = function(box, o){
   if (!document.getElementById("ty-nova-css")) {
     var st = document.createElement("style"); st.id = "ty-nova-css";
-    st.textContent = ".ty-nv-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:3px}.ty-nv-t{color:#ffdf82;font-size:12px}.ty-nv-m{color:var(--mute);font-size:11px}.ty-nv-seg{display:inline-flex;gap:3px}.ty-nv-seg button,.ty-nv-r{min-height:22px;padding:0 8px;font-size:11px;border-radius:6px;cursor:pointer}.ty-nv-seg button.on{background:var(--accent);border-color:var(--accent);color:#04121c}.ty-nv-r{border:1px solid #6b5a1c;background:#1b1608;color:#ffdf82}.ty-nv-s{display:flex;flex-wrap:wrap;gap:4px}.ty-nv-i{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #6b5a1c;border-radius:6px;padding:0 8px;min-height:26px;background:var(--panel);color:var(--ink);font-weight:600;font-size:12px;cursor:pointer}.ty-nv-i:hover{border-color:#6b5a1c;background:var(--panel)}.ty-nv-i img{height:18px;width:auto;flex:none}.ty-nv-c{height:13px;width:auto;vertical-align:-2px}";
+    st.textContent = ".ty-nv-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:3px}.ty-nv-t{color:#ffdf82;font-size:12px}.ty-nv-m{color:var(--mute);font-size:11px}.ty-nv-seg{display:inline-flex;gap:3px}.ty-nv-seg button,.ty-nv-r{min-height:22px;padding:0 8px;font-size:11px;border-radius:6px;cursor:pointer}.ty-nv-seg button.on{background:var(--accent);border-color:var(--accent);color:#04121c}.ty-nv-r{border:1px solid #6b5a1c;background:#1b1608;color:#ffdf82}.ty-nv-s{display:flex;flex-wrap:wrap;gap:4px}.ty-nv-i{display:inline-flex;align-items:center;gap:4px;border:1.5px solid #6b5a1c;border-radius:6px;padding:0 8px;min-height:34px;background:var(--panel);color:var(--ink);font-weight:600;font-size:12px;cursor:pointer}.ty-nv-i:hover{border-color:#6b5a1c;background:var(--panel)}.ty-nv-i{position:relative}.ty-nv-i .ty-tb{margin:0!important}.ty-nv-tr{position:relative;display:inline-flex;flex:none;cursor:help}.ty-nv-tl{position:absolute;left:-3px;bottom:-4px;font-size:10px;line-height:1;pointer-events:none}.ty-nv-i img{height:26px;width:auto;flex:none}.ty-nv-c{height:13px;width:auto;vertical-align:-2px}";
     document.head.appendChild(st);
   }
   function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
@@ -311,8 +312,13 @@ TY.novaBar = function(box, o){
   var strip = mk("div", "ty-nv-s"); box.appendChild(strip);
   items.forEach(function(d){
     var c = mk("button", "ty-nv-i"); c.type = "button"; c.setAttribute("data-d", d);
-    var im = mk("img"); im.src = "../images/reclaim_iconic_droids-128.png"; im.alt = ""; c.appendChild(im);
+    var trO = TY.traitOf && TY.traitOf(d);
+    var im = mk("img"); im.alt = ""; var fb = "../images/reclaim_iconic_droids-128.png", dn = ({"C-3P0": "C-3PO"})[d] || d;
+    im.src = window.DROID_IMG ? (window.DROID_IMG[d] || fb) : "../images/" + encodeURIComponent(dn) + ".png"; im.onerror = function(){ im.onerror = null; im.src = fb; }; c.appendChild(im);
     var nm = mk("span", "", d); nm.style.color = "#ffd84a"; c.appendChild(nm);
+    var trF = trO && TY.traitFind ? TY.traitFind(d, "", trO.t) : null;   /* the trait you set on this droid, after its name */
+    if (trF) { var trw = mk("span", "ty-nv-tr"); trw.appendChild(TY.traitBadge(trF.f, trF.kind === "ic" ? "iconic" : 3, "", 18)); if (trO.lk) trw.appendChild(mk("span", "ty-nv-tl", "\uD83D\uDD12"));
+      TY.attachTip(trw, function(){ return TY.traitCardRich(trF, {droid: d, cls: "", lk: trO.lk}); }, "#f0b429", true); c.appendChild(trw); }
     var pk = window.PERKS_DATA && PERKS_DATA.droids && PERKS_DATA.droids[d]; pk = pk || {};
     /* hover (mouse) or press and hold (touch): what this Iconic droid does, and how to get it */
     var build = function(){
@@ -666,11 +672,127 @@ TY.traitBadge = function(src, level, tip, size){
   var o = mk("span"), ed = "drop-shadow(1.5px 0 0 " + edge + ") drop-shadow(-1.5px 0 0 " + edge + ") drop-shadow(0 1.5px 0 " + edge + ") drop-shadow(0 -1.5px 0 " + edge + ")";
   o.style.cssText = "position:absolute;left:1px;top:1px;width:" + (W - 2) + "px;height:" + (H - 2) + "px;filter:" + ed;
   var n = mk("span"); n.style.cssText = "display:block;width:100%;height:100%;clip-path:" + P + ";background:" + fill; o.appendChild(n); d.appendChild(o);
-  var im = mk("img"); im.src = src; im.alt = "";
+  var im = mk("img"); im.alt = ""; im.onerror = function(){ im.style.display = "none"; }; im.src = src;
   var wh = "drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)", iz = Math.round(W * 22 / 32);
   im.style.cssText = "position:absolute;left:" + Math.round((W - iz) / 2) + "px;top:1px;width:" + iz + "px;height:" + iz + "px;pointer-events:none;filter:brightness(0)" + (ic ? "" : " " + wh); d.appendChild(im);
   if (tip && TY.attachTip) { d.setAttribute("data-noon", "1"); TY.attachTip(d, function(){ var t = mk("div"); t.textContent = tip; return t; }, "#2bb3f0"); }
   return d;
+};
+/* ---- traits on a droid: the traits it can roll (data/traits_data.js) and the one the player picked, with an optional lock (tycoon.droidtraits.v1 = {droidName: {t: trait, lk: 1}}) ---- */
+TY.TL_KEY = "tycoon.droidtraits.v1";
+function tnrm(x){ return String(x || "").toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
+var NOICON = ["Credit Per Second Multiplier", "Upgrade Chip Bonus", "Mission Efficiency", "Passive Credits", "Overclocked", "Fusion Preservation"];  /* Iconic droids can't roll these (Guides > Droid Traits) */
+/* the traits this droid can have: its own Iconic trait (only its own), then the regular and Rainbow-only ones. Mission Efficiency only on Astromechs. Iconic droids can't roll six of them. */
+TY.traitsFor = function(name, cls){
+  var T = W.TRAITS, out = [], k = tnrm(name), ico = TY.isIconic(name); if (!T) return out;
+  (T.ic || []).forEach(function(t){ if (tnrm(t.droid) === k) out.push({n: t.n, f: t.f, kind: "ic", d: t.d, slot: t.slot, droid: t.droid}); });
+  (T.reg || []).forEach(function(t){ if (ico && NOICON.indexOf(t.n) > -1) return; if (t.slot === "Astromech" && cls && cls !== "Astromech") return; out.push({n: t.n, f: t.f, kind: "reg", d: t.d, slot: t.slot, lv: t.lv, note: t.note}); });
+  (T.rb || []).forEach(function(t){ if (ico && NOICON.indexOf(t.n) > -1) return; out.push({n: t.n, f: t.f, kind: "rb", d: t.d, slot: t.slot}); });
+  return out;
+};
+TY.droidTraits = function(){ var a = ls(TY.TL_KEY); return a && typeof a === "object" && !Array.isArray(a) ? a : {}; };
+TY.traitOf = function(name){ var r = TY.droidTraits()[name]; return r && r.t ? {t: r.t === "Critical Chance" ? "Crit Rate" : r.t, lk: !!r.lk} : null; };
+/* trait = a trait name, or "" for None; lock keeps the choice (and the lock flag only counts while a trait is set) */
+TY.setTrait = function(name, trait, lock){
+  var a = TY.droidTraits(); if (!trait) delete a[name]; else a[name] = lock ? {t: trait, lk: 1} : {t: trait};
+  try { localStorage.setItem(TY.TL_KEY, JSON.stringify(a)); } catch (e) { return false; } return true;
+};
+/* Super Rebirth: every droid loses its trait, except the Iconic droids */
+TY.traitsSuperRebirth = function(){ var a = TY.droidTraits(), ch = false; Object.keys(a).forEach(function(n){ if (!TY.isIconic(n)) { delete a[n]; ch = true; } }); if (ch) try { localStorage.setItem(TY.TL_KEY, JSON.stringify(a)); } catch (e) {} };
+TY.traitFind = function(name, cls, tn){ var r = null; TY.traitsFor(name, cls).forEach(function(t){ if (t.n === tn) r = t; }); return r; };
+/* the hover card of one trait */
+TY.traitCard = function(t, extra){
+  var w = mk("div"), VN = ["Default", "Gold", "Diamond", "Rainbow"], h = mk("div"); h.appendChild(mk("b", "", t.n)); h.lastChild.style.color = t.kind === "ic" ? "#ffd84a" : "#e8eef8"; w.appendChild(h);
+  function ln(x){ var d = mk("div", "", x); d.style.marginTop = "3px"; w.appendChild(d); return d; }
+  if (t.kind === "ic") ln("Iconic trait of " + t.droid + (t.slot ? ". Works in: " + t.slot : ""));
+  else if (t.kind === "rb") ln("Rainbow only" + (t.slot ? ". Works in: " + t.slot : ""));
+  else if (t.slot) ln("Works in: " + t.slot);
+  if (t.d) ln(t.d);
+  if (t.lv && t.lv.length) { var l = ln(t.lv.map(function(v, i){ return VN[i] + " " + v; }).join(", ")); l.style.color = "#8b9ab5"; }
+  if (t.note) { var n = ln(t.note); n.style.color = "#8b9ab5"; }
+  if (extra) { var e = ln(extra); e.style.color = "#f0b429"; }
+  return w;
+};
+/* the full trait card (hover on a trait badge): picture, name, what it does, the four levels, and a short suggestion. ctx = {droid, cls, lk} */
+TY.traitCardRich = function(t, ctx){
+  ctx = ctx || {}; var w = mk("div"), ic = t.kind === "ic", LN = ["Default", "Gold", "Diamond", "Rainbow"];
+  w.style.cssText = "min-width:250px;max-width:310px";
+  function box(css){ var d = mk("div"); d.style.cssText = css; w.appendChild(d); return d; }
+  var hd = box("display:flex;align-items:center;gap:8px;margin-bottom:6px");
+  hd.appendChild(TY.traitBadge(t.f, ic ? "iconic" : 3, "", 38));
+  var hb = mk("div"); var nm = mk("b", "", t.n); nm.style.cssText = "display:block;font-size:1.02em;color:" + (ic ? "#ffd84a" : "#e8eef8"); hb.appendChild(nm);
+  var sub = mk("span", "", ic ? "Iconic trait of " + t.droid : t.kind === "rb" ? "Rainbow only" : "Trait"); sub.style.cssText = "font-size:.8em;color:#8b9ab5"; hb.appendChild(sub); hd.appendChild(hb);
+  if (t.d) { var ds = box("margin:2px 0 6px;color:#e8eef8"); ds.textContent = t.lv && t.lv.length ? "Gives " + t.lv[0] + " to " + t.lv[t.lv.length - 1] + " " + t.d : t.d; }
+  if (t.slot) { var sl = box("font-size:.85em;color:#8b9ab5;margin-bottom:6px"); sl.textContent = "Works in: " + t.slot; }
+  if (t.lv && t.lv.length) {
+    var gr = box("display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px");
+    t.lv.forEach(function(v, i){ var c = mk("div"); c.style.cssText = "text-align:center;border:1px solid #2a3550;border-radius:6px;padding:3px 2px;background:#0f1626";
+      var a = mk("div", "", LN[i]); a.style.cssText = "font-size:.7em;color:#8b9ab5"; c.appendChild(a);
+      var b = mk("b", "", v); if (i === 3) { b.style.cssText = "background:" + VPAL[3][0] + ";-webkit-background-clip:text;background-clip:text;color:transparent"; } else b.style.color = i === 0 ? "#c9d2e0" : VPAL[i][0]; c.appendChild(b); gr.appendChild(c); });
+  }
+  var tips = [];
+  if (ctx.droid && TY.isIconic && TY.isIconic(ctx.droid) && !ic) { var own = TY.traitsFor(ctx.droid, ctx.cls || "").filter(function(x){ return x.kind === "ic"; })[0]; if (own) tips.push("Its own Iconic trait, " + own.n + ", is the recommended pick for " + ctx.droid + "."); }
+  if (t.best) tips.push("Best on " + t.best);
+  if (t.lv && t.lv.length === 4) tips.push("A higher level gives more: " + t.lv[3] + " at Rainbow against " + t.lv[0] + " at Default. Re-roll at the Trait Scanner for a better level" + (ctx.lk ? " (this trait is locked, so unlock it first in the game)." : "."));
+  if (ctx.lk) { var lk = box("font-size:.85em;color:#f0b429;margin-top:4px"); lk.textContent = "Locked: it is not re-rolled at the Trait Scanner."; }
+  if (tips.length) { var tb = box("margin-top:6px;padding-top:6px;border-top:1px solid #2a3550;font-size:.88em;color:#c9d2e0"); var th = mk("b", "", "Suggestion"); th.style.cssText = "display:block;color:#f0b429;margin-bottom:2px"; tb.appendChild(th); tips.forEach(function(x){ var d = mk("div", "", x); d.style.marginTop = "2px"; tb.appendChild(d); }); }
+  return w;
+};
+/* the trait picker of a droid (Droidex card): a drop-down with None and the traits it can roll; once one is picked, its badge and a small lock show next to it */
+TY.traitPicker = function(name, cls, onChange){
+  if (!TY._tpCss) { TY._tpCss = 1; var st = W.document.createElement("style"); st.textContent = ".ty-tp{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}.ty-tp .dd{flex:1 1 auto;min-width:0;height:32px;display:flex;align-items:center;gap:6px;border-radius:6px;border:1.5px solid #3a4a66;background:#10161e;color:#e8eef8;font-family:inherit;font-weight:600;font-size:.76rem;padding:0 8px 0 4px;cursor:pointer;text-align:left}.ty-tp .dd:hover{border-color:#6a7ea0}.ty-tp .dd .pnm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ty-tp .dd .par{flex:none;opacity:.6;font-size:.7rem}.ty-tp .dd .pem{width:28px;flex:none}.ty-dl{position:fixed;z-index:9050;overflow-y:auto;background:#0a1020;border:1.5px solid #f0b429;border-radius:8px;box-shadow:0 6px 22px #000c;padding:3px}.ty-dl button{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:34px;padding:2px 8px 2px 4px;border:0;border-radius:6px;background:transparent;color:#e8eef8;font-family:inherit;font-weight:600;font-size:.76rem;text-align:left;cursor:pointer}.ty-dl button:hover,.ty-dl button.on{background:#1a2438}.ty-dl button.on{outline:1.5px solid #f0b429}.ty-dl .pem{width:28px;flex:none;text-align:center;color:#8b9ab5}.ty-dl .ptx{display:flex;flex-direction:column;min-width:0;gap:1px;flex:1 1 auto}.ty-dl .ptx .pl2{display:flex;gap:9px;font-size:.66rem;font-weight:700}.ty-dl .ptx .pl2.pd{color:#8b9ab5;font-weight:500;white-space:normal;line-height:1.25}.ty-dl .phd{display:flex;gap:9px;padding:3px 8px 4px 40px;font-size:.62rem;font-weight:700;letter-spacing:.03em;border-bottom:1px solid #24304f;margin-bottom:2px}.ty-dl .psf{color:#8b9ab5;font-weight:500;font-size:.68rem;margin-left:auto;white-space:nowrap}.ty-dl .psf.rc{color:#ffd84a;font-weight:700}"; W.document.head.appendChild(st); }
+  var row = mk("div", "ty-tp"), list = TY.traitsFor(name, cls), cur = TY.traitOf(name);
+  if (cur && !TY.traitFind(name, cls, cur.t)) { TY.setTrait(name, "", 0); cur = null; }
+  var dd = mk("button", "dd"); dd.type = "button"; dd.setAttribute("aria-haspopup", "listbox"); dd.setAttribute("aria-label", "Trait of " + name);
+  var lkw = mk("span"); row.appendChild(dd); row.appendChild(lkw);
+  var panel = null;
+  function closeList(){ if (!panel) return; panel.remove(); panel = null; W.removeEventListener("keydown", onKey, true); W.document.removeEventListener("pointerdown", onDown, true); W.removeEventListener("blur", closeList); W.removeEventListener("resize", closeList); W.document.removeEventListener("scroll", onScroll, true); }
+  function onScroll(e){ if (panel && e.target && panel.contains && (e.target === panel || panel.contains(e.target))) return; closeList(); }
+  function onKey(e){ if (e.key === "Escape") { e.stopImmediatePropagation(); e.preventDefault(); closeList(); } }
+  function onDown(e){ if (panel && !panel.contains(e.target) && !dd.contains(e.target)) { closeList(); var sw = function(ev){ ev.stopPropagation(); ev.preventDefault(); W.removeEventListener("click", sw, true); }; W.addEventListener("click", sw, true); setTimeout(function(){ W.removeEventListener("click", sw, true); }, 400); } }
+  function pick(v){ TY.setTrait(name, v, 0); closeList(); paint(); if (onChange) onChange(); }
+  function openList(){
+    if (panel) { closeList(); return; }
+    panel = mk("div", "ty-dl"); panel.setAttribute("role", "listbox");
+    var LC = ["#9aa0ad", VPAL[1][0], VPAL[2][0], "#c58cff"], LN = ["Default", "Gold", "Diamond", "Rainbow"];
+    function item(v, badge, label, suf, rc, t){
+      var b = mk("button"); b.type = "button"; b.setAttribute("role", "option"); if ((cur ? cur.t : "") === v) b.className = "on";
+      if (badge) b.appendChild(badge); else b.appendChild(mk("span", "pem", "\u2014"));
+      var tx = mk("span", "ptx"), l1 = mk("span", ""); l1.appendChild(document.createTextNode(label)); if (suf) l1.appendChild(mk("span", "psf" + (rc ? " rc" : ""), "  " + suf)); tx.appendChild(l1);
+      if (t && t.lv) { var l2 = mk("span", "pl2"); t.lv.forEach(function(x, i){ var q = mk("span", "", x); q.style.color = LC[i]; q.title = LN[i]; if (i === 3) q.style.cssText += ";background:" + VPAL[3][0] + ";-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent"; l2.appendChild(q); }); tx.appendChild(l2); }
+      else if (t && t.d) tx.appendChild(mk("span", "pl2 pd", (t.kind === "rb" ? "Rainbow only: " : "") + t.d));
+      b.appendChild(tx);
+      if (t && TY.attachTip) { b.setAttribute("data-noon", "1"); TY.attachTip(b, function(){ return TY.traitCard(t); }, "#f0b429", true); }   /* data-noon: the hover card must not add the class "on" here, it marks the picked row */
+      else if (!t) { var nt = "No trait on this droid."; if (TY.attachTip) TY.attachTip(b, function(){ return mk("div", "", nt); }, "#f0b429", true); }
+      b.addEventListener("click", function(e){ e.stopPropagation(); pick(v); }); panel.appendChild(b);
+    }
+    var hd = mk("div", "phd"); LN.forEach(function(n, i){ var q = mk("span", "", n); q.style.color = LC[i]; if (i === 3) q.style.cssText += ";background:" + VPAL[3][0] + ";-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent"; hd.appendChild(q); }); panel.appendChild(hd);
+    item("", null, "None");
+    list.forEach(function(t){ item(t.n, TY.traitBadge(t.f, t.kind === "ic" ? "iconic" : 3, null, 26), t.n, t.kind === "ic" ? "Iconic (Recommended)" : "", t.kind === "ic", t); });
+    W.document.body.appendChild(panel);
+    var r = dd.getBoundingClientRect(), vh = W.innerHeight, below = vh - r.bottom - 8, above = r.top - 8, up = below < 220 && above > below, mh = Math.max(120, Math.min(360, up ? above : below));
+    panel.style.left = Math.max(4, Math.min(r.left, W.innerWidth - Math.max(r.width, 320) - 4)) + "px"; panel.style.width = Math.max(r.width, 320) + "px"; panel.style.maxHeight = mh + "px";
+    if (up) panel.style.bottom = (vh - r.top + 3) + "px"; else panel.style.top = (r.bottom + 3) + "px";
+    var on = panel.querySelector(".on"); if (on && on.scrollIntoView) on.scrollIntoView({block: "nearest"});
+    W.addEventListener("keydown", onKey, true); W.document.addEventListener("pointerdown", onDown, true); W.addEventListener("blur", closeList); W.addEventListener("resize", closeList); W.document.addEventListener("scroll", onScroll, true);
+  }
+  dd.addEventListener("click", function(e){ e.stopPropagation(); openList(); });
+  function paint(){
+    cur = TY.traitOf(name); dd.innerHTML = ""; lkw.innerHTML = "";
+    if (cur) { var t = TY.traitFind(name, cls, cur.t); dd.appendChild(TY.traitBadge(t.f, t.kind === "ic" ? "iconic" : 3, null, 26)); dd.appendChild(mk("span", "pnm", t.n)); }
+    else { dd.appendChild(mk("span", "pem", "\u2014")); dd.appendChild(mk("span", "pnm", "None")); }
+    dd.appendChild(mk("span", "par", "\u25BE"));
+    if (!cur) return;
+    lkw.appendChild(TY.traitLockBtn(cur.lk, function(v){ TY.setTrait(name, cur.t, v); paint(); if (onChange) onChange(); }));
+  }
+  paint(); return row;
+};
+/* the small lock of a trait (same look as the droid lock) */
+TY.traitLockBtn = function(on, fn){
+  var tx = on ? "Trait locked.\nThe Trait Scanner will not re-roll this droid: the game says the trait is locked.\nAll traits clear at a Super Rebirth, except on Iconic droids.\nTap to unlock." : "Tap to lock this trait on the droid.\nA locked trait can't be re-rolled at the Trait Scanner.\nAll traits clear at a Super Rebirth, except on Iconic droids.";
+  var b = TY.lockBtn(on, fn, "this trait", false, tx);
+  b.setAttribute("aria-label", on ? "Trait locked: tap to unlock" : "Tap to lock this trait");
+  return b;
 };
 TY.vpill = function(v, kc, iconic){
   var VN = ["Default","Gold","Diamond","Rainbow","Beskar","Galactic","Stellar","Kyber"], e = mk("span", "ty-vp"), c = (v === 7 && kc >= 0) ? TY.kyStyle(kc) : (TY.VPAL[v] || TY.VPAL[0]);

@@ -52,10 +52,10 @@ window.TRAITS = {
    ]
   },
   {
-   "n": "Critical Chance",
+   "n": "Crit Rate",
    "f": "../images/critical-chance_trait.png",
    "slot": "Companion",
-   "d": "Critical Chance",
+   "d": "Crit Rate",
    "lv": [
     "+5%",
     "+10%",
@@ -167,7 +167,7 @@ window.TRAITS = {
    "n": "Golden Splash Refill",
    "f": "../images/golden-splash-refill_trait.png",
    "slot": "Companion",
-   "d": "Gives Gold Splash / 2min While Hitting Depot"
+   "d": "Gives Gold Splash / 45s While Hitting Depot"
   }
  ],
  "ic": [
@@ -259,6 +259,30 @@ window.TRAITS = {
    "droid": "Scourge Prime",
    "slot": "Worker or Astromech",
    "d": "+5 Hive Mind count for Scourge droids. Unconfirmed whether a Protocol slot counts as working."
+  },
+  {
+   "n": "Salvage Burst",
+   "f": "../images/salvage-burst-iconic_trait.png",
+   "iconic": 1,
+   "droid": "B2EMO",
+   "slot": "Companion",
+   "d": "Full Scrap Repairs give bonus Upgrade Chips"
+  },
+  {
+   "n": "On Retainer",
+   "f": "../images/on-retainer-iconic_trait.png",
+   "iconic": 1,
+   "droid": "B1 Mercenary",
+   "slot": "Worker or Astromech",
+   "d": "Companion bonus stays active while working"
+  },
+  {
+   "n": "Family Business",
+   "f": "../images/family-business-iconic_trait.png",
+   "iconic": 1,
+   "droid": "Boss B9",
+   "slot": "Worker or Astromech",
+   "d": "Companion bonus stays active while working"
   }
  ]
 };

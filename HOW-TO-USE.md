@@ -74,6 +74,9 @@ Your plan. It shows **what you need for the next rebirth**, then a **window of l
 - **Ruler (0 to 50):** the blue bar shows what you are looking at and the yellow marker shows where you are. Tap or drag it to jump.
 - **Columns (Auto, 1, 2, 3)** and **Rows (Comfortable, Compact):** change how much fits on the screen.
 - **Per column / Fit:** Fit works out how many rows fit your screen. Move the slider for a number you choose.
+- **Traits on tiles:** a droid with a trait shows its triangle badge on the **left border** of its tile, level with the name. A small lock at the badge's bottom left means the trait is locked. Hover the badge for the trait's card. The big lock at the top right is the droid's own lock.
+- **One up arrow:** a droid that needs a higher variant, Kyber included, or has an inactive Kyber, shows only the **⬆️**. Hover the tile for what it needs, the cost and the Kyber note.
+- **Trait row in the pop-up:** press a droid and its pop-up has a **Trait** row (picture list, lock). The pop-up that opens when you buy or move a droid has a "Trait of …" bar too.
 - **Iconic strip (bottom):** see the Nova Shop section below.
 - **Kyber droids:** see *Kyber activation* and *The two fusion icons* below.
 
@@ -83,6 +86,9 @@ A picture of your base with every area: **Worker, Fusion, Companion, Astromech, 
 - **Tap a tile** to put a droid in that spot or change what is there.
 - **Layout: Rows / Free.** In **Free**, drag an area by its **⠿** grip anywhere on the screen. Areas never overlap: drop one on another and that one takes the spot you left, or the nearest free place. **Lock** keeps the areas where they are. Turn an area off and its space stays free so you can put another area there. **Reset layout** puts everything back.
 - Droids you have **bought but not placed** appear in the hub under *Waiting to place*. Placing one removes it from that list.
+- **Traits on tiles:** a droid with a trait shows its triangle badge on the **left border** of its tile, level with the name. A small lock at the badge's bottom left means the trait is locked. Hover the badge for the trait's card. The big lock at the top right is the droid's own lock.
+- **One up arrow:** a droid that needs a higher variant, Kyber included, or has an inactive Kyber, shows only the **⬆️**. Hover the tile for what it needs, the cost and the Kyber note.
+- **Trait row in the pop-up:** press a droid and its pop-up has a **Trait** row (picture list, lock). The pop-up that opens when you buy or move a droid has a "Trait of …" bar too.
 - **Iconic strip (bottom):** see the Nova Shop section below.
 
 ### Sandcrawler
@@ -116,9 +122,18 @@ Helps you **make the Fusion Recipe droids your path needs** (and any you choose 
 ### Droidex
 A searchable list of **every droid** with its class and rarity. Type in the search box to filter it.
 
-- **Show:** **All**, **By Rarity**, **By Class** or **Fusion Recipe** (only the droids made by fusion).
+- **Show:** **All**, **By Rarity**, **By Class**, **Fusion Recipe** (only the droids made by fusion) or **Iconics** (the 14 Iconic droids).
 - **Columns, Rows, Per column / Fit:** the same controls as the Path Guide. The Droidex is for looking things up. It does not follow your purchases, sales or fusions, so it has no *Follow my rebirth* and no ruler.
 - A **red fusion icon** marks a droid made by a Fusion Recipe. Hover (or tap) it to see the recipe.
+
+### Traits on a droid
+Open a droid's card in the Droidex and use the **Trait** drop-down: **None**, or any trait that droid can roll. Each row shows the trait's picture and its four values (Default, Gold, Diamond, Rainbow; Rainbow is the strongest). Hover a row to read what the trait does.
+
+- **Which traits are listed:** the same ones the game's Eligible Traits screen shows. Regular droids: 15 traits (Astromechs also get **Mission Efficiency**). Iconic droids: ten traits plus **their own Iconic trait**, shown first and marked **(Recommended)**. An Iconic trait only ever goes on its own droid; an Iconic droid cannot roll Credit Per Second Multiplier, Upgrade Chip Bonus, Mission Efficiency, Passive Credits, Overclocked or Fusion Preservation.
+- **Lock:** tap the lock beside the drop-down to remember that the trait is locked. In the game a locked trait is not re-rolled at the Trait Scanner.
+- **Super Rebirth** clears every droid's trait **except Iconic droids**. **Reset game** clears them all.
+- **Where it shows:** the badge on the Droidex card, on Droidex tiles, on Base Map tiles (left border, with a small lock if locked), in the Base Map pop-ups and in the Iconic strip. It is one trait per droid name (two copies of the same droid share it).
+- **Crit Rate** is the game's name for the old Critical Chance. Picks saved under the old name carry over.
 
 ### Mission Alert
 A **timer and alarm for world missions.**
@@ -233,7 +248,9 @@ Optional. Without it nothing changes and nothing is sent anywhere; your progress
 
 Iconic droids (R2-D2, BB-8, CB-23, Chopper and others) are bought at the **Nova Shop** for 1M credits, and you can do that at any moment. The strip at the bottom of the **Path Guide** and **Base Map** lists the Iconics you do not have yet.
 
+- Each button shows the droid's **picture**, its **name** and, if you set one, its **trait** badge (small lock if locked). Hover the droid for its Iconic card, or the badge for the trait card.
 - Tap a droid when you buy it in the game. It turns green with a ✓ and goes to *Waiting to place*.
+- An Iconic droid is bought **once**, at the Nova Shop (Loadlifter, Reclaim Iconic Droids station). To get it again, Return it there and re-buy it for 1M credits. The Droidex card says so; there is no Jawa buy button on an Iconic droid you already have.
 - Tap it again if you tapped by mistake.
 - Droids already in your base are hidden from the strip.
 

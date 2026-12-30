@@ -96,14 +96,18 @@ body.emb .sellbar,body.emb .fusbar{display:none!important}
 .ic{position:absolute;top:-13px;right:-9px;font-size:22px;line-height:1;width:22px;height:22px;z-index:4;pointer-events:none}
 .ic svg,.ic img{width:22px;height:22px;display:block}
 .tile .ic.lft{right:auto;left:-9px}
+.tile.has-tr{padding-left:8px}.tile .trw{position:absolute;left:-11px;top:calc(50% - 15px);z-index:5;display:inline-flex;cursor:help}.tile .trw.np{top:calc(50% - 8px)}.tile .trw .ty-tb{margin:0!important}.tile .trl{position:absolute;left:-3px;bottom:-4px;font-size:10px;line-height:1;pointer-events:none}
 .tile .ic.kyc{width:auto;height:22px;font-size:.72rem;pointer-events:none}
 .tile.pl{border:2px dashed var(--accent)}.tile.nope{opacity:.3}
 .hc{position:relative;background:#0a1020;border:1px solid var(--accent);border-radius:8px;padding:6px 40px 6px 10px;line-height:1.6;font-size:.78rem;min-width:170px;color:var(--ink)}
 .hc.s{background:#6a1a24;border-color:#ff2d55;box-shadow:0 0 10px #ff2d55}
 .hc .m{color:var(--mute)}.hc.s .m{color:#ffb3bf}
+.hc .trs{position:absolute;top:-13px;left:-9px;display:flex;gap:2px;z-index:4}
 .hc .ics{position:absolute;top:-13px;right:-9px;display:flex;gap:2px}.hc .ics .ic{position:static}
 .hc.inl{margin:6px 8px 2px;flex:1 1 100%}.hc.inl .ics{top:3px;right:4px}
 .tip{position:fixed;z-index:30;pointer-events:none;width:max-content;max-width:280px}
+.ptrow{display:flex;align-items:center;gap:8px;margin-top:6px}.ptrow .ptl{font-size:.7rem;color:var(--mute);font-weight:700;letter-spacing:.06em;text-transform:uppercase;flex:none}.ptrow .ty-tp{flex:1 1 auto;min-width:0}
+.ptr{margin:0 0 6px;padding:5px 8px;font-size:.78rem;background:#0c1426;border:1px solid var(--pop,#2bb3f0);border-radius:8px;display:flex;gap:8px;align-items:center}.ptr .ty-tp{flex:1 1 auto;min-width:0}
 .pcbar{margin:0 0 6px;padding:5px 8px;font-size:.78rem;background:#3d1111;border:1px solid #d05555;border-radius:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pcbar button{padding:1px 10px;min-height:26px}.pcbar.pv{background:#0c1426;border-color:var(--pop,#2bb3f0)}.pcbar .ty-vr{flex:1 1 100%}
 .tile.from{outline:3px solid var(--pop,#2bb3f0);outline-offset:2px;box-shadow:0 0 16px 4px var(--popg,#2bb3f099);z-index:5;animation:frompulse 1s ease-out 2}@keyframes frompulse{0%{box-shadow:0 0 0 0 var(--popg,#2bb3f099)}60%{box-shadow:0 0 30px 12px var(--popg,#2bb3f099)}100%{box-shadow:0 0 16px 4px var(--popg,#2bb3f099)}}.tile.dimo{opacity:.5;filter:saturate(.7)}.tile.dimo:hover{opacity:.85}
@@ -155,7 +159,7 @@ body.place .nova{display:none}
 <div class="nova" id="nova" hidden></div>
 <datalist id="dl-all"></datalist><datalist id="dl-prot"></datalist>
 <script>
-["../data/droids.js", "../data/paths_data.js", "../data/chips_data.js", "../data/perks_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["../data/droids.js", "../data/paths_data.js", "../data/chips_data.js", "../data/perks_data.js", "../data/traits_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script src="../data/colors.js"></script>
 <script src="../js/ty_shared.js"></script>
@@ -239,9 +243,16 @@ function infoCard(code, inl){
       else if (x.nr != null) { if (x.ups && x.ups.length) stepLines(c, sl.d, x.ups); else { l = el("div"); l.appendChild(vbd(sl.d, VARIANTS[x.nv])); l.appendChild(document.createTextNode(" (" + x.nr + ")")); c.appendChild(l); } rows++; if (x.up) ics.appendChild(el("span", "ic", "⬆️")); }
     } else {
       if (x.up) { if (x.ups && x.ups.length) stepLines(c, sl.d, x.ups); else { l = el("div"); l.appendChild(vbd(sl.d, VARIANTS[x.up.v])); l.appendChild(document.createTextNode(" (" + x.up.r + ")")); c.appendChild(l); } ics.appendChild(el("span", "ic", "⬆️")); rows++; }
+      if (!x.up && sl.v === "Kyber" && TY.kyGet(sl.d) === -1) { l = el("div", "", "Kyber is inactive: activate it (it counts only up to Stellar until then)."); c.appendChild(l); ics.appendChild(el("span", "ic", "⬆️")); rows++; }
       var fr = FRX[code];
       if (fr) { l = el("div", "", "Fusion Recipe: " + fr.name + " "); l.appendChild(vbd(fr.name, VARIANTS[fr.T])); if (fr.r < 99) l.appendChild(document.createTextNode(" (" + fr.r + ")")); c.appendChild(l); ics.appendChild(flaskEl()); rows++; }
     }
+  }
+  if (!inl && sl && sl.d && TY.traitOf) {
+    var tcls = ""; (window.BASE_DROIDS || []).forEach(function(q){ if (q["Droid Name"] === sl.d) tcls = q["Class"]; });
+    var tr = TY.traitOf(sl.d), tf = tr && TY.traitFind(sl.d, tcls, tr.t);
+    if (tf) { var trs = el("span", "trs"); trs.appendChild(TY.traitBadge(tf.f, tf.kind === "ic" ? "iconic" : 3, tf.n + (tr.lk ? " (locked)" : ""), 22)); c.appendChild(trs); rows++;
+      l = el("div", "", "Trait: " + tf.n + (tr.lk ? " 🔒" : "")); c.appendChild(l); }
   }
   if (inl && !rows) return null;
   c.appendChild(ics); return c;
@@ -356,6 +367,7 @@ function picker(code){
     cb.onclick = go; cb.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } };
     var hl = el("div", "hint", "Blueprint requires crafting and location; move from holder station. "); hl.appendChild(cb); pk.appendChild(hl);
   }
+  if (cur && !hold && TY.traitPicker) { var trw = el("div", "ptrow"); trw.appendChild(el("span", "ptl", "Trait")); trw.appendChild(TY.traitPicker(cur.d, CLS[cur.d] || "", function(){ render(); })); pk.appendChild(trw); }
   if (cur && !hold && !isIconic(cur.d)) pk.appendChild(TY.kyRow(cur.d, render, function(){ if (data.slots[code] && data.slots[code].v !== "Kyber") { data.slots[code].v = "Kyber"; save(); } }));
   if (FOCUS_VAR === code) { FOCUS_VAR = null; setTimeout(function(){ var fb = vs.querySelector(".ty-vb.cur") || vs.querySelector(".ty-vb"); if (fb && !fb.disabled) fb.focus(); }, 0); }
   else if (!cur) setTimeout(function(){ inp.focus(); }, 0);
@@ -384,7 +396,7 @@ document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sel 
 /* a tap on blank space closes the picker (normal mode) or the variant / replace question (move window) */
 document.addEventListener("pointerdown", function(e){
   var t = e.target; if (!t || !t.closest) return;
-  if (t.closest(".pk, .tile, .pcbar, .tip, button, input, select, textarea, a, .ah, .grip, .opts, .tyo, [role=dialog]")) return;
+  if (t.closest(".pk, .tile, .pcbar, .ptr, .ty-dl, .tip, button, input, select, textarea, a, .ah, .grip, .opts, .tyo, [role=dialog]")) return;
   if (PLACE) { if ((pvar || pcode) && !ptr && !gone) { pvar = null; pcode = null; render(); } }
   else if (sel) { if (PKCLOSE) PKCLOSE(); else { sel = null; render(); } }
 }, true);
@@ -480,17 +492,23 @@ function render(){
       var ttl = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", ttl);
       if (full) {
         var nd = NEED[code] || {}, isH = s[2] === "holder"; t.classList.add("filled");
-        var kyT = (sl.v === "Kyber" && !isH) ? TY.kyGet(d) : null;
-        if (!isH) { var vt = vtile(d, sl.v, !SELL[code] && nd.last ? nd.last : 0); if (kyT !== null && kyT >= 0) { var kcs = TY.kyStyle(kyT); vt.style.background = kcs[0]; vt.style.color = kcs[1]; vt.title = "Active: " + TY.kyName(kyT); } t.appendChild(vt); }
+        var kyT = (sl.v === "Kyber" && !isH) ? TY.kyGet(d) : null, pill = null;
+        if (!isH) { var vt = vtile(d, sl.v, !SELL[code] && nd.last ? nd.last : 0); if (kyT !== null && kyT >= 0) { var kcs = TY.kyStyle(kyT); vt.style.background = kcs[0]; vt.style.color = kcs[1]; vt.title = "Active: " + TY.kyName(kyT); } pill = vt; }
         else if (nd.none) { /* held for later or trade: the arrow icon below */ }
-        else if (nd.nr != null) { var hb = vbadge(VARIANTS[nd.nv], "(" + nd.nr + ")"); hb.classList.add("tv"); t.appendChild(hb); }
+        else if (nd.nr != null) { var hb = vbadge(VARIANTS[nd.nv], "(" + nd.nr + ")"); hb.classList.add("tv"); pill = hb; }
         var ics = [];
-        if (!SELL[code] && nd.up && !isH) ics.push(kyT !== null && nd.up.v === 7 ? kyIc(kyT, d) : el("span", "ic", "⬆️"));
-        else if (!SELL[code] && !isH && kyT !== null && kyT < 0) ics.push(kyIc(kyT, d));
+        if (!SELL[code] && !isH && (nd.up || (kyT !== null && kyT < 0))) ics.push(el("span", "ic", "⬆️"));   /* one arrow for every upgrade, Kyber included; the hover says what is needed */
         if (isH && nd.up && !nd.none) ics.push(el("span", "ic", "⬆️"));
         if (fc) ics.push(flaskEl());
         if (isH && nd.none) ics.push(el("span", "ic", "↔️"));
         if ((sl.lk || (sl.k !== "blueprint" && isIconic(sl.d))) && !SELL[code] && !isH) ics.unshift(el("span", "ic", "🔒"));   /* the lock takes the spot of the 💰 */
+        var trT = TY.traitOf ? TY.traitOf(d) : null, trF = trT && TY.traitFind(d, (RAW.filter(function(q){ return q[0] === d; })[0] || [])[1], trT.t);
+        if (pill) t.appendChild(pill);
+        if (trF) { t.classList.add("has-tr"); var trw = el("span", "trw" + (pill ? "" : " np")); trw.appendChild(TY.traitBadge(trF.f, trF.kind === "ic" ? "iconic" : 3, "", 20)); if (trT.lk) trw.appendChild(el("span", "trl", "🔒"));
+          TY.attachTip(trw, function(){ return TY.traitCardRich(trF, {droid: d, cls: (RAW.filter(function(q){ return q[0] === d; })[0] || [])[1], lk: trT.lk}); }, "#f0b429", true);
+          trw.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") { TIP.hidden = true; } });
+          trw.addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse" && e.relatedTarget && t.contains(e.relatedTarget)) tipShow(t, code); });
+          t.appendChild(trw); }
         var rt = !!SELL[code];
         ics.forEach(function(ic){ if (rt) ic.classList.add("lft"); else rt = true; t.appendChild(ic); });
         t.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") tipShow(t, code); });
@@ -510,6 +528,10 @@ function render(){
   $("s1").style.flex = narrow.matches ? "1 1 100%" : "0 1 " + (SB || 286) + "px"; $("s1").hidden = !(open.fusion || open.companion);
   $("r1").hidden = !(open.worker || open.fusion || open.companion); $("r2").hidden = !(open.astromech || open.battle); $("r3").hidden = !open.lounges;
   layoutApply();
+  if (PLACE && PLACE.d && TY.traitPicker && !document.getElementById("ptrait")) {
+    var ptb = el("div", "ptr"); ptb.id = "ptrait"; ptb.appendChild(el("span", "", "Trait of " + PLACE.d + ":")); ptb.appendChild(TY.traitPicker(PLACE.d, CLS[PLACE.d] || "", function(){ render(); }));
+    var pcb = $("pcbar"); pcb.parentNode.insertBefore(ptb, pcb);
+  }
   var pb = $("pcbar"); if (pvar && !(PLACE && PLACE.from === pvar && data.slots[pvar] && data.slots[pvar].d)) pvar = null; pb.hidden = !(PLACE && (pcode || pvar || ptr || gone)); pb.className = "pcbar" + (pvar && !pcode ? " pv" : "");
   if (PLACE && gone) {
     pb.innerHTML = ""; pb.className = "pcbar pv"; pb.appendChild(el("div", "", gone.slot.d + " (" + gone.slot.v + ") was removed from " + gone.code + "."));
@@ -535,7 +557,7 @@ function render(){
   $("sum").textContent = tc + " crafted · " + tb + " blueprint" + (tb === 1 ? "" : "s");
 }
 document.addEventListener("keydown", function(e){ if (e.key !== "Escape" || !PLACE) return; if (ptr) { ptr = null; render(); } else if (pvar) { pvar = null; render(); } else if (pcode) { pcode = null; render(); } else { try { window.parent.postMessage({type:"place-esc"}, "*"); } catch (x) {} } });
-window.addEventListener("storage", function(e){ if (e.key === DKEY || e.key === TY.KY_KEY || e.key === TY.AREA_KEY) render(); });
+window.addEventListener("storage", function(e){ if (e.key === DKEY || e.key === TY.TL_KEY || e.key === TY.KY_KEY || e.key === TY.AREA_KEY) render(); });
 window.addEventListener("storage", function(e){ if (e.key !== KEY) return; try { var sv = JSON.parse(e.newValue); if (sv && sv.slots) { if (sel && data.slots[sel] && data.slots[sel].d && !(sv.slots[sel] && sv.slots[sel].d)) sel = null; data = sv; normalize(); render(); } } catch (x) {} });
 var rsT = null;
 function rsIdle(){ rsT = null; var b = $("reset"); b.className = ""; b.textContent = "\u21BA Reset"; }

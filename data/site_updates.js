@@ -2,6 +2,36 @@
    Each entry: v, n = short name, d = date, t = optional time (US Eastern), secs = [{h: heading (may be empty), l: [lines]}]. A line is text or {t, s:[sub lines]}; **bold**, *italic* and `code` work. */
 window.SITE_UPDATES = [
  {
+  "v": "v1.021",
+  "n": "Traits on a droid",
+  "d": "30 December 2026",
+  "secs": [
+   {
+    "h": "",
+    "l": [
+     "**Droidex card, new Trait section:** a drop-down with **None** and every trait that droid can roll, shown with the triangle trait badge (Rainbow color for regular traits, orange for an Iconic trait; an Iconic droid's own trait is marked **(Recommended)**). Pick the trait the droid rolled and its badge shows next to the drop-down.",
+     "**The drop-down shows pictures and numbers:** each trait has its badge, and under the name its four values in color, Default, Gold, Diamond, Rainbow (Rainbow is the last and strongest). Rainbow-only and Iconic traits show what they do instead. **Hover a trait in the list** to read what it does. **Esc** or a tap on blank space closes the list without changing anything.",
+     "**Base Map:** press a droid and its pop-up has a **Trait** row with the same picture list and lock. The pop-up that opens when you buy or move a droid and place it (Buy, Droidex, Path Guide) has a **Trait of (droid)** bar on top, so you can set the trait while you place it.",
+     "**Three more Iconic traits** added to the list: **Salvage Burst** (B2EMO), **On Retainer** (B1 Mercenary) and **Family Business** (Boss B9). Their pictures are new files: `images\/salvage-burst-iconic_trait.png`, `images\/on-retainer-iconic_trait.png` and `images\/family-business-iconic_trait.png`. D-0 now finds its Iconic trait (Fusion Master).",
+     "**Golden Splash Refill fixed:** it gives Gold Splash every **45s** while hitting the Depot (the list said 2 minutes). Checked against the game's Eligible Traits screens for every Iconic droid: they all offer the same nine traits plus Golden Splash Refill, then their own Iconic trait, in the same order as the drop-down.",
+     "**Critical Chance is now Crit Rate**, the name the game uses (Eligible Traits screen). Same trait, same picture; anything you already picked or locked under the old name carries over.",
+     "**Base Map tiles: one up arrow for every upgrade.** The Kyber picture and the \"Yellow+\" tag are gone from the tile. A droid that needs a higher variant, Kyber included, or has an inactive Kyber, shows only the up arrow. Hover the tile for what it needs, the cost and the Kyber note.",
+     "**Trait badge moved on Base Map tiles.** It no longer sits in the top-left corner. It now rides on the tile's left border, level with the droid name, so every name keeps its full width (the name shifts a few pixels to make room). Hover the badge for the trait's card: its picture, what it does, where it works, the four levels (Default to Rainbow) and a short suggestion (an Iconic droid is pointed to its own Iconic trait; traits with levels say a higher level gives more). A locked trait says it is not re-rolled at the Trait Scanner. A locked trait gets a small lock (about 10 px) at the bottom left of the badge. The droid's own lock stays at the top right. Both are in the Icons legend.",
+     "**The Iconic bar (Base Map, Path Guide, Sandcrawler) now shows each Iconic droid's picture** (from /images) at the front of its pill, in place of the generic icon. If the droid has a trait, its badge shows after the name, with the small lock when the trait is locked. Hover the droid for its Iconic card (perk, trait, how to activate); hover the badge for the full trait card.",
+     "**Iconic droids on the Droidex card no longer say \"Buy another from the Jawa\".** The Jawa does not sell them. One not in your base says to buy it at the Nova Shop (Loadlifter, Reclaim Iconic Droids station) for 1M credits, and its buy icon says the same on hover. One you already have shows no buy button; it says you can only have one at a time and to Return it at the Loadlifter and re-buy it for 1M credits.",
+     "**Droidex lists:** the picked trait also shows at the top left of the droid tile, in the normal and the In-Game list.",
+     "**Lock it:** once a trait is picked, a small 🔒 lets you lock it, so you remember not to re-roll that droid at the Trait Scanner (the game says it can't re-roll a locked trait). Hover the badge to see what the trait does and its Default, Gold, Diamond and Rainbow values.",
+     "**Which traits are listed:** any droid can roll the regular and Rainbow-only traits. Iconic droids can't roll six of them (Credit Per Second Multiplier, Upgrade Chip Bonus, Mission Efficiency, Passive Credits, Overclocked, Fusion Preservation), and an Iconic trait is only listed on its own droid.",
+     "**Super Rebirth** clears every droid's trait except on Iconic droids, which keep theirs (and the lock). **Reset game** clears them too.",
+     "**Where the trait shows:** the picked trait is a badge at the **top left of the droid's picture** on the Droidex card, and at the **top left of the droid's tile on the Base Map** (the droid lock stays at the top right). The Base Map hover card shows the badge too, with a \"Trait:\" line and a 🔒 when it is locked.",
+     "**Droidex view \"Iconics\":** a new button next to All, By Rarity, By Class and Fusion Recipe that shows only the Iconic droids.",
+     "Traits are saved per droid name and travel with **Sign-In** sync. Trait badges are listed in the Icons legend."
+    ]
+   }
+  ],
+  "t": "12:59 AM"
+ },
+ {
   "v": "v1.020.1",
   "n": "Sign-In button",
   "d": "28 December 2026",
