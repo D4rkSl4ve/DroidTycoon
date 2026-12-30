@@ -198,6 +198,14 @@ grant execute on function public.delete_my_account() to authenticated;
 - **Iconic strip (`TY.novaBar`):** each button shows the droid picture (`window.DROID_IMG` map in the preview, else `../images/<name>.png`, with the old icon as a fallback), the name and, if set, the trait badge. `path.html` and `sandcrawler.html` now load `traits_data.js`.
 - **Icons legend (`index.html`):** Trait badges rows updated, new Trait lock rows; `RESET_KEYS` gains `tycoon.droidtraits.v1`.
 
+## v1.022 additions
+
+- **Craft tables:** in `pages/base_map.html`, `placeOk(code)` is `k !== "protocol" || CLS[PLACE.d] === "Protocol"`, so `craft` stations take any droid; `swapOk` no longer excludes them and the picker no longer returns early for `craft`. `.tile.craft:not(.filled)` is dotted. `pages/path.html` `emptyFor(d)` offers craft stations.
+- **Hub top bar (`index.html`):** new `st` keys `nlg` (hide logo, `logoApply()` toggles `body.nologo`), `lyi` (layout buttons as icons, `layApply`), `awi` (Awake as icon, `awakeUI()`). Rows are in the View Options dialog.
+- **Phone tabs menu:** `#hmenu` + `#hmpanel` (IIFE before `nq`), `window.menuLabel()`, closes on outside click, Esc and window blur; a pick sets `st.open[id]` for all tools.
+- **Find a Droid (`renderFind`):** helpers `fbub(d)`, `fusionOf(d)` (reads `tycoon.derived.v1`, `tycoon.fusionready.v1`, `TY.trackAll()`), `waitBtn(x)` (shared with `renderWait`), `findCard`/`findTab` (styled `TY.attachTip` cards; leftover `title` attributes are converted at the end), `openDroidex(d)`, which opens the tab and posts `{type:"open-droid", d}`; `pages/droidex.html` listens for it and calls `openCard`.
+- **Bar alignment:** CSS only: `.nb>.tx{align-self:center}`, `.nb .tx>*{vertical-align:middle}`, Upgrades bubble margins, `.nb .sdg{top:-2px}`. Rarity-colored names: Sandcrawler pills (`.sdn`) and Droidex tiles (`rarName`).
+
 ## Data pipeline
 
 The game data starts as CSV files in `csv-imports/`. GitHub Actions run the matching script in `scripts/` and write the generated files in `data/`. **Do not edit the generated files by hand.**

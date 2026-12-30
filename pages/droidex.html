@@ -127,18 +127,19 @@ function trTile(c, r, demo){
   var tt = !demo && window.TY && TY.traitOf ? TY.traitOf(r[0]) : null, tf = tt && TY.traitFind(r[0], r[1], tt.t); if (!tf) return;
   var w = mk("span", "trt"); w.appendChild(TY.traitBadge(tf.f, tf.kind === "ic" ? "iconic" : 3, "Trait: " + tf.n + (tt.lk ? " (locked)" : ""), 22)); c.appendChild(w);
 }
+function rarName(e, rar){ if (window.TY && TY.rarColor) e.style.color = TY.rarColor(rar); return e; }   /* the droid name in its rarity color, as on the Base Map */
 function gameTile(r, demo){
   /* In-Game rows: like a tile of the in-game Droidex (black, grey frame, big picture), with the name, class and rarity under the picture and the base icons on top of it */
   var c = mk("div", "d g " + r[2]); c.title = r[0];
   c.onclick = function(){ if (!demo) openCard(r[0], r[1], r[2]); };
   var ov = mk("div", "ov"), ic = tileIcons(r[0], r[1], demo); if (ic) ov.appendChild(ic); var fl = window.TY ? TY.flask(r[0], "r", {info:true}) : null; if (fl) ov.appendChild(fl); var pc = mk("div", "gp"), im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = dxImg(r[0]); im.onerror = function(){ im.style.display = "none"; }; pc.appendChild(im); c.appendChild(pc);
-  var cap = mk("div", "cap"); cap.appendChild(mk("div", "nm", r[0])); var pl = mk("div", "pl"); pl.appendChild(mk("span", "c " + r[1], r[1])); pl.appendChild(mk("span", "r", r[2])); cap.appendChild(pl); cap.appendChild(ov); c.appendChild(cap); trTile(c, r, demo);
+  var cap = mk("div", "cap"); cap.appendChild(rarName(mk("div", "nm", r[0]), r[2])); var pl = mk("div", "pl"); pl.appendChild(mk("span", "c " + r[1], r[1])); pl.appendChild(mk("span", "r", r[2])); cap.appendChild(pl); cap.appendChild(ov); c.appendChild(cap); trTile(c, r, demo);
   return c;
 }
 function card(r, demo){
   if (V.dens === "g") return gameTile(r, demo);
   var c = mk("div", "d " + r[2]); c.title = r[0];
-  c.onclick = function(){ if (!demo) openCard(r[0], r[1], r[2]); }; var n = mk("div", "n", r[0]), m = mk("div", "m");
+  c.onclick = function(){ if (!demo) openCard(r[0], r[1], r[2]); }; var n = rarName(mk("div", "n", r[0]), r[2]), m = mk("div", "m");
   m.appendChild(mk("span", "c " + r[1], r[1])); m.appendChild(mk("span", "r", r[2]));
   if (icOn("pic")) { var im = document.createElement("img"); im.className = "pic"; im.alt = ""; im.loading = "lazy"; im.decoding = "async"; im.src = dxImg(r[0]); im.onerror = function(){ im.style.display = "none"; }; c.appendChild(im); }
   c.appendChild(n); var ic = tileIcons(r[0], r[1], demo); if (ic) c.appendChild(ic); var fl = window.TY ? TY.flask(r[0], "r", {info:true}) : null; if (fl) c.appendChild(fl); c.appendChild(m); trTile(c, r, demo); return c;
@@ -300,6 +301,8 @@ function openCard(name, cls, rar, note){
     place(); setTimeout(function(){ if (cv.parentNode) place(); }, 350);   /* again once the picture has loaded and the card has its final height */
   }
 }
+/* the hub's Find a Droid opens a droid's card here */
+window.addEventListener("message", function(e){ var m = e.data; if (!m || m.type !== "open-droid") return; var r = rows.filter(function(x){ return x[0] === m.d; })[0]; if (r) openCard(r[0], r[1], r[2]); });
 window.addEventListener("storage", function(e){ if (/^(baseMap\.v2|sandcrawler\.v1|pathGuide\.v1|tycoon\.derived\.v1)$/.test(e.key || "")) { draw(); if (CUR) openCard(CUR.n, CUR.c, CUR.r); } });
 function head(txt, n){ var h = mk("div", "gh", txt); h.appendChild(mk("span", "", n + (n === 1 ? " droid" : " droids"))); return h; }
 /* columns: 1 to 5 (5 is the default, like the in-game Droidex). Auto follows the layout chosen in the hub header: Phone 1, Tablet 3, PC 5. */

@@ -53,7 +53,7 @@ button:hover{border-color:var(--accent)}
 .tile::after{content:"";position:absolute;inset:-3px}
 .tile.crafted{border-color:var(--cc);background:var(--panel);color:var(--ink)}
 .tile.blueprint{border:2px dashed var(--cc);color:var(--ink)}
-.tile.craft{border-style:dotted;opacity:.7}
+.tile.craft:not(.filled){border-style:dotted;opacity:.7}
 .tile .tc{font-size:.8em;line-height:1;color:var(--mute);font-weight:700}.tile.crafted .tc,.tile.blueprint .tc{color:var(--ink)}
 .tile:not(.crafted):not(.blueprint) .tc{font-size:1em}
 .tile .tn{max-width:100%;font-size:clamp(11px,4cqw,15px);line-height:1.1;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -279,8 +279,8 @@ function fitNames(){
   });
 }
 window.addEventListener("resize", function(){ fitNames(); });
-function placeOk(code){ var k = ALL[code].k; return k !== "craft" && (k !== "protocol" || CLS[PLACE.d] === "Protocol"); }
-function swapOk(){ var ex = data.slots[pcode], k = ALL[PLACE.from].k; return !!(ex && ex.d && k !== "craft" && (k !== "protocol" || CLS[ex.d] === "Protocol")); }
+function placeOk(code){ var k = ALL[code].k; return k !== "protocol" || CLS[PLACE.d] === "Protocol"; }
+function swapOk(){ var ex = data.slots[pcode], k = ALL[PLACE.from].k; return !!(ex && ex.d && (k !== "protocol" || CLS[ex.d] === "Protocol")); }
 function placeDo(code, swap){
   var from = PLACE.from, old = data.slots[code];
   if (from && from === code) { pcode = null; render(); return; }
@@ -331,7 +331,6 @@ function picker(code){
   var xb = el("button", "x", "×"); xb.title = "Close"; xb.setAttribute("aria-label", "Close"); xb.onclick = function(){ if (PKCLOSE) PKCLOSE(); else { sel = null; render(); } }; pk.appendChild(xb);
   pk.appendChild(el("div", "pt", code + " · " + s.t + (cur ? " — " + cur.d + " (" + cur.v + (hold ? ", blueprint" : "") + ")" : " — empty")));
   var ic0 = cur ? infoCard(code, true) : null; if (ic0) { ic0.classList.add("inl"); pk.appendChild(ic0); }
-  if (s.k === "craft") { pk.appendChild(el("div", "hint", "A craft table: where you start crafts, so it doesn’t hold a droid here.")); return pk; }
   var inp = el("input"); inp.placeholder = hold ? "Blueprint name" : (prot ? "Protocol droid" : "Droid name"); inp.setAttribute("list", prot ? "dl-prot" : "dl-all");
   inp.value = cur ? cur.d : ""; inp.autocomplete = "off"; inp.setAttribute("aria-label", hold ? "Blueprint name" : "Droid name");
   var vs = TY.varRow(cur ? VARIANTS.indexOf(cur.v) : -1, function(i){ var v = VARIANTS[i]; if (data.slots[code]) { if (v === "Kyber" && data.slots[code].v !== "Kyber") TY.kySet(data.slots[code].d, -1); data.slots[code].v = v; save(); render(); } }, {nowrap:true, min:cur ? VARIANTS.indexOf(cur.v) : undefined, disabled:!cur || isIconic(cur.d), title:(cur && isIconic(cur.d)) ? "Iconic droids are always Default" : ""});

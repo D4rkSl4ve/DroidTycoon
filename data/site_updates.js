@@ -2,6 +2,63 @@
    Each entry: v, n = short name, d = date, t = optional time (US Eastern), secs = [{h: heading (may be empty), l: [lines]}]. A line is text or {t, s:[sub lines]}; **bold**, *italic* and `code` work. */
 window.SITE_UPDATES = [
  {
+  "v": "v1.022",
+  "n": "Craft tables hold a droid",
+  "d": "30 December 2026",
+  "secs": [
+   {
+    "h": "",
+    "l": [
+     "**Base Map, the craft tables (WCT, ACT, BCT) now take a droid:** pick a droid and variant like on any other station, any droid on any table. It counts as crafted, so the Path Guide, the Sandcrawler, Ready for Rebirth and the upgrade, chip and Kyber hovers all see it. It is there so you can enter a droid quickly and get the numbers back without logging every game step. The Path Guide's station list offers the craft tables too. An empty table still looks dotted."
+    ]
+   },
+   {
+    "h": "Find a Droid shows more",
+    "l": [
+     "**Droidex row:** a search result now starts with **Droidex ›**, the droid's name in its rarity color and the class pill and rarity on the right, the same as on every card. Tap it and the Droidex tab opens on that droid's card.",
+     "**Bubbles, as in the bars:** every result row (Droidex, Base Map, Path Guide, Fusion Plan) now holds its content in a bubble with a left line in the droid's rarity color; the Droidex bubble has the name, class pill and rarity side by side, and the Base Map location is the pin pill.",
+     "**Hover cards, as everywhere else:** hovering a row label (Droidex ›, Unassigned ›, Base Map ›, Path Guide ›, Fusion Plan ›), the droid, the location pin or any pill now shows the same styled card as the other tabs instead of a plain browser tooltip.",
+     "**Names in rarity colors:** the droid names in the Path Guide and Fusion Plan rows (the Recipe text) now wear their rarity colors too.",
+     "**Unassigned row:** a droid that waits in the Unassigned Location (bought, or marked as owned) now shows an **Unassigned ›** row with the same pill as the bar, one per copy. Tap it to pick its station right there, so a droid you remember buying but cannot find is one tap away.",
+     "**Fusion Plan row:** when the droid is in the Fusion Plan (its recipe is ready, one droid away, tracked or has ingredients to get, or it is an ingredient of such a recipe) a **Fusion Plan ›** row says so. Tap it to open the Fusion Plan. Droids that are not in it get no row."
+    ]
+   },
+   {
+    "h": "Bars line up",
+    "l": [
+     "**Bars that share a line** (for example Upgrades, Fusion Plan and Suggestions): each bar's content is now centered in its box, whatever the height of the taller bar next to it, so the icons and titles line up.",
+     "**Fusion, Chips and Kyber bar:** the two buttons now read **Fusion Recipes for Path**, then **Fusion Plan**, the same order as the lists below them.",
+     "**Upgrades bar (1 or 2 Lines):** its droid bubbles lost their extra margin and a little padding, so the bar is 40px tall instead of 49px, the same as Fusion and a bar that shares its line is no longer taller than the rest.",
+     "**Icon, title and pills on one middle line** in every bar (the Suggestions 💡 and title sat about 3px lower than its pills).",
+     "**The ⚙ in every bar** (Sandcrawler, Path Guide, Unassigned Location, Upgrades) is lifted 2px so it is centered on the bar title instead of sitting low.",
+     "**Path Guide bar:** the title, the droid cards, the credits card and the Kyber card now sit on one middle line."
+    ]
+   },
+   {
+    "h": "Droid names in rarity colors",
+    "l": [
+     "**Sandcrawler bar (top of the hub):** each droid name now wears its rarity color (Common grey, Rare blue, Epic purple, Legendary orange, Mythic pink, Iconic gold), on a small dark capsule inside the pill so it reads on every variant color.",
+     "**Droidex tiles:** the droid name on every tile (Compact, Comfortable and In-Game rows) is in its rarity color, as on the Base Map."
+    ]
+   },
+   {
+    "h": "Phone: tabs in a menu",
+    "l": [
+     "**One menu button (☰) replaces the row of tabs:** it shows the name of the open tab. Tap it for the list, pick a tab, and only that tab stays open (the others close, so the phone shows one tool at a time). Tap outside, press Esc or tap inside the tool to close the list. The ⚙ for the notification bars stays beside it. PC and Tablet layouts keep the tab row. Icon in the Icons list under **Tabs menu (phone)**."
+    ]
+   },
+   {
+    "h": "Cleaner top bar",
+    "l": [
+     "**Logo off switch:** the gear at the end of the tabs (View Options) has a new **Logo** row: turn the Star Wars Droid Tycoon logo off and the top bar loses its height. The tabs stay centered. It is remembered.",
+     "**Layout buttons as icons:** a new **Layout buttons** row in the same window switches Auto, Phone, Tablet and PC from words to small icons (🔄 📱 📋 🖥️). Hover one for its name. Both icon sets are in the Icons list under **Layout icons**.",
+     "**Awake as one icon:** an **Awake button** row in the same window turns \"Awake: On / Off\" into a single small icon: ☀ on green when the screen stays awake, 🌙 on amber when it may turn off. About a third of the width. Hover for the name; both are in the Icons list under **Awake (icon)**."
+    ]
+   }
+  ],
+  "t": "5:52 PM"
+ },
+ {
   "v": "v1.021",
   "n": "Traits on a droid",
   "d": "30 December 2026",

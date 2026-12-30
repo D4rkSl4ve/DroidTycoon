@@ -43,7 +43,9 @@ Change something in one page and the others update.
 - **Layout (Auto / Phone / Tablet / PC):** one setting for **every** page. Leave it on Auto unless a page looks too big or too small. On a phone the top is one small line (logo, **Awake** and a **⋯** button; tap **⋯** for Icons, Pop-ups, Layout and the version stamp), Path and Rebirth share one line with **↺** (Reset game) and **↶** (Undo), the notification bars scroll away with the page, and tapping a tab lands you right on the tool.
 - **☁ Sign-In:** optional sign-in with Google or Discord so your progress follows you to every device (see **Account (sync)** below). It is yellow until you sign in.
 - **Pop-ups:** the color of the floating windows (pick from the lightsaber color list, search it, or use your own color code) and the map window size. The same color glows the logo. Only the window frame changes, so the variant, rarity, class and Kyber colors always stay the same.
-- **☀ Awake:** keeps the screen from turning off while you play.
+- **☀ Awake:** keeps the screen from turning off while you play. In View Options it can shrink to one icon (☀ on, 🌙 off).
+
+**Phone:** the row of tabs becomes one **☰** button that shows the open tab. Tap it, pick a tab, and only that one stays open. PC and Tablet keep the tab row.
 
 **Tabs:** Cantina Traders, Droidex, Mission Alert, Path Guide, Base Map, Sandcrawler, Fusion Plan, Tools, Guides. Open the ones you want. Each tab has buttons to expand it, open it on its own, close it and **⛶ Focus**.
 
@@ -55,7 +57,7 @@ Change something in one page and the others update.
 - **Safe to sell:** crafted droids in your base that your plan no longer needs. Sell one in the game, then **tap it here** to take it out of your base. If you tapped by mistake, the **↶ Undo** list at the top brings it back.
 - **Waiting to place:** droids you have bought, or marked as owned in the Path Guide, but not put in your base yet. Tap one, choose the variant, the area and the station.
 - **Fusion / Chips / Kyber:** how many fusions, chips and Kyber crystals your plan needs.
-- **Find results:** the results of your last search.
+- **Find results:** the results of your last search. Each droid gets rows: **Droidex ›** (tap to open its Droidex card), **Unassigned ›** (waiting to be placed, tap to pick its station), **Base Map ›**, **Path Guide ›** and **Fusion Plan ›** (only if it is in the plan). Hover any part for its card.
 
 ---
 
@@ -83,7 +85,7 @@ Your plan. It shows **what you need for the next rebirth**, then a **window of l
 ### Base Map
 A picture of your base with every area: **Worker, Fusion, Companion, Astromech, Battle and the three Lounges**.
 
-- **Tap a tile** to put a droid in that spot or change what is there.
+- **Tap a tile** to put a droid in that spot or change what is there. The **craft tables (WCT, ACT, BCT)** take a droid too, any droid on any table; it counts as crafted, so you can enter a droid quickly without logging every game step.
 - **Layout: Rows / Free.** In **Free**, drag an area by its **⠿** grip anywhere on the screen. Areas never overlap: drop one on another and that one takes the spot you left, or the nearest free place. **Lock** keeps the areas where they are. Turn an area off and its space stays free so you can put another area there. **Reset layout** puts everything back.
 - Droids you have **bought but not placed** appear in the hub under *Waiting to place*. Placing one removes it from that list.
 - **Traits on tiles:** a droid with a trait shows its triangle badge on the **left border** of its tile, level with the name. A small lock at the badge's bottom left means the trait is locked. Hover the badge for the trait's card. The big lock at the top right is the droid's own lock.
@@ -229,6 +231,7 @@ The name **Fusion Plan** opens the Fusion Plan tab; the count (*1 ready · 1 clo
 
 The bars under the tabs (Path Guide, Unassigned Location, Sell, Waiting, Sandcrawler, Suggestions, Fusion, Upgrades, Find a Droid) can be arranged.
 - **⚙ View Options** (the small gear after the last tab): switch each bar **on or off**, drag the bars **up or down** to change their order, and drop one **beside** another to share a line (for example Unassigned Location and Upgrades on one line). While dragging, a dashed **New line here** strip appears between lines; drop on it to squeeze a bar in without moving the others. Keys: **Arrow** keys move the bar, **Shift + Up / Down** puts it on its own new line. **Find a Droid** stays last. Handy on a phone, where bars take a lot of room.
+- **Top bar options:** the same gear has **Logo** (hide the logo for more room), **Layout buttons** (words or icons 🔄 📱 📋 🖥️) and **Awake button** (words or one icon).
 - **Suggestions** has its own bar (it used to sit under the Sandcrawler list).
 - **Upgrades bar ⚙:** **1-Line**, **2-Lines** or **Auto**, and which parts show: droid name, location, chip and Kyber cost, upgrade arrow. Each droid sits in its own bubble. With 1 or 2 lines, what does not fit becomes a **+N more** button.
 - **Bubbles:** the same bubble look is used for the droids in Unassigned Location, the Suggestions, the two Fusion buttons and every recipe line inside them.
