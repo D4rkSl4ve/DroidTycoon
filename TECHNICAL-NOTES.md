@@ -206,6 +206,15 @@ grant execute on function public.delete_my_account() to authenticated;
 - **Find a Droid (`renderFind`):** helpers `fbub(d)`, `fusionOf(d)` (reads `tycoon.derived.v1`, `tycoon.fusionready.v1`, `TY.trackAll()`), `waitBtn(x)` (shared with `renderWait`), `findCard`/`findTab` (styled `TY.attachTip` cards; leftover `title` attributes are converted at the end), `openDroidex(d)`, which opens the tab and posts `{type:"open-droid", d}`; `pages/droidex.html` listens for it and calls `openCard`.
 - **Bar alignment:** CSS only: `.nb>.tx{align-self:center}`, `.nb .tx>*{vertical-align:middle}`, Upgrades bubble margins, `.nb .sdg{top:-2px}`. Rarity-colored names: Sandcrawler pills (`.sdn`) and Droidex tiles (`rarName`).
 
+## v1.023 additions
+
+- **Naming:** the main page (`index.html`) is called the **Outpost** in everything the player sees (title, View Options window, Icons list, hover texts). Code, comments, the `droidHub.v1` key and older notes still say "hub".
+- **Tab versions:** `TABVER` in `index.html` maps a page file to the version it last changed in; `verChip(el, file, name, extra)` writes the stamp, adds the hover card and a tap that calls `openGuideVer(v)`, which posts `{type:"guides-go", v}` to `pages/guides.html` (it calls `goTo("patch","site","s"+v)` and answers `{type:"guides-at", y}` so the Outpost scrolls to the entry). Dates come from `window.SITE_UPDATES` (`data/site_updates.js`, now also loaded by the Outpost). Add a line to `TABVER` whenever a page file ships. A page not listed still shows the old date stamp.
+- **Traits per copy:** a trait is saved on the station slot (`slots[code].tr = {t, lk}` in `baseMap.v2`), not by droid name. `ty_shared.js`: `TY.slotTrait`, `TY.copies(name)`, `TY.setSlotTrait`, `TY.traitShown(name)`, `TY.trNorm`, `TY.traitMigrate()` (runs once from the Outpost; flag `tycoon.trslot.v1`; copies each old per-name trait onto every copy of that droid and keeps only Iconic names in `tycoon.droidtraits.v1`), and `TY.traitPicker(name, cls, onChange, src)` with `src = {get, set}`. Iconic droids (one copy) still use the name store. `TY.traitsSuperRebirth` also clears non-Iconic slot traits. Base Map: `slTr(sl)`, `slSrc(code)`, `placeDo` and `mvClick` carry `tr`; the buy/place bar keeps a pending `PLACE.tr`.
+- **Move / swap (`pages/base_map.html`):** `MV` is the station being moved; `mvOk(code)`, `mvClick(code)`, `mvBar()`; tiles get `.mvsrc` / `.mvx`; the pop-up has a **⇄ Move** button (not in the place pop-up).
+- **Find a Droid picture:** `.fg` / `.fl` / `.fpic` in `renderFind`. The preview build injects `window.HUB_DROID_IMG` (thumbnails); the real site reads `images/<name>.png`.
+- **Guides:** `pages/guides.html` listens for `guides-go`.
+
 ## Data pipeline
 
 The game data starts as CSV files in `csv-imports/`. GitHub Actions run the matching script in `scripts/` and write the generated files in `data/`. **Do not edit the generated files by hand.**

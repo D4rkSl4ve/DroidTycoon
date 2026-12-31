@@ -22,18 +22,18 @@ Everything is saved in your own browser. The tablet and the PC each keep their o
 
 ## 2. The big picture: how the pages work together
 
-The home page (the **hub**) holds every page as a tab. The pages share what they know:
+The home page (the **Outpost**) holds every page as a tab. The pages share what they know:
 
 - You mark droids as owned in the **Path Guide**.
 - You place droids on the **Base Map**.
 - You buy droids at the **Sandcrawler** (or the Iconic strip).
-- The hub's **notices** then tell you what to do next: *Safe to Sell*, *Waiting to place*, and the *Fusion / Chips / Kyber* totals.
+- The outpost's **notices** then tell you what to do next: *Safe to Sell*, *Waiting to place*, and the *Fusion / Chips / Kyber* totals.
 
 Change something in one page and the others update.
 
 ---
 
-## 3. The hub (home page)
+## 3. The Outpost (home page)
 
 **Top bar**
 - **Path:** pick the Path you are on (1 to 6).
@@ -57,7 +57,7 @@ Change something in one page and the others update.
 - **Safe to sell:** crafted droids in your base that your plan no longer needs. Sell one in the game, then **tap it here** to take it out of your base. If you tapped by mistake, the **↶ Undo** list at the top brings it back.
 - **Waiting to place:** droids you have bought, or marked as owned in the Path Guide, but not put in your base yet. Tap one, choose the variant, the area and the station.
 - **Fusion / Chips / Kyber:** how many fusions, chips and Kyber crystals your plan needs.
-- **Find results:** the results of your last search. Each droid gets rows: **Droidex ›** (tap to open its Droidex card), **Unassigned ›** (waiting to be placed, tap to pick its station), **Base Map ›**, **Path Guide ›** and **Fusion Plan ›** (only if it is in the plan). Hover any part for its card.
+- **Find results:** the results of your last search, with the droid's picture beside its rows. Each droid gets rows: **Droidex ›** (tap to open its Droidex card), **Unassigned ›** (waiting to be placed, tap to pick its station), **Base Map ›**, **Path Guide ›** and **Fusion Plan ›** (only if it is in the plan). Hover any part for its card.
 
 ---
 
@@ -85,9 +85,9 @@ Your plan. It shows **what you need for the next rebirth**, then a **window of l
 ### Base Map
 A picture of your base with every area: **Worker, Fusion, Companion, Astromech, Battle and the three Lounges**.
 
-- **Tap a tile** to put a droid in that spot or change what is there. The **craft tables (WCT, ACT, BCT)** take a droid too, any droid on any table; it counts as crafted, so you can enter a droid quickly without logging every game step.
+- **Tap a tile** to put a droid in that spot or change what is there. A droid's pop-up has **⇄ Move**: tap it, then an empty station (the droid moves there) or another droid (the two swap places). The trait, Kyber color and lock go with each droid; **Esc**, **Cancel** or a tap on blank space cancels. The **craft tables (WCT, ACT, BCT)** take a droid too, any droid on any table; it counts as crafted, so you can enter a droid quickly without logging every game step.
 - **Layout: Rows / Free.** In **Free**, drag an area by its **⠿** grip anywhere on the screen. Areas never overlap: drop one on another and that one takes the spot you left, or the nearest free place. **Lock** keeps the areas where they are. Turn an area off and its space stays free so you can put another area there. **Reset layout** puts everything back.
-- Droids you have **bought but not placed** appear in the hub under *Waiting to place*. Placing one removes it from that list.
+- Droids you have **bought but not placed** appear in the outpost under *Waiting to place*. Placing one removes it from that list.
 - **Traits on tiles:** a droid with a trait shows its triangle badge on the **left border** of its tile, level with the name. A small lock at the badge's bottom left means the trait is locked. Hover the badge for the trait's card. The big lock at the top right is the droid's own lock.
 - **One up arrow:** a droid that needs a higher variant, Kyber included, or has an inactive Kyber, shows only the **⬆️**. Hover the tile for what it needs, the cost and the Kyber note.
 - **Trait row in the pop-up:** press a droid and its pop-up has a **Trait** row (picture list, lock). The pop-up that opens when you buy or move a droid has a "Trait of …" bar too.
@@ -118,7 +118,7 @@ Helps you **make the Fusion Recipe droids your path needs** (and any you choose 
 - **Best Route** says what to do and what it saves. When it is cheaper to raise some ingredients **before** you fuse, a red **See Notes** pill appears (on the green button, or where the button will be, before you even own everything). Hover it for the full list of ways to get the droid. Raise the glowing ingredients first, then fuse.
 - **Fusion Recipe Droid Ready:** all ingredients are in. Tap it to choose the copies to use, then **Confirm**. **Cancel** or **Esc** closes it without changing anything.
 - **Already made / Done:** a recipe you already hold. A made recipe covers its ingredients' needs.
-- **Fusion Recipes (28)** at the bottom lists every recipe. Tap one to see its card. Recipes your path does not need have a **Track this Fusion Recipe** slider (off by default): turn it on to follow that recipe in the hub's Fusion notification.
+- **Fusion Recipes (28)** at the bottom lists every recipe. Tap one to see its card. Recipes your path does not need have a **Track this Fusion Recipe** slider (off by default): turn it on to follow that recipe in the outpost's Fusion notification.
 - Each droid copy belongs to **one** recipe. If you use a copy a path recipe needs, you will have to get it again, so the recipes your path needs always come first.
 
 ### Droidex
@@ -179,7 +179,7 @@ Reference pages for the game and for this helper.
 - **Patch Notes > Site Updates:** this helper's own history, newest first, numbered v1.0NN (the game's versions look like v1.43, so the extra 0 tells them apart), with the date and time. It is the same text as `CHANGELOG.md` and is kept in `data/site_updates.js`.
 - **Droids > Droid Traits:** every trait you can roll at the Trait Scanner. Each has its badge (the color shows the level: Default, Gold, Diamond, Rainbow), what it does, where it works, and the values at each level. Iconic traits show the Iconic droid that owns them.
 
-The layout size is the hub's **Layout** setting (see the top bar). There are no separate layout buttons on the pages.
+The layout size is the outpost's **Layout** setting (see the top bar). There are no separate layout buttons on the pages.
 
 ---
 
@@ -193,7 +193,7 @@ Tap a **location icon** (for example **AS9**) anywhere in the Path Guide or the 
 - **Remove it:** tap the **🗑️** by the ✕. You are asked first, and after it is removed an **↩ Undo** button brings it back. This is not the same as *Safe to Sell*, which only lists droids you no longer need.
 - **💰** (when it appears) takes back a blueprint you bought by mistake.
 - **Esc** closes the bar, then the window.
-- The **Pop-ups** button in the hub header sets the frame color (including your own color code such as `a8a83a`) and the window size (100%, 125% default, 150%). The "Pick a tool above" screen shows a live example.
+- The **Pop-ups** button in the outpost header sets the frame color (including your own color code such as `a8a83a`) and the window size (100%, 125% default, 150%). The "Pick a tool above" screen shows a live example.
 
 
 ## Kyber activation
@@ -214,20 +214,20 @@ A Kyber droid is bought **inactive** and counts only up to **Stellar**. It becom
 - Hover or tap one to see the recipe and what you already have.
 - **Jawa blueprint icon:** you do not own that droid yet. Tap it when you acquire it and pick the variant (same on the Path Guide, Sandcrawler and Fusion Plan).
 
-## The Path Guide notification (hub)
+## The Path Guide notification (outpost)
 
 - **Next / Future cards** work like the Path Guide cards: the droid and the variant it needs on line 1, what you hold (one capsule per copy), fusion, **Upgrade needed** and later steps on line 2.
 - **Missing Requirements:** hover it to see what is still missing (droids, what you have, credits).
 - **Chips and Kyber** are at the end of the line: what you hold, what the next rebirth asks for, and the total ahead.
 - The **⚙** opens *Notification Options*: drag the parts into your order, switch each on or off, **Reset layout**. The samples there are demo data only.
 
-## The Fusion notification (hub)
+## The Fusion notification (outpost)
 
-The name **Fusion Plan** opens the Fusion Plan tab; the count (*1 ready · 1 close*) opens the recipes, and **Fusion Recipes for Path** lists what to get. When a recipe your path needs is ready, the hub shows one line with a green **Fusion Ready** button. A recipe that is one droid away shows **One droid away**, and the ones you track show **Tracking** with what you still have to get. A separate **Upgrades** box lists droids you hold that should be raised first.
+The name **Fusion Plan** opens the Fusion Plan tab; the count (*1 ready · 1 close*) opens the recipes, and **Fusion Recipes for Path** lists what to get. When a recipe your path needs is ready, the outpost shows one line with a green **Fusion Ready** button. A recipe that is one droid away shows **One droid away**, and the ones you track show **Tracking** with what you still have to get. A separate **Upgrades** box lists droids you hold that should be raised first.
 
 ---
 
-## The notification bars (hub)
+## The notification bars (outpost)
 
 The bars under the tabs (Path Guide, Unassigned Location, Sell, Waiting, Sandcrawler, Suggestions, Fusion, Upgrades, Find a Droid) can be arranged.
 - **⚙ View Options** (the small gear after the last tab): switch each bar **on or off**, drag the bars **up or down** to change their order, and drop one **beside** another to share a line (for example Unassigned Location and Upgrades on one line). While dragging, a dashed **New line here** strip appears between lines; drop on it to squeeze a bar in without moving the others. Keys: **Arrow** keys move the bar, **Shift + Up / Down** puts it on its own new line. **Find a Droid** stays last. Handy on a phone, where bars take a lot of room.

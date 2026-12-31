@@ -697,8 +697,25 @@ TY.setTrait = function(name, trait, lock){
   var a = TY.droidTraits(); if (!trait) delete a[name]; else a[name] = lock ? {t: trait, lk: 1} : {t: trait};
   try { localStorage.setItem(TY.TL_KEY, JSON.stringify(a)); } catch (e) { return false; } return true;
 };
+/* A trait lives on the droid you have: each station holds its own copy's trait (slot.tr), so two Mice can differ and a new droid starts at None.
+   Iconic droids (one copy only) keep the name-based trait above. */
+function bmRead(){ try { var v = JSON.parse(W.localStorage.getItem("baseMap.v2")); return v && v.slots ? v : {slots: {}}; } catch (e) { return {slots: {}}; } }
+TY.trNorm = function(r){ return r && r.t ? {t: r.t === "Critical Chance" ? "Crit Rate" : r.t, lk: !!r.lk} : null; };
+TY.slotTrait = function(code){ var s = bmRead().slots[code]; return s ? TY.trNorm(s.tr) : null; };
+TY.copies = function(name){ var o = [], sl = bmRead().slots; Object.keys(sl).forEach(function(c){ var s = sl[c]; if (s && s.d === name && s.k !== "blueprint") o.push({code: c, tr: TY.trNorm(s.tr)}); }); return o; };
+TY.setSlotTrait = function(code, trait, lock){ var v = bmRead(), s = v.slots[code]; if (!s) return false; if (!trait) delete s.tr; else s.tr = lock ? {t: trait, lk: 1} : {t: trait}; try { W.localStorage.setItem("baseMap.v2", JSON.stringify(v)); } catch (e) { return false; } return true; };
+/* the trait to show for a droid name: an Iconic droid's own, else the first copy that has one */
+TY.traitShown = function(name){ if (TY.isIconic(name)) return TY.traitOf(name); var c = TY.copies(name); for (var i = 0; i < c.length; i++) if (c[i].tr) return c[i].tr; return null; };
+/* once: the old per-name traits move onto the droids you have (each copy gets the trait; Iconic droids keep the name entry) */
+TY.traitMigrate = function(){ try {
+  if (W.localStorage.getItem("tycoon.trslot.v1")) return; var a = TY.droidTraits(), v = bmRead(), ch = false, left = {};
+  Object.keys(a).forEach(function(n){ if (TY.isIconic(n)) { left[n] = a[n]; return; } Object.keys(v.slots).forEach(function(c){ var s = v.slots[c]; if (s && s.d === n && s.k !== "blueprint" && !s.tr) { s.tr = JSON.parse(JSON.stringify(a[n])); ch = true; } }); });
+  if (ch) W.localStorage.setItem("baseMap.v2", JSON.stringify(v));
+  W.localStorage.setItem(TY.TL_KEY, JSON.stringify(left)); W.localStorage.setItem("tycoon.trslot.v1", "1");
+} catch (e) {} };
 /* Super Rebirth: every droid loses its trait, except the Iconic droids */
-TY.traitsSuperRebirth = function(){ var a = TY.droidTraits(), ch = false; Object.keys(a).forEach(function(n){ if (!TY.isIconic(n)) { delete a[n]; ch = true; } }); if (ch) try { localStorage.setItem(TY.TL_KEY, JSON.stringify(a)); } catch (e) {} };
+TY.traitsSuperRebirth = function(){ try { var v0 = bmRead(), c0 = false; Object.keys(v0.slots).forEach(function(c){ var s = v0.slots[c]; if (s && s.tr && !TY.isIconic(s.d)) { delete s.tr; c0 = true; } }); if (c0) W.localStorage.setItem("baseMap.v2", JSON.stringify(v0)); } catch (e) {}
+  var a = TY.droidTraits(), ch = false; Object.keys(a).forEach(function(n){ if (!TY.isIconic(n)) { delete a[n]; ch = true; } }); if (ch) try { localStorage.setItem(TY.TL_KEY, JSON.stringify(a)); } catch (e) {} };
 TY.traitFind = function(name, cls, tn){ var r = null; TY.traitsFor(name, cls).forEach(function(t){ if (t.n === tn) r = t; }); return r; };
 /* the hover card of one trait */
 TY.traitCard = function(t, extra){
@@ -739,10 +756,11 @@ TY.traitCardRich = function(t, ctx){
   return w;
 };
 /* the trait picker of a droid (Droidex card): a drop-down with None and the traits it can roll; once one is picked, its badge and a small lock show next to it */
-TY.traitPicker = function(name, cls, onChange){
+TY.traitPicker = function(name, cls, onChange, src){
+  var rd = src ? src.get : function(){ return TY.traitOf(name); }, wr = src ? src.set : function(t, l){ TY.setTrait(name, t, l); };   /* src: the trait of one copy (a station) instead of the droid name */
   if (!TY._tpCss) { TY._tpCss = 1; var st = W.document.createElement("style"); st.textContent = ".ty-tp{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}.ty-tp .dd{flex:1 1 auto;min-width:0;height:32px;display:flex;align-items:center;gap:6px;border-radius:6px;border:1.5px solid #3a4a66;background:#10161e;color:#e8eef8;font-family:inherit;font-weight:600;font-size:.76rem;padding:0 8px 0 4px;cursor:pointer;text-align:left}.ty-tp .dd:hover{border-color:#6a7ea0}.ty-tp .dd .pnm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ty-tp .dd .par{flex:none;opacity:.6;font-size:.7rem}.ty-tp .dd .pem{width:28px;flex:none}.ty-dl{position:fixed;z-index:9050;overflow-y:auto;background:#0a1020;border:1.5px solid #f0b429;border-radius:8px;box-shadow:0 6px 22px #000c;padding:3px}.ty-dl button{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:34px;padding:2px 8px 2px 4px;border:0;border-radius:6px;background:transparent;color:#e8eef8;font-family:inherit;font-weight:600;font-size:.76rem;text-align:left;cursor:pointer}.ty-dl button:hover,.ty-dl button.on{background:#1a2438}.ty-dl button.on{outline:1.5px solid #f0b429}.ty-dl .pem{width:28px;flex:none;text-align:center;color:#8b9ab5}.ty-dl .ptx{display:flex;flex-direction:column;min-width:0;gap:1px;flex:1 1 auto}.ty-dl .ptx .pl2{display:flex;gap:9px;font-size:.66rem;font-weight:700}.ty-dl .ptx .pl2.pd{color:#8b9ab5;font-weight:500;white-space:normal;line-height:1.25}.ty-dl .phd{display:flex;gap:9px;padding:3px 8px 4px 40px;font-size:.62rem;font-weight:700;letter-spacing:.03em;border-bottom:1px solid #24304f;margin-bottom:2px}.ty-dl .psf{color:#8b9ab5;font-weight:500;font-size:.68rem;margin-left:auto;white-space:nowrap}.ty-dl .psf.rc{color:#ffd84a;font-weight:700}"; W.document.head.appendChild(st); }
-  var row = mk("div", "ty-tp"), list = TY.traitsFor(name, cls), cur = TY.traitOf(name);
-  if (cur && !TY.traitFind(name, cls, cur.t)) { TY.setTrait(name, "", 0); cur = null; }
+  var row = mk("div", "ty-tp"), list = TY.traitsFor(name, cls), cur = rd();
+  if (cur && !TY.traitFind(name, cls, cur.t)) { wr("", 0); cur = null; }
   var dd = mk("button", "dd"); dd.type = "button"; dd.setAttribute("aria-haspopup", "listbox"); dd.setAttribute("aria-label", "Trait of " + name);
   var lkw = mk("span"); row.appendChild(dd); row.appendChild(lkw);
   var panel = null;
@@ -750,7 +768,7 @@ TY.traitPicker = function(name, cls, onChange){
   function onScroll(e){ if (panel && e.target && panel.contains && (e.target === panel || panel.contains(e.target))) return; closeList(); }
   function onKey(e){ if (e.key === "Escape") { e.stopImmediatePropagation(); e.preventDefault(); closeList(); } }
   function onDown(e){ if (panel && !panel.contains(e.target) && !dd.contains(e.target)) { closeList(); var sw = function(ev){ ev.stopPropagation(); ev.preventDefault(); W.removeEventListener("click", sw, true); }; W.addEventListener("click", sw, true); setTimeout(function(){ W.removeEventListener("click", sw, true); }, 400); } }
-  function pick(v){ TY.setTrait(name, v, 0); closeList(); paint(); if (onChange) onChange(); }
+  function pick(v){ wr(v, 0); closeList(); paint(); if (onChange) onChange(); }
   function openList(){
     if (panel) { closeList(); return; }
     panel = mk("div", "ty-dl"); panel.setAttribute("role", "listbox");
@@ -778,12 +796,12 @@ TY.traitPicker = function(name, cls, onChange){
   }
   dd.addEventListener("click", function(e){ e.stopPropagation(); openList(); });
   function paint(){
-    cur = TY.traitOf(name); dd.innerHTML = ""; lkw.innerHTML = "";
+    cur = rd(); dd.innerHTML = ""; lkw.innerHTML = "";
     if (cur) { var t = TY.traitFind(name, cls, cur.t); dd.appendChild(TY.traitBadge(t.f, t.kind === "ic" ? "iconic" : 3, null, 26)); dd.appendChild(mk("span", "pnm", t.n)); }
     else { dd.appendChild(mk("span", "pem", "\u2014")); dd.appendChild(mk("span", "pnm", "None")); }
     dd.appendChild(mk("span", "par", "\u25BE"));
     if (!cur) return;
-    lkw.appendChild(TY.traitLockBtn(cur.lk, function(v){ TY.setTrait(name, cur.t, v); paint(); if (onChange) onChange(); }));
+    lkw.appendChild(TY.traitLockBtn(cur.lk, function(v){ wr(cur.t, v); paint(); if (onChange) onChange(); }));
   }
   paint(); return row;
 };

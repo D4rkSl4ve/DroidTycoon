@@ -2,6 +2,48 @@
    Each entry: v, n = short name, d = date, t = optional time (US Eastern), secs = [{h: heading (may be empty), l: [lines]}]. A line is text or {t, s:[sub lines]}; **bold**, *italic* and `code` work. */
 window.SITE_UPDATES = [
  {
+  "v": "v1.023",
+  "n": "Version on each tab",
+  "d": "31 December 2026",
+  "secs": [
+   {
+    "h": "",
+    "l": [
+     "**The small stamp on each tab now shows the version it last changed in** (for example **v1.022**) instead of the date and time. Every tab has one now, including Guides, and the stamp at the top of the outpost shows the outpost's version. A tab shows the version it last changed in. **Hover** a version for its name, number and date (for example *Guides v1.019 - 27 December 2026*); **tap** it and Guides opens on Patch Notes > Site Updates, scrolled to that version.",
+     "**The View Options window is now called \"Outpost View Options\"** (the gear after the last tab), since it holds more than the bars now: the logo, the layout buttons and the Awake button too."
+    ]
+   },
+   {
+    "h": "Find a Droid, the droid's picture",
+    "l": [
+     "**The droid's picture:** each result now has the droid's picture right beside its rows (the rows are only as wide as they need, not the whole screen), as tall as the rows are, with a frame in its rarity color. Hover it for its name card; tap it to open its Droidex card."
+    ]
+   },
+   {
+    "h": "The Outpost",
+    "l": [
+     "**The main page is now the Outpost** (it was the hub): the page title, its View Options window, the version stamp card, the Icons list and the hover texts all say Outpost now."
+    ]
+   },
+   {
+    "h": "Move or swap on the Base Map",
+    "l": [
+     "**A new ⇄ Move button in a droid's pop-up** (tap the droid on the Base Map tab). Tap it, then tap an **empty station** and the droid moves there, or tap **another droid** and the two **swap places**. For example, swap your Gonk at WS4 with the droid in CP2, collect the chips, then swap them back. The trait, Kyber color and lock go with each droid. Blueprint holders are not valid targets, and a Protocol station only takes a Protocol droid. The stations that cannot be picked dim down; **Esc**, **Cancel** or a tap on blank space cancels."
+    ]
+   },
+   {
+    "h": "Traits belong to each droid",
+    "l": [
+     "**Every copy of a droid has its own trait.** Two Mice can have different traits, and a new droid you add (on the Base Map, from the Sandcrawler or from the Path Guide) always starts at **None**. The trait is saved on the station, so a move or swap takes it along, removing the droid throws it away, and Undo brings it back. This replaces saving one trait per droid name, which gave a second Mouse the first one's trait.",
+     "**Base Map:** the trait row in a droid's pop-up and the badge on its tile are that copy's. The pop-up that opens when you buy or place a droid has a **Trait of (droid)** bar that sets the trait of the copy you are placing.",
+     "**Droidex card:** the Trait section shows one trait row for each copy you have, marked with its station pin. A droid you do not have yet says to place it first.",
+     "**What happened to your traits:** a droid you have only one of keeps its trait. If you have two copies of the same droid, both start with the old trait, so re-pick the one that differs. Iconic droids (one copy only) are unchanged."
+    ]
+   }
+  ],
+  "t": "12:24 AM"
+ },
+ {
   "v": "v1.022",
   "n": "Craft tables hold a droid",
   "d": "30 December 2026",

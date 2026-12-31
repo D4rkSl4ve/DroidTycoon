@@ -124,7 +124,7 @@ function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c;
 function norm(x){ return String(x).toLowerCase().replace(/0/g, "o").replace(/[^a-z0-9]/g, ""); }
 var RAR_ORDER = ["Common", "Rare", "Epic", "Legendary", "Mythic", "Iconic"], CLS_ORDER = ["Worker", "Battle", "Astromech", "Protocol"];
 function trTile(c, r, demo){
-  var tt = !demo && window.TY && TY.traitOf ? TY.traitOf(r[0]) : null, tf = tt && TY.traitFind(r[0], r[1], tt.t); if (!tf) return;
+  var tt = !demo && window.TY && TY.traitShown ? TY.traitShown(r[0]) : null, tf = tt && TY.traitFind(r[0], r[1], tt.t); if (!tf) return;
   var w = mk("span", "trt"); w.appendChild(TY.traitBadge(tf.f, tf.kind === "ic" ? "iconic" : 3, "Trait: " + tf.n + (tt.lk ? " (locked)" : ""), 22)); c.appendChild(w);
 }
 function rarName(e, rar){ if (window.TY && TY.rarColor) e.style.color = TY.rarColor(rar); return e; }   /* the droid name in its rarity color, as on the Base Map */
@@ -207,7 +207,7 @@ function openCard(name, cls, rar, note){
   if (src) { var ig = mk("img"); ig.alt = name; ig.onerror = ph; ig.src = src; im.appendChild(ig); } else ph(); bc.appendChild(im);
   /* the trait picked for this droid shows at the top left of the picture (pick it in the Trait section below) */
   var trcW = mk("span", "trc"); im.appendChild(trcW);
-  function trcDraw(){ trcW.innerHTML = ""; var tt = window.TY && TY.traitOf ? TY.traitOf(name) : null, tf = tt && TY.traitFind(name, cls, tt.t); if (tf) trcW.appendChild(TY.traitBadge(tf.f, tf.kind === "ic" ? "iconic" : 3, "Trait: " + tf.n + (tt.lk ? " (locked)" : ""), 34)); }
+  function trcDraw(){ trcW.innerHTML = ""; var tt = window.TY && TY.traitShown ? TY.traitShown(name) : null, tf = tt && TY.traitFind(name, cls, tt.t); if (tf) trcW.appendChild(TY.traitBadge(tf.f, tf.kind === "ic" ? "iconic" : 3, "Trait: " + tf.n + (tt.lk ? " (locked)" : ""), 34)); }
   trcDraw();
   /* like the in-game Droidex panel: the name centered under the picture, class and rarity under the name, the droid perk at the bottom right */
   var nb = mk("div", "nb"); nb.appendChild(mk("div", "nm", name));
@@ -257,7 +257,12 @@ function openCard(name, cls, rar, note){
   if (note) { var nt = mk("div", "mu", note); nt.style.cssText = "font-size:.7rem;margin-top:3px;color:#8fd6a6"; sb.appendChild(nt); }
   /* the trait this droid has: pick it from the drop-down (or None) and lock it so the Trait Scanner can't re-roll it */
   if (window.TY && TY.traitPicker && window.TRAITS) {
-    var stt = sec("Trait"); stt.appendChild(TY.traitPicker(name, cls, function(){ trcDraw(); draw(); }));
+    var stt = sec("Trait"), cps = TY.isIconic(name) ? null : TY.copies(name);
+    if (!cps) stt.appendChild(TY.traitPicker(name, cls, function(){ trcDraw(); draw(); }));
+    else if (!cps.length) { var nc = mk("div", "mu", "You have no " + name + " in your base yet. Place it on the Base Map and its trait is set here, one for each copy."); nc.style.cssText = "font-size:.72rem"; stt.appendChild(nc); }
+    else cps.forEach(function(cp){
+      var rw = mk("div", ""); rw.style.cssText = "display:flex;align-items:center;gap:8px;margin-top:4px"; var pin = TY.loc(cp.code); pin.style.flex = "0 0 auto"; rw.appendChild(pin);
+      var pw = mk("div", ""); pw.style.cssText = "flex:1 1 auto;min-width:0"; pw.appendChild(TY.traitPicker(name, cls, function(){ trcDraw(); draw(); }, {get: function(){ return TY.slotTrait(cp.code); }, set: function(t, l){ TY.setSlotTrait(cp.code, t, l); }})); rw.appendChild(pw); stt.appendChild(rw); });
     var th = mk("div", "mu", "Pick the trait this droid rolled. Lock it if you don't want to re-roll it. Traits clear at a Super Rebirth, except on Iconic droids."); th.style.cssText = "font-size:.66rem;margin-top:4px"; stt.appendChild(th);
   }
   /* upgrades and Chip Station */

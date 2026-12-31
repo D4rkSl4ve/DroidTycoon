@@ -184,6 +184,9 @@ button:hover{border-color:var(--accent)}button.on{background:#12324a;border-colo
   gq.addEventListener("input", function(){ Q = gq.value.trim(); if (Q.length >= 2) ALL = false; draw(); });
   gq.addEventListener("keydown", function(e){ if (e.key === "Escape" && gq.value) { gq.value = ""; Q = ""; draw(); e.stopPropagation(); } });
   document.getElementById("gall").onclick = function(){ ALL = !ALL; if (ALL) { Q = ""; gq.value = ""; } draw(); };
+  /* the hub's version stamps open one Site Updates entry */
+  window.addEventListener("message", function(ev){ var m = ev.data; if (!m || m.type !== "guides-go" || !m.v) return; goTo("patch", "site", "s" + m.v);
+    var el = document.querySelector('[data-k="s' + String(m.v).replace(/"/g, "") + '"]'); try { window.parent.postMessage({type: "guides-at", y: el ? el.getBoundingClientRect().top + window.pageYOffset : 0}, "*"); } catch (e) {} });
   draw();
 })();
 </script>

@@ -2,6 +2,26 @@
 
 Every version of the helper, newest first. A version is one batch of files uploaded to GitHub. Versions are numbered **v1.0NN** (the game's own versions look like v1.43, so the extra 0 tells them apart). The same history shows on the site under Guides, Patch Notes, **Site Updates**.
 
+## v1.023 · Dec 31, 2026 · 12:24 AM ET
+**Version on each tab**
+- **The small stamp on each tab now shows the version it last changed in** (for example **v1.022**) instead of the date and time. Every tab has one now, including Guides, and the stamp at the top of the outpost shows the outpost's version. A tab shows the version it last changed in. **Hover** a version for its name, number and date (for example *Guides v1.019 - 27 December 2026*); **tap** it and Guides opens on Patch Notes > Site Updates, scrolled to that version.
+- **The View Options window is now called "Outpost View Options"** (the gear after the last tab), since it holds more than the bars now: the logo, the layout buttons and the Awake button too.
+
+**Find a Droid, the droid's picture**
+- **The droid's picture:** each result now has the droid's picture right beside its rows (the rows are only as wide as they need, not the whole screen), as tall as the rows are, with a frame in its rarity color. Hover it for its name card; tap it to open its Droidex card.
+
+**The Outpost**
+- **The main page is now the Outpost** (it was the hub): the page title, its View Options window, the version stamp card, the Icons list and the hover texts all say Outpost now.
+
+**Move or swap on the Base Map**
+- **A new ⇄ Move button in a droid's pop-up** (tap the droid on the Base Map tab). Tap it, then tap an **empty station** and the droid moves there, or tap **another droid** and the two **swap places**. For example, swap your Gonk at WS4 with the droid in CP2, collect the chips, then swap them back. The trait, Kyber color and lock go with each droid. Blueprint holders are not valid targets, and a Protocol station only takes a Protocol droid. The stations that cannot be picked dim down; **Esc**, **Cancel** or a tap on blank space cancels.
+
+**Traits belong to each droid**
+- **Every copy of a droid has its own trait.** Two Mice can have different traits, and a new droid you add (on the Base Map, from the Sandcrawler or from the Path Guide) always starts at **None**. The trait is saved on the station, so a move or swap takes it along, removing the droid throws it away, and Undo brings it back. This replaces saving one trait per droid name, which gave a second Mouse the first one's trait.
+- **Base Map:** the trait row in a droid's pop-up and the badge on its tile are that copy's. The pop-up that opens when you buy or place a droid has a **Trait of (droid)** bar that sets the trait of the copy you are placing.
+- **Droidex card:** the Trait section shows one trait row for each copy you have, marked with its station pin. A droid you do not have yet says to place it first.
+- **What happened to your traits:** a droid you have only one of keeps its trait. If you have two copies of the same droid, both start with the old trait, so re-pick the one that differs. Iconic droids (one copy only) are unchanged.
+
 ## v1.022 · Dec 30, 2026 · 5:52 PM ET
 **Craft tables hold a droid**
 - **Base Map, the craft tables (WCT, ACT, BCT) now take a droid:** pick a droid and variant like on any other station, any droid on any table. It counts as crafted, so the Path Guide, the Sandcrawler, Ready for Rebirth and the upgrade, chip and Kyber hovers all see it. It is there so you can enter a droid quickly and get the numbers back without logging every game step. The Path Guide's station list offers the craft tables too. An empty table still looks dotted.

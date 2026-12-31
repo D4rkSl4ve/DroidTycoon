@@ -110,6 +110,9 @@ body.emb .sellbar,body.emb .fusbar{display:none!important}
 .ptr{margin:0 0 6px;padding:5px 8px;font-size:.78rem;background:#0c1426;border:1px solid var(--pop,#2bb3f0);border-radius:8px;display:flex;gap:8px;align-items:center}.ptr .ty-tp{flex:1 1 auto;min-width:0}
 .pcbar{margin:0 0 6px;padding:5px 8px;font-size:.78rem;background:#3d1111;border:1px solid #d05555;border-radius:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pcbar button{padding:1px 10px;min-height:26px}.pcbar.pv{background:#0c1426;border-color:var(--pop,#2bb3f0)}.pcbar .ty-vr{flex:1 1 100%}
+.mvbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border:1px solid var(--accent);border-radius:8px;background:#0f1d33;font-size:.8rem;position:sticky;top:0;z-index:30}
+.mvbar b{color:var(--accent)}.mvbar button{background:#1a2438;color:var(--text,#e8eef8);border:1px solid #3a4a68;border-radius:6px;padding:2px 10px;cursor:pointer;font:inherit}
+.tile.mvsrc{outline:3px solid var(--accent);outline-offset:2px;box-shadow:0 0 14px 3px #2bb3f099;z-index:5}.tile.mvx{opacity:.3}
 .tile.from{outline:3px solid var(--pop,#2bb3f0);outline-offset:2px;box-shadow:0 0 16px 4px var(--popg,#2bb3f099);z-index:5;animation:frompulse 1s ease-out 2}@keyframes frompulse{0%{box-shadow:0 0 0 0 var(--popg,#2bb3f099)}60%{box-shadow:0 0 30px 12px var(--popg,#2bb3f099)}100%{box-shadow:0 0 16px 4px var(--popg,#2bb3f099)}}.tile.dimo{opacity:.5;filter:saturate(.7)}.tile.dimo:hover{opacity:.85}
 body.place header,body.place .sellbar,body.place .fusbar,body.place .found,body.place .leg{display:none}
 #flow[hidden],#canvas[hidden]{display:none}
@@ -144,6 +147,7 @@ body.place .nova{display:none}
   <span id="sum"></span>
   <button id="reset" title="Clear every station" aria-label="Reset the base map">↺ Reset</button>
 </header>
+<div class="mvbar" id="mvbar" hidden></div>
 <div class="sellbar" id="sell" hidden></div>
 <div class="fusbar" id="fus" hidden></div>
 <div class="pcbar" id="pcbar" hidden></div>
@@ -207,6 +211,7 @@ function showGroup(g){
   else { var o = {}; GROUPS.forEach(function(x){ o[x[0]] = (data.open && data.open[x[0]] === 0) ? 0 : 1; }); o[g] = 1; data.open = o; }
 }
 if (window.parent !== window) document.body.classList.add("emb");
+var MV = null;   /* Move mode: the station whose droid is being moved or swapped */
 var NEED = {}, FRX = {}, PLACE = null, pcode = null, pvar = null, ptr = null, gone = null;
 try { var qs = new URLSearchParams(location.search); if (qs.get("place")) PLACE = {d:qs.get("d") || "", v:parseInt(qs.get("v"), 10) || 0, group:qs.get("group") || "worker", from:qs.get("from") || ""}; } catch (e) {}
 if (PLACE) document.body.classList.add("place");
@@ -250,7 +255,7 @@ function infoCard(code, inl){
   }
   if (!inl && sl && sl.d && TY.traitOf) {
     var tcls = ""; (window.BASE_DROIDS || []).forEach(function(q){ if (q["Droid Name"] === sl.d) tcls = q["Class"]; });
-    var tr = TY.traitOf(sl.d), tf = tr && TY.traitFind(sl.d, tcls, tr.t);
+    var tr = slTr(sl), tf = tr && TY.traitFind(sl.d, tcls, tr.t);
     if (tf) { var trs = el("span", "trs"); trs.appendChild(TY.traitBadge(tf.f, tf.kind === "ic" ? "iconic" : 3, tf.n + (tr.lk ? " (locked)" : ""), 22)); c.appendChild(trs); rows++;
       l = el("div", "", "Trait: " + tf.n + (tr.lk ? " 🔒" : "")); c.appendChild(l); }
   }
@@ -279,14 +284,42 @@ function fitNames(){
   });
 }
 window.addEventListener("resize", function(){ fitNames(); });
+/* Move mode: tap a droid's pop-up Move, then an empty station (it moves there) or another droid (the two swap places). The trait, Kyber color and lock go with the droid. */
+function slTr(sl){ return !sl || !sl.d ? null : (isIconic(sl.d) ? TY.traitOf(sl.d) : TY.trNorm(sl.tr)); }   /* the trait of the droid on a station: its own copy's (Iconic droids: by name) */
+function slSrc(code){ return {get: function(){ var s = data.slots[code]; return s ? TY.trNorm(s.tr) : null; }, set: function(t, lk){ var s = data.slots[code]; if (!s) return; if (!t) delete s.tr; else s.tr = lk ? {t: t, lk: 1} : {t: t}; save(); }}; }
+function mvOk(code){
+  if (!MV || code === MV) return false; var kt = ALL[code].k, src = data.slots[MV], dst = data.slots[code]; if (!src || !src.d) return false;
+  if (kt === "holder") return false;
+  if (kt === "protocol" && CLS[src.d] !== "Protocol") return false;
+  if (dst && dst.d && (dst.k === "blueprint" || (ALL[MV].k === "protocol" && CLS[dst.d] !== "Protocol"))) return false;
+  return true;
+}
+function mvClick(code){
+  if (code === MV) { MV = null; render(); return; }
+  if (!mvOk(code)) return;
+  var src = data.slots[MV], dst = data.slots[code], lkS = src.lk, lkD = dst && dst.lk, trS = src.tr, trD = dst && dst.tr, from = MV;
+  delete data.slots[from];
+  if (dst && dst.d) { fill(from, dst.d, dst.v); if (lkD) data.slots[from].lk = 1; if (trD) data.slots[from].tr = trD; save(); }
+  fill(code, src.d, src.v); if (lkS) data.slots[code].lk = 1; if (trS) data.slots[code].tr = trS; save();
+  MV = null; render();
+}
+function mvBar(){
+  var b = $("mvbar"); if (!b) return; if (!MV || !data.slots[MV]) { MV = null; b.hidden = true; return; }
+  var d = data.slots[MV].d; b.hidden = false; b.innerHTML = ""; b.appendChild(el("b", "", "Move " + d + " from " + MV));
+  b.appendChild(document.createTextNode("tap an empty station to move it there, or another droid to swap places. Esc or a tap on blank space cancels."));
+  var c = el("button", "", "Cancel"); c.onclick = function(){ MV = null; render(); }; b.appendChild(c);
+}
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && MV) { MV = null; render(); e.stopImmediatePropagation(); } }, true);
+document.addEventListener("click", function(e){ if (MV && e.target.closest && !e.target.closest(".tile") && !e.target.closest("#mvbar")) { MV = null; render(); } }, true);
 function placeOk(code){ var k = ALL[code].k; return k !== "protocol" || CLS[PLACE.d] === "Protocol"; }
 function swapOk(){ var ex = data.slots[pcode], k = ALL[PLACE.from].k; return !!(ex && ex.d && (k !== "protocol" || CLS[ex.d] === "Protocol")); }
 function placeDo(code, swap){
   var from = PLACE.from, old = data.slots[code];
   if (from && from === code) { pcode = null; render(); return; }
   var lkM = from && data.slots[from] && data.slots[from].lk, lkO = swap && old && old.lk;   /* the lock goes with the droid */
-  if (from) { delete data.slots[from]; if (swap && old && old.d) { fill(from, old.d, old.v); if (lkO) { data.slots[from].lk = 1; save(); } } }
-  fill(code, PLACE.d, VARIANTS[PLACE.v]); if (lkM && data.slots[code]) { data.slots[code].lk = 1; save(); } if (from) PLACE.from = code; pcode = null; try { window.parent.postMessage({type:"placed", d:PLACE.d, code:code}, "*"); } catch (e) {} render(); }
+  var trM = from && data.slots[from] ? data.slots[from].tr : PLACE.tr, trO = swap && old ? old.tr : null;   /* and so does its trait */
+  if (from) { delete data.slots[from]; if (swap && old && old.d) { fill(from, old.d, old.v); if (lkO) { data.slots[from].lk = 1; save(); } if (trO) { data.slots[from].tr = trO; save(); } } }
+  fill(code, PLACE.d, VARIANTS[PLACE.v]); if (lkM && data.slots[code]) { data.slots[code].lk = 1; save(); } if (trM && data.slots[code] && !isIconic(PLACE.d)) { data.slots[code].tr = trM; save(); } if (from) PLACE.from = code; pcode = null; try { window.parent.postMessage({type:"placed", d:PLACE.d, code:code}, "*"); } catch (e) {} render(); }
 function placeClick(code){ if (gone || ptr) return; if (!placeOk(code)) return; if (PLACE.from && PLACE.from === code) { var sx = data.slots[code]; if (sx && sx.d && !isIconic(sx.d)) { pvar = pvar === code ? null : code; pcode = null; render(); } return; } if (data.slots[code] && data.slots[code].d) { pcode = code; render(); return; } placeDo(code); }
 window.addEventListener("message", function(e){ var m = e.data; if (PLACE && m && m.type === "place-size") { render(); } else if (PLACE && m && m.type === "place-group") { PLACE.group = m.group; pcode = null; pvar = null; render(); } else if (PLACE && m && m.type === "place-trash") { var tsl = PLACE.from && data.slots[PLACE.from]; if (tsl && tsl.d && !gone) { ptr = PLACE.from; pvar = null; pcode = null; render(); } } else if (PLACE && m && m.type === "place-variant") { PLACE.v = m.v | 0; pcode = null; render(); } });
 window.baseFind = function(q){ qv = q || ""; var h = search(); if (h && h.length) { var g = ALL[h[0]].group, o = openSet(); if (!o[g]) showGroup(g); } render(); };
@@ -352,6 +385,7 @@ function picker(code){
   var mic = el("button", "mic", "🎤"); mic.title = "Say the droid and variant, like “Mouse gold”"; mic.setAttribute("aria-label", "Voice entry"); mic.onclick = function(){ listenFor(code, mic); };
   var tr = el("button", "emp", "🗑️"); tr.title = "Empty"; tr.setAttribute("aria-label", "Empty this station"); tr.onclick = function(){ if (cur && cur.lk && !tr._ask) { tr._ask = 1; tr.textContent = "🔒 Remove?"; tr.title = "This droid is locked. Tap again to remove it anyway."; return; } delete data.slots[code]; save(); render(); };
   pk.appendChild(inp); pk.appendChild(mic); pk.appendChild(tr);
+  if (cur && !hold && !PLACE) { var mvb = el("button", "emp", "\u21C4 Move"); mvb.title = "Move this droid to an empty station, or swap it with another droid"; mvb.setAttribute("aria-label", "Move or swap this droid"); mvb.onclick = function(){ MV = code; sel = null; render(); }; pk.appendChild(mvb); }
   if (cur && !hold) pk.appendChild(TY.lockBtn(!!cur.lk, function(on){ if (on) cur.lk = 1; else delete cur.lk; save(); render(); }, cur.d, isIconic(cur.d)));
   pk.appendChild(vs);
   if (cur && hold && !isIconic(cur.d)) {
@@ -366,7 +400,7 @@ function picker(code){
     cb.onclick = go; cb.onkeydown = function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } };
     var hl = el("div", "hint", "Blueprint requires crafting and location; move from holder station. "); hl.appendChild(cb); pk.appendChild(hl);
   }
-  if (cur && !hold && TY.traitPicker) { var trw = el("div", "ptrow"); trw.appendChild(el("span", "ptl", "Trait")); trw.appendChild(TY.traitPicker(cur.d, CLS[cur.d] || "", function(){ render(); })); pk.appendChild(trw); }
+  if (cur && !hold && TY.traitPicker) { var trw = el("div", "ptrow"); trw.appendChild(el("span", "ptl", "Trait")); trw.appendChild(TY.traitPicker(cur.d, CLS[cur.d] || "", function(){ render(); }, isIconic(cur.d) ? null : slSrc(code))); pk.appendChild(trw); }
   if (cur && !hold && !isIconic(cur.d)) pk.appendChild(TY.kyRow(cur.d, render, function(){ if (data.slots[code] && data.slots[code].v !== "Kyber") { data.slots[code].v = "Kyber"; save(); } }));
   if (FOCUS_VAR === code) { FOCUS_VAR = null; setTimeout(function(){ var fb = vs.querySelector(".ty-vb.cur") || vs.querySelector(".ty-vb"); if (fb && !fb.disabled) fb.focus(); }, 0); }
   else if (!cur) setTimeout(function(){ inp.focus(); }, 0);
@@ -487,6 +521,7 @@ function render(){
       var code = s[0], sl = data.slots[code], d = sl && sl.d, full = !!(sl && sl.k && d);
       var fc = FDC[code];
       var t = el("button", "tile " + s[2] + (full ? " " + sl.k + " " + (CLS[d] || "") : "") + (fc ? " fus " + fc : "") + (sel === code || pcode === code ? " sel" : "") + (PLACE && PLACE.from === code ? " from" : "") + (PLACE && PLACE.from && full && PLACE.from !== code && pcode !== code ? " dimo" : "") + (SELL[code] ? " sell" : "") + (PLACE ? (placeOk(code) ? (full ? "" : " pl") : " nope") : "") + (M ? (M[code] ? " hit" : " dim") : ""));
+      if (MV) { if (MV === code) t.classList.add("mvsrc"); else if (!mvOk(code)) t.classList.add("mvx"); }
       t.setAttribute("data-code", code); var tc = el("span", "tc", code); t.appendChild(tc); if (full) t.appendChild(rarTint(el("span", "tn", d), d));
       var ttl = s[1] + (full ? ": " + d + " (" + sl.v + (sl.k === "blueprint" ? ", blueprint" : "") + ")" : ""); t.setAttribute("aria-label", ttl);
       if (full) {
@@ -501,7 +536,7 @@ function render(){
         if (fc) ics.push(flaskEl());
         if (isH && nd.none) ics.push(el("span", "ic", "↔️"));
         if ((sl.lk || (sl.k !== "blueprint" && isIconic(sl.d))) && !SELL[code] && !isH) ics.unshift(el("span", "ic", "🔒"));   /* the lock takes the spot of the 💰 */
-        var trT = TY.traitOf ? TY.traitOf(d) : null, trF = trT && TY.traitFind(d, (RAW.filter(function(q){ return q[0] === d; })[0] || [])[1], trT.t);
+        var trT = TY.traitOf ? slTr(sl) : null, trF = trT && TY.traitFind(d, (RAW.filter(function(q){ return q[0] === d; })[0] || [])[1], trT.t);
         if (pill) t.appendChild(pill);
         if (trF) { t.classList.add("has-tr"); var trw = el("span", "trw" + (pill ? "" : " np")); trw.appendChild(TY.traitBadge(trF.f, trF.kind === "ic" ? "iconic" : 3, "", 20)); if (trT.lk) trw.appendChild(el("span", "trl", "🔒"));
           TY.attachTip(trw, function(){ return TY.traitCardRich(trF, {droid: d, cls: (RAW.filter(function(q){ return q[0] === d; })[0] || [])[1], lk: trT.lk}); }, "#f0b429", true);
@@ -516,7 +551,7 @@ function render(){
       if (a.abs) { var p = s._p; t.style.left = p.l + "%"; t.style.top = p.t + "%"; t.style.width = p.w + "%"; t.style.height = p.h + "%"; }
       else { t.style.gridColumn = s[3] + " / span 2"; t.style.gridRow = s[4] + " / span 2"; }
       if (full) { if (sl.k === "crafted") c++; else bp++; }
-      t.onclick = function(){ if (PLACE) { placeClick(code); return; } TY.tipUnmute(), TIP.hidden = true; sel = (sel === code) ? null : code; render(); };
+      t.onclick = function(){ if (MV) { mvClick(code); return; } if (PLACE) { placeClick(code); return; } TY.tipUnmute(), TIP.hidden = true; sel = (sel === code) ? null : code; render(); };
       g.appendChild(t);
     });
     tc += c; tb += bp;
@@ -526,9 +561,9 @@ function render(){
   });
   $("s1").style.flex = narrow.matches ? "1 1 100%" : "0 1 " + (SB || 286) + "px"; $("s1").hidden = !(open.fusion || open.companion);
   $("r1").hidden = !(open.worker || open.fusion || open.companion); $("r2").hidden = !(open.astromech || open.battle); $("r3").hidden = !open.lounges;
-  layoutApply();
+  layoutApply(); mvBar();
   if (PLACE && PLACE.d && TY.traitPicker && !document.getElementById("ptrait")) {
-    var ptb = el("div", "ptr"); ptb.id = "ptrait"; ptb.appendChild(el("span", "", "Trait of " + PLACE.d + ":")); ptb.appendChild(TY.traitPicker(PLACE.d, CLS[PLACE.d] || "", function(){ render(); }));
+    var ptb = el("div", "ptr"); ptb.id = "ptrait"; ptb.appendChild(el("span", "", "Trait of " + PLACE.d + ":")); ptb.appendChild(TY.traitPicker(PLACE.d, CLS[PLACE.d] || "", function(){ render(); }, isIconic(PLACE.d) ? null : {get: function(){ var s = PLACE.from && data.slots[PLACE.from]; return TY.trNorm(s ? s.tr : PLACE.tr); }, set: function(t, lk){ var s = PLACE.from && data.slots[PLACE.from], v = t ? (lk ? {t: t, lk: 1} : {t: t}) : null; if (s) { if (v) s.tr = v; else delete s.tr; save(); } else PLACE.tr = v; }}));
     var pcb = $("pcbar"); pcb.parentNode.insertBefore(ptb, pcb);
   }
   var pb = $("pcbar"); if (pvar && !(PLACE && PLACE.from === pvar && data.slots[pvar] && data.slots[pvar].d)) pvar = null; pb.hidden = !(PLACE && (pcode || pvar || ptr || gone)); pb.className = "pcbar" + (pvar && !pcode ? " pv" : "");
