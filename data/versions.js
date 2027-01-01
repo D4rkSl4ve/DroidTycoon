@@ -1,6 +1,6 @@
 // Auto-generated: when each page file was last changed in GitHub
 window.PAGE_VERSIONS = {
-  "index.html": "2027-01-01T01:28:41-05:00",
+  "index.html": "2027-01-01T15:50:37-05:00",
   "pages/base_map.html": "2027-01-01T01:28:41-05:00",
   "pages/droidex.html": "2027-01-01T01:28:41-05:00",
   "pages/fusion_plan.html": "2026-12-27T17:48:01-05:00",
