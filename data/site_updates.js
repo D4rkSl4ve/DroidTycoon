@@ -2,6 +2,22 @@
    Each entry: v, n = short name, d = date, t = optional time (US Eastern), secs = [{h: heading (may be empty), l: [lines]}]. A line is text or {t, s:[sub lines]}; **bold**, *italic* and `code` work. */
 window.SITE_UPDATES = [
  {
+  "v": "v1.025",
+  "n": "Scourgedex: search",
+  "d": "1 January 2027",
+  "secs": [
+   {
+    "h": "",
+    "l": [
+     "**A search box under the Scourgedex logo.** Type a droid's name (part of a name works, and L0 or LO both find L0) and it shows the droid with its picture **on** (purple) if you submitted it, **off** (gray) if not. Tap it to mark it.",
+     "**Fusion Recipes it is part of:** under the droid, every Scourge droid whose recipe uses it as an ingredient, with the picture off and its 3 ingredients, so you can mark what you have (once for a Scourge, twice for a Stellar/Kyber). A droid that is not in the Scourgedex but is an ingredient shows as a plain picture, and the search says when a droid is not an ingredient of any recipe.",
+     "**Getting back:** tap the **✕** next to the search box and you are back in the Scourgedex. **Esc** clears the search first; a second Esc closes the Scourgedex."
+    ]
+   }
+  ],
+  "t": "3:55 PM"
+ },
+ {
   "v": "v1.024",
   "n": "Tools: the Nova Shop card",
   "d": "1 January 2027",

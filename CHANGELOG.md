@@ -2,6 +2,12 @@
 
 Every version of the helper, newest first. A version is one batch of files uploaded to GitHub. Versions are numbered **v1.0NN** (the game's own versions look like v1.43, so the extra 0 tells them apart). The same history shows on the site under Guides, Patch Notes, **Site Updates**.
 
+## v1.025 · Jan 1, 2027 · 3:55 PM ET
+**Scourgedex: search**
+- **A search box under the Scourgedex logo.** Type a droid's name (part of a name works, and L0 or LO both find L0) and it shows the droid with its picture **on** (purple) if you submitted it, **off** (gray) if not. Tap it to mark it.
+- **Fusion Recipes it is part of:** under the droid, every Scourge droid whose recipe uses it as an ingredient, with the picture off and its 3 ingredients, so you can mark what you have (once for a Scourge, twice for a Stellar/Kyber). A droid that is not in the Scourgedex but is an ingredient shows as a plain picture, and the search says when a droid is not an ingredient of any recipe.
+- **Getting back:** tap the **✕** next to the search box and you are back in the Scourgedex. **Esc** clears the search first; a second Esc closes the Scourgedex.
+
 ## v1.024 · Jan 1, 2027 · 1:25 AM ET
 **Tools: the Nova Shop card**
 - **A new Nova Shop card in the Tools tab**, made like the game's Nova Shop: the tabs down the left (Featured, Core Upgrades, Workshop, Cosmetic, Lobby Boosts, Iconic Droids), the cyan lines, each perk with its picture from the game (gray until you buy it, green once you have), and a detail card on the right. The price button is yellow with the Nova Crystal in front of the cost, with a **-** and a **+** on either side.
