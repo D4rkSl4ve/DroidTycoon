@@ -2,6 +2,20 @@
    Each entry: v, n = short name, d = date, t = optional time (US Eastern), secs = [{h: heading (may be empty), l: [lines]}]. A line is text or {t, s:[sub lines]}; **bold**, *italic* and `code` work. */
 window.SITE_UPDATES = [
  {
+  "v": "v1.025.1",
+  "n": "Scourgedex search: spaces",
+  "d": "1 January 2027",
+  "secs": [
+   {
+    "h": "",
+    "l": [
+     "**Fixed:** the Scourgedex search box would not take the space bar, so a name with a space (B1 Battle, Snow Mouse) could not be typed. It types normally now, and the hover tip on the box still shows."
+    ]
+   }
+  ],
+  "t": "5:40 PM"
+ },
+ {
   "v": "v1.025",
   "n": "Scourgedex: search",
   "d": "1 January 2027",

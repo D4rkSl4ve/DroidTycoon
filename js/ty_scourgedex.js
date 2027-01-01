@@ -11,7 +11,7 @@
   function sv(){ try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} }
   function have(){ var c = 0; ALL.forEach(function(n){ if (S.sub[n]) c++; }); return c; }
   function isFri(){ return new Date().getDay() === 5; }
-  function tp(el, b){ el.setAttribute("data-noon", "1"); var f = typeof b === "function" ? b : function(){ var d = mk("div"); d.textContent = b; return d; }; if (window.TY && TY.attachTip) TY.attachTip(el, f, "#a44dff"); }
+  function tp(el, b, ho){ el.setAttribute("data-noon", "1"); var f = typeof b === "function" ? b : function(){ var d = mk("div"); d.textContent = b; return d; }; if (window.TY && TY.attachTip) TY.attachTip(el, f, "#a44dff", ho); }
   var RULE = "Scourge fusion: one of the 3 droids must be a Scourge, placed in slot 1 at the Fusion Table. The other 2 can be Scourge, Stellar or Kyber (Kyber inactive or active).";
   var RAR = {}; ((window.BASE_DROIDS) || []).forEach(function(d){ RAR[String(d["Droid Name"]).toUpperCase().replace(/0/g, "O")] = d["Rarity"]; });
   function rarOf(n){ return RAR[String(n).toUpperCase().replace(/0/g, "O")] || ""; }
@@ -91,7 +91,7 @@
     var sb = mk("div", "sgsb"), si = mk("input"), sx = mk("button", "", "\u2715"); si.type = "text"; si.placeholder = "Find a droid: do I have it? Is it an ingredient?"; si.value = SQ; si.setAttribute("autocomplete", "off"); si.setAttribute("aria-label", "Find a droid"); sx.type = "button"; sx.disabled = !SQ; sx.setAttribute("aria-label", "Clear the search");
     var bd = mk("div", "sgbody");
     si.oninput = function(){ SQ = si.value; sx.disabled = !SQ; bd.innerHTML = ""; fillBody(bd); };
-    sx.onclick = function(){ SQ = ""; draw(); }; tp(sx, "Clear the search and go back to the Scourgedex."); tp(si, "Type a droid name to see if you have it, and which Fusion Recipes it is an ingredient of.");
+    sx.onclick = function(){ SQ = ""; draw(); }; tp(sx, "Clear the search and go back to the Scourgedex."); tp(si, "Type a droid name to see if you have it, and which Fusion Recipes it is an ingredient of.", true);
     sb.appendChild(si); sb.appendChild(sx); w.appendChild(sb); w.appendChild(bd); fillBody(bd);
     ov.appendChild(w); ov.scrollTop = keepTop; }
   function open(cb){ if (ov) return; load(); FR = "all"; FF = false; SQ = ""; onClose = cb || null; ov = mk("div"); ov.id = "sgv"; document.body.appendChild(ov); PG = 0; draw(); document.addEventListener("keydown", key, true); ov.addEventListener("click", function(e){ if (e.target === ov) close(); }); }

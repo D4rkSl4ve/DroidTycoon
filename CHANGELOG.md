@@ -2,6 +2,10 @@
 
 Every version of the helper, newest first. A version is one batch of files uploaded to GitHub. Versions are numbered **v1.0NN** (the game's own versions look like v1.43, so the extra 0 tells them apart). The same history shows on the site under Guides, Patch Notes, **Site Updates**.
 
+## v1.025.1 · Jan 1, 2027 · 5:40 PM ET
+**Scourgedex search: spaces**
+- **Fixed:** the Scourgedex search box would not take the space bar, so a name with a space (B1 Battle, Snow Mouse) could not be typed. It types normally now, and the hover tip on the box still shows.
+
 ## v1.025 · Jan 1, 2027 · 3:55 PM ET
 **Scourgedex: search**
 - **A search box under the Scourgedex logo.** Type a droid's name (part of a name works, and L0 or LO both find L0) and it shows the droid with its picture **on** (purple) if you submitted it, **off** (gray) if not. Tap it to mark it.
