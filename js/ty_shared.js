@@ -300,7 +300,9 @@ TY.novaBar = function(box, o){
   function mk(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   box.innerHTML = "";
   var items = [], nAcq = 0;
+  var UNL = {}, USRC = {}; [["tycoon.tools.nova.v1", "nova"], ["tycoon.tools.rep.v1", "rep"]].forEach(function(k){ try { var m = (JSON.parse(localStorage.getItem(k[0])) || {}).un || {}; Object.keys(m).forEach(function(d){ if (m[d]) { UNL[d] = 1; USRC[d] = k[1]; } }); } catch (e) {} });   /* Iconic droids you marked Unlocked in the Nova Shop card (Tools) */
   TY.novaOrder(o.list).forEach(function(d){ if (o.placed(d)) return; if (o.got(d)) { nAcq++; return; } items.push(d); });
+  items = items.filter(function(d){ return UNL[d]; }).concat(items.filter(function(d){ return !UNL[d]; }));   /* unlocked ones first: they only wait for the Loadlifter */
   box.hidden = !(items.length || nAcq); if (box.hidden) return;
   var hd = mk("div", "ty-nv-h"), tt = mk("div", "ty-nv-t"); tt.appendChild(document.createTextNode("Acquire Iconic droids for "));
   tt.appendChild(TY.iconNum("cr", "1M", "Credits: 1M")); tt.appendChild(document.createTextNode(" at Nova Shop; see Loadlifter!")); hd.appendChild(tt); box.appendChild(hd);
@@ -316,6 +318,7 @@ TY.novaBar = function(box, o){
     var im = mk("img"); im.alt = ""; var fb = "../images/reclaim_iconic_droids-128.png", dn = ({"C-3P0": "C-3PO"})[d] || d;
     im.src = window.DROID_IMG ? (window.DROID_IMG[d] || fb) : "../images/" + encodeURIComponent(dn) + ".png"; im.onerror = function(){ im.onerror = null; im.src = fb; }; c.appendChild(im);
     var nm = mk("span", "", d); nm.style.color = "#ffd84a"; c.appendChild(nm);
+    if (UNL[d]) { var uk = mk("span", "", "\u2713"); uk.style.cssText = "position:absolute;left:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:#ffd21f;border:1.5px solid #0b1220;color:#2a2100;font-size:10px;font-weight:900;line-height:13px;text-align:center;pointer-events:none"; c.appendChild(uk); }
     var trF = trO && TY.traitFind ? TY.traitFind(d, "", trO.t) : null;   /* the trait you set on this droid, after its name */
     if (trF) { var trw = mk("span", "ty-nv-tr"); trw.appendChild(TY.traitBadge(trF.f, trF.kind === "ic" ? "iconic" : 3, "", 18)); if (trO.lk) trw.appendChild(mk("span", "ty-nv-tl", "\uD83D\uDD12"));
       TY.attachTip(trw, function(){ return TY.traitCardRich(trF, {droid: d, cls: "", lk: trO.lk}); }, "#f0b429", true); c.appendChild(trw); }
@@ -329,6 +332,7 @@ TY.novaBar = function(box, o){
         var a = document.createElement("b"); a.textContent = r[0] + ": "; a.style.color = "#ffdf82"; var v = document.createElement("span"); v.textContent = r[1];
         l.appendChild(a); l.appendChild(v); w.appendChild(l);
       });
+      if (UNL[d]) { var ul = document.createElement("div"); ul.style.cssText = "margin-top:5px;color:#ffd21f;font-weight:600"; ul.textContent = USRC[d] === "rep" ? "Unlocked from Boss B9. If he is not in your base, get him from the Loadlifter, then tap him here: he goes to Unassigned Location." : "Unlocked at the Nova Shop. Get it from the Loadlifter, then tap it here: it goes to Unassigned Location."; w.appendChild(ul); }
       var h = document.createElement("div"); h.style.cssText = "margin-top:5px;font-size:.85em;opacity:.85";
       h.appendChild(document.createTextNode("Acquire Iconic droid at Nova Shop for ")); h.appendChild(TY.iconNum("cr", "1M", "Credits: 1M")); h.appendChild(document.createTextNode("; See Loadlifter!"));
       h.appendChild(document.createElement("br")); h.appendChild(document.createTextNode("Drag to rearrange.")); w.appendChild(h); return w;

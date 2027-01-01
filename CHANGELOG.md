@@ -2,6 +2,36 @@
 
 Every version of the helper, newest first. A version is one batch of files uploaded to GitHub. Versions are numbered **v1.0NN** (the game's own versions look like v1.43, so the extra 0 tells them apart). The same history shows on the site under Guides, Patch Notes, **Site Updates**.
 
+## v1.024 · Jan 1, 2027 · 1:25 AM ET
+**Tools: the Nova Shop card**
+- **A new Nova Shop card in the Tools tab**, made like the game's Nova Shop: the tabs down the left (Featured, Core Upgrades, Workshop, Cosmetic, Lobby Boosts, Iconic Droids), the cyan lines, each perk with its picture from the game (gray until you buy it, green once you have), and a detail card on the right. The price button is yellow with the Nova Crystal in front of the cost, with a **-** and a **+** on either side.
+- **Perks that need another perk first** say what they need instead of "Locked"; tap that button and it takes you to the perk you need. A maxed perk says **Max Rank**, shows a yellow circled check, and has a **Max** button and a **Left to Max** count; the **-** button takes back the last purchase, and shows the Nova Crystals you spent to max that perk.
+- **Iconic Droids:** a droid you ever got (an event, a gift, the Nova Shop) shows **Unlocked**; one you never got shows its Nova Crystal price. Droids the game gave away at events have an **Event Earned** button (they cost 0, so they do not count as Nova Crystals spent). The card adds up the **Nova Crystals you spent**. Unlocked stays after a Super Rebirth, and the card says you get it back at the **Reclaim Iconic Droids** station with the **Loadlifter** for 1M credits.
+- **Banner:** the Nova Shop's RIC-1200 and a Nova Crystal inside a cyan frame, with the Nova Shop logo.
+- **If you are not signed in,** a warning line above the banner tells you the card's data only lives in this browser, with a Sign-In button like the header one. Signed in, the line is gone.
+
+**Tools: the Reputation Reward Shop**
+- **A new Reputation Reward Shop card** in the same style, in the game's red: Boss B9's panel and contract board, your **Reputation Level** and **Syndicate Tokens**, and every perk you buy with Syndicate Tokens. Some perks also need a Reputation Level. It tells you how many Syndicate Tokens you are short.
+- **Boss B9 is claimed at Reputation Level 40** ("Unlock Boss B9 Iconic Droid at Level 40!"). A large Syndicate Token picture sits in the banner.
+
+**Iconic bar**
+- **Iconic droids you marked Unlocked** (in the Nova Shop or the Reputation card) now show in the **Iconic bar** on the Path Guide and the Base Map, first in the row, each with a **yellow check**. The hover says where to get it back (the Loadlifter, or Boss B9). Tap one and it goes to your **Unassigned Location**, as before.
+
+**Tools: Nova Crystal Earnings**
+- **A new Nova Crystal Earnings card.** Type your current Rebirth (RB), your Nova Crystals (NC) and your Rebirth/Super Rebirth (SRB) goal. It shows the Nova Crystals you would have at that goal, what you earned along the Rebirths, the Super Rebirth payout, and the Nova Crystals you left uncollected compared with the last Rebirth, with the Credit and XP multipliers at your goal and at the last Rebirth.
+- **It follows the game's rules:** a Super Rebirth pays out once, at the Rebirth you do it at; plain Rebirths from 19 to 20 onward add up.
+- **It is driven by two tables** in the csv-imports folder (`nova_crystals_srb` and `nova_crystals_rebirth`). When the game adds Rebirth levels, add the rows to the CSVs and nothing else changes.
+
+**The Scourgedex**
+- **A new Scourgedex tracker,** opened from the new **Scourgedex** button next to the droid count in the Droidex, and from a new **Scourgedex** card in the Tools tab. It looks like the game's screen (the logo, the smoky background, the page bar with Q and E, the Reward bar), with the 101 Scourge droids in the game's order, 21 to a page. **Tap a droid** to mark it submitted; missing ones are gray silhouettes. Your count and your **Prestige** number sit at the top-left.
+- **Prestige:** once all 101 are in, the **Prestige** button works, **on Fridays only**. It asks first, then clears the droids and adds 1 to your Prestige number. Prestige gives +500 Nova Crystals and +1 Hive Mind (shown as text).
+- **Still missing:** the droids you have not submitted show below, with a **Filter** (All, Common, Rare, Epic, Legendary, Mythic and **Fusion Recipe**, which works together with a rarity). Fusion Recipe droids show their 3 ingredients.
+- **Mark the ingredients you have:** tap an ingredient once for a **Scourge** (black with purple text), twice for a **Stellar/Kyber** (bright yellow), a third time to clear it. When all 3 are marked, with at least one Scourge, the droid says **Ready to fuse**. A Scourge fusion needs one Scourge (placed in slot 1 at the Fusion Table); the other two can be Scourge, Stellar or Kyber. The marks are only yours: they do not look at your base.
+- **Saved with your account:** what you submitted, your marks and your Prestige number sync like the rest of your saved data.
+
+**Icons list**
+- New entries: **Nova Crystals**, **Syndicate Tokens**, **Nova Shop perk** and the **Maxed perk badge**.
+
 ## v1.023 · Dec 31, 2026 · 12:24 AM ET
 **Version on each tab**
 - **The small stamp on each tab now shows the version it last changed in** (for example **v1.022**) instead of the date and time. Every tab has one now, including Guides, and the stamp at the top of the outpost shows the outpost's version. A tab shows the version it last changed in. **Hover** a version for its name, number and date (for example *Guides v1.019 - 27 December 2026*); **tap** it and Guides opens on Patch Notes > Site Updates, scrolled to that version.

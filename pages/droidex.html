@@ -91,7 +91,7 @@ body.dc .d .pic{width:34px;height:24px}
 <div class="wrap">
 <header>
   <h1>Droidex</h1>
-  <span id="count"></span><button id="gear" type="button" aria-label="Droidex View Options">&#9881;</button>
+  <span id="count"></span><button id="sgx" type="button">Scourgedex</button><button id="gear" type="button" aria-label="Droidex View Options">&#9881;</button>
   <input id="q" type="search" placeholder="Search" aria-label="Search droids" autocomplete="off">
 </header>
 <div class="views" role="group" aria-label="Show"><span>Show</span><span class="seg" id="vw"></span>
@@ -103,10 +103,11 @@ body.dc .d .pic{width:34px;height:24px}
 <div id="grid"></div>
 </div>
 <script>
-["../data/droids.js","../data/fusion_data.js","../data/chips_data.js","../data/chip_rates.js","../data/paths_data.js","../data/perks_data.js","../data/traits_data.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
+["../data/droids.js","../data/fusion_data.js","../data/chips_data.js","../data/chip_rates.js","../data/paths_data.js","../data/perks_data.js","../data/traits_data.js","../data/scourgedex.js"].forEach(function(s){ document.write('<script src="' + s + '?v=' + Math.floor(Date.now() / 60000) + '"><\/script>'); });
 </script>
 <script src="../data/colors.js"></script>
 <script src="../js/ty_shared.js"></script>
+<script src="../js/ty_scourgedex.js"></script>
 <script>
 /* Data comes from ../data/droids.js (loaded above), in CSV order. */
 if (window.parent !== window) document.body.classList.add("emb");
@@ -379,6 +380,9 @@ document.getElementById("fitb").addEventListener("click", function(){ V.fit = tr
 q.addEventListener("input", draw);
 if (window.TY) TY.onLayout(draw); else window.addEventListener("resize", draw);
 draw();
+
+/* ---- Scourgedex button (the tool itself lives in js/ty_scourgedex.js, shared with the Tools tab) ---- */
+(function(){ var b = document.getElementById("sgx"); if (!b) return; if (!window.TYScourgedex) { b.style.display = "none"; return; } b.onclick = function(){ TYScourgedex.open(); }; TYScourgedex.tip(b, "Scourgedex: tap the Scourge droids you have submitted to the in-game Scourgedex."); })();
 </script>
 </body>
 </html>

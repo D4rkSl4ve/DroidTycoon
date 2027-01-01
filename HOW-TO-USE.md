@@ -162,6 +162,10 @@ Small calculators. Every calculator starts **collapsed** (just its title line) e
 - **Upgrade Variant Calculator:** pick a rarity and the variant a droid is at. It shows the chips needed to reach each variant above it, added up. Add up to 8 droids for a total.
 - **Rebirth Credit Timer:** type the credits you have now, then again a little later (the time between tells how fast you earn). It shows when you will have enough for the next rebirth. Before any reading it uses the numbers in the **Telemetry Update** for a first estimate: **Credits Per Second** and **Scrap Value Level** (hover each for pictures of where to read it in the game: the Offline Earning station, and Nova Shop > Workshop > Scrap Value), the **Active Bonus** slider (None, 1.5x, 2x, 2.5x, 3x, for an event) and **B2EMO equipped as Companion** (2x Scrap Credits). With B2EMO equipped the check line shows the two pops the game shows, side by side (the hit, then the same amount again with the B2EMO icon). Optional boxes: **One hit pays** (what pops up on a hit; it replaces the worked-out hit) and **Hits until the scrap disappears**. Tap **Rebirth** to set the goal to the next rebirth's credits. When the estimate says the time has passed, or you reach the goal, a green **I have the credits: check them in the Path Guide** button appears. Tap it and the credits are ticked in the Path Guide (tap again to undo). You can also get here from the Path Guide: hover **Missing Requirements** and tap the **credits pill** at the top of the card.
 - **Play-Time Tracker:** tap **Start** when you begin playing and **Stop** when you quit. It adds up the hours for this loop.
+- **Nova Shop:** the game's Nova Shop in a card. Tap a tab on the left, tap a perk, then the yellow price button to mark a purchase (- and + on either side). A perk that needs another perk first tells you which, and tapping it takes you there. **Max** buys the rest of a limited perk, **Left to Max** says how many Nova Crystals that is, and a **-** takes back the last purchase. **Iconic Droids:** a droid you ever got shows **Unlocked**; one you never got shows its price; **Event Earned** is for droids the game gave you at an event (they cost nothing). The card adds up the Nova Crystals you spent. Not signed in, a warning line reminds you the data only lives in this browser.
+- **Reputation Reward Shop:** the same idea for Boss B9's shop, with **Syndicate Tokens** and your **Reputation Level**. Mark what you bought; perks that need a Reputation Level show which one. Boss B9 himself is claimed at Level 40.
+- **Nova Crystal Earnings:** type your current Rebirth (RB), your Nova Crystals (NC) and your Rebirth/Super Rebirth (SRB) goal. It shows the Nova Crystals you would have at that goal, how much you leave uncollected compared with the last Rebirth, and the Credit and XP multipliers. A Super Rebirth pays once, at the Rebirth you do it at; Rebirths from 19 to 20 onward add up.
+- **Scourgedex:** your count, your Prestige number and an **Open Scourgedex** button, the same as the **Scourgedex** button next to the droid count in the Droidex. See *The Scourgedex* below.
 - **Chip Station Calculator:**
   - Slide **Chip Stations** to None, 1 or 2 (hover for the Nova Shop costs). With None, only a sample-droid picker and the **Ideal Setup** list show, so you can see the order of things to work on.
   - Pick the **rarity and variant** of the droid on each station. The chips per minute fill in from the chart.
@@ -169,6 +173,14 @@ Small calculators. Every calculator starts **collapsed** (just its title line) e
   - The result is chips per minute, per collection, per hour and per day. The math is: station chips x (1 + the droid percentages added) x 2 with BB-8 x the event.
   - **Ideal Setup** lists what to do next, in play order, with the Nova Crystals each step costs.
   - **Collect check:** type the chips you have and what each station shows (like 29.70K) to see what you should collect and your running total, then compare with your screen.
+
+### The Scourgedex
+Tracks which of the 101 Scourge droids you submitted to the game's Scourgedex. Open it with the **Scourgedex** button beside the droid count in the **Droidex**, or the **Scourgedex** card in **Tools**. It looks like the game's screen.
+- **Tap a droid** to mark it submitted (dark purple). Missing droids are gray silhouettes. **◀ ▶** or the **Q** and **E** keys turn the pages (21 droids a page, in the game's order). **Esc**, **Close** or a tap on blank space closes it.
+- **Count and Prestige:** the count is at the top-left, with your **Prestige** number (type it yourself to match the game).
+- **Prestige button:** works when all 101 are in, **on Fridays only** (your device's day). It asks first, then clears the droids and adds 1 to your Prestige number. Prestige gives +500 Nova Crystals and +1 Hive Mind in the game.
+- **Still missing:** below the pages. The **Filter** buttons pick a rarity, and **Fusion Recipe** shows only the droids made by a recipe (it works together with a rarity). A recipe droid lists its 3 ingredients.
+- **Mark the ingredients you have:** tap an ingredient **once** for a **Scourge** (black, purple text), **twice** for a **Stellar/Kyber** (bright yellow), **three times** to clear it. When all 3 are marked with at least one Scourge, the droid says **Ready to fuse**. A Scourge fusion needs one Scourge (placed in slot 1 at the Fusion Table); the other two can be Scourge, Stellar or Kyber. These marks are only yours; they do not look at your base. Tapping the droid itself marks it submitted and clears its marks.
 
 ### Guides
 Reference pages for the game and for this helper.
@@ -256,6 +268,7 @@ Iconic droids (R2-D2, BB-8, CB-23, Chopper and others) are bought at the **Nova 
 - An Iconic droid is bought **once**, at the Nova Shop (Loadlifter, Reclaim Iconic Droids station). To get it again, Return it there and re-buy it for 1M credits. The Droidex card says so; there is no Jawa buy button on an Iconic droid you already have.
 - Tap it again if you tapped by mistake.
 - Droids already in your base are hidden from the strip.
+- **Unlocked Iconics** (marked in the **Nova Shop** or **Reputation Reward Shop** cards in Tools) show first in the strip with a **yellow check**. The hover says where to get it back (the Loadlifter, or Boss B9). Tap it and it goes to **Unassigned Location**.
 
 ---
 

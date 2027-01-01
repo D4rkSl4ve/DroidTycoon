@@ -739,7 +739,7 @@ function novaDraw(){
     acquire: function(d){ var s = bgt(); s.bought[P][d] = [0]; put(s); },
     resetAll: function(){ var s = bgt(); ICONIC.forEach(function(d){ delete s.bought[P][d]; }); put(s); }});
 }
-window.addEventListener("storage", function(e){ if (e.key === "sandcrawler.v1" || e.key === "tycoon.game.v1" || e.key === "pathGuide.v1" || e.key === KEY) novaDraw(); });
+window.addEventListener("storage", function(e){ if (e.key === "sandcrawler.v1" || e.key === "tycoon.game.v1" || e.key === "pathGuide.v1" || e.key === "tycoon.tools.nova.v1" || e.key === "tycoon.tools.rep.v1" || e.key === KEY) novaDraw(); });
 render();
 </script>
 </body>

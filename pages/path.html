@@ -1080,7 +1080,7 @@ $("preset").addEventListener("click", function(){
   clearTimeout(pT); pIdle(); TY.hist.label("Reset the Path Guide (back to Path 1, rebirth 0)");
   TY.kyClear(); st.path = "1"; st.rb = 0; st.owned = {}; st.cred = {}; pick = null; srArm = false; save(); render();
 });
-window.addEventListener("storage", function(e){ if (e.key === BASE_KEY || e.key === "sandcrawler.v1" || e.key === TY.KY_KEY || e.key === TY.TRACK_KEY) render(); else if (e.key === KEY || e.key === GKEY) { pick = null; syncState(); render(); } });
+window.addEventListener("storage", function(e){ if (e.key === "tycoon.tools.nova.v1" || e.key === "tycoon.tools.rep.v1") { try { novaDraw(); } catch (e2) {} return; } if (e.key === BASE_KEY || e.key === "sandcrawler.v1" || e.key === TY.KY_KEY || e.key === TY.TRACK_KEY) render(); else if (e.key === KEY || e.key === GKEY) { pick = null; syncState(); render(); } });
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) render(); });
 window.pathFind = function(q){ pq = q || ""; var i = $("psq"); if (i) i.value = pq; renderSearch(); };
 window.pathSummary = function(q){

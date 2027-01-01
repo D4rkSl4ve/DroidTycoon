@@ -553,7 +553,7 @@ function openOpts(anchor){
 window.sandFind = function(s){ q = nrm(s); render(); };
 window.addEventListener("resize", function(){ render(); });
 if (window.ResizeObserver) { try { new ResizeObserver(function(){ render(); }).observe($("list")); } catch (e) {} }
-window.addEventListener("storage", function(e){ if ([SKEY, GKEY, BKEY, PKEY, TY.KY_KEY].indexOf(e.key) > -1) render(); });
+window.addEventListener("storage", function(e){ if ([SKEY, GKEY, BKEY, PKEY, TY.KY_KEY, "tycoon.tools.nova.v1", "tycoon.tools.rep.v1"].indexOf(e.key) > -1) render(); });
 loadS(); render();
 </script>
 </body>
