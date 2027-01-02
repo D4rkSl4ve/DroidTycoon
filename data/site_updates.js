@@ -2,6 +2,21 @@
    Each entry: v, n = short name, d = date, t = optional time (US Eastern), secs = [{h: heading (may be empty), l: [lines]}]. A line is text or {t, s:[sub lines]}; **bold**, *italic* and `code` work. */
 window.SITE_UPDATES = [
  {
+  "v": "v1.027",
+  "n": "Scourgedex: Art on or off",
+  "d": "2 January 2027",
+  "secs": [
+   {
+    "h": "",
+    "l": [
+     "**A new Art: On / Art: Off button** next to **Notes**, in the top-right corner of the Scourgedex. It turns the artwork at the bottom of the screen on or off, for the times it covers droids on a small phone. Your choice is saved.",
+     "**On a phone it starts off,** so nothing is covered. On a tablet or PC it starts on."
+    ]
+   }
+  ],
+  "t": "12:50 AM"
+ },
+ {
   "v": "v1.026",
   "n": "Scourgedex: Ready to submit",
   "d": "2 January 2027",

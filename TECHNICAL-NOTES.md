@@ -239,6 +239,10 @@ grant execute on function public.delete_my_account() to authenticated;
 - **Scourgedex buttons:** at load the module swaps the text of `#sgx` (Droidex) for the `scourgedex_logo.png` crop (class `lg`, same look as the `.sgpill.sd` pill); `pages/tools.html` builds its **Open Scourgedex** button the same way (inline style; the image path is joined from two strings so the preview bundler does not embed the full-size picture).
 - **Icons legend (`index.html`, `ROWS`):** new rows Scourge Crate, Scourgedex SUBMIT, Undo (Ready to submit), Fusion Ingredient pill, Fusion Ready (Ready to submit), Note (Ready to submit), Recipe chips (Ready to submit), Scourgedex book.
 
+## v1.027 additions
+
+- **Scourgedex art switch:** `artOn()` in `js/ty_scourgedex.js` reads `localStorage["tycoon.scourgedex.art"]` (`"on"` or `"off"`); with nothing saved it is on when `window.innerWidth > 640`. `draw()` only adds the two tendril pictures (`.tl`, `.tr`) when it is on. The **Art: On/Off** button (`.sgab`) sits with **Notes** in the `.sgnw` wrapper (`.sgnw` holds the position, `.sgnb` the pill look). The key starts with `tycoon.`, so it syncs with the other saved data.
+
 ## Data pipeline
 
 The game data starts as CSV files in `csv-imports/`. GitHub Actions run the matching script in `scripts/` and write the generated files in `data/`. **Do not edit the generated files by hand.**

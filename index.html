@@ -307,7 +307,7 @@ function enableDrag(t){
 function stamp(s){ var d = new Date(s); if (isNaN(d)) return ""; function p(n){ return (n < 10 ? "0" : "") + n; } return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()); }
 var PV = window.PAGE_VERSIONS || {};
 /* the version each tab last changed in; a tab not listed yet shows the old date stamp until it changes (add its line when its file ships) */
-var TABVER = {"pages/droidex.html":"v1.026", "pages/base_map.html":"v1.024", "pages/path.html":"v1.024", "pages/sandcrawler.html":"v1.024", "pages/tools.html":"v1.026", "pages/trader.html":"v1.015", "pages/mission_alert.html":"v1.015", "pages/fusion_plan.html":"v1.019", "pages/guides.html":"v1.023", "index.html":"v1.024"};
+var TABVER = {"pages/droidex.html":"v1.027", "pages/base_map.html":"v1.024", "pages/path.html":"v1.024", "pages/sandcrawler.html":"v1.024", "pages/tools.html":"v1.027", "pages/trader.html":"v1.015", "pages/mission_alert.html":"v1.015", "pages/fusion_plan.html":"v1.019", "pages/guides.html":"v1.023", "index.html":"v1.024"};
 /* the version stamp: hover shows "<name> v1.0NN - date", a tap opens Guides > Patch Notes > Site Updates on that version */
 function verDate(v){ var e = (window.SITE_UPDATES || []).filter(function(x){ return x.v === v; })[0]; return e ? e.d : ""; }
 function verChip(el, file, name, extra){

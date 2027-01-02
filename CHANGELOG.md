@@ -2,6 +2,11 @@
 
 Every version of the helper, newest first. A version is one batch of files uploaded to GitHub. Versions are numbered **v1.0NN** (the game's own versions look like v1.43, so the extra 0 tells them apart). The same history shows on the site under Guides, Patch Notes, **Site Updates**.
 
+## v1.027 · Jan 2, 2027 · 12:50 AM ET
+**Scourgedex: Art on or off**
+- **A new Art: On / Art: Off button** next to **Notes**, in the top-right corner of the Scourgedex. It turns the artwork at the bottom of the screen on or off, for the times it covers droids on a small phone. Your choice is saved.
+- **On a phone it starts off,** so nothing is covered. On a tablet or PC it starts on.
+
 ## v1.026 · Jan 2, 2027 · 12:10 AM ET
 **Scourgedex: Ready to submit**
 - **A new Ready to submit page.** Tap the purple **SUBMIT** ribbon (under **ADD TO SCOURGEDEX**, next to the search box). Enter the Scourge droids as seen at the Submit screen, each copy on its own and in the same order as the game (up to 9 of one droid). Tap a name, or press Enter when it is an exact name. The 🗑️ in the box clears what you typed. The **book** (with **Back to Scourgedex** under it) takes you back to the Scourgedex.
