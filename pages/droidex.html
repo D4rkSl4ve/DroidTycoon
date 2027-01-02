@@ -382,7 +382,7 @@ if (window.TY) TY.onLayout(draw); else window.addEventListener("resize", draw);
 draw();
 
 /* ---- Scourgedex button (the tool itself lives in js/ty_scourgedex.js, shared with the Tools tab) ---- */
-(function(){ var b = document.getElementById("sgx"); if (!b) return; if (!window.TYScourgedex) { b.style.display = "none"; return; } b.onclick = function(){ TYScourgedex.open(); }; TYScourgedex.tip(b, "Scourgedex: tap the Scourge droids you have submitted to the in-game Scourgedex."); })();
+(function(){ var b = document.getElementById("sgx"); if (!b) return; if (!window.TYScourgedex) { b.style.display = "none"; return; } b.onclick = function(){ TYScourgedex.open(); }; TYScourgedex.tip(b, "Scourgedex Tracker • Scourge Fusion Guide • Scrap for Scourge Crates"); })();
 </script>
 </body>
 </html>

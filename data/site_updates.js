@@ -2,6 +2,39 @@
    Each entry: v, n = short name, d = date, t = optional time (US Eastern), secs = [{h: heading (may be empty), l: [lines]}]. A line is text or {t, s:[sub lines]}; **bold**, *italic* and `code` work. */
 window.SITE_UPDATES = [
  {
+  "v": "v1.026",
+  "n": "Scourgedex: Ready to submit",
+  "d": "2 January 2027",
+  "secs": [
+   {
+    "h": "",
+    "l": [
+     "**A new Ready to submit page.** Tap the purple **SUBMIT** ribbon (under **ADD TO SCOURGEDEX**, next to the search box). Enter the Scourge droids as seen at the Submit screen, each copy on its own and in the same order as the game (up to 9 of one droid). Tap a name, or press Enter when it is an exact name. The 🗑️ in the box clears what you typed. The **book** (with **Back to Scourgedex** under it) takes you back to the Scourgedex.",
+     "**Each droid gets its own tile and advice.** The purple **SUBMIT** ribbon means submit it (tap it). **Spare** means nothing needs it, so turn it in for chips and credits. **Fusion Ingredient** (ribbon and pill) means it is an ingredient of a Fusion Recipe you have not made yet, so hold it. A plain SUBMIT tile shows a running count (for example 87/101), and the hover shows the **Scourge Crate** (every 5 droids you submit gives one).",
+     "**Fusion Recipe droids shown empty.** Under an ingredient is each recipe droid as an empty picture with its name, and its 3 ingredients as chips: **white** no mark, **purple** Scourge, **yellow** Stellar/Kyber. Tap a chip once for a Scourge, twice for a Stellar/Kyber, a third time to clear it. Marking a droid's own chip as the Scourge keeps that copy for that recipe.",
+     "**Fusion Ready.** When all three are marked with a Scourge among them, a green **Fusion Ready** bubble shows under that recipe. Once you have fused it, **tap its empty picture to submit it** (this only works when it is Fusion Ready).",
+     "**Notes.** The red note icon on a tile says **See Fusion Note.** (tap it to open the Notes). The **Notes** button under **Close** opens them too: the Scourge droid must be in the left-most pad at the Fusion Table, the middle/right pad must be Stellar or Kyber droids, and Fusion Classes and Random Fusions follow the same rule.",
+     "**Undo.** **↶ Undo** under the search box (and on Ready to submit), or **Ctrl+Z**, takes back your last 40 steps, on each page.",
+     "**Fixed:** a droid you had already marked as the Scourge for a recipe (for example MPH for STRD-3) could still say SUBMIT. It now shows **Fusion Ingredient** and is held for that recipe."
+    ]
+   },
+   {
+    "h": "Scourgedex buttons",
+    "l": [
+     "**The Scourgedex buttons show the SCOURGEDEX logo** (Droidex button and the Tools card), like the Scourgedex pill in Ready to submit. The Droidex hover says **Scourgedex Tracker • Scourge Fusion Guide • Scrap for Scourge Crates**, and so does the line under Scourgedex in Tools."
+    ]
+   },
+   {
+    "h": "Scourgedex: the top of the page",
+    "l": [
+     "**The search box now says Scourgedex Search,** with a 🗑️ inside it instead of the ✕. It stays the same size and place on every page.",
+     "**Smaller Close (✕),** and a **Notes** button below it."
+    ]
+   }
+  ],
+  "t": "12:10 AM"
+ },
+ {
   "v": "v1.025.1",
   "n": "Scourgedex search: spaces",
   "d": "1 January 2027",

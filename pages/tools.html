@@ -238,7 +238,7 @@ body.free .grip{display:inline-block}body.locked .grip{display:none!important}
   <div class="tb"><div id="ne" class="nem"></div></div>
 </div>
 <div class="tool" id="sgc">
-  <div class="th"><span class="grip" aria-hidden="true">⠿</span><b>Scourgedex</b><button type="button" class="tgl" aria-label="Collapse"></button><span class="ds">Track which Scourge droids you have submitted to the in-game Scourgedex, and what you still need to fuse.</span></div>
+  <div class="th"><span class="grip" aria-hidden="true">⠿</span><b>Scourgedex</b><button type="button" class="tgl" aria-label="Collapse"></button><span class="ds">Scourgedex Tracker • Scourge Fusion Guide • Scrap for Scourge Crates</span></div>
   <div class="tb"><div id="sg" class="sgm2"></div></div>
 </div>
 <div class="tool" id="rep">
@@ -1201,7 +1201,7 @@ TY.onLayout(function(){ lay(); draw(); }); window.addEventListener("resize", sam
   var h = document.getElementById("sg"); if (!h || !window.TYScourgedex) return;
   function draw(){ h.innerHTML = ""; var i = TYScourgedex.info(), s = document.createElement("div"); s.className = "sgs"; var b = document.createElement("b"); b.textContent = i.have + "/" + i.total; s.appendChild(b); s.appendChild(document.createTextNode(" droids submitted \u00B7 Prestige " + i.pr)); h.appendChild(s);
     var br = document.createElement("div"); br.className = "sgbar"; var f = document.createElement("i"); f.style.width = Math.round(i.have / i.total * 100) + "%"; br.appendChild(f); h.appendChild(br);
-    var bt = document.createElement("button"); bt.type = "button"; bt.textContent = "Open Scourgedex"; bt.onclick = function(){ TYScourgedex.open(draw); }; TYScourgedex.tip(bt, "Open the Scourgedex: tap the Scourge droids you have submitted."); h.appendChild(bt); }
+    var bt = document.createElement("button"); bt.type = "button"; bt.setAttribute("aria-label", "Open Scourgedex"); bt.style.cssText = "background:#12061f;border:1px solid #9b3bff;border-radius:14px;padding:6px 26px;display:inline-flex;align-items:center;cursor:pointer"; var lw = document.createElement("span"), li = document.createElement("img"); lw.style.cssText = "display:block;height:24px;overflow:hidden"; li.src = (window.NV_IMG && window.NV_IMG["scourgedex_logo.png"]) || ("../images/" + "scourgedex_logo.png"); li.alt = ""; li.draggable = false; li.style.cssText = "height:31.4px;width:auto;display:block"; lw.appendChild(li); bt.appendChild(lw); bt.onclick = function(){ TYScourgedex.open(draw); }; TYScourgedex.tip(bt, "Scourgedex: Open and Update your Scourgedex!"); h.appendChild(bt); }
   draw();
 })();
 /* Reputation: what you bought at Boss B9's Reward Shop (Syndicate Tokens). Every perk costs Syndicate Tokens; some also need a Reputation LEVEL. */
